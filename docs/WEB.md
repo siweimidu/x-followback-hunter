@@ -121,7 +121,7 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 ## 测试记录
 
 - **Round 12（最新 · “目标语言地区匹配”可勾选开关）**
-  - UI：表单新增卡片式 toggle（开关滑块 + 地区徽标 + 两行说明），默认勾选，徽标「简中」，提示“仅匹配当前界面语言地区（简体中文）”；取消后徽标变「全球」，提示“未勾选：不限地区，全球严格合格的蓝V都纳入”；选择写入 localStorage（刷新保持）。
+  - UI：紧凑胶囊按钮（实测 177×27px，role=switch）嵌在 `.trust-line` 与信任标记同一行，不占独立区块；默认勾选：小方形勾选图标为品牌色 + 徽标「简中」，title/aria-label「仅匹配当前界面语言地区（简体中文）」；取消后勾选框空、胶囊变灰、徽标「全球」、title「未勾选：不限地区，全球严格合格的蓝V都纳入」；选择写入 localStorage（刷新保持）。.under-row 无横向溢出（rowOverflow=0，按钮右缘 1240 / 视口 1440）。
   - 逻辑：`runPipeline` 接收 `regionMatch`；true 用 `langProfile(runLang)`（当前界面语言），false 用 `LANG_PROFILES.all`（`regionOk:()=>true`，互关/交友词跨中/英/日/韩/越 + 西/葡/法/德/印尼/阿拉伯/俄语等扩展词），仍保留全部严格回关条件（蓝V、双方互不关注、比值 0.65–1.55、回关/交友信号、发帖≥5）。
   - 单测：global 模式 zh/en/ja/ko/vi 五个严格样本全通过，无关键词/比值偏离仍拒绝；zh-only 模式仅中文样本通过。看板 `meta.regionMatch=false` 文案切到“全球蓝V候选 / 全球不限地区 / 不限语言地区（全球账号都纳入）”，英语同理；`regionMatch=true` 仍显示中文区。
   - 真实流程（zh 界面取消勾选）`@jack` 20 条：正常完成，无警告；toggle 状态 `checked=false / badge=全球`；首页截图更新。

@@ -102,20 +102,15 @@
           <button type="button" class="preset" data-count="200000">200000</button>
         </div>
         <div class="trust-line">
+          <button type="button" class="region-chip on" id="regionToggle" role="switch" aria-checked="true" title="仅匹配当前界面语言地区（简体中文）">
+            <span class="rc-check" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.2 5 8.6l4.5-5"/></svg></span>
+            <span class="rc-label" data-i18n="regionMatch">目标语言地区匹配</span>
+            <span class="rc-badge" id="regionBadge">简中</span>
+          </button>
           <span class="trust-chip"><i class="dot-ok"></i><span data-i18n="trust1">无需登录</span></span>
           <span class="trust-chip"><i class="dot-ok"></i><span data-i18n="trust2">不读取 Cookie</span></span>
           <span class="trust-chip"><i class="dot-ok"></i><span data-i18n="trust3">只读 FxTwitter 公开接口</span></span>
         </div>
-      </div>
-      <div class="region-row reveal r5">
-        <label class="region-toggle" for="regionMatch" id="regionToggle">
-          <input type="checkbox" id="regionMatch" checked>
-          <span class="rt-switch" aria-hidden="true"></span>
-          <span class="rt-copy">
-            <span class="rt-title"><span data-i18n="regionMatch">目标语言地区匹配</span><span class="rt-badge" id="regionBadge">简中</span></span>
-            <span class="rt-hint" id="regionHint" data-i18n="regionMatchOn">仅匹配当前界面语言地区（简体中文）</span>
-          </span>
-        </label>
       </div>
       <div class="profile-preview" id="profilePreview" hidden aria-live="polite">
         <span class="pp-avatar"><span class="pp-initial" id="ppInitial">@</span><img id="ppAvatar" alt="" hidden></span>

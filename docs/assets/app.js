@@ -2159,12 +2159,14 @@ function formatStatus(key, vars) {
 }
 
 function syncRegionUI() {
-  const cb = $('#regionMatch'); if (!cb) return;
-  const on = !!cb.checked;
-  app.regionMatch = on;
-  const tog = $('#regionToggle'); if (tog) tog.classList.toggle('off', !on);
+  const btn = $('#regionToggle'); if (!btn) return;
+  const on = app.regionMatch !== false;
+  btn.classList.toggle('on', on);
+  btn.setAttribute('aria-checked', on ? 'true' : 'false');
+  const msg = on ? T.regionMatchOn : T.regionMatchOff;
+  btn.title = msg;
+  btn.setAttribute('aria-label', (T.regionMatch || '') + ' — ' + msg);
   const badge = $('#regionBadge'); if (badge) badge.textContent = (on ? T.regionBadge : T.regionBadgeAll) || '';
-  const hint = $('#regionHint'); if (hint) hint.textContent = on ? T.regionMatchOn : T.regionMatchOff;
 }
 
 function applyLang(lang, persist) {
@@ -2510,12 +2512,13 @@ function bindUI() {
   }
   syncPresets();
   countInput.addEventListener('input', syncPresets);
-  const regionCb = $('#regionMatch');
-  if (regionCb) {
-    try { if (localStorage.getItem('fbh_region_match') === '0') regionCb.checked = false; } catch (e) {}
-    regionCb.addEventListener('change', () => {
+  const regionBtn = $('#regionToggle');
+  if (regionBtn) {
+    try { if (localStorage.getItem('fbh_region_match') === '0') app.regionMatch = false; } catch (e) {}
+    regionBtn.addEventListener('click', () => {
+      app.regionMatch = app.regionMatch === false;
       syncRegionUI();
-      try { localStorage.setItem('fbh_region_match', regionCb.checked ? '1' : '0'); } catch (e) {}
+      try { localStorage.setItem('fbh_region_match', app.regionMatch ? '1' : '0'); } catch (e) {}
     });
     syncRegionUI();
   }
