@@ -1,5 +1,14 @@
 # Changelog
 
+## 26.12.26 — Round 6 · compact light-background 3D globe, refreshed README/screenshots/About, unobtrusive dashboard follow FAB
+
+- **3D 头像球回到浅色纸面并缩小**：移除 1040×600 深色大展台，改回普通 `.proof-strip` 行内的 360×240 紧凑球（移动 340×220）；不换背景、不占大屏，右侧总数/账号数与下方说明照常显示；球体仍保留最多 86 个不重复头像、烘焙 sprite、玻璃球/经纬线/轨道环/星尘、拖拽惯性、自转与球心 `LogicalMatrix` 光环。
+- **导出看板右下关注卡**：默认 54px 圆形头像 FAB，悬停/聚焦展开显示「关注作者 / @handle / 关注」完整按钮，不再遮挡颜色说明与表格内容；Python `step5_html.py` 与网页端 `dashboard.css` 同步。
+- **全部截图 & Git
+[fovea: 1411 chars of old text omitted]
+n` 仍保留历史记录）。
+- 文档 `docs/WEB.md` 更新 Round 6 记录。
+
 ## 26.12.26 — Round 5 · overlapping avatar chain, large dark 3D sphere stage, instant profile preview on Enter
 
 - **少人模式改为重叠头像链**：你的头像 `LogicalMatrix` 固定在左（陶土光环），其余账号不重复、以 `-11px` 间距重叠成一条链并左右往返滚动 / 轻摆；未溢出时柔和浮动；右缘渐隐。

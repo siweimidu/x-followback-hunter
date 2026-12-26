@@ -212,9 +212,9 @@ button,input,select{font:inherit;}
 .brandsub{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-400);}
 .issue{margin-left:auto;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;color:var(--text-500);
   border:1px solid var(--border);border-radius:999px;padding:6px 12px;background:rgba(255,255,255,.6);white-space:nowrap;}
-.hero-grid{display:grid;grid-template-columns:372px minmax(0,1fr);gap:48px;align-items:end;}
-.hero-copy{min-width:0;order:2;}
-.profile-card{order:1;}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:48px;align-items:end;}
+.hero-copy{min-width:0;order:1;}
+.profile-card{order:2;}
 .pc-cta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-2px 0 12px;padding-bottom:11px;
   border-bottom:1px dashed var(--border);font-size:12.5px;font-weight:600;color:var(--brand-700);text-decoration:none;}
 .pc-cta:hover{color:var(--brand-500);}
@@ -398,21 +398,24 @@ td.ctr{text-align:center;}
 .table-foot a{color:var(--brand-700);}
 
 /* ---------- floating follow card (visible on every page) ---------- */
-.follow-card{position:fixed;right:22px;bottom:22px;z-index:70;display:flex;align-items:center;gap:10px;
-  padding:8px 10px 8px 8px;background:rgba(255,255,255,.94);border:1px solid var(--border);border-radius:20px;
-  box-shadow:0 10px 30px rgba(61,57,41,.18),var(--shadow-sm);backdrop-filter:blur(12px);text-decoration:none;
-  color:var(--text-800);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;}
-.follow-card:hover{transform:translateY(-2px);border-color:var(--brand-300);box-shadow:0 14px 36px rgba(61,57,41,.24);}
-.fc-avatar{width:38px;height:38px;border-radius:12px;overflow:hidden;flex:none;background:#0a1525;color:#fff;
+/* compact circular FAB; expands on hover/focus so it never covers content */
+.follow-card{position:fixed;right:22px;bottom:22px;z-index:70;display:flex;align-items:center;justify-content:center;gap:0;
+  width:54px;height:54px;padding:6px;background:rgba(255,255,255,.95);border:1px solid var(--border);border-radius:999px;
+  box-shadow:0 10px 28px rgba(61,57,41,.20),var(--shadow-sm);backdrop-filter:blur(12px);text-decoration:none;
+  color:var(--text-800);overflow:hidden;transition:width .28s cubic-bezier(.34,1.56,.64,1),border-radius .22s ease,padding .22s ease,gap .22s ease,transform .18s ease,box-shadow .2s ease;}
+.follow-card:hover,.follow-card:focus-visible{width:auto;justify-content:flex-start;gap:10px;border-radius:20px;padding:8px 12px 8px 8px;
+  transform:translateY(-2px);border-color:var(--brand-300);box-shadow:0 14px 36px rgba(61,57,41,.24);}
+.fc-avatar{width:40px;height:40px;border-radius:50%;overflow:hidden;flex:none;background:#0a1525;color:#fff;
   display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:19px;font-weight:500;}
 .fc-avatar img{width:100%;height:100%;object-fit:cover;display:block;}
-.fc-text{display:flex;flex-direction:column;line-height:1.2;min-width:0;}
-.fc-kicker{font-family:var(--font-mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-600);}
-.fc-handle{font-family:var(--font-sans);font-size:13px;font-weight:600;color:var(--text-800);white-space:nowrap;}
-.fc-btn{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 12px;border-radius:999px;
+.fc-text{display:none;flex-direction:column;line-height:1.2;min-width:0;}
+.fc-btn{display:none;align-items:center;gap:5px;height:30px;padding:0 12px;border-radius:999px;
   background:var(--text-800);color:#fff;font-size:12px;font-weight:600;white-space:nowrap;}
 .fc-btn svg{width:12px;height:12px;fill:currentColor;flex:none;}
-.follow-card:hover .fc-btn{background:var(--brand-500);}
+.follow-card:hover .fc-text,.follow-card:focus-visible .fc-text{display:flex;}
+.follow-card:hover .fc-btn,.follow-card:focus-visible .fc-btn{display:inline-flex;background:var(--brand-500);}
+.fc-kicker{font-family:var(--font-mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-600);}
+.fc-handle{font-family:var(--font-sans);font-size:13px;font-weight:600;color:var(--text-800);white-space:nowrap;}
 
 /* ---------- pager ---------- */
 .pager{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;padding:22px 12px 30px;}
@@ -481,7 +484,7 @@ td.ctr{text-align:center;}
   .chips{border-radius:16px;}
 }
 @media (max-width:600px){
-  .follow-card{right:12px;bottom:12px;padding:6px 8px 6px 6px;gap:7px;}
+  .follow-card{right:12px;bottom:12px;width:50px;height:50px;padding:5px;}
   .fc-avatar{width:34px;height:34px;border-radius:10px;}
   .fc-kicker{display:none;}
   .fc-handle{font-size:12.5px;}

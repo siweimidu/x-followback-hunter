@@ -1417,32 +1417,32 @@ function renderProofSphere(users, host, strip) {
     const cx = w / 2, cy = h * 0.455;
     const R = Math.min(h * 0.42, w * 0.43);
 
-    // twinkling dust
+    // soft twinkling dust, tuned for the light paper
     ctx.save();
     for (const d of dust) {
       const tw = 0.55 + 0.45 * Math.sin(t * 0.001 * d.sp + d.ph);
-      ctx.globalAlpha = d.a * tw;
-      ctx.fillStyle = d.warm ? '#f4d8c7' : '#ffffff';
-      ctx.beginPath(); ctx.arc(d.x * w, d.y * h * 0.86 + 6, d.r, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = (0.35 + d.a * 0.9) * tw;
+      ctx.fillStyle = d.warm ? '#c96442' : '#8d897e';
+      ctx.beginPath(); ctx.arc(d.x * w, d.y * h * 0.86 + 4, d.r * 0.8, 0, Math.PI * 2); ctx.fill();
     }
     ctx.restore();
 
     // warm halo behind the globe
     const halo = ctx.createRadialGradient(cx, cy, R * 0.32, cx, cy, R * 1.24);
-    halo.addColorStop(0, 'rgba(255,208,176,.14)');
-    halo.addColorStop(0.56, 'rgba(201,100,66,.11)');
+    halo.addColorStop(0, 'rgba(255,205,170,.36)');
+    halo.addColorStop(0.56, 'rgba(201,100,66,.13)');
     halo.addColorStop(1, 'rgba(201,100,66,0)');
     ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(cx, cy, R * 1.24, 0, Math.PI * 2); ctx.fill();
 
-    // glass globe body + lat/long wireframe
+    // frosted globe body + lat/long wireframe
     const globe = ctx.createRadialGradient(cx - R * 0.32, cy - R * 0.36, R * 0.04, cx, cy, R * 1.02);
-    globe.addColorStop(0, 'rgba(255,255,255,.09)');
-    globe.addColorStop(0.55, 'rgba(255,255,255,.03)');
-    globe.addColorStop(1, 'rgba(255,255,255,0)');
+    globe.addColorStop(0, 'rgba(255,255,255,.80)');
+    globe.addColorStop(0.55, 'rgba(252,245,236,.46)');
+    globe.addColorStop(1, 'rgba(244,224,213,.16)');
     ctx.save();
     ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fillStyle = globe; ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,.11)'; ctx.lineWidth = 1; ctx.stroke();
-    ctx.strokeStyle = 'rgba(255,255,255,.055)';
+    ctx.strokeStyle = 'rgba(61,57,41,.14)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.strokeStyle = 'rgba(61,57,41,.075)';
     for (const lat of [-50, -25, 0, 25, 50]) {
       const a = lat * Math.PI / 180;
       const ry = Math.sin(a) * R, rx = Math.cos(a) * R;
@@ -1456,9 +1456,9 @@ function renderProofSphere(users, host, strip) {
 
     // orbit rings
     ctx.save();
-    ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(61,57,41,.14)'; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.ellipse(cx, cy, R * 1.16, R * 0.38, -0.17, 0, Math.PI * 2); ctx.stroke();
-    ctx.strokeStyle = 'rgba(230,168,141,.26)';
+    ctx.strokeStyle = 'rgba(201,100,66,.30)';
     ctx.beginPath(); ctx.ellipse(cx, cy, R * 0.94, R * 0.27, 0.28, 0, Math.PI * 2); ctx.stroke();
     ctx.restore();
 
@@ -1489,23 +1489,23 @@ function renderProofSphere(users, host, strip) {
     }
 
     // LogicalMatrix anchored at the glowing front-center
-    const pulse = reduce ? 0 : Math.sin(t * 0.0018) * 1.7;
+    const pulse = reduce ? 0 : Math.sin(t * 0.0018) * 1.4;
     const ax = cx, ay = cy + pulse * 0.7;
-    const ar = Math.min(114, Math.max(64, R * 0.28));
+    const ar = Math.min(88, Math.max(54, R * 0.56));
     if (seedItem.sprite) {
       const ag = ctx.createRadialGradient(ax, ay, ar * 0.45, ax, ay, ar * 1.95);
-      ag.addColorStop(0, 'rgba(255,206,176,.34)');
-      ag.addColorStop(0.48, 'rgba(201,100,66,.15)');
+      ag.addColorStop(0, 'rgba(255,192,152,.42)');
+      ag.addColorStop(0.48, 'rgba(201,100,66,.18)');
       ag.addColorStop(1, 'rgba(201,100,66,0)');
       ctx.fillStyle = ag; ctx.beginPath(); ctx.arc(ax, ay, ar * 1.95, 0, Math.PI * 2); ctx.fill();
       ctx.save();
-      ctx.strokeStyle = 'rgba(255,222,203,' + (0.56 + 0.14 * Math.sin(t * 0.002)).toFixed(3) + ')';
-      ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(ax, ay, ar * 0.5 + ar * 0.12, 0, Math.PI * 2); ctx.stroke();
-      ctx.strokeStyle = 'rgba(230,168,141,.24)'; ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(201,100,66,' + (0.62 + 0.16 * Math.sin(t * 0.002)).toFixed(3) + ')';
+      ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(ax, ay, ar * 0.5 + ar * 0.12, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = 'rgba(201,100,66,.22)'; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.arc(ax, ay, ar * 0.5 + ar * 0.21, 0, Math.PI * 2); ctx.stroke();
       ctx.restore();
       ctx.save();
-      ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 26; ctx.shadowOffsetY = 10;
+      ctx.shadowColor = 'rgba(47,43,33,.35)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 7;
       ctx.drawImage(seedItem.sprite, ax - ar / 2, ay - ar / 2, ar, ar);
       ctx.restore();
     }
@@ -1586,6 +1586,7 @@ function updateProofWidget() {
   strip.classList.add('mode-' + mode);
   strip.dataset.mode = mode;
   strip.dataset.hint = T.sphereHint || '';
+  host.dataset.hint = T.sphereHint || '';
   if (mode === 'sphere') renderProofSphere(users, host, strip);
   else if (mode === 'single') renderProofSingle(users, host, strip);
   else renderProofFew(users, host, strip);
@@ -1666,6 +1667,7 @@ function applyLang(lang, persist) {
   const langLabel = $('#langLabel'); if (langLabel) langLabel.textContent = T.langName;
   const langBtn = $('#langBtn'); if (langBtn) langBtn.setAttribute('aria-label', T.langAria);
   const proofStrip = $('#proofStrip'); if (proofStrip) proofStrip.dataset.hint = T.sphereHint || '';
+  const proofHost = $('#proofAvatars'); if (proofHost) proofHost.dataset.hint = T.sphereHint || '';
   $$('.lang-item').forEach((b) => {
     const on = b.dataset.lang === lang;
     b.classList.toggle('on', on);

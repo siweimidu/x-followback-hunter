@@ -83,7 +83,7 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
   - `effectiveCount = users.length || 1`；`mode = count >= 24 ? sphere : count <= 1 ? single : few`。
   - **single（1 位）**：56px 头像 + `proofHalo` 呼吸光环；`.mode-single .proof-avatars` 高度 80px、`overflow:visible`并留 10/16px padding，外环与光晕完整显示（修复被 52px 容器裁切的问题）。
   - **few（2–23 位）**：你的头像固定在左侧（`proof-ava-pin`，`margin-right:-11px`、陶土光环 + 呼吸），其余账号洗牌去重后放进右侧 `.proof-window`（`max-width:min(200px,42vw)`）；相邻头像 `margin-left:-11px` **重叠成一条头像链**，与参考截图一致。溢出时 `proofPingPong` 往返滚动（`--shift` 实测宽度，时长 `clamp(7, 5+shift×0.035, 22)` s）；不溢出时 `proofSway` ±7px 轻摆 + `proofFloat` 微浮动；窗口滚动时右缘渐隐（`.scrolling`）。
-  - **sphere（≥24 位）**：切换成**大幅深色展台**（桌面 1040×600、移动 352×460，圆角 28/22）：`radial-gradient` 深色玻璃背景 + 纸纹 + 底部 text overlay + 右上 `data-hint`「拖动旋转」。Canvas 2D rAF 动画：最多 86 个不重复账号（`PROOF_SPHERE_MAX=86`，含种子），Fibonacci 球面点跳过正面帽区；每个头像预先**烘焙成 160×160 圆形 sprite**（白/陶土外环 + 圆形裁切 + 渐变首字母回退），每帧仅按深度排序 `drawImage`；球体绘制光晕、玻璃球面、5 条纬线 + 6 条经线、两圈轨道环、74 颗闪烁星尘；`LogicalMatrix` 以 64–114px 固定在球心前景（双陶土环 + 径向暖光 + 呼吸）；支持拖拽 + 释放惯性（`spinY` 衰减 0.94）+ 自动自转/俯仰；`prefers-reduced-motion` 时静态绘制 + 可拖拽重绘。
+  - **sphere（≥24 位）**：**紧凑 3D 头像球**（桌面 360×240、移动 340×220），仍在浅色纸面与原 `.proof-strip` 行内（不换背景、不占满屏、右侧照常显示总数与账号数）；球右上角以 `host[data-hint]` 显示小字「拖动旋转」。Canvas 2D rAF 动画：最多 86 个不重复账号（`PROOF_SPHERE_MAX=86`，含种子），Fibonacci 球面点跳过正面帽区；每个头像预先**烘焙成 160×160 圆形 sprite**（纸色/陶土外环 + 圆形裁切 + 渐变首字母回退），每帧仅按深度排序 `drawImage`（`baseD = clamp(3.6R/√M×0.82, 40, 96)`）；球体在浅底绘制暖色光晕、半透明玻璃球、灰褐经纬线框、两圈轨道环、74 颗陶土/灰褐星尘；`LogicalMatrix` 以 `clamp(R×0.56, 54, 88)`px 固定在球心前景（双陶土环 + 径向暖光 + 呼吸）；支持拖拽 + 释放惯性（`spinY` 衰减 0.94）+ 自动自转/俯仰；`prefers-reduced-motion` 时静态绘制 + 可拖拽重绘。
   - 头像失败回退：真实账号先回退 `unavatar.io/x/{handle}`，再失败用渐变色 + 首字母；种子头像走本地 `assets/logicalmatrix.png`。
   - 首页只显示「总生成次数（所有 users.uses 求和）· 账号数」；**每个账号各自的 `uses` 只写进 `data/used-accounts.json` 供仓库查询，不在页面显示**。
   - 视觉预览参数：`?proofDemo=single|few|mid|many` 用合成头像（`i.pravatar.cc`，最多 70 张唯一图片）演示 1 / 8 / 24 / 71 人的形态；demo 模式下 `LEDGER.demo=true`，不读写真实账本。
@@ -120,7 +120,12 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 
 ## 测试记录
 
-- **Round 5（最新 · 重叠链条 / 大幅深色 3D 球 / 预览即时弹出）**
+- **Round 6（最新 · 紧凑浅色 3D 球 / 全部截图更新 / 看板关注卡不遮挡）**
+  - 首页恢复浅色纸面：`?proofDemo=many` 下球体 canvas 360×240（移动 390 宽下 340×220），仍在正常证明行内，无深色大展台；`page scrollWidth=390=innerWidth`。
+  - 球体动画在动（间隔帧截图 md5 不同）、拖拽改变画面；`?proofDemo=mid`（24）与 `many`（71）均无报错。
+  - 导出看板：刷新 `step5_html.py` 生成 2000 行（verify 全通过）；1440 下 `.follow-card` 为 54×54 圆形 FAB，hover 展开 249px/264px 并显示文字与按钮；标题在左 x=28、资料卡在右 x=1032，`scrollWidth=1440`。
+  - 文档截图全部重新生成：`assets/web-home.png`（真实默认单头像）、`web-proof-few.png`（重叠链）、`web-proof-many.png`（紧凑浅色 3D 球）、`web-result.png`、`web-sections.png`、`preview.png`（中文 2000 行看板）、`web-dashboard-en.png`（英文 100 行看板）。
+- **Round 5**
   - 默认（1 位）：`mode=single`，`#profilePreview` 可见；单头像 1 个、唯一 src；容器 80px 高、`overflow:visible`，圆环无裁切；`.field-ico` 计算 `border-radius:50%`。
   - `?proofDemo=few`（8 位）：`mode=few`，8 个头像、8 个唯一 src；首图 `assets/logicalmatrix.png` 固定左侧；相邻重叠（trackW=228、shift=40、窗口 247），`.proof-track.is-scroll` + 右缘渐隐。
   - `?proofDemo=mid`（24 位）：`mode=sphere`；`?proofDemo=many`（71 位）：`mode=sphere`，桌面 canvas 1038×598（stage 1040×600），移动 390 宽下 canvas 352×458（stage 352×460），`scrollWidth=390`。
