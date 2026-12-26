@@ -120,7 +120,13 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 
 ## 测试记录
 
-- **Round 10（最新 · 批量打开修复 / 可编辑区间打开 / 置顶只在默认回关信号排序生效）**
+- **Round 11（最新 · 严格回关条件：禁止用不相干蓝V凑数）**
+  - 网页 `buildCandidate` 收紧：蓝V + 目标语言区 + 双方互不关注 + 粉丝/关注比 0.65–1.55 + 简介必须含互关/回关/必回/互fo/follow back 或交友/扩列 之一 + 非保护 + 发帖 ≥ 5；即使传 `relaxed:true` 也不放宽；删除 relaxed 补位，`filterPool` 只产出严格候选，名单不足时由 `warnShort` 如实提示。
+  - 单测：`strict_mutual` / `strict_friend` 通过；`no_keyword`（比值 1 但无回关/交友词）、`ratio_far`（5:1 即使写互关）、`ratio_far_friend`、`low_posts`、follower id/handle 全部拒绝。
+  - 真实流程：`@jack` 中文 100 条仍 100 合格（kw 99 / fr 2 / near 99），英文 20 条 20 合格（kw 17 / fr 2 / near 17），无 `warn`，首行置顶保持。
+  - Python `common.build_candidate` + `step4_build` 同步收紧：要求比值 0.65–1.55 且简介（或开启近期帖检查时的近期帖）有回关/交友信号；raw 48,960 → 严格合格 587（不足目标 2000，如实输出 587、verify.py 全部通过，不凑数）。旧 2000 份脏数据输出已移除；截图从严格 587 结果重拍。
+  - Warnings / 看板脚注 / README 均更新为“两项同时满足，不足不凑数”。
+- **Round 10**
   - 批量打开：移除 `confirm` 与 `setTimeout`，改为点击事件内同步 `window.open`（无 `noopener` 特性以免返回 null 误判）；失败时同步 target=_blank 锚点兜底。Playwright 真实弹出页计数：`open10` 新开 10 页、`range 11–13` 新开 3 页且与第 11–13 行 URL 对应、筛选后 `openall` 新开 1 页。
   - 可编辑区间：工具栏新增 `rangeFrom`/`rangeTo` 两个数字输入（默认 11–20）+ `openRange` 按钮；校验 1–total 且 from ≤ to，非法则提示不打开；6 语言 i18n；网页构建器与 Python `step5_html.py` 同步。
   - 置顶范围：runtime 仅 `st.sort === 'score'` 时执行 pinned 前置并给 `<html>` 加 `.sort-score`；其他排序按真实字段排序且 `.tg-pin` 隐藏。Playwright 样本：默认 score → [LogicalMatrix, Older, Newest]；切到 joined → [Newest, Older, LogicalMatrix]；切回 score 恢复置顶。Python runtime 同步。

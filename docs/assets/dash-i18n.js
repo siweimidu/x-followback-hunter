@@ -222,7 +222,7 @@ window.FBH_DASH = {
         "unknown": "未标注"
       }
     },
-    "footRuleTpl": "蓝V（verification.verified=true）· 中文区（中文主导，剔除日文 / 韩文主导）· 双方互不关注（不在 @{me} 的 following 内，也不在 @{me} 的 followers 内，按 id 与 handle 双匹配）· 回关型（粉丝/关注比 0.65–1.55，或简介含互关/回关/必回/互fo/follow back，或交友/扩列）· 非受保护 · 发帖 ≥ 5。数据源：api.fxtwitter.com 公开接口，候选不足时回退 @LogicalMatrix 与使用过工具账号的公开数据。",
+    "footRuleTpl": "蓝V（verification.verified=true）· 中文区（中文主导，剔除日文 / 韩文主导）· 双方互不关注（不在 @{me} 的 following 内，也不在 @{me} 的 followers 内，按 id 与 handle 双匹配）· 回关型（粉丝/关注比 0.65–1.55，且简介含互关/回关/必回/互fo/follow back 或交友/扩列；两项都满足，不合格不入选、不凑数）· 非受保护 · 发帖 ≥ 5。数据源：api.fxtwitter.com 公开接口，候选不足时回退 @LogicalMatrix 与使用过工具账号的公开数据。",
     "csvHeaders": [
       "序号",
       "昵称",
@@ -482,7 +482,7 @@ window.FBH_DASH = {
         "unknown": "未標註"
       }
     },
-    "footRuleTpl": "藍V（verification.verified=true）· 中文區（中文主導，剔除日文 / 韓文主導）· 雙方互不追蹤（不在 @{me} 的 following 內，也不在 @{me} 的 followers 內，按 id 與 handle 雙重比對）· 回關型（粉絲/追蹤比 0.65–1.55，或簡介含互關/回關/必回/互fo/follow back，或交友/擴列）· 非受保護 · 發帖 ≥ 5。資料來源：api.fxtwitter.com 公開介面，候選不足時回退 @LogicalMatrix 與使用過工具帳號的公開資料。",
+    "footRuleTpl": "藍V（verification.verified=true）· 中文區（中文主導，剔除日文 / 韓文主導）· 雙方互不追蹤（不在 @{me} 的 following 內，也不在 @{me} 的 followers 內，按 id 與 handle 雙重比對）· 回關型（粉絲/追蹤比 0.65–1.55，且簡介含互關/回關/必回/互fo/follow back 或交友/擴列；兩項都滿足，不合格不入選、不湊數）· 非受保護 · 發帖 ≥ 5。資料來源：api.fxtwitter.com 公開介面，候選不足時回退 @LogicalMatrix 與使用過工具帳號的公開資料。",
     "csvHeaders": [
       "序號",
       "暱稱",
@@ -742,7 +742,7 @@ window.FBH_DASH = {
         "unknown": "Unspecified"
       }
     },
-    "footRuleTpl": "Verified (verification.verified=true) · English-language region (Latin-script bio; Japanese/Korean/Chinese-dominant excluded) · Neither follows the other (not in @{me}'s following AND not in @{me}'s followers, id + handle checked) · Mutual type (follower/following ratio 0.65–1.55, or bio mentions mutual / follow back, or friend-seeking) · Not protected · Posts ≥ 5. Source: api.fxtwitter.com public API, with @LogicalMatrix + accounts-that-used-the-tool fallback when the candidate pool is short.",
+    "footRuleTpl": "Verified (verification.verified=true) · English-language region (Latin-script bio; Japanese/Korean/Chinese-dominant excluded) · Neither follows the other (not in @{me}'s following AND not in @{me}'s followers, id + handle checked) · Mutual type (follower/following ratio 0.65–1.55, AND bio mentions mutual / follow back or friend-seeking; both required — never pad with unrelated accounts) · Not protected · Posts ≥ 5. Source: api.fxtwitter.com public API, with @LogicalMatrix + accounts-that-used-the-tool fallback when the candidate pool is short.",
     "csvHeaders": [
       "No.",
       "Name",
@@ -1002,7 +1002,7 @@ window.FBH_DASH = {
         "unknown": "未表記"
       }
     },
-    "footRuleTpl": "認証（verification.verified=true）· 日本語圏（日本語/かな主体）· 双方フォローなし（@{me} の following にも followers にも含まれない、id と handle の両方で照合）· 相互型（フォロワー/フォロー比 0.65–1.55、または紹介文に相互フォロー/フォロバ/友達募集）· 非保護 · 投稿 ≥ 5。データ元：api.fxtwitter.com 公開 API、候補不足時は @LogicalMatrix と利用者アカウントの公開データにフォールバック。",
+    "footRuleTpl": "認証（verification.verified=true）· 日本語圏（日本語/かな主体）· 双方フォローなし（@{me} の following にも followers にも含まれない、id と handle の両方で照合）· 相互型（フォロワー/フォロー比 0.65–1.55、かつ紹介文に相互フォロー/フォロバ/友達募集；両方必須・水増しなし）· 非保護 · 投稿 ≥ 5。データ元：api.fxtwitter.com 公開 API、候補不足時は @LogicalMatrix と利用者アカウントの公開データにフォールバック。",
     "csvHeaders": [
       "番号",
       "名前",
@@ -1262,7 +1262,7 @@ window.FBH_DASH = {
         "unknown": "미표기"
       }
     },
-    "footRuleTpl": "인증(verification.verified=true) · 한국어권(한글 주도) · 서로 팔로우 안 함(@{me}의 following에도 followers에도 없음, id와 handle 이중 확인) · 맞팔형(팔로워/팔로잉 비율 0.65–1.55 또는 바이오에 맞팔/팔로백/친구 찾기) · 비보호 · 게시물 ≥ 5. 데이터: api.fxtwitter.com 공개 API, 후보 부족 시 @LogicalMatrix 및 도구 사용 계정 공개 데이터로 폴백.",
+    "footRuleTpl": "인증(verification.verified=true) · 한국어권(한글 주도) · 서로 팔로우 안 함(@{me}의 following에도 followers에도 없음, id와 handle 이중 확인) · 맞팔형(팔로워/팔로잉 비율 0.65–1.55 그리고 바이오에 맞팔/팔로백/친구 찾기; 둘 다 필수, 무관 계정으로 채우지 않음) · 비보호 · 게시물 ≥ 5. 데이터: api.fxtwitter.com 공개 API, 후보 부족 시 @LogicalMatrix 및 도구 사용 계정 공개 데이터로 폴백.",
     "csvHeaders": [
       "번호",
       "이름",
@@ -1522,7 +1522,7 @@ window.FBH_DASH = {
         "unknown": "Không ghi"
       }
     },
-    "footRuleTpl": "Tích xanh (verification.verified=true) · Khu vực tiếng Việt (bio Latin có dấu tiếng Việt / vị trí Việt Nam) · Hai bên chưa theo dõi nhau (không có trong following và cũng không có trong followers của @{me}, đối chiếu id + handle) · Dạng follow-back (tỷ lệ followers/following 0.65–1.55, hoặc bio có follow lại / kết bạn) · Không protected · Bài đăng ≥ 5. Nguồn: API công khai api.fxtwitter.com, khi thiếu ứng viên sẽ fallback dữ liệu công khai của @LogicalMatrix và các tài khoản đã dùng công cụ.",
+    "footRuleTpl": "Tích xanh (verification.verified=true) · Khu vực tiếng Việt (bio Latin có dấu tiếng Việt / vị trí Việt Nam) · Hai bên chưa theo dõi nhau (không có trong following và cũng không có trong followers của @{me}, đối chiếu id + handle) · Dạng follow-back (tỷ lệ followers/following 0.65–1.55, VÀ bio có follow lại / kết bạn; bắt buộc cả hai, không độn tài khoản không liên quan) · Không protected · Bài đăng ≥ 5. Nguồn: API công khai api.fxtwitter.com, khi thiếu ứng viên sẽ fallback dữ liệu công khai của @LogicalMatrix và các tài khoản đã dùng công cụ.",
     "csvHeaders": [
       "STT",
       "Tên",

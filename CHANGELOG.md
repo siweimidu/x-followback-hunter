@@ -1,5 +1,12 @@
 # Changelog
 
+## 26.12.26 — Round 11 · strict follow-back criteria only, no unrelated padding
+
+- **Removed relaxed padding**: web `buildCandidate` now requires ALL of: verified blue check · target-language region · neither follows the other · followers/following ratio 0.65–1.55 · bio (or Python recent-post check) must contain mutual/follow-back OR friend-seeking signal · not protected · posts ≥ 5. The `relaxed` option no longer relaxes anything; selection never fills from unqualified accounts.
+- **Shortfall is honest**: if strict qualified candidates are fewer than the requested count, only qualified accounts are returned and the result warning explains strict rules were used and no unrelated accounts were added.
+- **Python pipeline synced**: `common.build_candidate` enforces ratio band + keyword signal; raw sample pool 48,960 → 587 strict qualified (target 2000 shortfall reported), verify.py passes; stale 2000-row output removed, screenshots regenerated from the strict 587 result.
+- Unit tests reject no-keyword (even at ratio 1), ratio-far (even with “互关” in bio), low-post, and follower accounts; real @jack flows still deliver 100 (zh) / 20 (en) fully qualified accounts with no warning.
+
 ## 26.12.26 — Round 10 · working batch-open, editable range-open button, pinned only under default score sort
 
 - **Batch open fixed**: `打开前 10 个` / `打开本页全部` now call `window.open` synchronously inside the click handler (removed popup-blocking `setTimeout` and blocking `confirm`), fallback to target=_blank anchors, and set opener=null. Verified real popups: 10 tabs, range 3 tabs, filtered open-all 1 tab.

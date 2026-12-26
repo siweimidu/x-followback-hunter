@@ -52,7 +52,7 @@ const I18N = {
     errorRate: '请求被限流了，稍等一会儿再试，或把数量改小。',
     errorGeneric: '生成时出错了：{msg}',
     errorNoHubs: '你关注的人里暂时没有找到「互关 hub」（蓝V + 简介写互关 + 关注 ≥ 500）。可以先关注几个互关账号再试，或换一个账号。',
-    warnShort: '候选池里符合条件的只有 {got} 个，少于你要求的 {want} 个 —— 已全部给你。可以把数量改小，或稍后再试。',
+    warnShort: '严格回关条件下（蓝V · 双方互不关注 · 粉丝≈关注 · 简介有互关/交友信号）只筛到 {got} 个，少于你要求的 {want} 个 —— 已全部给你，未用不相干账号凑数。',
     warnPartial: '有 {n} 个请求没有成功，结果可能不完整。',
     cancelled: '已取消本次生成。', toastDownloaded: '已自动下载 HTML 看板 + CSV 表格'
   },
@@ -99,7 +99,7 @@ const I18N = {
     errorRate: '請求被限流了，稍等一會兒再試，或把數量改小。',
     errorGeneric: '產生時出錯了：{msg}',
     errorNoHubs: '你追蹤的人裡暫時沒有找到「互關 hub」（藍V + 簡介寫互關 + 追蹤 ≥ 500）。可以先追蹤幾個互關帳號再試，或換一個帳號。',
-    warnShort: '候選池裡符合條件的只有 {got} 個，少於你要求的 {want} 個 —— 已全部給你。可以把數量改小，或稍後再試。',
+    warnShort: '嚴格回關條件下（藍V · 雙方互不追蹤 · 粉絲≈追蹤 · 簡介有互關/交友訊號）只篩到 {got} 個，少於你要求的 {want} 個 —— 已全部給你，未用不相干帳號湊數。',
     warnPartial: '有 {n} 個請求沒有成功，結果可能不完整。',
     cancelled: '已取消本次生成。', toastDownloaded: '已自動下載 HTML 看板 + CSV 表格'
   },
@@ -146,7 +146,7 @@ const I18N = {
     errorRate: 'Rate limited. Wait a little, then try again (or lower the amount).',
     errorGeneric: 'Something went wrong: {msg}',
     errorNoHubs: 'No mutual-follow hubs were found among the people you follow (verified + Chinese + mutual-follow bio + following ≥ 500). Follow a few mutual-follow accounts first, or try another handle.',
-    warnShort: 'Only {got} qualified accounts were found — fewer than the {want} you asked for. All of them are included; try a smaller amount or retry later.',
+    warnShort: 'Under strict follow-back rules (verified · neither follows · followers≈following · mutual/friend signal) only {got} qualified accounts were found, fewer than {want}. All are included; unrelated accounts are NOT used to pad the list.',
     warnPartial: '{n} request(s) failed; the result may be incomplete.',
     cancelled: 'Generation cancelled.', toastDownloaded: 'HTML dashboard + CSV auto-downloaded'
   },
@@ -193,7 +193,7 @@ const I18N = {
     errorRate: 'レート制限に達しました。少し待つか、件数を減らして再試行してください。',
     errorGeneric: 'エラーが発生しました：{msg}',
     errorNoHubs: 'フォロー中に「相互フォロー hub」（認証 + 中国語 + 相互フォロー記載 + フォロー ≥ 500）が見つかりませんでした。相互フォロー系のアカウントを少しフォローしてから再試行するか、別のアカウントで試してください。',
-    warnShort: '条件に合うアカウントは {got} 件で、指定の {want} 件より少なめです。見つかった分をすべて入れました。件数を減らすか後で再試行してください。',
+    warnShort: '厳格なフォローバック条件（認証 · 双方フォローなし · フォロワー≈フォロー · 相互/友達シグナル）で {got} 件のみ、指定 {want} 件より少なめです。見つかった分をすべて入れ、無関係なアカウントで水増しはしません。',
     warnPartial: '{n} 件のリクエストが失敗しました。結果が不完全な可能性があります。',
     cancelled: '生成をキャンセルしました。', toastDownloaded: 'HTML ダッシュボード + CSV を自動ダウンロードしました'
   },
@@ -240,7 +240,7 @@ const I18N = {
     errorRate: '요청이 제한되었습니다. 잠시 후 다시 시도하거나 개수를 줄여 주세요.',
     errorGeneric: '생성 중 오류가 발생했습니다: {msg}',
     errorNoHubs: '팔로우 중에 "맞팔 허브"(인증 + 중국어 + 맞팔 바이오 + 팔로잉 ≥ 500)를 찾지 못했습니다. 맞팔 계정을 몇 개 팔로우한 뒤 다시 시도하거나 다른 계정으로 시도해 주세요.',
-    warnShort: '조건에 맞는 계정이 {got}개로 요청하신 {want}개보다 적습니다. 찾은 계정을 모두 넣었습니다. 개수를 줄이거나 나중에 다시 시도해 주세요.',
+    warnShort: '엄격한 맞팔 조건(인증 · 서로 팔로우 안 함 · 팔로워≈팔로잉 · 맞팔/친구 신호)에서 {got}개만 찾았습니다(요청 {want}개). 찾은 계정을 모두 넣었으며 무관한 계정으로 채우지 않습니다.',
     warnPartial: '요청 {n}건이 실패했습니다. 결과가 불완전할 수 있습니다.',
     cancelled: '생성을 취소했습니다.', toastDownloaded: 'HTML 대시보드 + CSV를 자동 다운로드했습니다'
   },
@@ -287,7 +287,7 @@ const I18N = {
     errorRate: 'Đã bị giới hạn tần suất. Đợi một chút rồi thử lại (hoặc giảm số lượng).',
     errorGeneric: 'Đã xảy ra lỗi: {msg}',
     errorNoHubs: 'Không tìm thấy "hub follow-back" nào trong số bạn đang theo dõi (tích xanh + tiếng Trung + bio follow lại + following ≥ 500). Hãy theo dõi vài tài khoản follow-back trước rồi thử lại, hoặc thử tài khoản khác.',
-    warnShort: 'Chỉ tìm được {got} tài khoản đủ điều kiện, ít hơn {want} bạn yêu cầu — đã đưa toàn bộ vào. Hãy giảm số lượng hoặc thử lại sau.',
+    warnShort: 'Theo điều kiện follow-back nghiêm ngặt (tích xanh · hai bên chưa follow · followers≈following · tín hiệu follow lại/kết bạn) chỉ tìm được {got}, ít hơn {want}. Đã đưa toàn bộ vào, KHÔNG dùng tài khoản không liên quan để độn danh sách.',
     warnPartial: 'Có {n} yêu cầu thất bại; kết quả có thể chưa đầy đủ.',
     cancelled: 'Đã hủy tạo danh sách.', toastDownloaded: 'Đã tự động tải bảng HTML + CSV'
   }
@@ -761,27 +761,23 @@ function buildCandidate(u, followerIds, followerHandles, opts) {
   if (u.protected) return null;
   if (!(u.verification && u.verification.verified)) return null;
   const LP = (opts && opts.profile) || curLangProfile();
-  const relaxed = !!(opts && opts.relaxed);
   if (!LP.regionOk(u)) return null;
   const sn = u.screen_name || '';
   if (followerIds && (followerIds.has(String(u.id)) || followerHandles.has(sn.toLowerCase()))) return null; // neither follows the other
   const f = u.followers || 0, g = u.following || 0;
-  if (!relaxed) {
-    if (g <= 0 || f < 50) return null;
-  }
-  const r = g ? f / g : 0;
+  // strict follow-back type: followers ≈ following, AND the bio/posts must show mutual/friend-seeking intent.
+  // Never pad the list with unrelated verified accounts just to hit a target number.
+  if (g < 50 || f < 50) return null;
+  const r = f / g;
+  if (r < 0.65 || r > 1.55) return null;
   const name = u.name || '';
   const desc = String(u.description || '').replace(/\r/g, '');
   const blob = name + ' ' + desc;
   const km = blob.match(LP.mutualRe);
   const kw_mutual = km ? km[0] : '';
   const kw_friend = LP.friendRe.test(blob);
-  if (!relaxed) {
-    const core = r >= 0.65 && r <= 1.55 && f >= 50 && g >= 50;
-    const kwBand = (kw_mutual || kw_friend) && r >= 0.4 && r <= 2.5 && f >= 50;
-    if (!(core || kwBand)) return null;
-    if ((u.statuses || 0) < 5) return null;
-  }
+  if (!(kw_mutual || kw_friend)) return null;
+  if ((u.statuses || 0) < 5) return null;
   const c = {
     id: String(u.id), screen_name: sn, name,
     url: 'https://x.com/' + sn,
@@ -792,7 +788,7 @@ function buildCandidate(u, followerIds, followerHandles, opts) {
     kw_mutual, kw_friend, post_kw: '',
     already_follows_me: false,
     verified: true, verified_type: (u.verification && u.verification.type) || '',
-    extended: relaxed
+    extended: false
   };
   c.tag_text = tagText(c);
   c.score = scoreOf(c);
@@ -1360,20 +1356,20 @@ async function runPipeline({ handle, target, signal, onUpdate }) {
   });
   addPool(followersRes.users);
 
-  const filterPool = (relaxed) => {
+  const filterPool = () => {
     const out = [];
     for (const u of pool.values()) {
       if (excludedIds.has(String(u.id))) continue;
       if (excludedHandles.has(String(u.screen_name || '').toLowerCase())) continue;
-      const c = buildCandidate(u, followerIds, followerHandles, { profile: LP, relaxed: !!relaxed });
+      const c = buildCandidate(u, followerIds, followerHandles, { profile: LP });
       if (c) out.push(c);
     }
     out.sort((a, b) => (b.score - a.score) || (b.followers - a.followers));
     return out;
   };
   const eligibleCount = () => {
-    const q = filterPool(false), a = filterPool(true);
-    return { q, a, n: a.length };
+    const q = filterPool();
+    return { q, a: q, n: q.length };
   };
 
   let lists = eligibleCount();
@@ -1490,8 +1486,8 @@ async function runPipeline({ handle, target, signal, onUpdate }) {
   }
   await sleep(20);
 
-  // ---- selection: qualified first; relaxed verified region accounts only when needed to reach the requested count
-  const allEligible = lists.a;
+  // ---- selection: STRICT follow-back candidates only; never pad with unrelated accounts
+  const allEligible = lists.q;
   if (!pool.size) {
     inner.abort();
     throw Object.assign(new Error('no pool'), { kind: 'nohubs' });
@@ -1512,7 +1508,6 @@ async function runPipeline({ handle, target, signal, onUpdate }) {
     }
   };
   addSorted(lists.q);
-  if (sel.length < target) addSorted(allEligible);
   emit(4, 94, 's4', { pool: pool.size, ok: allEligible.length, n: sel.length }, { source });
   await sleep(20);
 
@@ -1536,7 +1531,7 @@ async function runPipeline({ handle, target, signal, onUpdate }) {
 
   return {
     profile, sel, html, csv, meta, lang, source,
-    stats: { kw: sel.filter((c) => c.kw_mutual).length, fr: sel.filter((c) => c.kw_friend).length, myf: 0, relaxed: sel.filter((c) => c.extended).length },
+    stats: { kw: sel.filter((c) => c.kw_mutual).length, fr: sel.filter((c) => c.kw_friend).length, myf: 0, relaxed: 0 },
     poolSize: pool.size, eligible: allEligible.length, partialErrors, target, requestedHandle: handle,
     cacheHits: STATS.cacheHits, requests: STATS.requests
   };

@@ -157,6 +157,9 @@ def main():
         client = fx.client_from_cfg(cfg)
         hits = check_posts(client, cands, cfg)
         print("近期帖命中：%d" % hits)
+        # keep only accounts with a bio keyword OR a recent-post mutual/friend keyword
+        cands = [c for c in cands if c.get("kw_mutual") or c.get("kw_friend") or c.get("post_kw")]
+        print("严格回关条件（含近期帖）后：%d" % len(cands))
 
     for c in cands:
         c["tag_text"] = common.tag_text(c)

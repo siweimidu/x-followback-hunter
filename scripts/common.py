@@ -224,11 +224,13 @@ def build_candidate(u, filters):
     m = MUTUAL_KW.search(blob)
     fr = FRIEND_KW.search(blob)
     kw_m, kw_f = (m.group(0) if m else ""), bool(fr)
-    core = (filters["ratio_core"][0] <= r <= filters["ratio_core"][1]
-            and f >= filters.get("min_followers", 0) and g >= filters.get("min_following", 0))
-    kw_band = (kw_m or kw_f) and filters["ratio_kw"][0] <= r <= filters["ratio_kw"][1] \
-        and f >= filters.get("min_followers", 0)
-    if not (core or kw_band):
+    # Strict follow-back type only: followers ≈ following AND a mutual/friend-seeking signal
+    # in the bio (or, when recent-post checking is enabled, in a recent post). No unrelated padding.
+    in_band = (filters["ratio_core"][0] <= r <= filters["ratio_core"][1]
+               and f >= filters.get("min_followers", 0) and g >= filters.get("min_following", 0))
+    if not in_band:
+        return None
+    if not (kw_m or kw_f) and not filters.get("check_recent_posts", False):
         return None
     if (u.get("statuses") or 0) < filters.get("min_statuses", 0):
         return None
