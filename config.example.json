@@ -1,0 +1,39 @@
+{
+  "me_handle": "YOUR_HANDLE",
+  "me_id": "",
+  "me_name": "",
+  "me_avatar": "",
+  "proxy": "",
+  "proxies": [],
+  "rate_per_second": 10.0,
+  "rate_per_minute": 900,
+  "concurrency": 6,
+  "target_n": 2000,
+  "raw_dir": "raw",
+  "out_dir": "out",
+  "me_max_pages": 250,
+  "hub_limit": 20,
+  "hub_max_pages": 160,
+  "hub_min_following": 500,
+  "filters": {
+    "require_verified": true,
+    "zh_only": true,
+    "min_followers": 50,
+    "min_following": 50,
+    "min_statuses": 5,
+    "ratio_core": [0.65, 1.55],
+    "ratio_kw": [0.4, 2.5],
+    "drop_protected": true,
+    "check_recent_posts": false,
+    "posts_check_top": 500,
+    "posts_per_candidate": 20
+  },
+  "outputs": {
+    "csv": true,
+    "html": true,
+    "xlsx": false,
+    "handles": false,
+    "reserve": 0,
+    "docx": false
+  }
+}

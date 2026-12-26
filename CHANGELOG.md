@@ -1,0 +1,45 @@
+# Changelog
+
+## v2.3.0 — GitHub release: usage + security statement
+
+- README 顶部加入「安全声明（Security）」「使用方法（3 步）」两节，并新增 `SECURITY.md`；
+  明确标注：**FxTwitter 公开只读接口、零登录、零 Cookie、零 API Key、纯本机运行**。
+- 新增 Security badge；版本号 2.3.0。
+
+## v2.2.0 — X logo, left author card, floating follow card, responsive table
+
+- 左上角品牌标记换成真正的 **X Logo**（内联 SVG + 白色字标在黑色圆角方块里），favicon 同步为 X 标记。
+- 主视觉改为：**左侧**原账号资料卡（顶部新增「点击关注作者 ↗」链接；头像、昵称、@Handle、Source/Snapshot/Screened/Sort），右侧标题与说明。
+- 新增**悬浮关注小卡片**（右下角固定）：你的头像 + `@你的Handle` + X 图标「关注」按钮 → 点击打开你的 X 主页；滚动与翻页时每页都在。
+- **修复表格溢出**：按 1527 / 1303 / 1127 / 900 断点渐进隐藏次要列并降低 `min-width`（1248 → 1072 → 864 → 690），1366 / 1024 / 768 宽度下文档宽度 = 视口宽度、无横向溢出（Playwright 实测）。
+- 工具栏微调间距，1366 宽度下可一行放下全部控件。
+
+## v2.1.0 — custom list size + no candidate avatars
+
+- **任意数量**：`python fbh.py LogicalMatrix 500`（或 `1000` / `3000`，默认 `2000`）；别名 `--count` / `--target`；`config.json` 的 `target_n`。输出文件名随数量变化：`out/followback_<N>.html` / `.csv`。`step3_hubs.py` 会在目标较大时自动增加 `hub_limit`。
+- **看板列表不再显示候选账号头像**：昵称列改为纯文字，页面不再向 `pbs.twimg.com` 请求任何头像；页头 Logo / 资料卡头像仍使用你自己的 `me_avatar`。
+- `step_init` 自动保存 `me_name` / `me_avatar`（公开资料）；新增 `step5_html.py --me-name "..." --me-avatar path/or/url`。
+- 新 UI：左上角头像 Logo、右上角账号资料卡、悬浮白色圆角磨砂工具栏；`verify.py` 与多数量选择逻辑改为取最新 `final_*.json` / 输出。
+
+## v2.0.0 — Claude-light editorial dashboard + one-word entry
+
+- **Entry point**: `python fbh.py LogicalMatrix` / `./fbh LogicalMatrix` / double-click `fbh.cmd`; `pip install -e .` gives the `fbh` command. Only the handle is needed.
+- **Deliverables reduced to two**: `out/followback_<N>.html` (Claude light visual dashboard) and `out/followback_<N>.csv`. Internal working data moved to `out/_data/`; xlsx / docx / handles / reserve are optional and off by default.
+- **New dashboard UI** built with the Claude Design System light tokens: paper `#faf9f5`, ink `#3d3929`, terracotta `#c96442`, olive `#788c5d`, lavender `#9c87f5`; Newsreader + Lora + Poppins + Geist Mono; 16–24 px radii and quiet shadows. 18 columns including avatar, blue-check badge, ratio bar, likes, media count, joined, location, colour-coded signals, score pill, follows-me and open button.
+- **Richer data**: profile `avatar_url`, `media_count`, `website`, `verified_type` are now carried through to the dashboard.
+- **Filtering**: following + followers are both excluded (by id and handle); refreshed crawl logic still resumes from `.state.json`.
+- `verify.py` checks both deliverables exist, each row has 3 x.com links, 2000 rows, no template placeholders left.
+- `pyproject.toml` added (console script `fbh`), requirements reduced to `requests`.
+- Docs: `docs/DESIGN.md` with the Claude light tokens; README rewritten; `assets/preview.png`.
+
+## v1.3.0
+- `--handle` one-command run, 18-column blue dashboard, avatar / media / verified type fields, on-screen guide.
+
+## v1.2.0
+- `step_init.py` onboarding, `doctor.py`, proxy rotation + per-minute budget, `manifest.json`.
+
+## v1.1.0
+- `step0_import.py` (X data export / txt / csv import), handle-based exclusion, no-cookie FAQ.
+
+## v1.0.0
+- Initial pipeline: step1–step6, verify, hubs strategy, scoring, HTML / docx / xlsx outputs.

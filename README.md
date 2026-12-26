@@ -1,0 +1,294 @@
+# X Follow-back Hunter
+
+> 只给一个 X 账号，自动筛出「蓝V · 我没关注过 · 粉丝≈关注 / 明示互关」的候选名单，
+> 输出一张 **Claude 亮色可视化看板（HTML）** + 一份 **CSV 表格**。
+
+<p>
+  <img alt="Python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-c96442?style=flat-square&labelColor=3d3929">
+  <img alt="LLM tokens: 0" src="https://img.shields.io/badge/LLM_tokens-0-788c5d?style=flat-square&labelColor=3d3929">
+  <img alt="API: FxTwitter public v2" src="https://img.shields.io/badge/API-FxTwitter_public_v2-b0562f?style=flat-square&labelColor=3d3929">
+  <img alt="Security: no login, no cookie, read-only" src="https://img.shields.io/badge/security-no_login_%C2%B7_no_cookie_%C2%B7_read--only-788c5d?style=flat-square&labelColor=3d3929">
+  <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-6e6d68?style=flat-square&labelColor=3d3929">
+</p>
+
+![看板预览](assets/preview.png)
+
+**纯本地 Python 脚本 —— 不调用任何大模型，不消耗 token；不需要 API key、不需要登录、不读 cookie、不用浏览器。**
+
+---
+
+## 安全声明（Security）
+
+- **零登录、零 Cookie、零密码、零 API Key**：全程不登录 X，不读取浏览器数据，不接触任何账号凭据。
+- **只读公开接口**：只调用 **FxTwitter 的公开只读 JSON 接口** `https://api.fxtwitter.com`（v2）查询公开资料、公开关注 / 粉丝列表、最近公开帖；**不点赞、不关注、不发帖、不修改任何账号数据**。
+- **纯本机运行**：不调用任何大模型，不消耗 token；所有请求只发往 `api.fxtwitter.com`。看板 HTML 会尝试加载 Google Fonts，断网时自动回退本地字体；页面不向 `pbs.twimg.com` 请求任何候选头像。
+- **账号凭据维度是安全的**：工具从头到尾拿不到、也不需要你的 X 身份 —— 没有 Cookie 可泄露，没有密码可被窃取，也没有账号操作可触发 X 的账号风控。在「账号凭据安全」这一维度上可以放心使用。
+- **诚实说明**：任何依赖第三方公开接口的软件都没有法律或技术意义上的「绝对零风险」—— FxTwitter 是第三方免费服务，可能限流、变动或停服；抓取到的公开资料能否再分发取决于你的用途与当地法规。本项目的安全基线是：**凭据零接触 + 只读公开数据 + 本地执行**。
+
+---
+
+## 使用方法（3 步）
+
+1. 安装 Python 3.9+，然后 `pip install -r requirements.txt`（只有一个依赖：`requests`）。
+2. 运行（账号写你自己的，不带 `@` 也行；数量可省略，默认 2000）：
+
+   ```bash
+   python fbh.py LogicalMatrix            # 默认 2000 条
+   python fbh.py LogicalMatrix 500        # 500 条
+   python fbh.py LogicalMatrix 1000       # 1000 条
+   python fbh.py LogicalMatrix 3000       # 3000 条
+   ```
+
+   **Windows**：双击 `fbh.cmd` → 输入你的 X 账号 → 输入数量（直接回车 = 2000），跑完自动用浏览器打开看板。
+3. 打开 `out/followback_<N>.html`（Chrome / Edge 双击）：**单击任意一行的 `@Handle`、主页 URL、「打开 ↗」或整行空白处，直接跳转到对应的 X 主页**；`out/followback_<N>.csv` 是同一份名单的 CSV 表格。
+
+---
+
+## 更多运行方式：一条命令，只敲 handle + 数量
+
+```bash
+python fbh.py LogicalMatrix            # 默认 2000 条
+python fbh.py LogicalMatrix 500        # 要 500 条
+python fbh.py LogicalMatrix 1000       # 要 1000 条
+python fbh.py LogicalMatrix 3000       # 要 3000 条
+```
+
+**数量随便改**：在 handle 后面加一个数字就是交付条数；不写默认 **2000**。也可以写 `--count 500` / `--target 3000`，或 `config.json` 里的 `target_n`。输出文件名随数量变化：`followback_500.html`、`followback_500.csv`。
+
+（账号也可以写 `@LogicalMatrix`、`x.com/LogicalMatrix`、纯数字 ID；PowerShell 里 `@` 开头请加引号：`python fbh.py '@LogicalMatrix' 500`。）
+
+```powershell
+# Windows 双击 fbh.cmd 也行：先问「你的 X 账号」，再问「How many accounts? [2000]」，
+# 直接回车就是 2000；输入 500 / 1000 / 3000 就按这个数量跑，全程自动并自动打开看板。
+```
+
+```bash
+./fbh LogicalMatrix 500      # macOS / Linux
+```
+
+或者安装成命令（可选）：
+
+```bash
+pip install -e .
+fbh LogicalMatrix 3000       # 装完之后真的只敲这一行
+```
+
+> 需要 Python 3.9+ 和 `pip install -r requirements.txt`（只有一个依赖：`requests`）。
+
+---
+
+## 你会得到什么
+
+跑完后 `out/` 里只有 **两个交付物**：
+
+| 交付物 | 文件 | 说明 |
+|---|---|---|
+| ① HTML 可视化看板 | `out/followback_2000.html` | 双击用 Chrome / Edge 打开；自包含、可离线；**单击任意一行的 `@Handle`、主页 URL、「打开 ↗」或整行空白处 → 新标签页直接打开对应的 X 主页** |
+| ② CSV 表格 | `out/followback_2000.csv` | UTF-8 BOM，Excel 直接打开；15 列主表 + 完整简介；按回关信号分降序 |
+
+> 内部工作数据（`out/_data/final_*.json`、`manifest.json`）仅用于生成与自检，不属于交付物；`out/` 已在 `.gitignore` 中排除。
+
+### 看板长什么样（Claude 亮色主题）
+
+- 米白纸感背景 `#faf9f5` + 暖墨色正文 `#3d3929` + 陶土橙主色 `#c96442` + 橄榄绿 `#788c5d`；
+- 标题新闻衬线体（Newsreader / 宋体回退），正文 Lora，数据 Poppins + Geist Mono；
+- 顶部：左上角是 **X 官方 Logo**（内联 SVG）+ Follow-back Hunter 刊头；下面一行 **左侧是账号资料卡**（顶部「点击关注作者」、头像、昵称、@Handle、Source / Snapshot / Screened / Sort），右侧是大标题 + 说明 + 条件标签；
+- 右下角常驻一个悬浮的**关注小卡片**（头像 + `@你的Handle` + X 图标「关注」按钮，点击直达你的 X 主页）—— 滚动、翻页（1/20 → 20/20）、任何一页都在；
+- 6 张统计卡：最终名单 · 互关词 · 交友扩列 · 已关注我 · 粉丝≈关注 · 粉丝中位数；
+- 回关信号分分布条 + 颜色图例（标签/得分/比例条的每种颜色都有说明）；
+- 粘性悬浮工具栏（白色圆角卡片）：搜索（昵称/Handle/简介/地区，`/` 聚焦）、分段式 6 个筛选胶囊、7 种排序、每页 50/100/200/500/2000 条、「打开前 10 个」「打开本页全部」「复制 Handle」；
+- **响应式表格**：宽屏（≥1528）展示全部 18 列；1527 以下逐级隐藏次要列（获赞数 / 媒体数 / 加入时间 / 地区 → 主页 / 发帖数 → 简介 → 蓝V / 关注数 / 已关注我），1366、1024、768 宽度下都不横向溢出、不裁切右侧列；
+- 头像 / Logo：左上角固定为 X 官方 Logo；你的头像通过 `me_avatar` 用于资料卡与右下角关注卡。`step_init` 会从公开资料读取 `me_name` / `me_avatar` 写进 `config.json`；也可手动指定 `--me-name "Logical Matrix" --me-avatar path/to/logo.png`（本地图片会转 base64 内嵌，离线可用）。
+- **18 列完整信息**：
+
+| # | 列 | 含义 / 颜色 |
+|---|---|---|
+| 1 | `#` | 按回关信号分排序后的序号 |
+| 2 | 昵称 | 纯文字昵称（**不显示候选账号头像**；页头 Logo 用你自己的 `me_avatar`） |
+| 3 | Handle | 蓝色下划线 `@xxx`，**点击直达** `https://x.com/xxx` |
+| 4 | 主页 | `https://x.com/xxx` 可点击 |
+| 5 | 蓝V | Terracotta 徽章 `✓ 蓝V`（`verification.verified = true`） |
+| 6 | 粉丝数 | `followers` |
+| 7 | 关注数 | `following` |
+| 8 | 粉丝/关注比 | 进度条 + 数值；绿 `0.8–1.25`，橙 `0.65–1.55`，灰 = 靠互关词放宽入选 |
+| 9 | 发帖数 | `statuses` |
+| 10 | 获赞数 | `likes` |
+| 11 | 媒体数 | `media_count` |
+| 12 | 加入时间 | `joined` → `YYYY-MM` |
+| 13 | 地区 | `location` |
+| 14 | 简介 | 原文（回车压成空格），3 行截断、悬停看全文 |
+| 15 | 回关信号 | 彩色标签：蓝=互关词；紫=交友/扩列；绿=已关注你；青=近期帖命中；灰=粉丝≈关注 |
+| 16 | 信号分 | 0–100 色块：橄榄绿 `≥70` 高 / 陶土橙 `55–69` 中 / 暖灰 `<55` 一般 |
+| 17 | 已关注我 | Terracotta `是`（对方已在你的 followers 里 → 回关即互关）/ 否 |
+| 18 | 操作 | 「打开 ↗」按钮 |
+
+### 三条筛选条件 → 实现
+
+| 你的要求 | 实现 |
+|---|---|
+| (a) 我没关注过的蓝V | 抓你自己的 `following` 全量做排除表（按 **id + handle 双匹配**）；硬过滤 `verification.verified = true` |
+| (b) 关注数≈粉丝数 | `filters.ratio_core = [0.65, 1.55]`；打分里 25 分给「比值贴近 1」 |
+| (c) 发过交友贴/互关贴 | 简介关键词命中（互关 / 回关 / 必回 / 互fo / follow back / f4f / 浇友 / 交友 / 扩列…）直接入选；可开启 `check_recent_posts` 扫最近帖正文二次判定 |
+
+此外还要求：中文区（中文主导，剔除日文/韩文主导与日本/韩国地区）、非受保护账号、发帖 ≥ 5、粉丝 ≥ 50。
+
+### 回关信号分（0–100）
+
+| 分项 | 分值 |
+|---|---|
+| 简介明示互关词 | 45（只有交友/扩列词时 25） |
+| 粉丝/关注比贴近 1 | 25 × (1 − min(1, \|ln r\| / ln 1.6)) |
+| 近期帖含互关词（`check_recent_posts`） | 20 |
+| 已关注我 | 15 |
+| 活跃度（发帖数对数） | 10 |
+| 粉丝量级 | 5 |
+
+---
+
+## 它是怎么找到这些人的
+
+```
+你的 following ──┐
+                 ├─→ 排除表（未关注判定）+「已关注我」标记
+你的 followers ──┘
+
+你关注的人里筛出 hub（蓝V + 中文 + 简介写互关 + 关注 ≥ 500）
+        │
+        ├─ /2/profile/{id}/following   每个 hub 抓 7–8k 人
+        │
+        └─→ 去重候选池（4–5 万人）
+                  │
+                  ├─ 蓝V？   ├─ 中文区？   ├─ 未关注？   ├─ 粉丝≈关注 / 明示互关？
+                  │
+                  └─→ 回关信号分排序 ─→ 前 N（默认 2000）─→ HTML 看板 + CSV
+```
+
+1. **hub 是「回关意愿」的密度峰值**：简介写「蓝V回关 / 互fo / follow back」的人本身就在做互关，他们关注列表里的账号绝大多数也是来找互关的 —— 所以从 hub 的 following 抽样，命中率远高于全站随机抽样（实测合格率 ≈ 池子的 25%）。
+2. **粉丝≈关注 是「谁在回关」的可计算代理量**：500 粉 / 505 关注的号几乎必然手动回关；5 万粉 / 300 关注的号不会。
+3. **关键词是显式声明**：写了互关的人等于承诺回关；没写的用比值兜底；再不够就开启近帖扫描。
+
+实测一轮：20 个 hub（每个 7–8k 关注）→ 原始约 15 万行 → 去重 **4.8 万** → 蓝V+中文 1.2 万 → 合格 **1.25 万** → 取前 **2,000**。
+
+数据源是 **FxTwitter 的公开 JSON 接口**（`https://api.fxtwitter.com` v2）：
+`/2/profile/{handle}` 或 `/2/profile/id:{数字id}`、`/2/profile/{id}/following|followers`、`/2/profile/{id}/statuses`。
+不需要登录，不读浏览器，不碰 cookie。
+
+---
+
+## 流程与参数
+
+`fbh` 会自动跑：`step_init → doctor → step1_me → step2_hubs → step3_hubs → step4_build → step5_html → verify`（可选 `step6_docx`）。
+
+| 步骤 | 做什么 | 产出 |
+|---|---|---|
+| `step_init` | 问账号/代理/目标人数，现场验号，写 `config.json` | `config.json` |
+| `doctor` | 七项自检：Python / requests / 可选包 / config / 网络 / 目录 | 终端报告 |
+| `step1_me` | 抓你的 following / followers | `raw/<你>_following.jsonl`、`raw/<你>_followers.jsonl` |
+| `step2_hubs` | 从你关注的人里找互关 hub | `hubs.json` |
+| `step3_hubs` | 并发抓 hub 的 following，建候选池 | `raw/hub_*.jsonl` |
+| `step4_build` | 过滤 + 打分 + 取前 N + 出 CSV + manifest | `out/followback_<N>.csv` |
+| `step5_html` | 渲染 Claude 亮色看板 | `out/followback_<N>.html` |
+| `verify` | 交付前自检 13 项 | 终端报告 |
+
+常用参数（全部可选）：
+
+```bash
+python fbh.py LogicalMatrix --target 2000 --proxy http://127.0.0.1:7897
+python fbh.py LogicalMatrix --steps 4,5,7        # 只重算名单 + 重出看板（复用已有 raw）
+python fbh.py LogicalMatrix --skip-doctor --no-open
+```
+
+配置（`config.json`，通常不用手改）：
+
+| 键 | 默认 | 说明 |
+|---|---|---|
+| `me_handle` / `me_id` | — | `step_init` 自动写入 |
+| `me_name` / `me_avatar` | `""` / `""` | 看板左侧资料卡与右下角关注卡（头像 / 昵称）；step_init 自动从公开资料填，可手改/传 `--me-name`、`--me-avatar` |
+| `proxy` / `proxies` | `""` / `[]` | 代理；额外代理在 403/429/451/5xx 时轮换 |
+| `rate_per_second` / `rate_per_minute` | `10` / `900` | 全局闸门（接口约 1000 次/分钟/IP） |
+| `concurrency` | `6` | 并发 hub 数 |
+| `target_n` | `2000` | 交付条数（`fbh handle 500` 会自动写入 500） |
+| `hub_limit` / `hub_max_pages` | `20` / `160` | hub 数量 / 每个 hub 抓几页（160×50 ≈ 8000 人） |
+| `filters.ratio_core` | `[0.65, 1.55]` | 「粉丝≈关注」区间 |
+| `filters.ratio_kw` | `[0.4, 2.5]` | 简介明示互关时放宽的区间 |
+| `filters.min_statuses` / `min_followers` | `5` / `50` | 最低门槛 |
+| `filters.check_recent_posts` / `posts_check_top` | `false` / `500` | 是否扫近帖找互关词、扫多少个 |
+| `outputs` | `csv:true, html:true` 其余 `false` | 只出两个交付物；xlsx / docx / handles / reserve 可选开启 |
+
+**数量不够时**（候选池人数少于你指定的条数）按顺序调：`hub_limit ↑` → `hub_max_pages ↑` → `ratio_core` 放宽到 `[0.55, 1.8]` → 打开 `check_recent_posts`；`step3_hubs.py` 会在目标较大时自动提高 `hub_limit`。
+
+---
+
+## 常见问题
+
+**Q：这到底是脚本还是 Skill？要消耗 token 吗？**
+两者都是：`SKILL.md` 是给 AI Agent 读的技能说明，`fbh.py` 是纯本地执行脚本。**跑脚本不需要任何大模型、不消耗 token** —— `python fbh.py LogicalMatrix` 直接本地跑完。
+
+**Q：我平时用 Chrome / Edge 登录着 X，要复制 cookie 吗？**
+不用，也不该给。全流程只请求 `api.fxtwitter.com` 的公开 JSON；你可以在一台完全没登录 X 的机器上跑。
+
+**Q：关注列表读不到（私密账号 / 接口 404）怎么办？**
+用你自己的 X 数据导出：
+
+```bash
+python scripts/step0_import.py --config config.json --kind following data/following.js
+python scripts/step0_import.py --config config.json --kind followers data/follower.js
+```
+
+也接受一行一个 handle 的 txt / CSV。排除同时按 id 和 handle 匹配，没有 id 也能正常工作。
+
+**Q：为什么有的 `/2/profile/用户名` 返回 404？**
+接口对部分用户名查不到，但 `/2/profile/id:数字id` 稳定返回 200。所以抓取一律用 hub 的数字 id；`me_id` 就是兜底。
+
+**Q：抓一半断了？**
+重跑同一命令即可：每个列表旁有 `.state.json` 记 cursor，从断点继续，不重复抓。
+
+**Q：数据会不会过期？**
+是抓取时刻的快照。重新跑一次 `fbh` 就刷新；数字会变，属正常。
+
+**Q：需要安装浏览器自动化吗？**
+不需要。没有 Playwright / Selenium / CDP 依赖。依赖只有 `requests`（`openpyxl`、`python-docx` 仅在做可选 Word/Excel 时才用）。
+
+---
+
+## 仓库结构
+
+```
+fbh.py / fbh.cmd / fbh          一键入口（只敲 handle）
+fbh                           macOS / Linux 可执行脚本
+pyproject.toml                  pip install -e . → 命令 `fbh`
+config.example.json             配置模板
+requirements.txt                requests（仅此一个必需依赖）
+SKILL.md                        给 AI Agent 的完整技能说明
+assets/preview.png              看板预览截图
+docs/DESIGN.md                  看板视觉规范（Claude light tokens）
+scripts/
+  fx.py                         FxTwitter v2 客户端：限速/预算/代理轮换/id 兜底
+  crawl.py                      分页抓取 + cursor 断点续跑
+  common.py                     配置、语言判定、筛选、打分
+  doctor.py                     七项环境自检
+  step_init.py                  引导：账号 → config.json，现场验号
+  step0_import.py               从数据导出/文本/CSV 导入关注清单
+  step1_me.py                   抓自己 following / followers
+  step2_hubs.py                 找互关 hub
+  step3_hubs.py                 抓 hub following 建池
+  step4_build.py                过滤 + 打分 + CSV + manifest
+  step5_html.py                 Claude 亮色看板（主交付）
+  step6_docx.py                 可选的 Word 版
+  verify.py                     交付前自检
+  run_all.py                    全流程串联（--handle）
+examples/sample_candidates.csv  输出格式示例（虚构数据）
+```
+
+---
+
+## 隐私与边界
+
+- **只读公开数据**：不登录、不写 X、不碰密码与 cookie。
+- `raw/` 里是你自己的关注关系和公开账号快照，属于你的个人数据；`.gitignore` 已排除 `raw/`、`out/`、`config.json`、`_data/` —— **提交到 GitHub 前请确认不要把这些目录带上去**。
+- 名单里的都是公开账号；是否关注、关注多少由你决定。X 对批量关注有频率限制，建议每天 100–200 个、分 5–10 批，被限流就停当天。
+- 本项目与 X Corp.、FxTwitter 无关联；接口为第三方公开服务，可能随时变化。
+
+## License
+
+[MIT](LICENSE)

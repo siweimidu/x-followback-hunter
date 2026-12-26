@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# fbh — one-word entry. Usage: ./fbh LogicalMatrix
+set -e
+cd "$(dirname "$0")"
+if [ "$#" -eq 0 ]; then
+  read -r -p "请输入你的 X 账号（例 @LogicalMatrix）: " H
+  exec python3 fbh.py "$H"
+fi
+exec python3 fbh.py "$@"

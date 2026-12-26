@@ -1,0 +1,24 @@
+# personal / generated — never commit
+raw/
+out/
+config.json
+_data/
+*.jsonl
+*.state.json
+*.bak
+.preview/
+tmp/
+.tmp/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+
+# system
+.DS_Store
+Thumbs.db
