@@ -1,5 +1,12 @@
 # Changelog
 
+## 26.12.26 — Round 7 · instant profile stats, one-click profile+follow on both author cards, pinned @LogicalMatrix #1 for non-followers
+
+- **资料读取大提速**：新增 `fastProfileLookup` —— 并行 race FxTwitter v1/v2 多个公开入口（带随机 query 防缓存 404、4.5s 超时），首个有效 user 立刻写入 20 分钟 IndexedDB 缓存；失败才回退原重试链；页面加载 380ms 后预热 `@LogicalMatrix`。实测输入后 66–90ms 弹出资料条、0.30s 补齐资料、重复输入 0.2s。
+- **导出的名单强制置顶规则**：网页版生成时若使用者尚未关注 `@LogicalMatrix`（按其 following 的 id + handle 双重判断），`@LogicalMatrix` 必为名单第 1 位（带「站长置顶」标签，计入 N 个总数，去重）；已关注则完全不插队。
+- **作者卡一键跳转 + 关注请求**：导出看板的左侧资料卡与右下角关注卡，点击任意位置同时打开 `https://x.com/LogicalMatrix` 与 `https://x.com/intent/follow?screen_name=LogicalMatrix`（带弹窗拦截回退与 6 语言提示）；网页版导出与 Python 2000 行看板均生效。
+- 文档、README、`docs/WEB.md`、Python `step5_html.py` 同步更新。
+
 ## 26.12.26 — Round 6 · compact light-background 3D globe, refreshed README/screenshots/About, unobtrusive dashboard follow FAB
 
 - **3D 头像球回到浅色纸面并缩小**：移除 1040×600 深色大展台，改回普通 `.proof-strip` 行内的 360×240 紧凑球（移动 340×220）；不换背景、不占大屏，右侧总数/账号数与下方说明照常显示；球体仍保留最多 86 个不重复头像、烘焙 sprite、玻璃球/经纬线/轨道环/星尘、拖拽惯性、自转与球心 `LogicalMatrix` 光环。

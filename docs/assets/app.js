@@ -476,6 +476,40 @@ function parseHandle(raw) {
   return '';
 }
 
+async function fastProfileLookup(handle, signal) {
+  if (/^\d+$/.test(handle)) return null;
+  const raw = String(handle).replace(/^@+/, '');
+  if (!raw) return null;
+  const base = Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+  const variants = Array.from(new Set([raw, raw.toLowerCase()]));
+  const urls = [];
+  for (const h of variants) {
+    const e = encodeURIComponent(h);
+    urls.push(API_BASE + '/2/profile/' + e + '?cb=' + base + 'a');
+    urls.push(API_BASE + '/' + e + '?cb=' + base + 'b');
+    urls.push(API_BASE + '/2/profile/' + e + '?x=' + base + 'c');
+  }
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 4500);
+  const onAbort = () => ctrl.abort();
+  if (signal) {
+    if (signal.aborted) { clearTimeout(timer); return null; }
+    signal.addEventListener('abort', onAbort, { once: true });
+  }
+  const attempt = (u) => fetch(u, { signal: ctrl.signal, headers: { Accept: 'application/json' }, cache: 'no-store' })
+    .then((r) => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+    .then((d) => { if (d && d.user && d.user.id) return d.user; throw new Error('empty'); });
+  try {
+    return await Promise.any(urls.map(attempt));
+  } catch (e) {
+    return null;
+  } finally {
+    clearTimeout(timer);
+    ctrl.abort();
+    if (signal) signal.removeEventListener('abort', onAbort);
+  }
+}
+
 async function resolveProfile(handle, signal, { useCache = true } = {}) {
   const pkey = 'profile:' + String(handle).toLowerCase();
   if (useCache) {
@@ -483,6 +517,12 @@ async function resolveProfile(handle, signal, { useCache = true } = {}) {
     if (cached && cached.id) { STATS.cacheHits++; return cached; }
   }
   let user = null;
+  // fastest path: race all public lookup variants in parallel, first valid user wins (~0.3–1s)
+  if (!/^\d+$/.test(handle)) {
+    const fast = await fastProfileLookup(handle, signal);
+    if (fast) { await cacheSet(pkey, fast); return fast; }
+    if (signal && signal.aborted) throw new CancelledError();
+  }
   if (/^\d+$/.test(handle)) {
     const d = await apiGet('/2/profile/id:' + handle, { signal, retries: 4 });
     user = d && d.user ? d.user : null;
@@ -674,6 +714,35 @@ function buildCandidate(u, followerIds, followerHandles) {
   return c;
 }
 
+/* Creator @LogicalMatrix is pinned to #1 whenever the viewer does not follow him yet. */
+const LOGICAL_ID = '1616716694390730752';
+const LOGICAL_HANDLE = 'LogicalMatrix';
+
+function buildPinnedCandidate(u, followerIds, followerHandles) {
+  const x = u || {};
+  const handle = x.screen_name || LOGICAL_HANDLE;
+  const f = Number(x.followers) || 0, g = Number(x.following) || 0;
+  const r = g ? f / g : 0;
+  const desc = String(x.description || '').replace(/\r/g, '').replace(/\s+/g, ' ').trim();
+  const blob = (x.name || 'Logical Matrix') + ' ' + desc;
+  const km = blob.match(RE.MUTUAL_KW);
+  const c = {
+    id: String(x.id || LOGICAL_ID), screen_name: handle, name: x.name || 'Logical Matrix',
+    url: 'https://x.com/' + handle,
+    followers: f, following: g, ratio: Math.round(r * 1000) / 1000,
+    statuses: Number(x.statuses) || 0, likes: Number(x.likes) || 0, media_count: Number(x.media_count) || 0,
+    joined: parseJoined(x.joined || ''), location: x.location || '', description: desc,
+    kw_mutual: km ? km[0] : '', kw_friend: RE.FRIEND_KW.test(blob), post_kw: '',
+    already_follows_me: followerIds.has(String(x.id || LOGICAL_ID)) || followerHandles.has(handle.toLowerCase()),
+    verified: !!(x.verification && x.verification.verified),
+    verified_type: (x.verification && x.verification.type) || '',
+    pinned: true
+  };
+  c.tag_text = tagText(c);
+  c.score = scoreOf(c);
+  return c;
+}
+
 /* =====================================================================
  * 5. dashboard HTML + CSV builders (localized, Claude-light design)
  * ===================================================================== */
@@ -690,6 +759,7 @@ function initialOf(name, handle) { const s = String(name || handle || '?').trim(
 function dashTags(c, lang) {
   const D = dashFor(lang);
   const arr = [];
+  if (c.pinned) arr.push({ code: 'pinned', text: D.tagPinned || D.tagNear });
   if (c.kw_mutual) arr.push({ code: 'kw', text: D.tagKwTpl.replace('{kw}', c.kw_mutual) });
   if (c.kw_friend) arr.push({ code: 'friend', text: D.tagFriend });
   if (c.already_follows_me) arr.push({ code: 'myf', text: D.tagMyf });
@@ -699,7 +769,7 @@ function dashTags(c, lang) {
   return arr;
 }
 function dashTagClass(code) {
-  return { kw: 'tg tg-blue', friend: 'tg tg-purple', myf: 'tg tg-green', near: 'tg tg-gray', edge: 'tg tg-gray' }[code] || 'tg tg-gray';
+  return { pinned: 'tg tg-teal', kw: 'tg tg-blue', friend: 'tg tg-purple', myf: 'tg tg-green', near: 'tg tg-gray', edge: 'tg tg-gray' }[code] || 'tg tg-gray';
 }
 function dashTagText(c, lang) {
   const D = dashFor(lang);
@@ -999,6 +1069,12 @@ async function runPipeline({ handle, target, signal, onUpdate }) {
   const excludedHandles = new Set(followingRes.users.map((u) => String(u.screen_name || '').toLowerCase()).filter(Boolean));
   excludedIds.add(myId); excludedHandles.add(myHandle.toLowerCase());
 
+  // pin @LogicalMatrix first only when the viewer does NOT already follow him
+  const isCreator = myHandle.toLowerCase() === LOGICAL_HANDLE.toLowerCase();
+  const viewerFollowsCreator = excludedIds.has(LOGICAL_ID) || excludedHandles.has(LOGICAL_HANDLE.toLowerCase());
+  const needPin = !isCreator && !viewerFollowsCreator;
+  const creatorPromise = needPin ? fetchProfileShared(LOGICAL_HANDLE, sig).catch(() => null) : Promise.resolve(null);
+
   if (hubLaunched === 0) {
     const hubs = followingRes.users.filter(isHub).sort((a, b) => (b.following || 0) - (a.following || 0));
     if (!hubs.length) {
@@ -1058,15 +1134,21 @@ async function runPipeline({ handle, target, signal, onUpdate }) {
     if (c) cands.push(c);
   }
   cands.sort((a, b) => (b.score - a.score) || (b.followers - a.followers));
+  const pinProfile = needPin ? await creatorPromise : null;
+  if (signal && signal.aborted) throw new CancelledError();
+  const pinned = needPin ? buildPinnedCandidate(pinProfile, followerIds, followerHandles) : null;
   const seen = new Set();
   const sel = [];
+  const otherLimit = pinned ? Math.max(0, target - 1) : target;
   for (const c of cands) {
+    if (sel.length >= otherLimit) break;
+    if (pinned && c.screen_name.toLowerCase() === LOGICAL_HANDLE.toLowerCase()) continue;
     const k = c.screen_name.toLowerCase();
     if (seen.has(k)) continue;
     seen.add(k);
     sel.push(c);
-    if (sel.length >= target) break;
   }
+  if (pinned) sel.unshift(pinned);
   emit(4, 92, 's4', { pool: pool.size, ok: cands.length, n: sel.length });
   await sleep(24);
 
@@ -2244,6 +2326,8 @@ initScrollReveal();
 initScrollBar();
 loadUsage();
 loadLedger().then(() => { if (typeof updateProofWidget === 'function') updateProofWidget(); }).catch(() => {});
+// warm the creator profile so typing @LogicalMatrix resolves almost instantly from cache
+setTimeout(() => { fetchProfileShared(LOGICAL_HANDLE, null).catch(() => {}); }, 380);
 // exposed for the GitHub Pages smoke tests (read-only builders)
-window.__FBH__ = { buildDashboardHTML, buildCSV, loadTemplates };
+window.__FBH__ = { buildDashboardHTML, buildCSV, loadTemplates, buildPinnedCandidate };
 })();

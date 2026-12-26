@@ -120,7 +120,11 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 
 ## 测试记录
 
-- **Round 6（最新 · 紧凑浅色 3D 球 / 全部截图更新 / 看板关注卡不遮挡）**
+- **Round 7（最新 · 资料秒出 / 作者卡一键关注 / 站长置顶）**
+  - 资料读取：`fastProfileLookup` 并行 race `v2?cb` / `v1?cb` / `v2?x` × 大小写变体（4.5s 超时），首个有效 user 即写 20 分钟缓存；失败回退原重试链。页面加载后 380ms 预热 `@LogicalMatrix`。实测：输入后 **66–90ms** 弹出资料条，**0.30s** 补齐资料（`2,198 粉丝 · 3,177 关注`），再次输入 **195ms** 命中缓存。
+  - 名单置顶：`buildPinnedCandidate` 生成 `pinned:true` 的 LogicalMatrix 候选（market 站长置顶 tag）；仅当 `!isCreator && !viewerFollowsCreator`（following 集合 id + handle 均不含 LogicalMatrix）时 `needPin=true`，`otherLimit=target-1` 后 `sel.unshift(pinned)`。单元验证：首行 `@LogicalMatrix`、HTML 含「站长置顶」、CSV 第一行 `1,Logical Matrix,@LogicalMatrix,...,站长置顶；简介含「互关」；…`，无 `__TOKEN__` 残留；6 语言看板构建仍 0 报错。
+  - 作者卡一键关注：`.profile-card` / `.follow-card` click 拦截（保留 Ctrl/⌘/Shift/Alt 原生行为与选中文本），顺序 `window.open(followIntent)` + `window.open(profile)`；第一个失败则当前页跳 followIntent，第二个失败当前页跳 profile。Playwright mock `window.open` 记录：两个卡片均得到 `['https://x.com/intent/follow?screen_name=LogicalMatrix', 'https://x.com/LogicalMatrix']`，toast 显示「正在打开 @LogicalMatrix 的主页，并同时提交关注请求…」。网页版导出与 Python 2000 行看板（重新生成 verify 全通过）均验证一致。
+- **Round 6**
   - 首页恢复浅色纸面：`?proofDemo=many` 下球体 canvas 360×240（移动 390 宽下 340×220），仍在正常证明行内，无深色大展台；`page scrollWidth=390=innerWidth`。
   - 球体动画在动（间隔帧截图 md5 不同）、拖拽改变画面；`?proofDemo=mid`（24）与 `many`（71）均无报错。
   - 导出看板：刷新 `step5_html.py` 生成 2000 行（verify 全通过）；1440 下 `.follow-card` 为 54×54 圆形 FAB，hover 展开 249px/264px 并显示文字与按钮；标题在左 x=28、资料卡在右 x=1032，`scrollWidth=1440`。

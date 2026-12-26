@@ -68,7 +68,7 @@ window.FBH_DASH = {
     footSideSub: 'Official dashboard',
     followAriaTpl: '关注作者 @{me}', followKicker: '关注作者', followBtn: '关注',
     verifiedBadge: '✓ 蓝V', openRow: '打开 ↗', yes: '是', no: '否',
-    tagKwTpl: '简介含「{kw}」', tagFriend: '有交友/扩列表述', tagMyf: '已关注你', tagNear: '粉丝≈关注', tagNearEdge: '粉丝≈关注(边缘)', tagSep: '；',
+    tagKwTpl: '简介含「{kw}」', tagFriend: '有交友/扩列表述', tagMyf: '已关注你', tagNear: '粉丝≈关注', tagNearEdge: '粉丝≈关注(边缘)', tagPinned: '站长置顶', tagSep: '；',
     rowTips: {
       handleTpl: '点击打开 @{sn} 的 X 主页', ratioTpl: '粉丝 ÷ 关注 = {r}（越接近 1 越像互关号）', scoreTpl: '回关信号分 {score}',
       vt: { individual: '个人', business: '企业', government: '政府', unknown: '未标注' }
@@ -79,7 +79,8 @@ window.FBH_DASH = {
       pageInfo: '第 {a}–{b} 条 · 共 {t} 条 · 第 {p} / {pg} 页', noMatch: '没有匹配的账号',
       first: '« 首页', prev: '‹ 上一页', next: '下一页 ›', last: '末页 »', jumpPrefix: '跳到', jumpSuffix: '页',
       confirmOpen: '即将在新标签页打开 {n} 个 X 主页，继续？', opened: '已请求打开 {n} 个标签页；若只开了 1 个，请允许本页弹出窗口',
-      copied: '已复制当前筛选结果 {n} 个 Handle', copyFail: '复制失败，请手动选择'
+      copied: '已复制当前筛选结果 {n} 个 Handle', copyFail: '复制失败，请手动选择',
+      followToast: '正在打开 @{me} 的主页，并同时提交关注请求…'
     }
   },
 
@@ -140,7 +141,7 @@ window.FBH_DASH = {
     footSideSub: 'Official dashboard',
     followAriaTpl: '追蹤作者 @{me}', followKicker: '追蹤作者', followBtn: '追蹤',
     verifiedBadge: '✓ 藍V', openRow: '開啟 ↗', yes: '是', no: '否',
-    tagKwTpl: '簡介含「{kw}」', tagFriend: '有交友/擴列表述', tagMyf: '已追蹤你', tagNear: '粉絲≈追蹤', tagNearEdge: '粉絲≈追蹤(邊緣)', tagSep: '；',
+    tagKwTpl: '簡介含「{kw}」', tagFriend: '有交友/擴列表述', tagMyf: '已追蹤你', tagNear: '粉絲≈追蹤', tagNearEdge: '粉絲≈追蹤(邊緣)', tagPinned: '站長置頂', tagSep: '；',
     rowTips: {
       handleTpl: '點擊開啟 @{sn} 的 X 主頁', ratioTpl: '粉絲 ÷ 追蹤 = {r}（越接近 1 越像互關號）', scoreTpl: '回關訊號分 {score}',
       vt: { individual: '個人', business: '企業', government: '政府', unknown: '未標註' }
@@ -151,7 +152,8 @@ window.FBH_DASH = {
       pageInfo: '第 {a}–{b} 筆 · 共 {t} 筆 · 第 {p} / {pg} 頁', noMatch: '沒有符合的帳號',
       first: '« 首頁', prev: '‹ 上一頁', next: '下一頁 ›', last: '末頁 »', jumpPrefix: '跳到', jumpSuffix: '頁',
       confirmOpen: '即將在新分頁開啟 {n} 個 X 主頁，繼續？', opened: '已請求開啟 {n} 個分頁；若只開了 1 個，請允許本頁彈出視窗',
-      copied: '已複製目前篩選結果 {n} 個 Handle', copyFail: '複製失敗，請手動選取'
+      copied: '已複製目前篩選結果 {n} 個 Handle', copyFail: '複製失敗，請手動選取',
+      followToast: '正在開啟 @{me} 的主頁，並同時提交追蹤請求…'
     }
   },
 
@@ -212,7 +214,7 @@ window.FBH_DASH = {
     footSideSub: 'Official dashboard',
     followAriaTpl: 'Follow the author @{me}', followKicker: 'Follow the author', followBtn: 'Follow',
     verifiedBadge: '✓ Verified', openRow: 'Open ↗', yes: 'Yes', no: 'No',
-    tagKwTpl: 'bio has “{kw}”', tagFriend: 'seeking friends', tagMyf: 'follows you', tagNear: 'fans≈following', tagNearEdge: 'fans≈following (edge)', tagSep: '; ',
+    tagKwTpl: 'bio has “{kw}”', tagFriend: 'seeking friends', tagMyf: 'follows you', tagNear: 'fans≈following', tagNearEdge: 'fans≈following (edge)', tagPinned: 'Creator pinned', tagSep: '; ',
     rowTips: {
       handleTpl: 'Open @{sn} on X', ratioTpl: 'Followers ÷ following = {r} (closer to 1 = more mutual-like)', scoreTpl: 'Follow-back score {score}',
       vt: { individual: 'Individual', business: 'Business', government: 'Government', unknown: 'Unspecified' }
@@ -223,7 +225,8 @@ window.FBH_DASH = {
       pageInfo: 'Rows {a}–{b} of {t} · page {p} / {pg}', noMatch: 'No matching accounts',
       first: '« First', prev: '‹ Prev', next: 'Next ›', last: 'Last »', jumpPrefix: 'Go to', jumpSuffix: 'page',
       confirmOpen: 'Open {n} X profiles in new tabs?', opened: 'Requested {n} tabs — if only 1 opened, allow pop-ups for this page',
-      copied: 'Copied {n} handles from the current result', copyFail: 'Copy failed — select manually'
+      copied: 'Copied {n} handles from the current result', copyFail: 'Copy failed — select manually',
+      followToast: 'Opening @{me}\'s profile and sending a follow request…'
     }
   },
 
@@ -284,7 +287,7 @@ window.FBH_DASH = {
     footSideSub: 'Official dashboard',
     followAriaTpl: '投稿者 @{me} をフォロー', followKicker: '投稿者をフォロー', followBtn: 'フォロー',
     verifiedBadge: '✓ 認証', openRow: '開く ↗', yes: 'はい', no: 'いいえ',
-    tagKwTpl: '紹介文に「{kw}」', tagFriend: '友達募集の記載', tagMyf: '自分をフォロー', tagNear: 'フォロワー≈フォロー', tagNearEdge: 'フォロワー≈フォロー(端)', tagSep: '；',
+    tagKwTpl: '紹介文に「{kw}」', tagFriend: '友達募集の記載', tagMyf: '自分をフォロー', tagNear: 'フォロワー≈フォロー', tagNearEdge: 'フォロワー≈フォロー(端)', tagPinned: '運営者ピン', tagSep: '；',
     rowTips: {
       handleTpl: '@{sn} の X プロフィールを開く', ratioTpl: 'フォロワー ÷ フォロー = {r}（1 に近いほど相互向き）', scoreTpl: 'フォローバック点 {score}',
       vt: { individual: '個人', business: '企業', government: '政府', unknown: '未表記' }
@@ -295,7 +298,8 @@ window.FBH_DASH = {
       pageInfo: '{a}–{b} 件 / 全 {t} 件 · {p} / {pg} ページ', noMatch: '該当するアカウントはありません',
       first: '« 最初', prev: '‹ 前へ', next: '次へ ›', last: '最後 »', jumpPrefix: '移動', jumpSuffix: 'ページ',
       confirmOpen: 'X プロフィールを {n} 件新しいタブで開きますか？', opened: '{n} 件のタブを開くよう要求しました。1 件だけの場合、このページのポップアップを許可してください',
-      copied: '現在の絞り込み結果の Handle を {n} 件コピーしました', copyFail: 'コピーに失敗しました。手動で選択してください'
+      copied: '現在の絞り込み結果の Handle を {n} 件コピーしました', copyFail: 'コピーに失敗しました。手動で選択してください',
+      followToast: '@{me} のプロフィールを開き、同時にフォローリクエストを送信しています…'
     }
   },
 
@@ -356,7 +360,7 @@ window.FBH_DASH = {
     footSideSub: 'Official dashboard',
     followAriaTpl: '작성자 @{me} 팔로우', followKicker: '작성자 팔로우', followBtn: '팔로우',
     verifiedBadge: '✓ 인증', openRow: '열기 ↗', yes: '예', no: '아니요',
-    tagKwTpl: '바이오에 “{kw}”', tagFriend: '친구 찾기 문구', tagMyf: '나를 팔로우', tagNear: '팔로워≈팔로잉', tagNearEdge: '팔로워≈팔로잉(경계)', tagSep: '; ',
+    tagKwTpl: '바이오에 “{kw}”', tagFriend: '친구 찾기 문구', tagMyf: '나를 팔로우', tagNear: '팔로워≈팔로잉', tagNearEdge: '팔로워≈팔로잉(경계)', tagPinned: '운영자 고정', tagSep: '; ',
     rowTips: {
       handleTpl: '@{sn} X 프로필 열기', ratioTpl: '팔로워 ÷ 팔로잉 = {r} (1에 가까울수록 맞팔형)', scoreTpl: '맞팔 신호 점수 {score}',
       vt: { individual: '개인', business: '기업', government: '정부', unknown: '미표기' }
@@ -367,7 +371,8 @@ window.FBH_DASH = {
       pageInfo: '{a}–{b} / 전체 {t}개 · {p} / {pg} 페이지', noMatch: '일치하는 계정이 없습니다',
       first: '« 처음', prev: '‹ 이전', next: '다음 ›', last: '마지막 »', jumpPrefix: '이동', jumpSuffix: '페이지',
       confirmOpen: 'X 프로필 {n}개를 새 탭에서 열까요?', opened: '{n}개 탭을 열도록 요청했습니다. 1개만 열렸다면 이 페이지의 팝업을 허용하세요',
-      copied: '현재 결과의 Handle {n}개를 복사했습니다', copyFail: '복사 실패 — 직접 선택하세요'
+      copied: '현재 결과의 Handle {n}개를 복사했습니다', copyFail: '복사 실패 — 직접 선택하세요',
+      followToast: '@{me} 님의 프로필을 열고 동시에 팔로우 요청을 보내는 중…'
     }
   },
 
@@ -428,7 +433,7 @@ window.FBH_DASH = {
     footSideSub: 'Official dashboard',
     followAriaTpl: 'Theo dõi tác giả @{me}', followKicker: 'Theo dõi tác giả', followBtn: 'Theo dõi',
     verifiedBadge: '✓ Tích xanh', openRow: 'Mở ↗', yes: 'Có', no: 'Không',
-    tagKwTpl: 'bio có “{kw}”', tagFriend: 'tìm bạn', tagMyf: 'đã follow bạn', tagNear: 'follower≈following', tagNearEdge: 'follower≈following (mép)', tagSep: '; ',
+    tagKwTpl: 'bio có “{kw}”', tagFriend: 'tìm bạn', tagMyf: 'đã follow bạn', tagNear: 'follower≈following', tagNearEdge: 'follower≈following (mép)', tagPinned: 'Ghim tác giả', tagSep: '; ',
     rowTips: {
       handleTpl: 'Mở @{sn} trên X', ratioTpl: 'Followers ÷ following = {r} (càng gần 1 càng giống follow chéo)', scoreTpl: 'Điểm follow-back {score}',
       vt: { individual: 'Cá nhân', business: 'Doanh nghiệp', government: 'Chính phủ', unknown: 'Không ghi' }
@@ -439,7 +444,8 @@ window.FBH_DASH = {
       pageInfo: 'Dòng {a}–{b} / {t} · trang {p} / {pg}', noMatch: 'Không có tài khoản phù hợp',
       first: '« Đầu', prev: '‹ Trước', next: 'Tiếp ›', last: 'Cuối »', jumpPrefix: 'Đến', jumpSuffix: 'trang',
       confirmOpen: 'Mở {n} hồ sơ X trong tab mới?', opened: 'Đã yêu cầu mở {n} tab — nếu chỉ mở 1, hãy cho phép pop-up cho trang này',
-      copied: 'Đã sao chép {n} Handle từ kết quả hiện tại', copyFail: 'Sao chép thất bại — hãy chọn thủ công'
+      copied: 'Đã sao chép {n} Handle từ kết quả hiện tại', copyFail: 'Sao chép thất bại — hãy chọn thủ công',
+      followToast: 'Đang mở hồ sơ @{me} và gửi yêu cầu theo dõi cùng lúc…'
     }
   }
 };

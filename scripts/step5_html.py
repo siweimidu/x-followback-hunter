@@ -625,6 +625,29 @@ JS = r"""
     try { document.execCommand('copy'); done(); } catch (e) { toast('复制失败，请手动选择'); }
     document.body.removeChild(ta);
   }
+  // author cards (profile card + floating follow card): open the profile AND send the follow intent in one click
+  function authorCardClick(e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (typeof e.button === 'number' && e.button !== 0) return;
+    if (window.getSelection && String(window.getSelection()).length) return;
+    var card = e.currentTarget;
+    var handleEl = document.querySelector('.follow-card .fc-handle');
+    var author = handleEl ? handleEl.textContent.replace(/^@+/, '').trim() : '';
+    var a = card.tagName === 'A' ? card : card.querySelector('a[href*="x.com"]');
+    var profile = (a && a.href) || (author ? 'https://x.com/' + encodeURIComponent(author) : '');
+    if (!author || !profile) return;
+    e.preventDefault();
+    var followUrl = 'https://x.com/intent/follow?screen_name=' + encodeURIComponent(author);
+    var wFollow = null, wProfile = null;
+    try { wFollow = window.open(followUrl, '_blank'); if (wFollow) wFollow.opener = null; } catch (err) {}
+    try { wProfile = window.open(profile, '_blank'); if (wProfile) wProfile.opener = null; } catch (err) {}
+    if (wFollow) { if (!wProfile) window.location.href = profile; }
+    else { window.location.href = followUrl; }
+    toast('正在打开 @' + author + ' 的主页，并同时提交关注请求…');
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.profile-card, .follow-card'), function (card) {
+    card.addEventListener('click', authorCardClick);
+  });
   render();
 })();
 """
