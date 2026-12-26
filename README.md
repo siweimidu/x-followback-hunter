@@ -22,7 +22,7 @@
 
 **打开即用：https://siweimidu.github.io/x-followback-hunter/**
 
-1. 输入你的 X 账号 —— **加不加 `@` 都可以**（`LogicalMatrix` / `@LogicalMatrix` / `x.com/LogicalMatrix`）；输入框默认灰色 placeholder 是 `@LogicalMatrix`。输入后左侧图标自动变成你的真实头像，输入框下方实时显示**昵称 / 粉丝数 / 关注数 / 是否蓝V**（unavatar 公开头像 + FxTwitter 资料，20 分钟缓存）
+1. 输入你的 X 账号 —— **加不加 `@` 都可以**（`LogicalMatrix` / `@LogicalMatrix` / `x.com/LogicalMatrix`）；输入框默认灰色 placeholder 是 `@LogicalMatrix`。输入后左侧变正圆头像、输入框下方**立即弹出**实时资料条（先显示 `@handle` + 「正在读取账号资料…」，随后补全**昵称 / 粉丝数 / 关注数 / 是否蓝V**）；按回车会立刻用同一请求补全并开始生成，不用等防抖。资料 20 分钟缓存，预览与生成管线共享同一个在途请求
 2. 数量默认 **100**，可改任意正整数（输入框 / ± 按钮 / 快捷 `100 · 500 · 1000 · 2000 · 3000`）。输入框下方小字已提前说明：单次可筛出的数量取决于你关注列表里的互关 hub 规模（常见几千到一万个左右）；填写数量超过实际符合条件的账号数时，会把找到的全部给你并在结果里提示
 3. 点 **开始生成** —— 全程在你的浏览器里通过 FxTwitter 公开接口完成，结束后**自动下载**
    `followback_<handle>_<N>.html`（Claude 亮色看板）与 `followback_<handle>_<N>.csv` 到浏览器下载目录；
@@ -32,11 +32,13 @@
 其他特性：
 
 - **右上角语言切换**：简体中文 / 繁體中文 / English / 日本語 / 한국어 / Tiếng Việt；默认跟随系统语言，兜底简体中文。
-- **自适应头像墙 + 累计生成次数**（每个账号的头像在页面里只出现一次，绝不复制填充）：
-  - **1 位账号**：单头像 + 呼吸光环；**2–11 位**：左侧固定你的头像（LogicalMatrix）+ 右侧其余账号**不重复**左右滚动 / 轻摆；**≥12 位**：自动切成**可拖拽旋转的 3D 头像球**（Canvas 自绘球体、Fibonacci 分布、纵深缩放/透明度、球面背光与经纬环，你的头像固定在球心前景并带陶土光环，其余账号随机抽取不重复）。
+- **自适应头像墙 + 累计生成次数**（每个账号的头像只出现一次，绝不复制填充）：
+  - **1 位账号**：单头像 + 呼吸光环（外框留足空间，圆环完整显示不被裁切）。
+  - **2–23 位**：你的头像 `LogicalMatrix` 固定在最左，其余账号随机排序、**互相重叠 11px 连成一条头像链**；放不下时在窗口里左右往返滚动，放得下时轻柔摆动 + 每个头像微浮动；窗口右缘渐隐。
+  - **≥24 位**：切换成**大幅深色 3D 头像球展台**（桌面 1040×600、移动 352×460）：Canvas 2D 自绘最多 86 个不重复账号（Fibonacci 球面、跳过正面帽区、按深度缩放/透明度/排序），带玻璃球体、经纬线框、轨道环、暖色星尘、烘焙圆形头像精灵、球心前景的 `LogicalMatrix` 大光环与自转/呼吸；支持**拖拽带惯性旋转**，右上角显示「拖动旋转」。
   - 展示文案为「N 次已完成的生成 · M 位账号用过」；**每个账号各自用过多少次记录在 `data/used-accounts.json` 的 `uses` 字段里供仓库查询，不在首页显示**。
   - **每个用过的账号都会写入公开账本**（MantleDB 分块存储），并由 GitHub Actions 每 15 分钟同步进仓库的 `data/used-accounts.json` 与 `docs/data/used-accounts.json`，可在 GitHub 直接统计有多少账号用过。
-  - 想直接看效果：`?proofDemo=single` / `?proofDemo=few`（8 个）/ `?proofDemo=mid`（12 个，进 3D 球）/ `?proofDemo=many`（36 个）只做本地视觉预览，不写账本。
+  - 想直接看效果（只读合成数据，不写账本）：`?proofDemo=single` / `?proofDemo=few`（8 个重叠链条）/ `?proofDemo=mid`（24 个刚进 3D 球）/ `?proofDemo=many`（71 个满配 3D 球）。
 - **更快的并行抓取与结果缓存**：
   - 多个互关 hub 同时采样（默认 100 条时 4 个 hub 并行 × 6 页；目标越大并行 hub 最多 14 个）；following 流里凑够 hub 就提前开抓，不等整条列表跑完；
   - 关注 / 粉丝列表共用 10 req/s 限速的并行链，hub 抓取与粉丝抓取重叠；
@@ -48,9 +50,9 @@
 - **纯静态站点**：GitHub Pages 只托管 `docs/` 里的 HTML/CSS/JS。所有 API 请求从你的浏览器直接发往 `api.fxtwitter.com`，不经过任何中转服务器。
 - 实现细节、采样公式、限流、i18n、动效与测试记录：[`docs/WEB.md`](docs/WEB.md)
 
-![网页版首页（1 位账号 · 单头像模式）](assets/web-home.png)
-![少人模式 · 你的头像固定左侧、其余不重复左右滚动](assets/web-proof-few.png)
-![多人模式 · 3D 头像球（可拖拽旋转）](assets/web-proof-many.png)
+![网页版首页（1 位账号 · 单头像模式 · 圆形头像）](assets/web-home.png)
+![2–23 位 · 你的头像固定在左、其余不重复重叠左右滚动](assets/web-proof-few.png)
+![≥24 位 · 大幅深色 3D 头像球（可拖拽惯性旋转）](assets/web-proof-many.png)
 ![网页版生成结果](assets/web-result.png)
 ![编辑式说明与安全区](assets/web-sections.png)
 ![英文导出的看板（标题在左、作者卡在右）](assets/web-dashboard-en.png)

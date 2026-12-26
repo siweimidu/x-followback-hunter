@@ -80,13 +80,14 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 - **读取**：页面加载先读 `docs/data/used-accounts.json`（仓库快照），再 `list` + 读所有 `ledger-*` 块，按 handle 合并（uses 取最大、lastUsed 取最新）。
 - **同步进 GitHub**：`.github/workflows/sync-ledger.yml` 每 15 分钟（`*/15 * * * *`）+ 手动 `workflow_dispatch` 运行 `scripts/sync_ledger.py`，把合并结果写成 `data/used-accounts.json` 与 `docs/data/used-accounts.json` 并 commit/push；因此即使实时存储挂了，仓库里仍保留历史账本。
 - **自适应头像墙（每个账号只出现一次，绝不复制填充）**：
-  - `effectiveCount = users.length || 1`（`LogicalMatrix` 永远在账本/种子中）；`mode = count >= 12 ? sphere : count <= 1 ? single : few`。
-  - **single（1 位）**：56px 单头像 + `proofHalo` 呼吸光环，无滚动；文案「N 次已完成的生成 · 1 位账号用过」。
-  - **few（2–11 位）**：你的头像固定在最左侧（`proof-ava-pin`，陶土光环 + 呼吸），其余账号每个只渲染一次、随机洗牌，放进右侧 `.proof-window`；溢出时 `proofPingPong` 往返左右滚动（`--shift` 由实测宽度计算，时长 `clamp(7, 5+shift×0.035, 22)` s），不溢出时 `proofSway` 轻摆 + 每个头像 `proofFloat` 微浮动；滚动窗口右缘有渐隐遮罩（`.scrolling`）。
-  - **sphere（≥12 位）**：Canvas 2D 自绘 3D 球：最多 26 个不重复随机账号（`PROOF_SPHERE_MAX=27` 含种子）以 Fibonacci 球面点均匀分布、跳过正面帽区；每帧绕 Y 轴自转 + 绕 X 轴微俯仰，按 z 深度排序并做透视缩放（20–38px）与透明度（0.34–1）；背景画柔和暖色球体渐变、球缘与三圈经纬环；`LogicalMatrix` 头像固定在球心前景（46–62px）带双陶土环与呼吸浮动。支持指针拖拽旋转，松手继续自转；`prefers-reduced-motion` 时只画静态球、不自动旋转。
+  - `effectiveCount = users.length || 1`；`mode = count >= 24 ? sphere : count <= 1 ? single : few`。
+  - **single（1 位）**：56px 头像 + `proofHalo` 呼吸光环；`.mode-single .proof-avatars` 高度 80px、`overflow:visible`并留 10/16px padding，外环与光晕完整显示（修复被 52px 容器裁切的问题）。
+  - **few（2–23 位）**：你的头像固定在左侧（`proof-ava-pin`，`margin-right:-11px`、陶土光环 + 呼吸），其余账号洗牌去重后放进右侧 `.proof-window`（`max-width:min(200px,42vw)`）；相邻头像 `margin-left:-11px` **重叠成一条头像链**，与参考截图一致。溢出时 `proofPingPong` 往返滚动（`--shift` 实测宽度，时长 `clamp(7, 5+shift×0.035, 22)` s）；不溢出时 `proofSway` ±7px 轻摆 + `proofFloat` 微浮动；窗口滚动时右缘渐隐（`.scrolling`）。
+  - **sphere（≥24 位）**：切换成**大幅深色展台**（桌面 1040×600、移动 352×460，圆角 28/22）：`radial-gradient` 深色玻璃背景 + 纸纹 + 底部 text overlay + 右上 `data-hint`「拖动旋转」。Canvas 2D rAF 动画：最多 86 个不重复账号（`PROOF_SPHERE_MAX=86`，含种子），Fibonacci 球面点跳过正面帽区；每个头像预先**烘焙成 160×160 圆形 sprite**（白/陶土外环 + 圆形裁切 + 渐变首字母回退），每帧仅按深度排序 `drawImage`；球体绘制光晕、玻璃球面、5 条纬线 + 6 条经线、两圈轨道环、74 颗闪烁星尘；`LogicalMatrix` 以 64–114px 固定在球心前景（双陶土环 + 径向暖光 + 呼吸）；支持拖拽 + 释放惯性（`spinY` 衰减 0.94）+ 自动自转/俯仰；`prefers-reduced-motion` 时静态绘制 + 可拖拽重绘。
   - 头像失败回退：真实账号先回退 `unavatar.io/x/{handle}`，再失败用渐变色 + 首字母；种子头像走本地 `assets/logicalmatrix.png`。
   - 首页只显示「总生成次数（所有 users.uses 求和）· 账号数」；**每个账号各自的 `uses` 只写进 `data/used-accounts.json` 供仓库查询，不在页面显示**。
-  - 视觉预览参数：`?proofDemo=single|few|mid|many` 用合成头像（`i.pravatar.cc`）演示 1 / 8 / 12 / 36 人的三种形态；demo 模式下 `LEDGER.demo=true`，不读写真实账本。
+  - 视觉预览参数：`?proofDemo=single|few|mid|many` 用合成头像（`i.pravatar.cc`，最多 70 张唯一图片）演示 1 / 8 / 24 / 71 人的形态；demo 模式下 `LEDGER.demo=true`，不读写真实账本。
+- **实时资料条无等待弹出**：`initHandlePreview` 在 input 解析出合法 handle 时立即 `showShell`（`app.ppPending={state:'loading'}`，显示 `@handle` + 「正在读取账号资料…」并清空旧资料），同时开始 unavatar 头像；190ms 防抖后或**按下 Enter 立刻**调用 `fetchProfileShared(handle)`。资料返回后 `app.ppProfile=u`，显示昵称/蓝V/粉丝/关注并把头像换成 FxTwitter 头像；失败显示 `ppUnavailable`。`ensureHandlePreview(handle)` 在 `startRun` 同步调用，表单提交与预览共用 `PROFILE_INFLIGHT` Map 中的同一在途 Promise；管线通过 `raceWithSignal` 绑定 `AbortSignal`，取消立即生效。
 - **跟旧计数兼容**：仍会调用 Abacus `/hit/`；当账本读取失败时回退显示 Abacus 计数，页面静态快照保证正常情况下至少显示 `LogicalMatrix`。
 
 ## 动效（Q 弹 / spring-first）
@@ -119,7 +120,13 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 
 ## 测试记录
 
-- **Round 4（最新 · 头像墙三形态）**
+- **Round 5（最新 · 重叠链条 / 大幅深色 3D 球 / 预览即时弹出）**
+  - 默认（1 位）：`mode=single`，`#profilePreview` 可见；单头像 1 个、唯一 src；容器 80px 高、`overflow:visible`，圆环无裁切；`.field-ico` 计算 `border-radius:50%`。
+  - `?proofDemo=few`（8 位）：`mode=few`，8 个头像、8 个唯一 src；首图 `assets/logicalmatrix.png` 固定左侧；相邻重叠（trackW=228、shift=40、窗口 247），`.proof-track.is-scroll` + 右缘渐隐。
+  - `?proofDemo=mid`（24 位）：`mode=sphere`；`?proofDemo=many`（71 位）：`mode=sphere`，桌面 canvas 1038×598（stage 1040×600），移动 390 宽下 canvas 352×458（stage 352×460），`scrollWidth=390`。
+  - 3D 球：71 个不重复账号 + 球心种子；拖动测试通过；无 pageerror / console error。
+  - 预览即时性：`fill('LogicalMatrix')` 后 238ms 内 `#profilePreview` 已可见（`.is-loading`，`@LogicalMatrix` + 「正在读取账号资料…」），资料 1.4s 后填充为 `Logical Matrix · 蓝V 认证 · 2,183 粉丝 · 3,177 关注`；按 Enter 后 167ms 已显示进度卡与预览条，取消按钮可立即中止（`runBtn.disabled=false`）。
+- **Round 4**
   - 默认（1 位账号）：`mode=single`，页面仅 1 个 `img.proof-ava`（`assets/logicalmatrix.png`，uniqueSrcs=1），无重复；文案「14 次已完成的生成 · 1 位账号用过」；`.field-ico` 计算样式 `border-radius:50%`。
   - `?proofDemo=few`（8 位）：`mode=few`，8 个 `img.proof-ava`、8 个唯一 src；左侧 pin 为 LogicalMatrix，右侧 `.proof-track is-scroll`，trackW=348、shift=124px，窗口右缘渐隐。
   - `?proofDemo=mid`（12 位）：`mode=sphere`，canvas 400×240；`?proofDemo=many`（36 位）：`mode=sphere`，canvas 400×240，390 宽下 330×220，`scrollWidth=390`。

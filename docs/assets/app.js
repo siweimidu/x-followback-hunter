@@ -20,7 +20,8 @@ const I18N = {
     trust1: '无需登录', trust2: '不读取 Cookie', trust3: '只读 FxTwitter 公开接口',
     capacityNote: '小字说明：单次可筛出的数量，取决于你关注列表里的互关 hub 规模（通常是几千到一万个左右）。填写的数量超过实际符合条件的账号数时，会把找到的全部给你，并在结果里提示。',
     ppFollowers: '{n} 粉丝', ppFollowing: '{n} 关注', ppVerified: '蓝V 认证', ppNotVerified: '未认证',
-    proofRuns: '次已完成的生成', proofUsers: '位账号用过',
+    proofRuns: '次已完成的生成', proofUsers: '位账号用过', sphereHint: '拖动旋转',
+    ppLoading: '正在读取账号资料…', ppUnavailable: '资料暂时读取失败，生成时会自动重试',
     progressTitle: '正在为你筛选', doneEyebrow: '已完成',
     p1: '读取账号资料', p2: '读取你的关注 / 粉丝', p3: '从互关 hub 采样候选', p4: '筛选与打分', p5: '生成 HTML 看板与 CSV',
     s1: '正在确认 @{h} 的资料 …',
@@ -65,7 +66,8 @@ const I18N = {
     trust1: '無需登入', trust2: '不讀取 Cookie', trust3: '唯讀 FxTwitter 公開 API',
     capacityNote: '小字說明：單次可篩出的數量，取決於你追蹤清單裡的互關 hub 規模（通常是幾千到一萬個左右）。填寫的數量超過實際符合條件的帳號數時，會把找到的全部給你，並在結果裡提示。',
     ppFollowers: '{n} 粉絲', ppFollowing: '{n} 追蹤', ppVerified: '藍V 認證', ppNotVerified: '未認證',
-    proofRuns: '次已完成的生成', proofUsers: '個帳號用過',
+    proofRuns: '次已完成的生成', proofUsers: '個帳號用過', sphereHint: '拖曳旋轉',
+    ppLoading: '正在讀取帳號資料…', ppUnavailable: '資料暫時讀取失敗，生成時會自動重試',
     progressTitle: '正在為你篩選', doneEyebrow: '已完成',
     p1: '讀取帳號資料', p2: '讀取你的追蹤 / 粉絲', p3: '從互關 hub 取樣候選', p4: '篩選與評分', p5: '產生 HTML 看板與 CSV',
     s1: '正在確認 @{h} 的資料 …',
@@ -110,7 +112,8 @@ const I18N = {
     trust1: 'No login', trust2: 'No cookies', trust3: 'Read-only FxTwitter public API',
     capacityNote: 'Good to know: the maximum per run depends on the mutual-follow hubs inside your following list — usually a few thousand to around 10,000 accounts. If you ask for more than the number of qualified accounts found, you will receive all of them with a note in the result.',
     ppFollowers: '{n} followers', ppFollowing: '{n} following', ppVerified: 'Verified', ppNotVerified: 'Not verified',
-    proofRuns: 'completed runs', proofUsers: 'accounts used',
+    proofRuns: 'completed runs', proofUsers: 'accounts used', sphereHint: 'Drag to rotate',
+    ppLoading: 'Loading profile…', ppUnavailable: 'Profile is slow to respond — generation will retry automatically',
     progressTitle: 'Finding your follow-backs', doneEyebrow: 'Done',
     p1: 'Reading your profile', p2: 'Reading following / followers', p3: 'Sampling mutual-follow hubs', p4: 'Filtering & scoring', p5: 'Building HTML & CSV',
     s1: 'Checking @{h} …',
@@ -155,7 +158,8 @@ const I18N = {
     trust1: 'ログイン不要', trust2: 'Cookie 不要', trust3: 'FxTwitter 公開 API・読み取り専用',
     capacityNote: 'ご注意：1 回で抽出できる件数は、あなたのフォロー一覧にある相互フォロー hub の規模によって決まります（通常は数千〜1 万件ほど）。希望件数が実際の条件一致数を超えた場合、見つかった全件を提示し、結果にその旨を表示します。',
     ppFollowers: 'フォロワー {n}', ppFollowing: 'フォロー {n}', ppVerified: '認証済み', ppNotVerified: '未認証',
-    proofRuns: '回の生成完了', proofUsers: 'アカウントが利用',
+    proofRuns: '回の生成完了', proofUsers: 'アカウントが利用', sphereHint: 'ドラッグで回転',
+    ppLoading: 'プロフィールを取得中…', ppUnavailable: 'プロフィールを取得できません。生成時に自動で再試行します',
     progressTitle: 'フォローバック候補を選別中', doneEyebrow: '完了',
     p1: 'プロフィールを取得', p2: 'フォロー / フォロワーを取得', p3: '相互フォロー hub から候補を抽出', p4: 'フィルタとスコアリング', p5: 'HTML ダッシュボードと CSV を生成',
     s1: '@{h} のプロフィールを確認中 …',
@@ -200,7 +204,8 @@ const I18N = {
     trust1: '로그인 불필요', trust2: '쿠키 없음', trust3: 'FxTwitter 공개 API · 읽기 전용',
     capacityNote: '참고: 한 번에 찾을 수 있는 최대 개수는 팔로우 목록 안의 맞팔 허브 규모에 따라 달라집니다(보통 수천~1만 개 정도). 요청한 개수가 실제 조건 충족 계정 수보다 많으면 찾은 계정을 모두 제공하고 결과에 안내를 표시합니다.',
     ppFollowers: '팔로워 {n}', ppFollowing: '팔로잉 {n}', ppVerified: '인증됨', ppNotVerified: '미인증',
-    proofRuns: '회 완료된 생성', proofUsers: '계정 사용',
+    proofRuns: '회 완료된 생성', proofUsers: '계정 사용', sphereHint: '드래그하여 회전',
+    ppLoading: '프로필을 불러오는 중…', ppUnavailable: '프로필을 불러오지 못했습니다. 생성 시 자동으로 다시 시도합니다',
     progressTitle: '맞팔 후보를 찾는 중', doneEyebrow: '완료',
     p1: '프로필 읽는 중', p2: '팔로잉 / 팔로워 읽는 중', p3: '맞팔 허브에서 후보 샘플링', p4: '필터링 및 점수 계산', p5: 'HTML 대시보드 & CSV 생성',
     s1: '@{h} 프로필을 확인하는 중 …',
@@ -245,7 +250,8 @@ const I18N = {
     trust1: 'Không cần đăng nhập', trust2: 'Không đọc cookie', trust3: 'API công khai FxTwitter · chỉ đọc',
     capacityNote: 'Lưu ý: số lượng tối đa mỗi lần phụ thuộc vào quy mô các hub follow-back trong danh sách following của bạn — thường vài nghìn đến khoảng 10.000 tài khoản. Nếu số bạn nhập vượt quá số tài khoản đủ điều kiện, công cụ sẽ trả toàn bộ số tìm được kèm ghi chú trong kết quả.',
     ppFollowers: '{n} followers', ppFollowing: '{n} following', ppVerified: 'Đã xác minh', ppNotVerified: 'Chưa xác minh',
-    proofRuns: 'lượt tạo hoàn tất', proofUsers: 'tài khoản đã dùng',
+    proofRuns: 'lượt tạo hoàn tất', proofUsers: 'tài khoản đã dùng', sphereHint: 'Kéo để xoay',
+    ppLoading: 'Đang tải hồ sơ…', ppUnavailable: 'Tạm thời chưa tải được hồ sơ — khi tạo danh sách sẽ tự thử lại',
     progressTitle: 'Đang lọc cho bạn', doneEyebrow: 'Hoàn tất',
     p1: 'Đọc hồ sơ', p2: 'Đọc following / followers', p3: 'Lấy mẫu từ các hub follow-back', p4: 'Lọc & chấm điểm', p5: 'Tạo bảng HTML & CSV',
     s1: 'Đang kiểm tra hồ sơ @{h} …',
@@ -504,6 +510,29 @@ async function resolveProfile(handle, signal, { useCache = true } = {}) {
     if (round === 0) await abortableSleep(420, signal);
   }
   throw lastErr || new ApiError('not found', 404, 'notfound');
+}
+
+/* share one in-flight profile request between the live preview and the pipeline */
+const PROFILE_INFLIGHT = new Map();
+function raceWithSignal(p, signal) {
+  if (!signal) return p;
+  if (signal.aborted) return Promise.reject(new CancelledError());
+  return new Promise((resolve, reject) => {
+    const onAbort = () => reject(new CancelledError());
+    signal.addEventListener('abort', onAbort, { once: true });
+    p.then((v) => { signal.removeEventListener('abort', onAbort); resolve(v); },
+           (e) => { signal.removeEventListener('abort', onAbort); reject(e); });
+  });
+}
+function fetchProfileShared(handle, signal) {
+  const key = String(handle).toLowerCase();
+  let p = PROFILE_INFLIGHT.get(key);
+  if (!p) {
+    p = resolveProfile(handle, null);
+    PROFILE_INFLIGHT.set(key, p);
+    p.finally(() => { if (PROFILE_INFLIGHT.get(key) === p) PROFILE_INFLIGHT.delete(key); }).catch(() => {});
+  }
+  return raceWithSignal(p, signal);
 }
 
 async function fetchList(profileId, kind, { maxPages = 250, signal = null, onPage = null, ttl = CACHE_TTL.list } = {}) {
@@ -881,7 +910,7 @@ async function runPipeline({ handle, target, signal, onUpdate }) {
 
   // ---- phase 1: profile (cache-busted so FxTwitter's cached 404 never blocks a valid handle)
   emit(1, 3, 's1', { h: handle });
-  const profile = await resolveProfile(handle, signal);
+  const profile = await fetchProfileShared(handle, signal);
   const myId = String(profile.id);
   const myHandle = String(profile.screen_name || handle);
   emit(1, 8, 's1', { h: myHandle });
@@ -1194,8 +1223,8 @@ async function recordAccount(profile, inc = 1) {
   try { await persistLedgerUser(key); } catch (e) { /* repo sync catches up from next write */ }
 }
 
-const PROOF_SPHERE_MIN = 12;
-const PROOF_SPHERE_MAX = 27;
+const PROOF_SPHERE_MIN = 24;
+const PROOF_SPHERE_MAX = 86;
 const PROOF_STATE = { mode: null, raf: 0, cleanup: null, resize: null };
 
 function shuffleArr(arr) {
@@ -1288,37 +1317,74 @@ function hashColors(handle) {
    with LogicalMatrix pinned at the glowing front-center. */
 function renderProofSphere(users, host, strip) {
   cleanupProof(); PROOF_STATE.mode = 'sphere';
+  const reduce = reducedMotion();
   const seed = proofSeedUser(users);
   const seen = new Set([seed.handle.toLowerCase()]);
-  const others = shuffleArr(users.filter((u) => !seen.has((u.handle || '').toLowerCase())));
   const orbit = [];
-  for (const u of others) { const k = (u.handle || '').toLowerCase(); if (seen.has(k)) continue; seen.add(k); orbit.push(u); if (orbit.length >= PROOF_SPHERE_MAX - 1) break; }
+  const others = shuffleArr(users.filter((u) => !seen.has((u.handle || '').toLowerCase())));
+  for (const u of others) {
+    const k = (u.handle || '').toLowerCase();
+    if (seen.has(k)) continue;
+    seen.add(k); orbit.push(u);
+    if (orbit.length >= PROOF_SPHERE_MAX - 1) break;
+  }
 
   host.innerHTML = '<div class="proof-stage"><canvas aria-label="3D avatar sphere"></canvas></div>';
   const canvas = host.querySelector('canvas'); const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  const makeItem = (u) => {
+  // ---- baked circular avatar sprites (fast, consistent rings) ----
+  function bake(it) {
+    const S = 160; const c = document.createElement('canvas'); c.width = c.height = S;
+    const g = c.getContext('2d'); const cx = S / 2, cy = S / 2, r = S / 2 - 8;
+    g.save();
+    g.beginPath(); g.arc(cx, cy, r + 4.8, 0, Math.PI * 2);
+    g.fillStyle = it.isSeed ? '#f8eadf' : '#f7f5ef'; g.fill();
+    g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.clip();
+    const img = it.img;
+    const ok = img && img.complete && img.naturalWidth > 0 && !it.failed;
+    if (ok) {
+      const s = Math.max(S / img.naturalWidth, S / img.naturalHeight);
+      const dw = img.naturalWidth * s, dh = img.naturalHeight * s;
+      try { g.drawImage(img, (S - dw) / 2, (S - dh) / 2, dw, dh); }
+      catch (e) { it.failed = true; }
+    }
+    if (!ok || it.failed) {
+      const grd = g.createLinearGradient(0, 0, S, S);
+      grd.addColorStop(0, it.colors.c1); grd.addColorStop(1, it.colors.c2);
+      g.fillStyle = grd; g.fillRect(0, 0, S, S);
+      g.fillStyle = 'rgba(255,255,255,.95)';
+      g.font = '600 62px Poppins, "PingFang SC", "Microsoft YaHei", sans-serif';
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText((it.user.name || it.user.handle || '?').trim().charAt(0).toUpperCase(), cx, cy + 2);
+    }
+    g.restore();
+    if (it.isSeed) {
+      g.save(); g.beginPath(); g.arc(cx, cy, r + 4.9, 0, Math.PI * 2);
+      g.strokeStyle = 'rgba(201,100,66,.86)'; g.lineWidth = 2.6; g.stroke(); g.restore();
+    }
+    it.sprite = c;
+  }
+  function makeItem(u, isSeed) {
     const img = new Image(); img.decoding = 'async';
-    const it = { user: u, img, failed: false, tried: false, colors: hashColors(u.handle) };
+    const it = { user: u, img, failed: false, tried: false, isSeed, sprite: null, colors: hashColors(u.handle) };
+    bake(it);
+    img.onload = () => { bake(it); if (reduce) draw(performance.now()); };
     img.onerror = () => {
       const fb = 'https://unavatar.io/x/' + encodeURIComponent(u.handle) + '?fallback=false';
       if (!it.tried && u.handle.toLowerCase() !== 'logicalmatrix') { it.tried = true; img.src = fb; }
-      else { it.failed = true; if (reducedMotion()) draw(performance.now()); }
+      else { it.failed = true; bake(it); if (reduce) draw(performance.now()); }
     };
-    img.onload = () => { if (reducedMotion()) draw(performance.now()); };
     img.src = proofAvatarUrl(u);
     return it;
-  };
-  const seedItem = makeItem(seed);
-  seedItem.tried = true;
-  const items = orbit.map(makeItem);
+  }
+  const seedItem = makeItem(seed, true); seedItem.tried = true;
+  const items = orbit.map((u) => makeItem(u, false));
   const M = items.length;
 
-  // Fibonacci sphere points, skipping the front cap where the seed anchor sits
-  const pts = [];
-  const K = M + Math.ceil(M * 0.36) + 10;
+  // Fibonacci sphere shell, skipping the front cap where the seed anchor sits
   const all = [];
+  const K = M + Math.ceil(M * 0.36) + 12;
   for (let k = 0; k < K; k++) {
     const y = 1 - 2 * (k + 0.5) / K;
     const r = Math.sqrt(Math.max(0, 1 - y * y));
@@ -1327,38 +1393,79 @@ function renderProofSphere(users, host, strip) {
     if (z <= 0.5) all.push({ x, y, z });
   }
   shuffleArr(all);
-  for (let i = 0; i < M; i++) pts.push(all[i % all.length] || { x: 0, y: 0, z: -0.4 });
+  const pts = [];
+  for (let i = 0; i < M; i++) pts.push(all[i % all.length] || { x: 0, y: 0, z: -0.42 });
 
-  let rotY = 0.55, rotX = -0.12, down = false, stopped = false;
+  // drifting dust / stars
+  const dust = [];
+  for (let i = 0; i < 74; i++) {
+    dust.push({
+      x: Math.random(), y: Math.random() * 0.9, r: 0.45 + Math.random() * 1.25,
+      a: 0.08 + Math.random() * 0.28, ph: Math.random() * 6.28, sp: 0.5 + Math.random() * 0.9,
+      warm: i % 5 === 0
+    });
+  }
+
+  let rotY = 0.55, rotX = -0.10, down = false, stopped = false, spinY = 0;
   let lastX = 0, lastY = 0;
 
   function draw(now) {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
+    const t = now || 0;
     ctx.clearRect(0, 0, w, h);
-    const cx = w / 2, cy = h / 2;
-    const R = Math.min(w * 0.32, h * 0.40);
-    // soft globe backdrop so the 3D shell reads clearly behind the avatars
-    const bg = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.42, R * 0.08, cx, cy, R * 1.04);
-    bg.addColorStop(0, 'rgba(255,255,255,.92)');
-    bg.addColorStop(0.52, 'rgba(251,242,237,.72)');
-    bg.addColorStop(0.84, 'rgba(235,198,182,.24)');
-    bg.addColorStop(1, 'rgba(235,198,182,0)');
+    const cx = w / 2, cy = h * 0.455;
+    const R = Math.min(h * 0.42, w * 0.43);
+
+    // twinkling dust
     ctx.save();
-    ctx.beginPath(); ctx.arc(cx, cy, R * 1.03, 0, Math.PI * 2); ctx.fillStyle = bg; ctx.fill();
-    ctx.strokeStyle = 'rgba(201,100,66,.15)'; ctx.lineWidth = 1; ctx.stroke();
-    ctx.restore();
-    // subtle orbit rings
-    ctx.save();
-    ctx.strokeStyle = 'rgba(201,100,66,.16)'; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.ellipse(cx, cy + 4, R * 1.12, R * 0.4, -0.18, 0, Math.PI * 2); ctx.stroke();
-    ctx.strokeStyle = 'rgba(100,97,88,.11)';
-    ctx.beginPath(); ctx.ellipse(cx, cy + 4, R * 0.8, R * 0.27, 0.24, 0, Math.PI * 2); ctx.stroke();
-    ctx.strokeStyle = 'rgba(100,97,88,.08)';
-    ctx.beginPath(); ctx.ellipse(cx, cy, R * 0.46, R * 0.94, 0, 0, Math.PI * 2); ctx.stroke();
+    for (const d of dust) {
+      const tw = 0.55 + 0.45 * Math.sin(t * 0.001 * d.sp + d.ph);
+      ctx.globalAlpha = d.a * tw;
+      ctx.fillStyle = d.warm ? '#f4d8c7' : '#ffffff';
+      ctx.beginPath(); ctx.arc(d.x * w, d.y * h * 0.86 + 6, d.r, 0, Math.PI * 2); ctx.fill();
+    }
     ctx.restore();
 
+    // warm halo behind the globe
+    const halo = ctx.createRadialGradient(cx, cy, R * 0.32, cx, cy, R * 1.24);
+    halo.addColorStop(0, 'rgba(255,208,176,.14)');
+    halo.addColorStop(0.56, 'rgba(201,100,66,.11)');
+    halo.addColorStop(1, 'rgba(201,100,66,0)');
+    ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(cx, cy, R * 1.24, 0, Math.PI * 2); ctx.fill();
+
+    // glass globe body + lat/long wireframe
+    const globe = ctx.createRadialGradient(cx - R * 0.32, cy - R * 0.36, R * 0.04, cx, cy, R * 1.02);
+    globe.addColorStop(0, 'rgba(255,255,255,.09)');
+    globe.addColorStop(0.55, 'rgba(255,255,255,.03)');
+    globe.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fillStyle = globe; ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.11)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,.055)';
+    for (const lat of [-50, -25, 0, 25, 50]) {
+      const a = lat * Math.PI / 180;
+      const ry = Math.sin(a) * R, rx = Math.cos(a) * R;
+      ctx.beginPath(); ctx.ellipse(cx, cy - ry, rx, Math.max(1, rx * 0.16), 0, 0, Math.PI * 2); ctx.stroke();
+    }
+    for (let m = 0; m < 6; m++) {
+      const ang = m * Math.PI / 6 + (rotY * 0.35);
+      ctx.beginPath(); ctx.ellipse(cx, cy, Math.max(1, Math.abs(Math.cos(ang)) * R), R, 0, 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.restore();
+
+    // orbit rings
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.ellipse(cx, cy, R * 1.16, R * 0.38, -0.17, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = 'rgba(230,168,141,.26)';
+    ctx.beginPath(); ctx.ellipse(cx, cy, R * 0.94, R * 0.27, 0.28, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+
+    // project + depth-sort the orbiting avatars
     const cyaw = Math.cos(rotY), syaw = Math.sin(rotY), cp = Math.cos(rotX), sp = Math.sin(rotX);
+    const scale = Math.min(1.06, Math.max(0.78, R / 250));
+    const baseD = Math.min(96, Math.max(40, (3.6 * R / Math.sqrt(Math.max(1, M))) * 0.82)) * scale;
     const proj = [];
     for (let i = 0; i < M; i++) {
       const p = pts[i];
@@ -1367,53 +1474,39 @@ function renderProofSphere(users, host, strip) {
       const y2 = p.y * cp - z * sp;
       const z2 = p.y * sp + z * cp;
       const depth = Math.max(0, Math.min(1, (z2 + 1.15) / 2.15));
-      const scale = Math.min(1.08, Math.max(0.85, w / 380));
       proj.push({
         x: cx + x * R, y: cy + y2 * R * 0.92, z: z2,
-        size: (20 + depth * 18) * scale,
-        alpha: 0.34 + depth * 0.66, item: items[i]
+        size: baseD * (0.52 + depth * 0.58),
+        alpha: 0.40 + depth * 0.60, item: items[i]
       });
     }
     proj.sort((a, b) => a.z - b.z);
-    for (const o of proj) drawAvatar(o.item, o.x, o.y, o.size, o.alpha, false);
-    const pulse = reducedMotion() ? 0 : Math.sin((now || 0) * 0.0018) * 1.5;
-    const ar = Math.min(62, Math.max(46, w * 0.155));
-    drawAvatar(seedItem, cx, cy + 2 + pulse, ar, 1, true);
-  }
+    for (const o of proj) {
+      if (!o.item.sprite) continue;
+      ctx.save(); ctx.globalAlpha = o.alpha;
+      ctx.drawImage(o.item.sprite, o.x - o.size / 2, o.y - o.size / 2, o.size, o.size);
+      ctx.restore();
+    }
 
-  function drawAvatar(it, x, y, size, alpha, isSeed) {
-    const r = size / 2; if (r <= 0) return;
-    const img = it.img;
-    const ok = img && img.complete && img.naturalWidth > 0 && !it.failed;
-    ctx.save();
-    ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
-    // soft drop shadow + paper ring
-    ctx.shadowColor = isSeed ? 'rgba(47,43,33,.30)' : 'rgba(47,43,33,.16)';
-    ctx.shadowBlur = isSeed ? 16 : 8; ctx.shadowOffsetY = isSeed ? 5 : 3;
-    ctx.beginPath(); ctx.arc(x, y, r + (isSeed ? 3.4 : 2), 0, Math.PI * 2);
-    ctx.fillStyle = isSeed ? '#faf9f5' : '#fbfaf6'; ctx.fill();
-    ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
-    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.clip();
-    if (ok) {
-      const s = Math.max(size / img.naturalWidth, size / img.naturalHeight);
-      const dw = img.naturalWidth * s, dh = img.naturalHeight * s;
-      try { ctx.drawImage(img, x - r - (dw - size) / 2, y - r - (dh - size) / 2, dw, dh); }
-      catch (e) { it.failed = true; }
-    }
-    if (!ok || it.failed) {
-      const g = ctx.createLinearGradient(x - r, y - r, x + r, y + r);
-      g.addColorStop(0, it.colors.c1); g.addColorStop(1, it.colors.c2);
-      ctx.fillStyle = g; ctx.fillRect(x - r, y - r, size, size);
-      ctx.fillStyle = 'rgba(255,255,255,.95)';
-      ctx.font = '600 ' + Math.max(10, size * 0.42) + 'px Poppins, "PingFang SC", "Microsoft YaHei", sans-serif';
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText((it.user.name || it.user.handle || '?').trim().charAt(0).toUpperCase(), x, y + size * 0.02);
-    }
-    ctx.restore();
-    if (isSeed) {
+    // LogicalMatrix anchored at the glowing front-center
+    const pulse = reduce ? 0 : Math.sin(t * 0.0018) * 1.7;
+    const ax = cx, ay = cy + pulse * 0.7;
+    const ar = Math.min(114, Math.max(64, R * 0.28));
+    if (seedItem.sprite) {
+      const ag = ctx.createRadialGradient(ax, ay, ar * 0.45, ax, ay, ar * 1.95);
+      ag.addColorStop(0, 'rgba(255,206,176,.34)');
+      ag.addColorStop(0.48, 'rgba(201,100,66,.15)');
+      ag.addColorStop(1, 'rgba(201,100,66,0)');
+      ctx.fillStyle = ag; ctx.beginPath(); ctx.arc(ax, ay, ar * 1.95, 0, Math.PI * 2); ctx.fill();
       ctx.save();
-      ctx.beginPath(); ctx.arc(x, y, r + 3.8, 0, Math.PI * 2); ctx.strokeStyle = 'rgba(201,100,66,.60)'; ctx.lineWidth = 1.8; ctx.stroke();
-      ctx.beginPath(); ctx.arc(x, y, r + 8.2, 0, Math.PI * 2); ctx.strokeStyle = 'rgba(201,100,66,.16)'; ctx.lineWidth = 1; ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,222,203,' + (0.56 + 0.14 * Math.sin(t * 0.002)).toFixed(3) + ')';
+      ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(ax, ay, ar * 0.5 + ar * 0.12, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = 'rgba(230,168,141,.24)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(ax, ay, ar * 0.5 + ar * 0.21, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 26; ctx.shadowOffsetY = 10;
+      ctx.drawImage(seedItem.sprite, ax - ar / 2, ay - ar / 2, ar, ar);
       ctx.restore();
     }
   }
@@ -1428,24 +1521,26 @@ function renderProofSphere(users, host, strip) {
   function frame(now) {
     if (stopped) return;
     if (!down) {
-      rotY += 0.0026;
-      rotX += (-0.10 + Math.sin(now * 0.0005) * 0.09 - rotX) * 0.02;
+      rotY += 0.0022 + spinY;
+      spinY *= 0.94;
+      rotX += (-0.10 + Math.sin(now * 0.00045) * 0.08 - rotX) * 0.018;
     }
     draw(now);
     PROOF_STATE.raf = requestAnimationFrame(frame);
   }
 
   canvas.addEventListener('pointerdown', (e) => {
-    down = true; lastX = e.clientX; lastY = e.clientY;
+    down = true; spinY = 0; lastX = e.clientX; lastY = e.clientY;
     try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
   });
   canvas.addEventListener('pointermove', (e) => {
     if (!down) return;
     const dx = e.clientX - lastX, dy = e.clientY - lastY;
     lastX = e.clientX; lastY = e.clientY;
-    rotY += dx * 0.0085;
-    rotX = Math.max(-0.68, Math.min(0.55, rotX + dy * 0.0055));
-    if (reducedMotion()) draw(performance.now());
+    spinY = Math.max(-0.06, Math.min(0.06, dx * 0.0045));
+    rotY += dx * 0.006;
+    rotX = Math.max(-0.68, Math.min(0.55, rotX + dy * 0.004));
+    if (reduce) draw(performance.now());
   });
   const endDrag = () => { down = false; };
   canvas.addEventListener('pointerup', endDrag);
@@ -1458,7 +1553,7 @@ function renderProofSphere(users, host, strip) {
     stopped = true; down = false;
     if (PROOF_STATE.resize) window.removeEventListener('resize', PROOF_STATE.resize);
   };
-  if (!reducedMotion()) PROOF_STATE.raf = requestAnimationFrame(frame);
+  if (!reduce) PROOF_STATE.raf = requestAnimationFrame(frame);
   else draw(performance.now());
 }
 
@@ -1490,6 +1585,7 @@ function updateProofWidget() {
   strip.classList.remove('mode-single', 'mode-few', 'mode-sphere');
   strip.classList.add('mode-' + mode);
   strip.dataset.mode = mode;
+  strip.dataset.hint = T.sphereHint || '';
   if (mode === 'sphere') renderProofSphere(users, host, strip);
   else if (mode === 'single') renderProofSingle(users, host, strip);
   else renderProofFew(users, host, strip);
@@ -1497,7 +1593,7 @@ function updateProofWidget() {
 
 /* preview/demo data for the rolling wall — activated only by ?proofDemo=few|mid|many|single */
 function makeDemoUsers(kind) {
-  const total = kind === 'single' ? 1 : kind === 'few' ? 8 : kind === 'mid' ? 12 : 36;
+  const total = kind === 'single' ? 1 : kind === 'few' ? 8 : kind === 'mid' ? 24 : 71;
   const names = ['Elon Musk', 'OpenAI', 'GitHub', 'Figma', 'Notion', 'Stripe', 'Discord', 'Anthropic', 'Vercel', 'Google',
     'Apple', 'Netflix', 'Spotify', 'Airbnb', 'Shopify', 'Slack', 'Zoom', 'Reddit', 'Instagram', 'LinkedIn', 'Duolingo',
     'Canva', 'Framer', 'Linear', 'Raycast', 'Perplexity', 'Cursor', 'Claude', 'Hugging Face', 'NVIDIA', 'Tesla', 'YouTube',
@@ -1509,8 +1605,8 @@ function makeDemoUsers(kind) {
   const users = [{ handle: 'LogicalMatrix', name: 'Logical Matrix', avatar: 'assets/logicalmatrix.png', uses: 14, lastUsed: Date.now() }];
   for (let i = 0; i < total - 1; i++) {
     users.push({
-      handle: handles[i % handles.length], name: names[i % names.length],
-      avatar: 'https://i.pravatar.cc/160?img=' + (((i * 3) % 70) + 1),
+      handle: handles[i] || ('demo_creator_' + (i + 1)), name: names[i] || ('Creator ' + (i + 1)),
+      avatar: 'https://i.pravatar.cc/160?img=' + (((i * 29) % 70) + 1),
       uses: 1 + (i % 5), lastUsed: Date.now() - i * 60000
     });
   }
@@ -1530,8 +1626,10 @@ const app = {
   urls: [],
   usage: 0,
   localUsage: 0,
-  ppProfile: null
+  ppProfile: null,
+  ppPending: null
 };
+let ensureHandlePreview = null;
 let T = I18N['zh-CN'];
 
 function detectLang() {
@@ -1567,6 +1665,7 @@ function applyLang(lang, persist) {
   const h1El = $('h1'); if (h1El) animateHeadline(h1El);
   const langLabel = $('#langLabel'); if (langLabel) langLabel.textContent = T.langName;
   const langBtn = $('#langBtn'); if (langBtn) langBtn.setAttribute('aria-label', T.langAria);
+  const proofStrip = $('#proofStrip'); if (proofStrip) proofStrip.dataset.hint = T.sphereHint || '';
   $$('.lang-item').forEach((b) => {
     const on = b.dataset.lang === lang;
     b.classList.toggle('on', on);
@@ -1577,7 +1676,7 @@ function applyLang(lang, persist) {
   if (app.lastStatus && $('#progressCard') && !$('#progressCard').hidden) {
     $('#progStatus').textContent = formatStatus(app.lastStatus.statusKey, app.lastStatus.vars);
   }
-  if (app.ppProfile) renderProfilePreview();
+  if (app.ppProfile || app.ppPending) renderProfilePreview();
   if (app.result) { refreshResultTexts(); renderPreview(app.result.sel); }
 }
 
@@ -1810,6 +1909,7 @@ async function startRun() {
   if (!handle) { showFormError(T.errorBadHandle); shakeFinder(); return; }
   if (!Number.isInteger(target) || target < 1 || target > 20000) { showFormError(T.errorCount); shakeFinder(); return; }
   hideFormError();
+  if (ensureHandlePreview) ensureHandlePreview(handle);
 
   app.running = true;
   app.controller = new AbortController();
@@ -1912,74 +2012,128 @@ function bindUI() {
   setTimeout(() => { loadTemplates().catch(() => {}); }, 900);
 }
 
-/* live handle preview: avatar tile + profile line (name / followers / verified) below the input */
+/* live handle preview: optimistic pop-in on input / Enter, avatar tile + profile line below the input */
 function renderProfilePreview() {
   const pp = $('#profilePreview'); if (!pp) return;
-  const u = app.ppProfile;
-  if (!u) { pp.hidden = true; return; }
+  const u = app.ppProfile, pending = app.ppPending;
+  if (!u && !pending) { pp.hidden = true; pp.classList.remove('is-loading', 'is-failed'); return; }
   const L = I18N[app.lang] || I18N['zh-CN'];
-  const verified = !!(u.verification && u.verification.verified);
   pp.hidden = false;
-  $('#ppName').textContent = u.name || u.screen_name || '';
-  $('#ppHandle').textContent = '@' + (u.screen_name || '');
-  const badge = $('#ppBadge');
-  badge.textContent = verified ? L.ppVerified : L.ppNotVerified;
-  badge.classList.toggle('is-verified', verified);
-  $('#ppMeta').textContent = L.ppFollowers.replace('{n}', fmt(u.followers || 0)) + ' · ' + L.ppFollowing.replace('{n}', fmt(u.following || 0));
-  const av = $('#ppAvatar');
-  if (u.avatar_url) {
-    av.src = String(u.avatar_url).replace('_normal.', '_200x200.');
-    av.alt = '@' + (u.screen_name || '');
+  const loading = !u && pending && pending.state === 'loading';
+  const failed = !u && pending && pending.state === 'failed';
+  pp.classList.toggle('is-loading', !!loading);
+  pp.classList.toggle('is-failed', !!failed);
+  const nameEl = $('#ppName'), badge = $('#ppBadge'), handleEl = $('#ppHandle'), metaEl = $('#ppMeta'), av = $('#ppAvatar');
+  if (u) {
+    const verified = !!(u.verification && u.verification.verified);
+    nameEl.textContent = u.name || u.screen_name || '';
+    handleEl.textContent = '@' + (u.screen_name || '');
+    badge.hidden = false;
+    badge.textContent = verified ? L.ppVerified : L.ppNotVerified;
+    badge.classList.toggle('is-verified', verified);
+    metaEl.textContent = L.ppFollowers.replace('{n}', fmt(u.followers || 0)) + ' · ' + L.ppFollowing.replace('{n}', fmt(u.following || 0));
+    if (u.avatar_url) {
+      const src = String(u.avatar_url).replace('_normal.', '_200x200.');
+      if (av.getAttribute('src') !== src) av.src = src;
+      av.alt = '@' + (u.screen_name || '');
+    }
   } else {
-    av.removeAttribute('src'); av.alt = '';
+    const h = pending.handle;
+    nameEl.textContent = h;
+    handleEl.textContent = '@' + h;
+    badge.hidden = true; badge.textContent = ''; badge.classList.remove('is-verified');
+    metaEl.textContent = loading ? L.ppLoading : L.ppUnavailable;
+    const src = h.toLowerCase() === 'logicalmatrix' ? 'assets/logicalmatrix.png' : 'https://unavatar.io/x/' + encodeURIComponent(h) + '?fallback=false';
+    if (av.getAttribute('src') !== src) { av.src = src; }
+    av.alt = '@' + h;
   }
 }
 
 function initHandlePreview() {
   const input = $('#handleInput'), ico = $('#handleIco'), img = $('#handleAvatar');
   if (!input || !ico || !img) return;
-  const seen = new Map();
-  let timer = null, seq = 0;
+  let timer = null, seq = 0, pendingKey = '', fetchKey = '';
 
   function resetIcon() {
     ico.classList.remove('loading', 'has-avatar');
     img.hidden = true; img.removeAttribute('src');
   }
-  input.addEventListener('input', () => {
-    clearTimeout(timer);
-    const handle = parseHandle(input.value.trim());
-    const my = ++seq;
-    app.ppProfile = null; renderProfilePreview();
-    if (!handle) { resetIcon(); return; }
-    ico.classList.add('loading');
-    ico.classList.remove('has-avatar');
-    img.hidden = true;
-    timer = setTimeout(async () => {
-      if (my !== seq) return;
-      // 1) fast public avatar (unavatar CDN)
-      img.onload = () => { if (my === seq) { img.hidden = false; ico.classList.add('has-avatar'); ico.classList.remove('loading'); } };
-      img.onerror = () => { if (my === seq) { img.hidden = true; ico.classList.remove('has-avatar'); } };
-      img.src = 'https://unavatar.io/x/' + encodeURIComponent(handle) + '?fallback=false';
-      // 2) profile info from FxTwitter (cache-busted handle lookup; 20 min cache)
-      const key = handle.toLowerCase();
-      let u = seen.get(key);
-      if (u === undefined) {
-        try { u = await resolveProfile(handle, null, { useCache: true }); } catch (e) { u = null; }
-        seen.set(key, u);
-      }
-      if (my !== seq) return;
-      if (!u) { if (!ico.classList.contains('has-avatar')) ico.classList.remove('loading'); return; }
-      app.ppProfile = u;
+  function loadTile(src, my) {
+    img.onload = () => { if (my === seq) { img.hidden = false; ico.classList.add('has-avatar'); ico.classList.remove('loading'); } };
+    img.onerror = () => { if (my === seq) { img.hidden = true; ico.classList.remove('has-avatar'); } };
+    img.src = src;
+  }
+  function preAvatar(handle) {
+    return handle.toLowerCase() === 'logicalmatrix' ? 'assets/logicalmatrix.png' : 'https://unavatar.io/x/' + encodeURIComponent(handle) + '?fallback=false';
+  }
+  async function runFetch(my, handle) {
+    if (my !== seq) return;
+    let u = null;
+    try { u = await fetchProfileShared(handle, null); } catch (e) { u = null; }
+    if (my !== seq) return;
+    if (u && (u.screen_name || u.id)) {
+      app.ppProfile = u; app.ppPending = null;
       renderProfilePreview();
-      if (!ico.classList.contains('has-avatar') && u.avatar_url) {
-        img.onload = () => { if (my === seq) { img.hidden = false; ico.classList.add('has-avatar'); ico.classList.remove('loading'); } };
-        img.onerror = () => { if (my === seq) { img.hidden = true; ico.classList.remove('loading'); } };
-        img.src = String(u.avatar_url).replace('_normal.', '_200x200.');
-      } else {
-        ico.classList.remove('loading');
-      }
-    }, 300);
+      if (u.avatar_url) loadTile(String(u.avatar_url).replace('_normal.', '_200x200.'), my);
+      else { ico.classList.remove('loading'); if (!ico.classList.contains('has-avatar')) { img.hidden = true; } }
+    } else {
+      app.ppProfile = null; app.ppPending = { handle, state: 'failed' };
+      renderProfilePreview();
+      ico.classList.remove('loading');
+      if (!ico.classList.contains('has-avatar')) img.hidden = true;
+    }
+  }
+  function showShell(handle, my) {
+    ico.classList.add('loading'); ico.classList.remove('has-avatar'); img.hidden = true; img.removeAttribute('src');
+    app.ppProfile = null; app.ppPending = { handle, state: 'loading' };
+    renderProfilePreview();
+    loadTile(preAvatar(handle), my);
+  }
+  function schedule(handle, immediate) {
+    const key = handle.toLowerCase();
+    if (immediate) {
+      clearTimeout(timer);
+      if (app.ppProfile && String(app.ppProfile.screen_name || '').toLowerCase() === key) { pendingKey = key; fetchKey = key; return; }
+      if (fetchKey === key && app.ppPending && app.ppPending.state === 'loading') { pendingKey = key; return; }
+      pendingKey = key; fetchKey = key;
+      const my = ++seq;
+      showShell(handle, my);
+      runFetch(my, handle);
+      return;
+    }
+    if (pendingKey === key && (app.ppProfile || app.ppPending)) return;
+    clearTimeout(timer);
+    pendingKey = key; fetchKey = '';
+    const my = ++seq;
+    showShell(handle, my);
+    timer = setTimeout(() => {
+      if (my !== seq) return;
+      fetchKey = key;
+      runFetch(my, handle);
+    }, 190);
+  }
+  function resetAll() {
+    clearTimeout(timer); seq++; pendingKey = ''; fetchKey = '';
+    resetIcon();
+    app.ppProfile = null; app.ppPending = null;
+    renderProfilePreview();
+  }
+
+  input.addEventListener('input', () => {
+    const handle = parseHandle(input.value.trim());
+    if (!handle) { resetAll(); return; }
+    schedule(handle, false);
   });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.isComposing) {
+      const handle = parseHandle(input.value.trim());
+      if (handle) schedule(handle, true); // pop immediately on Enter; the form submit continues into startRun
+    }
+  });
+  ensureHandlePreview = function (handle) {
+    if (!handle) return;
+    schedule(parseHandle(handle) || handle, true);
+  };
 }
 
 /* per-character blur-up headline reveal (keeps nested .hl / .dot spans) */

@@ -1,5 +1,13 @@
 # Changelog
 
+## 26.12.26 — Round 5 · overlapping avatar chain, large dark 3D sphere stage, instant profile preview on Enter
+
+- **少人模式改为重叠头像链**：你的头像 `LogicalMatrix` 固定在左（陶土光环），其余账号不重复、以 `-11px` 间距重叠成一条链并左右往返滚动 / 轻摆；未溢出时柔和浮动；右缘渐隐。
+- **单人模式修复圆环被裁切**：`.mode-single .proof-avatars` 高度提升到 80px、padding 10/16px、`overflow:visible`，56px 头像与呼吸光环/阴影完整显示。
+- **3D 头像球升级为大幅深色展台**（≥24 位触发，最高 86 人不重复）：桌面 1040×600、移动 352×460 深色玻璃舞台；烘焙圆形头像 sprite、Fibonacci 球面、深度排序缩放透明度；玻璃球体 + 经纬线框 + 轨道环 + 星尘；球心 `LogicalMatrix` 大光环；支持拖拽惯性旋转与自动自转/俯仰。`?proofDemo=mid`（24）/`?proofDemo=many`（71）可预览。
+- **实时资料条按输入/回车立即弹出**：输入解析成功立刻显示带头像的壳（加载态），190ms 后或按 Enter 立即拉取并补全；预览/管线共享同一在途请求；取消即时生效。修复网络慢时资料条久等才出现的问题。
+- 文档与截图同步（`docs/WEB.md`、README、CHANGELOG）。
+
 ## 26.12.26 — Round 4 · unique avatar wall modes (single / few / 3D sphere), circular field avatar, per-account usage kept private from the page
 
 - **一个账号的头像只显示一次**：移除旧的重复补位序列；头像墙按人数自动切换三种形态
