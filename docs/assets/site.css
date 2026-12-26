@@ -536,6 +536,18 @@ html[lang="ko"] h1{min-height:clamp(90px,6.1vw,95px);display:flex;align-items:ce
   .metrics{grid-template-columns:repeat(2,minmax(0,1fr));}
   .pv-name{font-size:12.5px;}
 }
+/* mobile: let headlines wrap naturally in every language (no flex single-line lock, no mid-word overflow) */
+@media (max-width:760px){
+  h1, html[lang="en"] h1, html[lang="ja"] h1, html[lang="vi"] h1, html[lang="ko"] h1{
+    display:block !important;min-height:0 !important;max-width:100%;text-wrap:balance;
+  }
+  html[lang="en"] h1{font-size:clamp(28px,8.6vw,44px);line-height:1.12;letter-spacing:-.02em;}
+  html[lang="ja"] h1{font-size:clamp(24px,7.4vw,38px);line-height:1.15;letter-spacing:-.012em;}
+  html[lang="vi"] h1{font-size:clamp(24px,7.6vw,38px);line-height:1.15;letter-spacing:-.015em;}
+  html[lang="ko"] h1{font-size:clamp(28px,8.2vw,42px);line-height:1.12;letter-spacing:-.015em;}
+  h1 .word{white-space:normal;}
+  h1 .hl{white-space:nowrap;}
+}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important;}
   .reveal,.pv-row,.io{opacity:1 !important;transform:none !important;filter:none !important;}

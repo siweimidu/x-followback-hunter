@@ -120,7 +120,11 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 
 ## 测试记录
 
-- **Round 13（最新 · 六语言首页版式对齐中文区）**
+- **Round 14（最新 · 手机端多语言标题溢出修复）**
+  - 根因：桌面端给 en/ja/vi/ko 的 `h1` 设了 `display:flex` 单行不换行 + `.word{white-space:nowrap}`；到 320–430px 手机视口时整行单词不折行，`main`/`hero` scrollWidth 超出视口 110–124px（en/ja/ko/vi）。
+  - 修复：≤760px 媒体查询将所有语言 h1 改回 `display:block; min-height:0; max-width:100%; text-wrap:balance`，按语言给手机字号（en 28–44 / ja 24–38 / vi 24–38 / ko 28–42px）并允许 `.word` 正常折行；highlight `.hl` 保持 nowrap。桌面端保持此前对齐规则。
+  - 实测 320/360/390/430/761/768/900 七宽度 × 六语言：`document.scrollWidth - innerWidth = 0`，`main` 内无超出视口元素；320px vi 与 390px en 截图目检无溢出/无截字；缓存版本升到 `?v=20261227-r15`。
+- **Round 13**
   - 标题按词分组（`.word` inline-block + nowrap），杜绝字符动画拆分 `blue-checks` 造成拦腰断行；非中文标题缩放到单行并设与中文相同的最小高度（1440 下 h1 区块均 90px，2130 下均 95px）。
   - 非中文 lede 缩短为 2 行（与中文一致，800px 宽、18px/1.7）；英语 lede 由 3 行（92px）降为 2 行（61px），finderY 与中文一致（1440 下 419）；ja/ko/vi 同步 2 行。
   - 快捷数量/地区开关/信任标记同一行：缩短 en/ja/ko/vi 可见标签（en Quick / Language region / Read-only FxTwitter API；vi Ngôn ngữ / Không cần login / FxTwitter API (chỉ đọc) 等），压缩 under-row 与 trust-line 间距；实测 1440 下六语言 under-row 高度均为 33、sameRow=True、overflow=0；2130 下同样单行。

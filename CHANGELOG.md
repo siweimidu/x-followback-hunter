@@ -1,5 +1,11 @@
 # Changelog
 
+## 26.12.26 — Round 14 · fix mobile text overflow in all languages
+
+- Root cause: desktop-only language rules forced en/ja/vi/ko `h1` into a non-wrapping single-line flex row; at 320–430px widths words could not wrap and `main`/`hero` overflowed the viewport by up to 124px.
+- Fix: at ≤760px all language headlines switch back to block flow (no flex lock, no min-height), get mobile font scales (en 28–44 / ja 24–38 / vi 24–38 / ko 28–42px), balanced wrapping, and `.word` is allowed to wrap; `.hl` stays unbreakable.
+- Verified at 320/360/390/430/761/768/900 widths × zh-CN/zh-TW/en/ja/ko/vi: document scrollWidth equals innerWidth, no main elements beyond viewport; 320px vi and 390px en screenshots inspected. Cache-bust bumped to `?v=20261227-r15`.
+
 ## 26.12.26 — Round 13 · align en/ja/ko/vi homepage layout with the Chinese version
 
 - Headline character animation now groups letters by word (`.word` nowrap), so “blue-checks” never breaks mid-word; Latin/Japanese/Vietnamese headline sizes are tuned to one line inside the same 90–95px hero block as Chinese.
