@@ -61,7 +61,7 @@
     <div class="wrap hero-inner">
       <p class="eyebrow hero-eyebrow reveal r1"><span class="eyebrow-dash"></span><span data-i18n="eyebrow">X · Follow-back Index</span></p>
       <h1 class="reveal r2" data-i18n-html="h1">找到会回关你的<span class="hl">蓝V</span><span class="dot">.</span></h1>
-      <p class="lede reveal r3" data-i18n-html="lede">输入你的 X 账号，自动筛出你还没关注、粉丝≈关注、简介明示互关的蓝V。默认 100 个，也可以要 500 / 1000 / 3000 —— 一键生成 HTML 看板 + CSV。</p>
+      <p class="lede reveal r3" data-i18n-html="lede">输入你的 X 账号，自动筛出双方互不关注、粉丝≈关注、简介明示互关或交友的蓝V。默认 100，最高 200000；可切换“目标语言地区匹配”，一键生成 HTML 看板 + CSV。</p>
 
       <form class="finder reveal r4" id="finder" novalidate>
         <div class="field field-handle">
@@ -106,6 +106,16 @@
           <span class="trust-chip"><i class="dot-ok"></i><span data-i18n="trust2">不读取 Cookie</span></span>
           <span class="trust-chip"><i class="dot-ok"></i><span data-i18n="trust3">只读 FxTwitter 公开接口</span></span>
         </div>
+      </div>
+      <div class="region-row reveal r5">
+        <label class="region-toggle" for="regionMatch" id="regionToggle">
+          <input type="checkbox" id="regionMatch" checked>
+          <span class="rt-switch" aria-hidden="true"></span>
+          <span class="rt-copy">
+            <span class="rt-title"><span data-i18n="regionMatch">目标语言地区匹配</span><span class="rt-badge" id="regionBadge">简中</span></span>
+            <span class="rt-hint" id="regionHint" data-i18n="regionMatchOn">仅匹配当前界面语言地区（简体中文）</span>
+          </span>
+        </label>
       </div>
       <div class="profile-preview" id="profilePreview" hidden aria-live="polite">
         <span class="pp-avatar"><span class="pp-initial" id="ppInitial">@</span><img id="ppAvatar" alt="" hidden></span>

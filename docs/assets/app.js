@@ -15,7 +15,7 @@ const I18N = {
     metaDesc: '输入你的 X 账号，自动筛出你还没关注、粉丝≈关注、简介明示互关的蓝V。默认 100 个，可改任意数量，一键生成 HTML 看板 + CSV。不登录、不读取 Cookie。',
     used: '累计生成', times: '次', eyebrow: 'X · Follow-back Index',
     h1: '找到会回关你的<span class="hl">蓝V</span><span class="dot">.</span>',
-    lede: '输入你的 X 账号，自动筛出你还没关注、粉丝≈关注、简介明示互关的蓝V。默认 100 个，也可以要 500 / 1000 / 3000 —— 一键生成 HTML 看板 + CSV。',
+    lede: '输入你的 X 账号，自动筛出双方互不关注、粉丝≈关注、简介明示互关或交友的蓝V。默认 100，最高 200000；可切换“目标语言地区匹配”，一键生成 HTML 看板 + CSV。',
     handleLabel: '你的 X 账号', countLabel: '生成数量', run: '开始生成', running: '正在生成…', cancel: '取消', quickPresets: '快捷数量',
     trust1: '无需登录', trust2: '不读取 Cookie', trust3: '只读 FxTwitter 公开接口',
     capacityNote: '小字说明：单次最多可填 200000。先读你的关注/粉丝与互关 hub；不足时依次回退到 @LogicalMatrix 的数据、以及使用过本工具的账号的公开关注/粉丝列表，并在进度与结果里标明数据来源。',
@@ -23,6 +23,7 @@ const I18N = {
     proofRuns: '次已完成的生成', proofUsers: '位账号用过', sphereHint: '拖动旋转',
     ppLoading: '正在读取账号资料…', ppUnavailable: '资料暂时读取失败，生成时会自动重试',
     sourcePrefix: '数据来源：', sourceOwn: '你关注列表里的互关 hub', sourceFallbackHubs: '站长 @LogicalMatrix 的数据（互关 hub 列表 + 公开关注/粉丝）', sourceAccountsTpl: '使用过本工具的账号（{accounts}）的公开关注/粉丝列表', sourceExpanded: '按公开关注链自动扩展候选池',
+    regionMatch: '目标语言地区匹配', regionMatchOn: '仅匹配当前界面语言地区（简体中文）', regionMatchOff: '未勾选：不限地区，全球严格合格的蓝V都纳入', regionBadge: '简中', regionBadgeAll: '全球',
     progressTitle: '正在为你筛选', doneEyebrow: '已完成',
     p1: '读取账号资料', p2: '读取你的关注 / 粉丝', p3: '从互关 hub 采样候选', p4: '筛选与打分', p5: '生成 HTML 看板与 CSV',
     s1: '正在确认 @{h} 的资料 …',
@@ -62,7 +63,7 @@ const I18N = {
     metaDesc: '輸入你的 X 帳號，自動篩出你還沒追蹤、粉絲≈追蹤、簡介明示互關的藍V。預設 100 個，可改任意數量，一鍵產生 HTML 看板 + CSV。不登入、不讀取 Cookie。',
     used: '累計生成', times: '次', eyebrow: 'X · Follow-back Index',
     h1: '找到會回關你的<span class="hl">藍V</span><span class="dot">.</span>',
-    lede: '輸入你的 X 帳號，自動篩出你還沒追蹤、粉絲≈追蹤、簡介明示互關的藍V。預設 100 個，也可以要 500 / 1000 / 3000 —— 一鍵產生 HTML 看板 + CSV。',
+    lede: '輸入你的 X 帳號，自動篩出雙方互不追蹤、粉絲≈追蹤、簡介明示互關或交友的藍V。預設 100，最高 200000；可切換「目標語言地區匹配」，一鍵生成 HTML 看板 + CSV。',
     handleLabel: '你的 X 帳號', countLabel: '生成數量', run: '開始生成', running: '正在生成…', cancel: '取消', quickPresets: '快捷數量',
     trust1: '無需登入', trust2: '不讀取 Cookie', trust3: '唯讀 FxTwitter 公開 API',
     capacityNote: '小字說明：單次最多可填 200000。先讀你的追蹤/粉絲與互關 hub；不足時依次回退到 @LogicalMatrix 的資料、以及使用過本工具的帳號的公開追蹤/粉絲清單，並在進度與結果裡標明資料來源。',
@@ -70,6 +71,7 @@ const I18N = {
     proofRuns: '次已完成的生成', proofUsers: '個帳號用過', sphereHint: '拖曳旋轉',
     ppLoading: '正在讀取帳號資料…', ppUnavailable: '資料暫時讀取失敗，生成時會自動重試',
     sourcePrefix: '資料來源：', sourceOwn: '你追蹤清單裡的互關 hub', sourceFallbackHubs: '站長 @LogicalMatrix 的資料（互關 hub 清單 + 公開追蹤/粉絲）', sourceAccountsTpl: '使用過本工具的帳號（{accounts}）的公開追蹤/粉絲清單', sourceExpanded: '按公開追蹤鏈自動擴展候選池',
+    regionMatch: '目標語言地區匹配', regionMatchOn: '僅匹配目前介面語言地區（繁體中文）', regionMatchOff: '未勾選：不限地區，全球嚴格合格的藍V都納入', regionBadge: '繁中', regionBadgeAll: '全球',
     progressTitle: '正在為你篩選', doneEyebrow: '已完成',
     p1: '讀取帳號資料', p2: '讀取你的追蹤 / 粉絲', p3: '從互關 hub 取樣候選', p4: '篩選與評分', p5: '產生 HTML 看板與 CSV',
     s1: '正在確認 @{h} 的資料 …',
@@ -109,7 +111,7 @@ const I18N = {
     metaDesc: 'Type your X handle and find verified Chinese accounts you do not follow yet — follower count ≈ following count, with mutual-follow bios. Default 100, any amount. One click → HTML dashboard + CSV. No login, no cookies.',
     used: 'Total runs', times: '', eyebrow: 'X · Follow-back Index',
     h1: 'Find the blue-checks who\'ll <span class="hl">follow back</span><span class="dot">.</span>',
-    lede: 'Type your X handle. We\'ll find verified Chinese accounts you don\'t follow yet — follower count ≈ following count, with mutual-follow or friend-seeking bios. 100 by default; ask for 500 / 1000 / 3000. One click → HTML dashboard + CSV.',
+    lede: 'Enter your X handle to screen verified accounts where neither follows the other, followers ≈ following, and the bio signals mutual/friend-seeking. Default 100, up to 200,000; toggle target-language region matching; export HTML dashboard + CSV.',
     handleLabel: 'Your X handle', countLabel: 'How many', run: 'Generate list', running: 'Generating…', cancel: 'Cancel', quickPresets: 'Quick amounts',
     trust1: 'No login', trust2: 'No cookies', trust3: 'Read-only FxTwitter public API',
     capacityNote: 'Note: up to 200,000 accounts per run. The tool reads your following/followers and mutual-follow hubs first; when the pool is short it falls back to @LogicalMatrix\'s public data and the public following/followers lists of accounts that used this tool, and labels the data source in progress and results.',
@@ -117,6 +119,7 @@ const I18N = {
     proofRuns: 'completed runs', proofUsers: 'accounts used', sphereHint: 'Drag to rotate',
     ppLoading: 'Loading profile…', ppUnavailable: 'Profile is slow to respond — generation will retry automatically',
     sourcePrefix: 'Data source: ', sourceOwn: 'mutual-follow hubs in your following list', sourceFallbackHubs: "@LogicalMatrix's data (mutual-follow hub list + public following/followers)", sourceAccountsTpl: 'public following/followers lists of accounts that used this tool ({accounts})', sourceExpanded: 'expanded via public following chains',
+    regionMatch: 'Target-language region match', regionMatchOn: 'Checked: only the current UI language region (English)', regionMatchOff: 'Unchecked: no region limit — strict-qualified blue checks worldwide', regionBadge: 'EN', regionBadgeAll: 'Global',
     progressTitle: 'Finding your follow-backs', doneEyebrow: 'Done',
     p1: 'Reading your profile', p2: 'Reading following / followers', p3: 'Sampling mutual-follow hubs', p4: 'Filtering & scoring', p5: 'Building HTML & CSV',
     s1: 'Checking @{h} …',
@@ -156,7 +159,7 @@ const I18N = {
     metaDesc: 'X のハンドルを入力すると、まだフォローしていない「フォロワー数 ≈ フォロー数」「相互フォロー記載」の認証アカウントを抽出。既定 100 件、件数自由。HTML ダッシュボード + CSV を生成。ログイン不要・Cookie 不要。',
     used: '累計生成', times: '回', eyebrow: 'X · Follow-back Index',
     h1: 'フォローバックしてくれる<span class="hl">認証アカウント</span><span class="dot">.</span>',
-    lede: 'X のハンドルを入力すると、まだフォローしていない「フォロワー数 ≈ フォロー数」「相互フォロー／友達募集」を明記した認証アカウントを抽出。既定は 100 件、500 / 1000 / 3000 も指定可能。HTML ダッシュボードと CSV を一括生成。',
+    lede: 'X アカウントを入力すると、双方フォローなし・フォロワー≈フォロー・プロフィールに相互フォロー/友達募集がある認証アカウントを抽出します。既定 100、最大 200,000。対象言語の地域一致を切替可能。HTML ダッシュボード + CSV を生成。',
     handleLabel: 'あなたの X ハンドル', countLabel: '生成件数', run: 'リストを生成', running: '生成中…', cancel: 'キャンセル', quickPresets: 'かんたん指定',
     trust1: 'ログイン不要', trust2: 'Cookie 不要', trust3: 'FxTwitter 公開 API・読み取り専用',
     capacityNote: 'ご注意：1 回最大 200,000 件。まずあなたの following/followers と相互フォロー hub を読み、候補が不足する場合は @LogicalMatrix の公開データ、次にこのツールを使ったアカウントの公開 following/followers にフォールバックし、進捗と結果にデータ元を表示します。',
@@ -164,6 +167,7 @@ const I18N = {
     proofRuns: '回の生成完了', proofUsers: 'アカウントが利用', sphereHint: 'ドラッグで回転',
     ppLoading: 'プロフィールを取得中…', ppUnavailable: 'プロフィールを取得できません。生成時に自動で再試行します',
     sourcePrefix: 'データ元：', sourceOwn: 'あなたのフォロー一覧にある相互フォロー hub', sourceFallbackHubs: '@LogicalMatrix のデータ（相互フォロー hub リスト + 公開フォロー/フォロワー）', sourceAccountsTpl: 'このツールを使ったアカウント（{accounts}）の公開フォロー/フォロワー一覧', sourceExpanded: '公開フォロー連鎖で候補プールを自動拡張',
+    regionMatch: '対象言語の地域一致', regionMatchOn: 'チェック：現在の表示言語の地域のみ（日本語）', regionMatchOff: '未チェック：地域制限なし — 世界の厳格合格アカウントを対象', regionBadge: '日本語', regionBadgeAll: '世界',
     progressTitle: 'フォローバック候補を選別中', doneEyebrow: '完了',
     p1: 'プロフィールを取得', p2: 'フォロー / フォロワーを取得', p3: '相互フォロー hub から候補を抽出', p4: 'フィルタとスコアリング', p5: 'HTML ダッシュボードと CSV を生成',
     s1: '@{h} のプロフィールを確認中 …',
@@ -203,7 +207,7 @@ const I18N = {
     metaDesc: 'X 핸들을 입력하면 아직 팔로우하지 않은, 팔로워≈팔로잉이고 바이오에 맞팔/친구 찾기를 명시한 인증 계정을 자동으로 추려 드립니다. 기본 100개, 개수 자유. HTML 대시보드 + CSV 생성. 로그인·쿠키 불필요.',
     used: '누적 생성', times: '회', eyebrow: 'X · Follow-back Index',
     h1: '맞팔 해줄 <span class="hl">블루 배지</span> 계정 찾기<span class="dot">.</span>',
-    lede: 'X 핸들을 입력하면 아직 팔로우하지 않은, 팔로워≈팔로잉이고 바이오에 맞팔/친구 찾기를 명시한 인증 계정을 자동으로 골라 드립니다. 기본 100개, 500 / 1000 / 3000도 가능. 한 번에 HTML 대시보드 + CSV 생성.',
+    lede: 'X 계정을 입력하면 서로 팔로우하지 않음 · 팔로워≈팔로잉 · 바이오에 맞팔/친구 찾기 신호가 있는 인증 계정을선별합니다. 기본 100, 최대 200,000. 대상 언어 지역 일치 전환 가능. HTML 대시보드 + CSV 생성.',
     handleLabel: '내 X 핸들', countLabel: '생성 개수', run: '목록 생성', running: '생성 중…', cancel: '취소', quickPresets: '빠른 선택',
     trust1: '로그인 불필요', trust2: '쿠키 없음', trust3: 'FxTwitter 공개 API · 읽기 전용',
     capacityNote: '참고: 한 번에 최대 200,000개까지 입력할 수 있습니다. 먼저 내 following/followers와 맞팔 허브를 읽고, 부족하면 @LogicalMatrix의 공개 데이터와 이 도구를 사용한 계정의 공개 following/followers 목록으로 폴백하며 진행/결과에 데이터 출처를 표시합니다.',
@@ -211,6 +215,7 @@ const I18N = {
     proofRuns: '회 완료된 생성', proofUsers: '계정 사용', sphereHint: '드래그하여 회전',
     ppLoading: '프로필을 불러오는 중…', ppUnavailable: '프로필을 불러오지 못했습니다. 생성 시 자동으로 다시 시도합니다',
     sourcePrefix: '데이터 출처: ', sourceOwn: '내 팔로잉 목록의 맞팔 허브', sourceFallbackHubs: '@LogicalMatrix의 데이터(맞팔 허브 목록 + 공개 팔로잉/팔로워)', sourceAccountsTpl: '이 도구를 사용한 계정({accounts})의 공개 팔로잉/팔로워 목록', sourceExpanded: '공개 팔로잉 체인으로 후보 풀 자동 확장',
+    regionMatch: '대상 언어 지역 일치', regionMatchOn: '체크: 현재 UI 언어 지역만 일치(한국어)', regionMatchOff: '체크 해제: 지역 제한 없음 — 전 세계 엄격 합격 계정 포함', regionBadge: '한국어', regionBadgeAll: '전체',
     progressTitle: '맞팔 후보를 찾는 중', doneEyebrow: '완료',
     p1: '프로필 읽는 중', p2: '팔로잉 / 팔로워 읽는 중', p3: '맞팔 허브에서 후보 샘플링', p4: '필터링 및 점수 계산', p5: 'HTML 대시보드 & CSV 생성',
     s1: '@{h} 프로필을 확인하는 중 …',
@@ -250,7 +255,7 @@ const I18N = {
     metaDesc: 'Nhập handle X của bạn để lọc các tài khoản tích xanh chưa theo dõi, có follow ≈ followers và ghi rõ "follow lại / kết bạn" trong bio. Mặc định 100, đổi tùy ý. Tạo bảng HTML + CSV. Không đăng nhập, không đọc cookie.',
     used: 'Lượt tạo', times: 'lần', eyebrow: 'X · Follow-back Index',
     h1: 'Tìm <span class="hl">tích xanh</span> sẽ theo dõi lại bạn<span class="dot">.</span>',
-    lede: 'Nhập handle X của bạn. Công cụ tự lọc các tài khoản tích xanh Trung Quốc bạn chưa theo dõi — follow ≈ followers, bio ghi rõ "follow lại" hoặc "kết bạn". Mặc định 100; có thể chọn 500 / 1000 / 3000. Một cú nhấp → bảng HTML + CSV.',
+    lede: 'Nhập tài khoản X để lọc tài khoản tích xanh mà hai bên chưa follow nhau, followers ≈ following, bio có tín hiệu follow lại/kết bạn. Mặc định 100, tối đa 200.000; bật/tắt khớp khu vực ngôn ngữ mục tiêu; xuất HTML dashboard + CSV.',
     handleLabel: 'Handle X của bạn', countLabel: 'Số lượng', run: 'Tạo danh sách', running: 'Đang tạo…', cancel: 'Hủy', quickPresets: 'Số nhanh',
     trust1: 'Không cần đăng nhập', trust2: 'Không đọc cookie', trust3: 'API công khai FxTwitter · chỉ đọc',
     capacityNote: 'Lưu ý: tối đa 200.000 tài khoản mỗi lần. Công cụ đọc following/followers và hub follow-back của bạn trước; khi thiếu sẽ fallback dữ liệu công khai của @LogicalMatrix và danh sách following/followers công khai của các tài khoản đã dùng công cụ, đồng thời ghi rõ nguồn dữ liệu trong tiến trình và kết quả.',
@@ -258,6 +263,7 @@ const I18N = {
     proofRuns: 'lượt tạo hoàn tất', proofUsers: 'tài khoản đã dùng', sphereHint: 'Kéo để xoay',
     ppLoading: 'Đang tải hồ sơ…', ppUnavailable: 'Tạm thời chưa tải được hồ sơ — khi tạo danh sách sẽ tự thử lại',
     sourcePrefix: 'Nguồn dữ liệu: ', sourceOwn: 'các hub follow-back trong danh sách following của bạn', sourceFallbackHubs: 'dữ liệu của @LogicalMatrix (danh sách hub follow-back + following/followers công khai)', sourceAccountsTpl: 'danh sách following/followers công khai của các tài khoản đã dùng công cụ ({accounts})', sourceExpanded: 'mở rộng pool qua chuỗi following công khai',
+    regionMatch: 'Khớp khu vực ngôn ngữ mục tiêu', regionMatchOn: 'Đã chọn: chỉ khu vực ngôn ngữ giao diện hiện tại (Tiếng Việt)', regionMatchOff: 'Bỏ chọn: không giới hạn khu vực — gồm mọi tài khoản đạt chuẩn nghiêm ngặt toàn cầu', regionBadge: 'VI', regionBadgeAll: 'Toàn cầu',
     progressTitle: 'Đang lọc cho bạn', doneEyebrow: 'Hoàn tất',
     p1: 'Đọc hồ sơ', p2: 'Đọc following / followers', p3: 'Lấy mẫu từ các hub follow-back', p4: 'Lọc & chấm điểm', p5: 'Tạo bảng HTML & CSV',
     s1: 'Đang kiểm tra hồ sơ @{h} …',
@@ -717,6 +723,20 @@ const LANG_PROFILES = {
   }
 };
 
+/* no region restriction: accept mutual/friend-seeking signals in ANY supported language */
+const ALL_MUTUAL_RE = new RegExp([
+  RE.MUTUAL_KW.source, RE_LANG.EN_MUTUAL.source, RE_LANG.JA_MUTUAL.source, RE_LANG.KO_MUTUAL.source, RE_LANG.VI_MUTUAL.source,
+  'seguir de vuelta|sigo de vuelta|te sigo|sigues? me|para seguir|vorfollow|rückfolge|gegenfolgen|ikuti balik|saling follow|follback|تابعني|взаимн'
+].join('|'), 'i');
+const ALL_FRIEND_RE = new RegExp([
+  RE.FRIEND_KW.source, RE_LANG.EN_FRIEND.source, RE_LANG.JA_FRIEND.source, RE_LANG.KO_FRIEND.source, RE_LANG.VI_FRIEND.source,
+  'amigos|amistad|amizade|freunde|freundschaft|amici|teman|kawan|друзья|дружба|sahabat'
+].join('|'), 'i');
+LANG_PROFILES.all = {
+  code: 'all', regionOk: () => true,
+  mutualRe: ALL_MUTUAL_RE, friendRe: ALL_FRIEND_RE, regionTxt: 'All regions'
+};
+
 function parseJoined(s) {
   if (!s) return '';
   const d = new Date(s);
@@ -1016,11 +1036,13 @@ function buildDashboardHTML(sel, meta, tpl, lang) {
   const cvsName = 'followback_' + String(me).replace(/[^A-Za-z0-9_]/g, '') + '_' + n + '.csv';
 
   const meLink = '<a href="' + esc(viewerUrl) + '" target="_blank" rel="noopener noreferrer">@' + esc(me) + '</a>';
+  const regionAll = meta.regionMatch === false;
+  const leadTpl = regionAll ? (D.leadTplAll || D.leadTpl) : D.leadTpl;
   const heroCopy = '<p class="eyebrow">' + esc(D.heroEyebrow) + '</p>\n' +
     '<h1>' + esc(D.heroH1) + '<span class="dot">.</span></h1>\n' +
-    '<p class="lead">' + D.leadTpl.replace('{meLink}', meLink).replace('{n}', fmt(n)) + '</p>\n' +
+    '<p class="lead">' + leadTpl.replace('{meLink}', meLink).replace('{n}', fmt(n)) + '</p>\n' +
     '<div class="htags">' +
-    '<span class="htag"><i style="background:var(--brand-500)"></i>' + esc(D.htagZh) + '</span>' +
+    '<span class="htag"><i style="background:var(--brand-500)"></i>' + esc(regionAll ? (D.htagAll || D.htagZh) : D.htagZh) + '</span>' +
     '<span class="htag"><i style="background:var(--brand-400)"></i>' + esc(D.htagVerified) + '</span>' +
     '<span class="htag"><i style="background:var(--success-500)"></i>' + esc(D.htagUnfollowed) + '</span>' +
     '<span class="htag"><i style="background:var(--chart-2)"></i>' + esc(D.htagNear) + '</span>' +
@@ -1090,7 +1112,7 @@ function buildDashboardHTML(sel, meta, tpl, lang) {
 
   const listHead = '<div class="card-head"><div><p class="eyebrow">' + esc(D.listEyebrow) + '</p><h2 class="card-title">' + esc(D.listTitle) + '<small>' + esc(D.listSub) + '</small></h2></div><div class="count" id="count"></div></div>';
   const theadHtml = '<tr>' + D.headers.map((h) => '<th' + (h.cls ? ' class="' + h.cls + '"' : '') + ' title="' + esc(h.title) + '"><span class="th-zh">' + esc(h.label) + '</span></th>').join('') + '</tr>';
-  const footRule = D.footRuleTpl.replace('{me}', me);
+  const footRule = (regionAll ? (D.footRuleAllTpl || D.footRuleTpl) : D.footRuleTpl).replace('{me}', me);
   const tableFoot = '<div class="table-foot"><span>' + esc(D.tableFootPrefix) + esc(footRule) + '</span><span>' + esc(D.footHint) + '</span></div>';
   const footerHtml = '<div class="foot-main">' + D.footScoreHtml + '<br>' + D.footClickTpl.replace('{csv}', esc(cvsName)) + '</div>' +
     '<div class="foot-side">x-followback-hunter<br>' + esc(D.footSideSub) + '</div>';
@@ -1163,11 +1185,12 @@ function planFor(target, hubAvailable) {
   return { hubCount, pagesPerHub };
 }
 
-async function runPipeline({ handle, target, signal, onUpdate }) {
+async function runPipeline({ handle, target, signal, onUpdate, regionMatch }) {
   STATS.requests = 0; STATS.retries = 0; STATS.cacheHits = 0;
   const emit = (phase, pct, statusKey, vars, extra) => { if (onUpdate) onUpdate(Object.assign({ phase, pct, statusKey, vars: vars || {} }, extra || {})); };
   const runLang = (typeof app !== 'undefined' && app && app.lang) ? app.lang : 'zh-CN';
-  const LP = langProfile(runLang);
+  const regionOn = regionMatch !== false;
+  const LP = regionOn ? langProfile(runLang) : LANG_PROFILES.all;
   let partialErrors = 0;
 
   // ---- phase 1: profile (cache-busted so FxTwitter's cached 404 never blocks a valid handle)
@@ -1521,7 +1544,7 @@ async function runPipeline({ handle, target, signal, onUpdate }) {
   const meta = {
     meHandle: myHandle, meName: profile.name || myHandle, meAvatar: profile.avatar_url || '',
     authorHandle: LOGICAL_HANDLE, authorName: (author && author.name) || 'Logical Matrix', authorAvatar,
-    snapshot, poolSize: pool.size, eligible: allEligible.length, lang
+    snapshot, poolSize: pool.size, eligible: allEligible.length, lang, regionMatch: regionOn
   };
   const html = buildDashboardHTML(sel, meta, tpl, lang);
   const csv = buildCSV(sel, lang);
@@ -2105,6 +2128,7 @@ const app = {
   result: null,
   lastStatus: null,
   lastSource: null,
+  regionMatch: true,
   urls: [],
   usage: 0,
   localUsage: 0,
@@ -2134,6 +2158,15 @@ function formatStatus(key, vars) {
   return s;
 }
 
+function syncRegionUI() {
+  const cb = $('#regionMatch'); if (!cb) return;
+  const on = !!cb.checked;
+  app.regionMatch = on;
+  const tog = $('#regionToggle'); if (tog) tog.classList.toggle('off', !on);
+  const badge = $('#regionBadge'); if (badge) badge.textContent = (on ? T.regionBadge : T.regionBadgeAll) || '';
+  const hint = $('#regionHint'); if (hint) hint.textContent = on ? T.regionMatchOn : T.regionMatchOff;
+}
+
 function applyLang(lang, persist) {
   if (!I18N[lang]) lang = 'zh-CN';
   app.lang = lang;
@@ -2161,6 +2194,7 @@ function applyLang(lang, persist) {
   }
   if (app.ppProfile || app.ppPending) renderProfilePreview();
   renderProgressSource();
+  syncRegionUI();
   if (app.result) { refreshResultTexts(); renderPreview(app.result.sel); }
 }
 
@@ -2430,7 +2464,7 @@ async function startRun() {
 
   try {
     const res = await runPipeline({
-      handle, target, signal: app.controller.signal,
+      handle, target, signal: app.controller.signal, regionMatch: app.regionMatch !== false,
       onUpdate: (u) => {
         applyProgress(u);
       }
@@ -2476,6 +2510,15 @@ function bindUI() {
   }
   syncPresets();
   countInput.addEventListener('input', syncPresets);
+  const regionCb = $('#regionMatch');
+  if (regionCb) {
+    try { if (localStorage.getItem('fbh_region_match') === '0') regionCb.checked = false; } catch (e) {}
+    regionCb.addEventListener('change', () => {
+      syncRegionUI();
+      try { localStorage.setItem('fbh_region_match', regionCb.checked ? '1' : '0'); } catch (e) {}
+    });
+    syncRegionUI();
+  }
   countInput.addEventListener('blur', () => { setCount(getCount() || 100); });
   $('#countMinus').addEventListener('click', (e) => { setCount((getCount() || 100) - 1); const b = e.currentTarget; b.classList.remove('bounce'); void b.offsetWidth; b.classList.add('bounce'); });
   $('#countPlus').addEventListener('click', (e) => { setCount((getCount() || 100) + 1); const b = e.currentTarget; b.classList.remove('bounce'); void b.offsetWidth; b.classList.add('bounce'); });

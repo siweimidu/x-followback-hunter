@@ -1,5 +1,11 @@
 # Changelog
 
+## 26.12.26 — Round 12 · “目标语言地区匹配” toggle (on = current UI language region, off = global strict)
+
+- Added an elegant card-style switch with region badge + dynamic hint under the finder form. Default checked: only the current UI language's region (zh-CN → Chinese region etc.); unchecked: no region restriction — strict-qualified blue checks worldwide (mutual/friend keywords matched across all supported languages plus extra ES/PT/FR/DE/ID/AR/RU follow-back/friend terms). Still enforces every strict rule; preference persisted in localStorage.
+- `runPipeline({regionMatch})` uses `LANG_PROFILES.all` when unchecked; exported dashboard switches to all-region lead/tag/footnote copy (bilingual 6 languages).
+- Verified: toggle UI states & persistence; candidate matrix all-region accepts strict zh/en/ja/ko/vi samples and rejects dirty/far-ratio; zh-only accepts only zh; unchecked @jack zh flow returns 20 results; refreshed home screenshot.
+
 ## 26.12.26 — Round 11 · strict follow-back criteria only, no unrelated padding
 
 - **Removed relaxed padding**: web `buildCandidate` now requires ALL of: verified blue check · target-language region · neither follows the other · followers/following ratio 0.65–1.55 · bio (or Python recent-post check) must contain mutual/follow-back OR friend-seeking signal · not protected · posts ≥ 5. The `relaxed` option no longer relaxes anything; selection never fills from unqualified accounts.

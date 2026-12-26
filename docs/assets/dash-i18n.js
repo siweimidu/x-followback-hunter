@@ -258,7 +258,10 @@ window.FBH_DASH = {
     "openRange": "打开区间",
     "openRangeTitle": "打开当前筛选/排序结果的第 X–Y 个（可编辑）",
     "rangeFromAria": "起始序号",
-    "rangeToAria": "结束序号"
+    "rangeToAria": "结束序号",
+    "leadTplAll": "为 {meLink} 筛出的全球蓝V候选（未限制语言地区）。双方互不关注 · 粉丝数≈关注数 · 简介明示互关或交友，共 <b>{n}</b> 位，按回关信号分从高到低排列。",
+    "htagAll": "全球不限地区",
+    "footRuleAllTpl": "蓝V（verification.verified=true）· 不限语言地区（全球账号都纳入）· 双方互不关注（不在 @{me} 的 following 内，也不在 @{me} 的 followers 内，按 id 与 handle 双匹配）· 回关型（粉丝/关注比 0.65–1.55，且简介含任一语言的互关/回关/必回/互fo/follow back 或交友/扩列；两项都满足，不合格不入选、不凑数）· 非受保护 · 发帖 ≥ 5。数据源：api.fxtwitter.com 公开接口，候选不足时回退 @LogicalMatrix 与使用过工具账号的公开数据。"
   },
   "zh-TW": {
     "langName": "繁體中文",
@@ -518,7 +521,10 @@ window.FBH_DASH = {
     "openRange": "開啟區間",
     "openRangeTitle": "開啟目前篩選/排序結果的第 X–Y 個（可編輯）",
     "rangeFromAria": "起始序號",
-    "rangeToAria": "結束序號"
+    "rangeToAria": "結束序號",
+    "leadTplAll": "為 {meLink} 篩出的全球藍V候選（未限制語言地區）。雙方互不追蹤 · 粉絲數≈追蹤數 · 簡介明示互關或交友，共 <b>{n}</b> 位，依回關訊號分由高到低排列。",
+    "htagAll": "全球不限地區",
+    "footRuleAllTpl": "藍V（verification.verified=true）· 不限語言地區（全球帳號都納入）· 雙方互不追蹤（不在 @{me} 的 following 內，也不在 @{me} 的 followers 內，按 id 與 handle 雙重比對）· 回關型（粉絲/追蹤比 0.65–1.55，且簡介含任一語言的互關/回關/必回/互fo/follow back 或交友/擴列；兩項都滿足，不合格不入選、不湊數）· 非受保護 · 發帖 ≥ 5。資料來源：api.fxtwitter.com 公開介面，候選不足時回退 @LogicalMatrix 與使用過工具帳號的公開資料。"
   },
   "en": {
     "langName": "English",
@@ -778,7 +784,10 @@ window.FBH_DASH = {
     "openRange": "Open range",
     "openRangeTitle": "Open positions X–Y of the current filtered/sorted list (editable)",
     "rangeFromAria": "Start position",
-    "rangeToAria": "End position"
+    "rangeToAria": "End position",
+    "leadTplAll": "Global verified candidates screened for {meLink} (no language-region limit). Neither follows the other · followers ≈ following · bio mentions mutual-follow or friend-seeking. <b>{n}</b> accounts, ranked by follow-back signal score.",
+    "htagAll": "All regions",
+    "footRuleAllTpl": "Verified (verification.verified=true) · no language-region limit (accounts worldwide) · Neither follows the other (not in @{me}'s following AND not in @{me}'s followers, id + handle checked) · Mutual type (follower/following ratio 0.65–1.55, AND bio mentions mutual / follow back or friend-seeking in any supported language; both required — never pad with unrelated accounts) · Not protected · Posts ≥ 5. Source: api.fxtwitter.com public API, with @LogicalMatrix + accounts-that-used-the-tool fallback when the candidate pool is short."
   },
   "ja": {
     "langName": "日本語",
@@ -1038,7 +1047,10 @@ window.FBH_DASH = {
     "openRange": "範囲を開く",
     "openRangeTitle": "現在の絞り込み/並び順の X–Y 番目を開く（編集可）",
     "rangeFromAria": "開始番号",
-    "rangeToAria": "終了番号"
+    "rangeToAria": "終了番号",
+    "leadTplAll": "{meLink} 向けに抽出した世界の認証アカウント候補（言語地域の制限なし）。双方フォローなし · フォロワー≈フォロー · プロフィールに相互フォロー／友達募集を明記。全 <b>{n}</b> 件、フォローバックシグナル順。",
+    "htagAll": "地域制限なし",
+    "footRuleAllTpl": "認証（verification.verified=true）· 言語地域の制限なし（世界のアカウント対象）· 双方フォローなし（@{me} の following にも followers にも含まれない、id と handle の両方で照合）· 相互型（フォロワー/フォロー比 0.65–1.55、かつ紹介文に対応言語いずれかの相互フォロー/フォロバ/友達募集；両方必須・水増しなし）· 非保護 · 投稿 ≥ 5。データ元：api.fxtwitter.com 公開 API、候補不足時は @LogicalMatrix と利用者アカウントの公開データにフォールバック。"
   },
   "ko": {
     "langName": "한국어",
@@ -1298,7 +1310,10 @@ window.FBH_DASH = {
     "openRange": "범위 열기",
     "openRangeTitle": "현재 필터/정렬 결과의 X–Y번째 열기(편집 가능)",
     "rangeFromAria": "시작 번호",
-    "rangeToAria": "끝 번호"
+    "rangeToAria": "끝 번호",
+    "leadTplAll": "{meLink}을(를) 위해 선별한 전 세계 인증 계정 후보(언어 지역 제한 없음). 서로 팔로우하지 않음 · 팔로워≈팔로잉 · 바이오에 맞팔/친구 찾기 명시. 총 <b>{n}</b>개, 맞팔 신호 점수 순.",
+    "htagAll": "지역 제한 없음",
+    "footRuleAllTpl": "인증(verification.verified=true) · 언어 지역 제한 없음(전 세계 계정 포함) · 서로 팔로우 안 함(@{me}의 following에도 followers에도 없음, id와 handle 이중 확인) · 맞팔형(팔로워/팔로잉 비율 0.65–1.55 그리고 바이오에 지원 언어 중 하나의 맞팔/팔로백/친구 찾기; 둘 다 필수, 무관 계정으로 채우지 않음) · 비보호 · 게시물 ≥ 5. 데이터: api.fxtwitter.com 공개 API, 후보 부족 시 @LogicalMatrix 및 도구 사용 계정 공개 데이터로 폴백."
   },
   "vi": {
     "langName": "Tiếng Việt",
@@ -1558,6 +1573,9 @@ window.FBH_DASH = {
     "openRange": "Mở khoảng",
     "openRangeTitle": "Mở vị trí X–Y của danh sách đang lọc/sắp xếp (có thể sửa)",
     "rangeFromAria": "Vị trí bắt đầu",
-    "rangeToAria": "Vị trí kết thúc"
+    "rangeToAria": "Vị trí kết thúc",
+    "leadTplAll": "Các ứng viên tích xanh toàn cầu được lọc cho {meLink} (không giới hạn khu vực ngôn ngữ). Hai bên đều chưa theo dõi nhau · followers ≈ following · bio ghi rõ follow lại hoặc kết bạn. Tổng <b>{n}</b> tài khoản, xếp theo điểm tín hiệu follow-back.",
+    "htagAll": "Không giới hạn khu vực",
+    "footRuleAllTpl": "Tích xanh (verification.verified=true) · không giới hạn khu vực ngôn ngữ (tài khoản toàn cầu) · Hai bên chưa theo dõi nhau (không có trong following và cũng không có trong followers của @{me}, đối chiếu id + handle) · Dạng follow-back (tỷ lệ followers/following 0.65–1.55, VÀ bio có follow lại / kết bạn bằng bất kỳ ngôn ngữ được hỗ trợ; bắt buộc cả hai, không độn tài khoản không liên quan) · Không protected · Bài đăng ≥ 5. Nguồn: API công khai api.fxtwitter.com, khi thiếu ứng viên sẽ fallback dữ liệu công khai của @LogicalMatrix và các tài khoản đã dùng công cụ."
   }
 };
