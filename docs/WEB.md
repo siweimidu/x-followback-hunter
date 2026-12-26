@@ -120,7 +120,15 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 
 ## 测试记录
 
-- **Round 8（最新 · 加载过渡 / 无 hub 回退 / 大账号防卡死 / 作者卡固定 / 置顶修复）**
+- **Round 9（最新 · 双方互不关注 / 移除已关注我 / 六语言区域策略 / 20 万级回退池 / 始终新标签）**
+  - 硬条件：`buildCandidate` 对 followerIds / followerHandles 命中直接返回 null，`filterPool` 再排除 following；网页与 Python `step4_build` 同步。Python 重建候选池 48960 → 硬条件 11623 → 取 2000，`verify.py` 全部通过；CSV 从 15 列变 14 列，无「已关注我」。
+  - 看板清理：6 语言 `headers` 17 列 / `csvHeaders` 14 列 / `statCards` 5 张；主站指标从 6 变 5（`#mMyf` 移除）、HTML/CSS/JS 同步；Python `step5_html` 同。
+  - 区域策略：`LANG_PROFILES` 定义 zh/en/ja/ko/vi；单测矩阵：zh 样本仅在 zh 通过、en 仅在 en、ja 仅在 ja、ko 仅 ko、vi 在 vi 通过（en 误判已修正为 false）；6 语言看板文案均不含 Follows me/已关注我，en lead 含 English region / Neither follows。
+  - 20 万回退：`planFor` 支持 maxHubs 20 / pagesPerHub 300；`addCreatorData` 抓站长 following/followers + 20 个备用 hub + 大目标 hub followers；`addUsedAccountsLists` 抓所有使用过工具的账号；`expandNetwork` 按 verified 关注链扩展；最后用 relaxed 补足。实测 `@jack` 200000 输入被接受，启动显示「20 个互关 hub · 0/6000 页 · 数据来源：站长 @LogicalMatrix 的数据…」，取消后按钮恢复、无报错。
+  - 快速回退：`needMore` 仅在候选不足时触发额外抓取，`@jack` 100 条 18.9s（来源站长数据、首行 LogicalMatrix 站长置顶）；en 界面 `@jack` 20 条 44.4s（pool 1080 → qualified 72 → 20，首行 Creator pinned，Lead 含 English region，CSV 14 列）。
+  - 新标签：docs/step5_html 作者卡点击仅用 `window.open` + 兜底 `<a target="_blank">`，不再给 `location.href` 赋值；mock `window.open=null` 时记录两个 `_blank` 新标签 URL，页面 URL 保持不变。
+  - 截图：首页、中文 2000 行看板、英文看板、@jack 结果卡重拍。
+- **Round 8**
   - 头像加载：`setPreviewAvatar` 渐变底 + 首字母，`img` 成功 `onload` 后才淡入；破图 onerror 只移除 src。实测 `zzzznotexist` 预览 `is-loading`、首字母 Z、`img.hidden=true`、无破图。
   - 头像墙首屏：初始化即 `proof-pending` 骨架；静态快照 0.8s 延迟时显示 2 个 skeleton；加载完成直接 `mode-few` 多人一次呈现（无 1 人中途闪烁）；实时账本追加用 190ms crossfade。
   - 大账号防卡死：关注/粉丝页按 profile 规模封顶（粉丝 >20k 上限 24 页），hub 结束后 followers 仅 850ms 宽限即 abort 保留部分结果。实测 `@CuiMao`（87k 粉 / 1.6k 关注）**108.8s** 完成 100 条，不再卡 80%。

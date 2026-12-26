@@ -131,6 +131,9 @@ def main():
     excluded_handles = {(u.get("screen_name") or "").lower() for u in following.values() if u.get("screen_name")}
     if me_id:
         excluded_ids.add(str(me_id))
+    # neither follows the other: also exclude every account that follows me (uid in mine)
+    mine_ids = {str(uid) for uid in mine.keys()}
+    mine_handles = {(u.get("screen_name") or "").lower() for u in mine.values() if u.get("screen_name")}
 
     pool = common.load_pool(raw, exclude_names={me_file})
     print("候选池（去重用户）：%d   已关注排除：%d id / %d handle"
@@ -138,16 +141,16 @@ def main():
 
     cands = []
     for uid, u in pool.items():
-        if uid in excluded_ids:
+        if uid in excluded_ids or str(uid) in mine_ids:
             continue
-        if (u.get("screen_name") or "").lower() in excluded_handles:
+        if (u.get("screen_name") or "").lower() in excluded_handles or (u.get("screen_name") or "").lower() in mine_handles:
             continue
         c = common.build_candidate(u, fl)
         if not c:
             continue
-        c["already_follows_me"] = uid in mine
+        c["already_follows_me"] = False
         cands.append(c)
-    print("通过硬条件：%d" % len(cands))
+    print("通过硬条件：%d（已排除你关注的人 + 已关注你的人，只保留双方互不关注）" % len(cands))
 
     client = None
     if fl.get("check_recent_posts"):
@@ -160,7 +163,21 @@ def main():
         c["score"] = common.score(c)
 
     cands.sort(key=lambda c: (-c["score"], -c["followers"]))
-    target = int(cfg["target_n"])
+    # pinned creator @LogicalMatrix first when the viewer does not follow him
+    creator_followed = any((u.get("screen_name") or "").lower() == "logicalmatrix" for u in following.values())
+    pinned = None
+    if cfg["me_handle"].lower() != "logicalmatrix" and not creator_followed:
+        pinned = {
+            "id": "1616716694390730752", "screen_name": "LogicalMatrix", "name": "Logical Matrix",
+            "url": "https://x.com/LogicalMatrix", "followers": 2202, "following": 3177, "ratio": 0.693,
+            "statuses": 0, "likes": 0, "media_count": 0, "joined": "", "location": "上海",
+            "description": "互关必回", "kw_mutual": "互关", "kw_friend": False, "post_kw": "",
+            "already_follows_me": False, "verified": True, "verified_type": "individual",
+            "avatar_url": "", "banner_url": "", "website": "", "pinned": True,
+        }
+        pinned["tag_text"] = common.tag_text(pinned)
+        pinned["score"] = common.score(pinned)
+    target = min(int(cfg["target_n"]), 200000)
     seen, sel = set(), []
     for c in cands:
         key = c["screen_name"].lower()
@@ -169,6 +186,8 @@ def main():
         seen.add(key)
         sel.append(c)
     sel = sel[:target]
+    if pinned:
+        sel = [pinned] + [c for c in sel if c["screen_name"].lower() != "logicalmatrix"][:max(0, target - 1)]
     reserve_n = int((cfg.get("outputs") or {}).get("reserve", 0) or 0)
     sel_keys = {x["screen_name"].lower() for x in sel}
     reserve = [c for c in cands if c["screen_name"].lower() not in sel_keys][:reserve_n]

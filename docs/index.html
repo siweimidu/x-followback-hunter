@@ -79,7 +79,7 @@
           <label for="countInput" data-i18n="countLabel">生成数量</label>
           <div class="stepper">
             <button type="button" class="step" id="countMinus" aria-label="−">−</button>
-            <input id="countInput" name="count" type="number" min="1" max="20000" step="1" value="100" inputmode="numeric">
+            <input id="countInput" name="count" type="number" min="1" max="200000" step="1" value="100" inputmode="numeric">
             <button type="button" class="step" id="countPlus" aria-label="+">+</button>
           </div>
         </div>
@@ -96,9 +96,10 @@
           <span class="preset-lbl" data-i18n="quickPresets">快捷数量</span>
           <button type="button" class="preset" data-count="100">100</button>
           <button type="button" class="preset" data-count="500">500</button>
-          <button type="button" class="preset" data-count="1000">1000</button>
           <button type="button" class="preset" data-count="2000">2000</button>
-          <button type="button" class="preset" data-count="3000">3000</button>
+          <button type="button" class="preset" data-count="10000">10000</button>
+          <button type="button" class="preset" data-count="100000">100000</button>
+          <button type="button" class="preset" data-count="200000">200000</button>
         </div>
         <div class="trust-line">
           <span class="trust-chip"><i class="dot-ok"></i><span data-i18n="trust1">无需登录</span></span>
@@ -173,7 +174,6 @@
         <div class="metric"><span data-i18n="statTotal">入选账号</span><b id="mTotal">0</b></div>
         <div class="metric"><span data-i18n="statKw">明示互关词</span><b id="mKw">0</b></div>
         <div class="metric"><span data-i18n="statFriend">交友 / 扩列</span><b id="mFriend">0</b></div>
-        <div class="metric"><span data-i18n="statMyf">已关注我</span><b id="mMyf">0</b></div>
         <div class="metric"><span data-i18n="statNear">粉丝≈关注</span><b id="mNear">0</b></div>
         <div class="metric"><span data-i18n="statMed">粉丝中位数</span><b id="mMed">0</b></div>
       </div>
@@ -215,7 +215,7 @@
           <span class="how-no">01</span>
           <div class="how-txt">
             <h3 data-i18n="how1T">读出你的关注关系</h3>
-            <p data-i18n="how1D">先读你的 following 与 followers，排除已关注的人，并标记「已关注我」的账号。</p>
+            <p data-i18n="how1D">先读你的 following 与 followers：你已关注的和已关注你的人都排除，只保留双方互不关注的账号。</p>
           </div>
         </li>
         <li class="how-row">

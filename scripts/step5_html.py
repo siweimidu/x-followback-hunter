@@ -111,12 +111,13 @@ def row_html(i, c):
     blob = " ".join([name, sn, c.get("description") or "", c.get("location") or "",
                      c.get("tag_text") or "", c.get("joined") or "", c.get("website") or ""]).lower()
     myf = bool(c.get("already_follows_me"))
+    pin = ' data-pin="1"' if c.get("pinned") else ''
     vt = c.get("verified_type") or ""
     vt_text = {"individual": "个人", "business": "企业", "government": "政府"}.get(vt, vt or "未标注")
     return (
-        '<tr class="row" data-i="{i}" data-s="{blob}" data-sn="{sn}" data-url="{url}" '
+        '<tr class="row" data-i="{i}"{pin} data-s="{blob}" data-sn="{sn}" data-url="{url}" '
         'data-f="{f}" data-g="{g}" data-r="{r}" data-st="{st}" data-sc="{sc}" data-lk="{lk}" '
-        'data-myf="{myf}" data-kw="{kw}" data-fr="{fr}" data-j="{j}">'
+        'data-kw="{kw}" data-fr="{fr}" data-j="{j}">'
         '<td class="c-no">{i}</td>'
         '<td class="c-name"><span class="nm" title="{nametip}">{name}</span></td>'
         '<td class="c-h"><a class="hl" href="{url}" target="_blank" rel="noopener noreferrer" '
@@ -132,13 +133,12 @@ def row_html(i, c):
         '<td class="c-desc" title="{desctip}">{desc}</td>'
         '<td class="c-tags">{tags}</td>'
         '<td class="num"><span class="score {scls}" title="回关信号分 {sc}">{sc}</span></td>'
-        '<td class="ctr">{myfcell}</td>'
         '<td class="c-open"><a class="openbtn" href="{url}" target="_blank" rel="noopener noreferrer">打开 ↗</a></td>'
         '</tr>'
     ).format(
         i=i, blob=esc(blob), sn=esc(sn), url=esc(url), f=f, g=g, r="%.3f" % r,
         st=c.get("statuses") or 0, sc=score, lk=c.get("likes") or 0,
-        myf=1 if myf else 0, kw=1 if c.get("kw_mutual") else 0,
+        pin=pin, kw=1 if c.get("kw_mutual") else 0,
         fr=1 if c.get("kw_friend") else 0, j=esc(c.get("joined") or ""),
         name=esc(name),
         nametip=esc(name + ("｜" + (c.get("description") or "")[:80] if c.get("description") else "")),
@@ -146,8 +146,7 @@ def row_html(i, c):
         md=fmt(c.get("media_count") or 0), j2=esc(c.get("joined") or ""),
         loc=esc(c.get("location") or ""), desc=esc(c.get("description") or ""),
         desctip=esc(c.get("description") or ""), tags=tags_html(c.get("tag_text") or ""),
-        scls=scls, myfcell=('<span class="myf-yes">是</span>' if myf else '<span class="myf-no">否</span>'),
-        vt2=esc(vt_text),
+        scls=scls, vt2=esc(vt_text),
     )
 
 
@@ -261,7 +260,7 @@ h1 .dot{color:var(--primary);font-weight:500;}
 .pc-meta .v.small{font-family:var(--font-mono);font-size:10.5px;letter-spacing:-.01em;font-weight:500;font-variant-numeric:tabular-nums;}
 
 /* ---------- stats ---------- */
-.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:28px;}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:28px;}
 .stat{min-width:0;background:var(--popover);border:1px solid var(--border);border-radius:var(--radius-xl);
   padding:18px 20px 16px;box-shadow:var(--shadow-xs);transition:transform .16s ease,box-shadow .16s ease;}
 .stat:hover{transform:translateY(-1px);box-shadow:var(--shadow-lg);}
@@ -521,7 +520,6 @@ JS = r"""
     var d = r.dataset;
     if (st.chip === 'kw' && d.kw !== '1') return false;
     if (st.chip === 'fr' && d.fr !== '1') return false;
-    if (st.chip === 'myf' && d.myf !== '1') return false;
     if (st.chip === 'high' && parseFloat(d.sc) < 60) return false;
     if (st.chip === 'near' && !(parseFloat(d.r) >= 0.8 && parseFloat(d.r) <= 1.25)) return false;
     if (st.q && d.s.indexOf(st.q) === -1) return false;
@@ -540,6 +538,8 @@ JS = r"""
   function render() {
     setBarH(); wrap.scrollTop = 0;
     cur = all.filter(match).sort(cmp[st.sort] || cmp.score);
+    var pinRows = cur.filter(function (r) { return r.dataset.pin === '1'; });
+    if (pinRows.length) cur = pinRows.concat(cur.filter(function (r) { return r.dataset.pin !== '1'; }));
     var total = cur.length, pages = Math.max(1, Math.ceil(total / st.size));
     if (st.page > pages) st.page = pages;
     if (st.page < 1) st.page = 1;
@@ -651,8 +651,13 @@ JS = r"""
     var top = Math.round((window.screenY || 0) + 90);
     try { wFollow = window.open(followUrl, 'fbh_follow', 'popup=yes,width=' + w + ',height=420,left=' + left + ',top=' + top); if (wFollow) wFollow.opener = null; } catch (err) {}
     try { wProfile = window.open(profile, '_blank'); if (wProfile) wProfile.opener = null; } catch (err) {}
-    if (wFollow) { if (!wProfile) window.location.href = profile; }
-    else { window.location.href = followUrl; }
+    // always open NEW windows/tabs; never navigate the dashboard away
+    function spawnNew(url) {
+      try { var a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.style.display = 'none';
+        document.body.appendChild(a); a.click(); setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 0); } catch (err) {}
+    }
+    if (!wFollow) spawnNew(followUrl);
+    if (!wProfile) spawnNew(profile);
     toast('正在打开 @' + author + ' 的主页，并同时提交关注请求…');
   }
   Array.prototype.forEach.call(document.querySelectorAll('.profile-card, .follow-card'), function (card) {
@@ -747,13 +752,11 @@ __FAVICON__
         <div class="lgi"><span class="vbadge">✓ 蓝V</span><span class="lgx">X 认证账号（verification.verified）</span></div>
         <div class="lgi"><span class="tg tg-blue">互关词</span><span class="lgx">简介明示互关 / 必回 / 互fo / Followback</span></div>
         <div class="lgi"><span class="tg tg-purple">交友扩列</span><span class="lgx">简介含交友 / 扩列 / 找朋友</span></div>
-        <div class="lgi"><span class="tg tg-green">已关注你</span><span class="lgx">对方已关注你，回关即互关</span></div>
         <div class="lgi"><span class="tg tg-gray">粉丝≈关注</span><span class="lgx">粉丝/关注比在区间内（≈ 1）</span></div>
         <div class="lgi"><span class="score s-high">高</span><span class="score s-mid">中</span><span class="score s-low">一般</span><span class="lgx">信号分 ≥70 / 55–69 / &lt;55</span></div>
         <div class="lgi"><span class="ratio r-good"><span class="rbar"><span style="width:56%"></span></span><span class="rnum">0.8–1.25</span></span><span class="lgx">绿条 · 最接近 1</span></div>
         <div class="lgi"><span class="ratio r-ok"><span class="rbar"><span style="width:38%"></span></span><span class="rnum">0.65–1.55</span></span><span class="lgx">橙条 · 区间边缘</span></div>
         <div class="lgi"><span class="ratio r-off"><span class="rbar"><span style="width:22%"></span></span><span class="rnum">区间外</span></span><span class="lgx">灰色 · 靠互关词放宽入选</span></div>
-        <div class="lgi"><span class="myf-yes">是</span><span class="lgx">已关注我 · 回关即互关</span></div>
       </div>
     </article>
   </section>
@@ -770,7 +773,6 @@ __FAVICON__
       <button class="chip on" data-chip="all" type="button">全部<span class="c">__N__</span></button>
       <button class="chip" data-chip="kw" type="button">互关词<span class="c">__N_KW__</span></button>
       <button class="chip" data-chip="fr" type="button">交友扩列<span class="c">__N_FR__</span></button>
-      <button class="chip" data-chip="myf" type="button">已关注我<span class="c">__N_MYF__</span></button>
       <button class="chip" data-chip="high" type="button">高信号 ≥60<span class="c">__N_HIGH__</span></button>
       <button class="chip" data-chip="near" type="button">比 0.8–1.25<span class="c">__N_NEAR__</span></button>
     </div>
@@ -831,9 +833,8 @@ __FAVICON__
           <th title="账号加入 X 的时间（年月）"><span class="th-en">Joined</span><span class="th-zh">加入时间</span></th>
           <th title="账号资料里填写的地区"><span class="th-en">Location</span><span class="th-zh">地区</span></th>
           <th title="账号简介原文（回车已压成空格）"><span class="th-en">Bio</span><span class="th-zh">简介</span></th>
-          <th title="回关信号：简介互关词 / 交友扩列 / 粉丝≈关注 / 已关注你 / 近期帖命中"><span class="th-en">Signals</span><span class="th-zh">回关信号</span></th>
-          <th class="num" title="回关信号分 0–100：互关词45 + 比例贴近25 + 近期帖20 + 已关注我15 + 活跃度10 + 粉丝量5"><span class="th-en">Score</span><span class="th-zh">信号分</span></th>
-          <th class="ctr" title="对方是否已经在关注你（在你的 followers 列表里）"><span class="th-en">Follows me</span><span class="th-zh">已关注我</span></th>
+          <th title="回关信号：简介互关词 / 交友扩列 / 粉丝≈关注 / 近期帖命中"><span class="th-en">Signals</span><span class="th-zh">回关信号</span></th>
+          <th class="num" title="回关信号分 0–100：互关词45 + 比例贴近25 + 近期帖20 + 活跃度10 + 粉丝量5"><span class="th-en">Score</span><span class="th-zh">信号分</span></th>
           <th class="ctr" title="在新标签页打开该账号的 X 主页"><span class="th-en">Open</span><span class="th-zh">操作</span></th>
         </tr>
         </thead>
@@ -854,7 +855,7 @@ __FAVICON__
 <footer class="foot">
   <div class="wrap">
     <div class="foot-main">
-      <b>回关信号分：</b>互关词 45 + 粉丝关注比贴近 1 得 25 + 近期帖命中 20 + 已关注我 15 + 活跃度 10 + 粉丝量 5。<br>
+      <b>回关信号分：</b>互关词 45 + 粉丝关注比贴近 1 得 25 + 近期帖命中 20 + 活跃度 10 + 粉丝量 5（最高 105 封顶 100）。<br>
       <b>点击规则：</b>单击任意一行的 @Handle、主页 URL、「打开 ↗」按钮，或整行空白处 → 新标签页打开对应 X 主页。同目录 CSV：<b>followback___N___.csv</b>。
     </div>
     <div class="foot-side">x-followback-hunter<br>Official dashboard</div>
@@ -909,7 +910,7 @@ def build(sel, me, out_path, snapshot="", pool_size=0, eligible=0, me_name="", m
     n = len(sel)
     kw = sum(1 for c in sel if c.get("kw_mutual"))
     fr = sum(1 for c in sel if c.get("kw_friend"))
-    myf = sum(1 for c in sel if c.get("already_follows_me"))
+    myf = 0  # neither follows the other: accounts that follow me are excluded from the list
     near = sum(1 for c in sel if 0.8 <= (c.get("ratio") or 0) <= 1.25)
     high = sum(1 for c in sel if (c.get("score") or 0) >= 60)
     med = int(statistics.median([c.get("followers") or 0 for c in sel])) if sel else 0
@@ -932,10 +933,9 @@ def build(sel, me, out_path, snapshot="", pool_size=0, eligible=0, me_name="", m
                'l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z\'/%3E%3C/svg%3E">')
 
     cards = [
-        {"hero": True, "k": "Total", "v": fmt(n), "l": "最终名单", "h": "蓝V · 未关注 · 中文区"},
+        {"hero": True, "k": "Total", "v": fmt(n), "l": "最终名单", "h": "蓝V · 双方互不关注 · 中文区"},
         {"dot": "#b05730", "k": "Mutual keywords", "v": fmt(kw), "l": "简介明示互关词", "h": "互关 / 回关 / 必回 / 互fo"},
         {"dot": "#9c87f5", "k": "Friend seeking", "v": fmt(fr), "l": "交友 / 扩列", "h": "简介含交友类表述"},
-        {"dot": "#788c5d", "k": "Follows me", "v": fmt(myf), "l": "已关注我", "h": "回关即互关"},
         {"dot": "#c96442", "k": "Near 1 : 1", "v": fmt(near), "l": "粉丝≈关注", "h": "粉丝/关注比 0.8–1.25"},
         {"dot": "#6e6d68", "k": "Median followers", "v": fmt(med), "l": "粉丝数中位数", "h": "高信号(≥60) " + fmt(high) + " 个"},
     ]
@@ -959,8 +959,8 @@ def build(sel, me, out_path, snapshot="", pool_size=0, eligible=0, me_name="", m
         pool_note = fmt(n) + " 位入选"
 
     title = "X 回关型蓝V名单 · %s · @%s" % (fmt(n), me_clean)
-    foot = ("蓝V（verification.verified=true）· 中文区（中文主导，剔除日文 / 韩文主导）· 未关注（不在 @%s 的 following 列表内，按 id 与 handle 双匹配）· "
-            "回关型（粉丝/关注比 0.65–1.55，或简介含互关/回关/必回/互fo/follow back，或交友/扩列）· 非受保护 · 发帖 ≥ 5。" % esc(me_clean))
+    foot = ("蓝V（verification.verified=true）· 中文区（中文主导）· 双方互不关注（不在 @%s 的 following 内，也不在 @%s 的 followers 内，按 id 与 handle 双匹配）· "
+            "回关型（粉丝/关注比 0.65–1.55，或简介含互关/回关/必回/互fo/follow back，或交友/扩列）· 非受保护 · 发帖 ≥ 5。" % (esc(me_clean), esc(me_clean)))
 
     rows = "\n".join(row_html(i, c) for i, c in enumerate(sel, 1))
     author_avatar_html = '<img src="%s" alt="">' % AUTHOR_AVATAR_DATA_URI

@@ -21,7 +21,6 @@
     var d = r.dataset;
     if (st.chip === 'kw' && d.kw !== '1') return false;
     if (st.chip === 'fr' && d.fr !== '1') return false;
-    if (st.chip === 'myf' && d.myf !== '1') return false;
     if (st.chip === 'high' && parseFloat(d.sc) < 60) return false;
     if (st.chip === 'near' && !(parseFloat(d.r) >= 0.8 && parseFloat(d.r) <= 1.25)) return false;
     if (st.q && d.s.indexOf(st.q) === -1) return false;
@@ -158,12 +157,17 @@
     var top = Math.round((window.screenY || 0) + 90);
     try { wFollow = window.open(followUrl, 'fbh_follow', 'popup=yes,width=' + w + ',height=420,left=' + left + ',top=' + top); if (wFollow) wFollow.opener = null; } catch (err) {}
     try { wProfile = window.open(profile, '_blank'); if (wProfile) wProfile.opener = null; } catch (err) {}
-    if (wFollow) {
-      if (!wProfile) window.location.href = profile;
-    } else {
-      // popups blocked: perform the follow intent in the current tab; X handles the follow & profile redirect
-      window.location.href = followUrl;
+    // always open in NEW windows/tabs; never navigate the dashboard itself away
+    function spawnNew(url) {
+      try {
+        var a = document.createElement('a');
+        a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        a.style.display = 'none'; document.body.appendChild(a); a.click();
+        setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 0);
+      } catch (err) {}
     }
+    if (!wFollow) spawnNew(followUrl);
+    if (!wProfile) spawnNew(profile);
     toast(fill(tx('followToast', '正在打开 @{me} 的主页，并同时提交关注请求…'), { me: author }));
   }
   Array.prototype.forEach.call(document.querySelectorAll('.profile-card, .follow-card'), function (card) {

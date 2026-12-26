@@ -190,8 +190,6 @@ def tag_text(c):
         tags.append("有交友/扩列表述")
     if c.get("post_kw"):
         tags.append("近期帖含「%s」" % c["post_kw"])
-    if c.get("already_follows_me"):
-        tags.append("已关注你")
     if 0.8 <= c["ratio"] <= 1.25:
         tags.append("粉丝≈关注")
     elif 0.65 <= c["ratio"] <= 1.55:
@@ -258,19 +256,17 @@ def score(c):
     s_kw = 45 if c["kw_mutual"] else (0 if not c["kw_friend"] else 25)
     closeness = max(0.0, 1 - min(1.0, abs(math.log(c["ratio"])) / math.log(1.6)))
     s_close = 25 * closeness
-    s_myf = 15 if c.get("already_follows_me") else 0
     s_post = 20 if c.get("post_kw") else 0
     s_act = 10 * min(1.0, math.log10(c["statuses"] + 1) / 3.5)
     s_fol = 5 * min(1.0, math.log10(c["followers"] + 1) / 5)
-    return round(min(100.0, s_kw + s_close + s_post + s_myf + s_act + s_fol), 1)
+    return round(min(100.0, s_kw + s_close + s_post + s_act + s_fol), 1)
 
 
 CSV_FIELDS = ["序号", "昵称", "Handle", "主页", "蓝V", "粉丝数", "关注数", "粉丝/关注比", "发帖数",
-              "加入时间", "地区", "简介", "回关信号", "回关信号分", "已关注我"]
+              "加入时间", "地区", "简介", "回关信号", "回关信号分"]
 
 
 def candidate_row(i, c):
     return [i, c["name"], "@" + c["screen_name"], c["url"], "是", c["followers"],
             c["following"], "%.3f" % c["ratio"], c["statuses"], c["joined"],
-            c["location"], c["description"], c["tag_text"], c["score"],
-            "是" if c.get("already_follows_me") else "否"]
+            c["location"], c["description"], c["tag_text"], c["score"]]

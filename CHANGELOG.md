@@ -1,5 +1,13 @@
 # Changelog
 
+## 26.12.26 — Round 9 · neither-follows only, remove “Follows me”, six-language regional strategies, 200k fallback pool, always new-tab links
+
+- **Only accounts where neither follows the other**: web pipeline & Python step4 exclude both the viewer's following and followers (id + handle). Removed the “已关注我 / Follows me” column, metric card, legend entry, filter chip and CSV field across web and Python dashboards (17 table columns / 14 CSV columns / 5 stat cards).
+- **Regional strategy follows UI language**: zh-CN/zh-TW → Chinese region; English → English region; 日本語 → Japanese region; 한국어 → Korean region; Tiếng Việt → Vietnamese region. Region detection, mutual/friend keywords and dashboard copy switch together; same fallback + pinned @LogicalMatrix rule.
+- **Up to 200,000 requested accounts**: input max/presets (10000 / 100000 / 200000); fallback order: own network → @LogicalMatrix + 20 curated hubs (plus hub followers for huge targets) → public following/followers of every account that used the tool → graph expansion over verified accounts → relaxed verified-region fill; source line updates at each stage.
+- **Author cards always open in new tabs**: both author profile card and follow card never navigate the dashboard tab; popup-block fallback uses target="_blank" anchor only.
+- Regenerated Python 2000-row dashboard: candidate pool 48,960 → 11,623 eligible → 2,000 selected; verify.py all pass. Refreshed screenshots / README / docs / About.
+
 ## 26.12.26 — Round 8 · smooth loading, no-hub fallback with source credit, big-account guard, fixed author cards & pinned #1
 
 - **加载头像**：资料条加载态不再显示可能 404 的头像图，换成渐变底 + 首字母；真实头像加载成功后才淡入；输入框图标破图也清除并回退 X 标志。

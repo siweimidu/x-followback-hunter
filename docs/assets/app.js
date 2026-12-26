@@ -18,11 +18,11 @@ const I18N = {
     lede: '输入你的 X 账号，自动筛出你还没关注、粉丝≈关注、简介明示互关的蓝V。默认 100 个，也可以要 500 / 1000 / 3000 —— 一键生成 HTML 看板 + CSV。',
     handleLabel: '你的 X 账号', countLabel: '生成数量', run: '开始生成', running: '正在生成…', cancel: '取消', quickPresets: '快捷数量',
     trust1: '无需登录', trust2: '不读取 Cookie', trust3: '只读 FxTwitter 公开接口',
-    capacityNote: '小字说明：单次可筛出的数量，取决于你关注列表里的互关 hub 规模（通常是几千到一万个左右）。填写的数量超过实际符合条件的账号数时，会把找到的全部给你，并在结果里提示。',
+    capacityNote: '小字说明：单次最多可填 200000。先读你的关注/粉丝与互关 hub；不足时依次回退到 @LogicalMatrix 的数据、以及使用过本工具的账号的公开关注/粉丝列表，并在进度与结果里标明数据来源。',
     ppFollowers: '{n} 粉丝', ppFollowing: '{n} 关注', ppVerified: '蓝V 认证', ppNotVerified: '未认证',
     proofRuns: '次已完成的生成', proofUsers: '位账号用过', sphereHint: '拖动旋转',
     ppLoading: '正在读取账号资料…', ppUnavailable: '资料暂时读取失败，生成时会自动重试',
-    sourcePrefix: '数据来源：', sourceOwn: '你关注列表里的互关 hub', sourceFallbackHubs: '@LogicalMatrix 的互关 hub 列表（备用）', sourceAccountsTpl: '使用过本工具的账号（{accounts}）的公开关注/粉丝列表',
+    sourcePrefix: '数据来源：', sourceOwn: '你关注列表里的互关 hub', sourceFallbackHubs: '站长 @LogicalMatrix 的数据（互关 hub 列表 + 公开关注/粉丝）', sourceAccountsTpl: '使用过本工具的账号（{accounts}）的公开关注/粉丝列表', sourceExpanded: '按公开关注链自动扩展候选池',
     progressTitle: '正在为你筛选', doneEyebrow: '已完成',
     p1: '读取账号资料', p2: '读取你的关注 / 粉丝', p3: '从互关 hub 采样候选', p4: '筛选与打分', p5: '生成 HTML 看板与 CSV',
     s1: '正在确认 @{h} 的资料 …',
@@ -36,7 +36,7 @@ const I18N = {
     previewTitle: '排名预览', previewNote: '按回关信号分排序 · 前 {n} 名',
     statTotal: '入选账号', statKw: '明示互关词', statFriend: '交友 / 扩列', statMyf: '已关注我', statNear: '粉丝≈关注', statMed: '粉丝中位数',
     howEyebrow: 'How it works', howTitle: '它怎么找到这些人', howLead: '三步，全部在你自己的浏览器里完成，不经过任何中间服务器。',
-    how1T: '读出你的关注关系', how1D: '先读你的 following 与 followers，排除已关注的人，并标记「已关注我」的账号。',
+    how1T: '读出你的关注关系', how1D: '先读你的 following 与 followers：你已关注的和已关注你的人都排除，只保留双方互不关注的账号。',
     how2T: '从互关 hub 采样', how2D: '在你关注的人里找到「蓝V + 中文 + 简介写互关」的 hub，抓取他们的关注列表 —— 那里聚集着同样想互关的账号。',
     how3T: '打分排序，取前 N', how3D: '蓝V、中文区、粉丝/关注比 0.65–1.55 或简介明示互关，再按信号分、比值贴近度与活跃度排序。',
     secEyebrow: 'Security', secTitle: '对你的 X 账号绝对安全',
@@ -46,7 +46,7 @@ const I18N = {
     footB: '数据来自 FxTwitter 公开接口 · 不登录 · 不读取 Cookie · 0 token', footC: '查看 GitHub 源码',
     errorEmpty: '先输入一个 X 账号，比如 @LogicalMatrix。',
     errorBadHandle: '账号格式看起来不对，请检查一下（例如 @LogicalMatrix 或 x.com/LogicalMatrix）。',
-    errorCount: '数量需要是 1–20000 之间的整数（默认 100）。',
+    errorCount: '数量需要是 1–200000 之间的整数（默认 100）。',
     errorProfile: '查不到 @{h}。请检查拼写，或稍后再试一次 —— FxTwitter 偶尔会临时返回 404。',
     errorNetwork: '网络请求失败了，请检查网络后重试。',
     errorRate: '请求被限流了，稍等一会儿再试，或把数量改小。',
@@ -65,11 +65,11 @@ const I18N = {
     lede: '輸入你的 X 帳號，自動篩出你還沒追蹤、粉絲≈追蹤、簡介明示互關的藍V。預設 100 個，也可以要 500 / 1000 / 3000 —— 一鍵產生 HTML 看板 + CSV。',
     handleLabel: '你的 X 帳號', countLabel: '生成數量', run: '開始生成', running: '正在生成…', cancel: '取消', quickPresets: '快捷數量',
     trust1: '無需登入', trust2: '不讀取 Cookie', trust3: '唯讀 FxTwitter 公開 API',
-    capacityNote: '小字說明：單次可篩出的數量，取決於你追蹤清單裡的互關 hub 規模（通常是幾千到一萬個左右）。填寫的數量超過實際符合條件的帳號數時，會把找到的全部給你，並在結果裡提示。',
+    capacityNote: '小字說明：單次最多可填 200000。先讀你的追蹤/粉絲與互關 hub；不足時依次回退到 @LogicalMatrix 的資料、以及使用過本工具的帳號的公開追蹤/粉絲清單，並在進度與結果裡標明資料來源。',
     ppFollowers: '{n} 粉絲', ppFollowing: '{n} 追蹤', ppVerified: '藍V 認證', ppNotVerified: '未認證',
     proofRuns: '次已完成的生成', proofUsers: '個帳號用過', sphereHint: '拖曳旋轉',
     ppLoading: '正在讀取帳號資料…', ppUnavailable: '資料暫時讀取失敗，生成時會自動重試',
-    sourcePrefix: '資料來源：', sourceOwn: '你追蹤清單裡的互關 hub', sourceFallbackHubs: '@LogicalMatrix 的互關 hub 清單（備用）', sourceAccountsTpl: '使用過本工具的帳號（{accounts}）的公開追蹤/粉絲清單',
+    sourcePrefix: '資料來源：', sourceOwn: '你追蹤清單裡的互關 hub', sourceFallbackHubs: '站長 @LogicalMatrix 的資料（互關 hub 清單 + 公開追蹤/粉絲）', sourceAccountsTpl: '使用過本工具的帳號（{accounts}）的公開追蹤/粉絲清單', sourceExpanded: '按公開追蹤鏈自動擴展候選池',
     progressTitle: '正在為你篩選', doneEyebrow: '已完成',
     p1: '讀取帳號資料', p2: '讀取你的追蹤 / 粉絲', p3: '從互關 hub 取樣候選', p4: '篩選與評分', p5: '產生 HTML 看板與 CSV',
     s1: '正在確認 @{h} 的資料 …',
@@ -83,7 +83,7 @@ const I18N = {
     previewTitle: '排名預覽', previewNote: '依回關訊號分排序 · 前 {n} 名',
     statTotal: '入選帳號', statKw: '明示互關詞', statFriend: '交友 / 擴列', statMyf: '已追蹤我', statNear: '粉絲≈追蹤', statMed: '粉絲中位數',
     howEyebrow: 'How it works', howTitle: '它怎麼找到這些人', howLead: '三步，全部在你自己的瀏覽器裡完成，不經過任何中間伺服器。',
-    how1T: '讀出你的追蹤關係', how1D: '先讀你的 following 與 followers，排除已追蹤的人，並標記「已追蹤我」的帳號。',
+    how1T: '讀出你的追蹤關係', how1D: '先讀你的 following 與 followers：你已追蹤的和已追蹤你的人都排除，只保留雙方互不追蹤的帳號。',
     how2T: '從互關 hub 取樣', how2D: '在你追蹤的人裡找到「藍V + 中文 + 簡介寫互關」的 hub，抓取他們的追蹤清單 —— 那裡聚集著同樣想互關的帳號。',
     how3T: '打分排序，取前 N', how3D: '藍V、中文區、粉絲/追蹤比 0.65–1.55 或簡介明示互關，再按訊號分、比值貼近度與活躍度排序。',
     secEyebrow: 'Security', secTitle: '對你的 X 帳號絕對安全',
@@ -93,7 +93,7 @@ const I18N = {
     footB: '資料來自 FxTwitter 公開 API · 不登入 · 不讀取 Cookie · 0 token', footC: '查看 GitHub 原始碼',
     errorEmpty: '先輸入一個 X 帳號，例如 @LogicalMatrix。',
     errorBadHandle: '帳號格式看起來不對，請檢查一下（例如 @LogicalMatrix 或 x.com/LogicalMatrix）。',
-    errorCount: '數量需要是 1–20000 之間的整數（預設 100）。',
+    errorCount: '數量需要是 1–200000 之間的整數（預設 100）。',
     errorProfile: '查不到 @{h}。請檢查拼寫，或稍後再試一次 —— FxTwitter 偶爾會暫時回傳 404。',
     errorNetwork: '網路請求失敗了，請檢查網路後重試。',
     errorRate: '請求被限流了，稍等一會兒再試，或把數量改小。',
@@ -112,11 +112,11 @@ const I18N = {
     lede: 'Type your X handle. We\'ll find verified Chinese accounts you don\'t follow yet — follower count ≈ following count, with mutual-follow or friend-seeking bios. 100 by default; ask for 500 / 1000 / 3000. One click → HTML dashboard + CSV.',
     handleLabel: 'Your X handle', countLabel: 'How many', run: 'Generate list', running: 'Generating…', cancel: 'Cancel', quickPresets: 'Quick amounts',
     trust1: 'No login', trust2: 'No cookies', trust3: 'Read-only FxTwitter public API',
-    capacityNote: 'Good to know: the maximum per run depends on the mutual-follow hubs inside your following list — usually a few thousand to around 10,000 accounts. If you ask for more than the number of qualified accounts found, you will receive all of them with a note in the result.',
+    capacityNote: 'Note: up to 200,000 accounts per run. The tool reads your following/followers and mutual-follow hubs first; when the pool is short it falls back to @LogicalMatrix\'s public data and the public following/followers lists of accounts that used this tool, and labels the data source in progress and results.',
     ppFollowers: '{n} followers', ppFollowing: '{n} following', ppVerified: 'Verified', ppNotVerified: 'Not verified',
     proofRuns: 'completed runs', proofUsers: 'accounts used', sphereHint: 'Drag to rotate',
     ppLoading: 'Loading profile…', ppUnavailable: 'Profile is slow to respond — generation will retry automatically',
-    sourcePrefix: 'Data source: ', sourceOwn: 'mutual-follow hubs in your following list', sourceFallbackHubs: '@LogicalMatrix\'s mutual-follow hub list (fallback)', sourceAccountsTpl: 'public following/followers lists of accounts that used this tool ({accounts})',
+    sourcePrefix: 'Data source: ', sourceOwn: 'mutual-follow hubs in your following list', sourceFallbackHubs: "@LogicalMatrix's data (mutual-follow hub list + public following/followers)", sourceAccountsTpl: 'public following/followers lists of accounts that used this tool ({accounts})', sourceExpanded: 'expanded via public following chains',
     progressTitle: 'Finding your follow-backs', doneEyebrow: 'Done',
     p1: 'Reading your profile', p2: 'Reading following / followers', p3: 'Sampling mutual-follow hubs', p4: 'Filtering & scoring', p5: 'Building HTML & CSV',
     s1: 'Checking @{h} …',
@@ -130,7 +130,7 @@ const I18N = {
     previewTitle: 'Top of the list', previewNote: 'Sorted by follow-back score · top {n}',
     statTotal: 'Accounts', statKw: 'Mutual keywords', statFriend: 'Friend-seeking', statMyf: 'Follows me', statNear: 'Fans ≈ following', statMed: 'Median followers',
     howEyebrow: 'How it works', howTitle: 'How it finds them', howLead: 'Three steps, all inside your own browser — no middle server.',
-    how1T: 'Read your following graph', how1D: 'Fetch your following and followers. People you already follow are excluded; accounts that follow you are flagged.',
+    how1T: 'Read your following graph', how1D: 'Fetch your following and followers: exclude everyone you follow AND everyone who follows you — only accounts that follow each other in neither direction remain.',
     how2T: 'Sample mutual-follow hubs', how2D: 'Among the people you follow, find hubs — verified, Chinese, bio mentions mutual-follow — and read their following lists, where like-minded accounts cluster.',
     how3T: 'Score and take the top N', how3D: 'Verified + Chinese + follower/following ratio 0.65–1.55 or mutual keywords in the bio; ranked by signal score, ratio closeness and activity.',
     secEyebrow: 'Security', secTitle: 'Absolutely safe for your X account',
@@ -140,7 +140,7 @@ const I18N = {
     footB: 'Data from the public FxTwitter API · no login · no cookies · 0 tokens', footC: 'View source on GitHub',
     errorEmpty: 'Enter an X handle first, e.g. @LogicalMatrix.',
     errorBadHandle: 'That handle looks invalid (try @LogicalMatrix or x.com/LogicalMatrix).',
-    errorCount: 'Amount must be an integer between 1 and 20000 (default 100).',
+    errorCount: 'Amount must be an integer between 1 and 200000 (default 100).',
     errorProfile: 'Couldn\'t find @{h}. Check the spelling or try again shortly — FxTwitter occasionally returns 404 temporarily.',
     errorNetwork: 'Network request failed. Check your connection and try again.',
     errorRate: 'Rate limited. Wait a little, then try again (or lower the amount).',
@@ -159,11 +159,11 @@ const I18N = {
     lede: 'X のハンドルを入力すると、まだフォローしていない「フォロワー数 ≈ フォロー数」「相互フォロー／友達募集」を明記した認証アカウントを抽出。既定は 100 件、500 / 1000 / 3000 も指定可能。HTML ダッシュボードと CSV を一括生成。',
     handleLabel: 'あなたの X ハンドル', countLabel: '生成件数', run: 'リストを生成', running: '生成中…', cancel: 'キャンセル', quickPresets: 'かんたん指定',
     trust1: 'ログイン不要', trust2: 'Cookie 不要', trust3: 'FxTwitter 公開 API・読み取り専用',
-    capacityNote: 'ご注意：1 回で抽出できる件数は、あなたのフォロー一覧にある相互フォロー hub の規模によって決まります（通常は数千〜1 万件ほど）。希望件数が実際の条件一致数を超えた場合、見つかった全件を提示し、結果にその旨を表示します。',
+    capacityNote: 'ご注意：1 回最大 200,000 件。まずあなたの following/followers と相互フォロー hub を読み、候補が不足する場合は @LogicalMatrix の公開データ、次にこのツールを使ったアカウントの公開 following/followers にフォールバックし、進捗と結果にデータ元を表示します。',
     ppFollowers: 'フォロワー {n}', ppFollowing: 'フォロー {n}', ppVerified: '認証済み', ppNotVerified: '未認証',
     proofRuns: '回の生成完了', proofUsers: 'アカウントが利用', sphereHint: 'ドラッグで回転',
     ppLoading: 'プロフィールを取得中…', ppUnavailable: 'プロフィールを取得できません。生成時に自動で再試行します',
-    sourcePrefix: 'データ元：', sourceOwn: 'あなたのフォロー一覧にある相互フォロー hub', sourceFallbackHubs: '@LogicalMatrix の相互フォロー hub リスト（予備）', sourceAccountsTpl: 'このツールを使ったアカウント（{accounts}）の公開フォロー/フォロワー一覧',
+    sourcePrefix: 'データ元：', sourceOwn: 'あなたのフォロー一覧にある相互フォロー hub', sourceFallbackHubs: '@LogicalMatrix のデータ（相互フォロー hub リスト + 公開フォロー/フォロワー）', sourceAccountsTpl: 'このツールを使ったアカウント（{accounts}）の公開フォロー/フォロワー一覧', sourceExpanded: '公開フォロー連鎖で候補プールを自動拡張',
     progressTitle: 'フォローバック候補を選別中', doneEyebrow: '完了',
     p1: 'プロフィールを取得', p2: 'フォロー / フォロワーを取得', p3: '相互フォロー hub から候補を抽出', p4: 'フィルタとスコアリング', p5: 'HTML ダッシュボードと CSV を生成',
     s1: '@{h} のプロフィールを確認中 …',
@@ -177,7 +177,7 @@ const I18N = {
     previewTitle: '上位プレビュー', previewNote: 'フォローバックシグナル順 · 上位 {n} 件',
     statTotal: '採用アカウント', statKw: '相互フォロー明記', statFriend: '友達募集', statMyf: '自分をフォロー済み', statNear: 'フォロワー≈フォロー', statMed: 'フォロワー中央値',
     howEyebrow: 'How it works', howTitle: '仕組み', howLead: '3 ステップ、すべてあなたのブラウザ内で完結。中継サーバーはありません。',
-    how1T: 'フォロー関係を読み取る', how1D: 'まず following と followers を取得し、すでにフォローしている人を除外。「自分をフォロー済み」のアカウントにも印を付けます。',
+    how1T: 'フォロー関係を読み取る', how1D: 'まず following と followers を取得し、あなたがフォローしている人とあなたをフォローしている人の両方を除外します。双方フォローなしのアカウントだけを残します。',
     how2T: '相互フォロー hub をサンプリング', how2D: 'フォロー中から「認証 + 中国語 + 相互フォロー記載」の hub を見つけ、そのフォローリストを読み取ります。同じ目的のアカウントが集まっています。',
     how3T: 'スコア順に上位 N 件', how3D: '認証・中国語・フォロワー/フォロー比 0.65–1.55 または相互フォロー記載で絞り、シグナルスコア・比率の近さ・活動度で並べます。',
     secEyebrow: 'Security', secTitle: 'あなたの X アカウントにとって絶対安全',
@@ -187,7 +187,7 @@ const I18N = {
     footB: 'データ元：FxTwitter 公開 API · ログイン不要 · Cookie 不要 · 0 トークン', footC: 'GitHub のソースを見る',
     errorEmpty: 'まず X のハンドルを入力してください（例：@LogicalMatrix）。',
     errorBadHandle: 'ハンドルの形式が正しくないようです（例：@LogicalMatrix または x.com/LogicalMatrix）。',
-    errorCount: '件数は 1–20000 の整数で入力してください（既定 100）。',
+    errorCount: '件数は 1–200000 の整数で入力してください（既定 100）。',
     errorProfile: '@{h} が見つかりません。綴りを確認するか、少し待って再試行してください（FxTwitter は一時的に 404 を返すことがあります）。',
     errorNetwork: 'ネットワークエラーです。接続を確認して再試行してください。',
     errorRate: 'レート制限に達しました。少し待つか、件数を減らして再試行してください。',
@@ -206,11 +206,11 @@ const I18N = {
     lede: 'X 핸들을 입력하면 아직 팔로우하지 않은, 팔로워≈팔로잉이고 바이오에 맞팔/친구 찾기를 명시한 인증 계정을 자동으로 골라 드립니다. 기본 100개, 500 / 1000 / 3000도 가능. 한 번에 HTML 대시보드 + CSV 생성.',
     handleLabel: '내 X 핸들', countLabel: '생성 개수', run: '목록 생성', running: '생성 중…', cancel: '취소', quickPresets: '빠른 선택',
     trust1: '로그인 불필요', trust2: '쿠키 없음', trust3: 'FxTwitter 공개 API · 읽기 전용',
-    capacityNote: '참고: 한 번에 찾을 수 있는 최대 개수는 팔로우 목록 안의 맞팔 허브 규모에 따라 달라집니다(보통 수천~1만 개 정도). 요청한 개수가 실제 조건 충족 계정 수보다 많으면 찾은 계정을 모두 제공하고 결과에 안내를 표시합니다.',
+    capacityNote: '참고: 한 번에 최대 200,000개까지 입력할 수 있습니다. 먼저 내 following/followers와 맞팔 허브를 읽고, 부족하면 @LogicalMatrix의 공개 데이터와 이 도구를 사용한 계정의 공개 following/followers 목록으로 폴백하며 진행/결과에 데이터 출처를 표시합니다.',
     ppFollowers: '팔로워 {n}', ppFollowing: '팔로잉 {n}', ppVerified: '인증됨', ppNotVerified: '미인증',
     proofRuns: '회 완료된 생성', proofUsers: '계정 사용', sphereHint: '드래그하여 회전',
     ppLoading: '프로필을 불러오는 중…', ppUnavailable: '프로필을 불러오지 못했습니다. 생성 시 자동으로 다시 시도합니다',
-    sourcePrefix: '데이터 출처: ', sourceOwn: '내 팔로잉 목록의 맞팔 허브', sourceFallbackHubs: '@LogicalMatrix의 맞팔 허브 목록(예비)', sourceAccountsTpl: '이 도구를 사용한 계정({accounts})의 공개 팔로잉/팔로워 목록',
+    sourcePrefix: '데이터 출처: ', sourceOwn: '내 팔로잉 목록의 맞팔 허브', sourceFallbackHubs: '@LogicalMatrix의 데이터(맞팔 허브 목록 + 공개 팔로잉/팔로워)', sourceAccountsTpl: '이 도구를 사용한 계정({accounts})의 공개 팔로잉/팔로워 목록', sourceExpanded: '공개 팔로잉 체인으로 후보 풀 자동 확장',
     progressTitle: '맞팔 후보를 찾는 중', doneEyebrow: '완료',
     p1: '프로필 읽는 중', p2: '팔로잉 / 팔로워 읽는 중', p3: '맞팔 허브에서 후보 샘플링', p4: '필터링 및 점수 계산', p5: 'HTML 대시보드 & CSV 생성',
     s1: '@{h} 프로필을 확인하는 중 …',
@@ -224,7 +224,7 @@ const I18N = {
     previewTitle: '상위 미리보기', previewNote: '맞팔 신호 점수순 · 상위 {n}개',
     statTotal: '선정 계정', statKw: '맞팔 키워드', statFriend: '친구 찾기', statMyf: '나를 팔로우', statNear: '팔로워≈팔로잉', statMed: '팔로워 중앙값',
     howEyebrow: 'How it works', howTitle: '이렇게 찾습니다', howLead: '세 단계 모두 내 브라우저 안에서 끝납니다. 중간 서버는 없습니다.',
-    how1T: '팔로우 관계를 읽기', how1D: '먼저 following과 followers를 읽어서 이미 팔로우한 계정을 제외하고, 나를 팔로우한 계정에 표시를 붙입니다.',
+    how1T: '팔로우 관계를 읽기', how1D: '먼저 following과 followers를 읽고, 내가 팔로우한 사람과 나를 팔로우한 사람을 모두 제외해 양방향 모두 팔로우하지 않는 계정만 남깁니다.',
     how2T: '맞팔 허브 샘플링', how2D: '팔로우 중에서 "인증 + 중국어 + 바이오에 맞팔" 허브를 찾아 그들의 팔로잉 목록을 읽습니다. 같은 목적의 계정들이 모여 있습니다.',
     how3T: '점수 정렬 후 상위 N개', how3D: '인증·중국어·팔로워/팔로잉 비율 0.65–1.55 또는 맞팔 키워드로 거른 뒤, 신호 점수·비율 근접도·활동도로 정렬합니다.',
     secEyebrow: 'Security', secTitle: '당신의 X 계정에 절대적으로 안전',
@@ -234,7 +234,7 @@ const I18N = {
     footB: '데이터 출처: FxTwitter 공개 API · 로그인 없음 · 쿠키 없음 · 0 토큰', footC: 'GitHub 소스 보기',
     errorEmpty: '먼저 X 핸들을 입력해 주세요 (예: @LogicalMatrix).',
     errorBadHandle: '핸들 형식이 올바르지 않은 것 같습니다 (@LogicalMatrix 또는 x.com/LogicalMatrix).',
-    errorCount: '개수는 1–20000 사이의 정수여야 합니다 (기본 100).',
+    errorCount: '개수는 1–200000 사이의 정수여야 합니다 (기본 100).',
     errorProfile: '@{h}를 찾을 수 없습니다. 철자를 확인하거나 잠시 후 다시 시도해 주세요 — FxTwitter가 일시적으로 404를 반환할 수 있습니다.',
     errorNetwork: '네트워크 요청이 실패했습니다. 연결을 확인하고 다시 시도해 주세요.',
     errorRate: '요청이 제한되었습니다. 잠시 후 다시 시도하거나 개수를 줄여 주세요.',
@@ -253,11 +253,11 @@ const I18N = {
     lede: 'Nhập handle X của bạn. Công cụ tự lọc các tài khoản tích xanh Trung Quốc bạn chưa theo dõi — follow ≈ followers, bio ghi rõ "follow lại" hoặc "kết bạn". Mặc định 100; có thể chọn 500 / 1000 / 3000. Một cú nhấp → bảng HTML + CSV.',
     handleLabel: 'Handle X của bạn', countLabel: 'Số lượng', run: 'Tạo danh sách', running: 'Đang tạo…', cancel: 'Hủy', quickPresets: 'Số nhanh',
     trust1: 'Không cần đăng nhập', trust2: 'Không đọc cookie', trust3: 'API công khai FxTwitter · chỉ đọc',
-    capacityNote: 'Lưu ý: số lượng tối đa mỗi lần phụ thuộc vào quy mô các hub follow-back trong danh sách following của bạn — thường vài nghìn đến khoảng 10.000 tài khoản. Nếu số bạn nhập vượt quá số tài khoản đủ điều kiện, công cụ sẽ trả toàn bộ số tìm được kèm ghi chú trong kết quả.',
+    capacityNote: 'Lưu ý: tối đa 200.000 tài khoản mỗi lần. Công cụ đọc following/followers và hub follow-back của bạn trước; khi thiếu sẽ fallback dữ liệu công khai của @LogicalMatrix và danh sách following/followers công khai của các tài khoản đã dùng công cụ, đồng thời ghi rõ nguồn dữ liệu trong tiến trình và kết quả.',
     ppFollowers: '{n} followers', ppFollowing: '{n} following', ppVerified: 'Đã xác minh', ppNotVerified: 'Chưa xác minh',
     proofRuns: 'lượt tạo hoàn tất', proofUsers: 'tài khoản đã dùng', sphereHint: 'Kéo để xoay',
     ppLoading: 'Đang tải hồ sơ…', ppUnavailable: 'Tạm thời chưa tải được hồ sơ — khi tạo danh sách sẽ tự thử lại',
-    sourcePrefix: 'Nguồn dữ liệu: ', sourceOwn: 'các hub follow-back trong danh sách following của bạn', sourceFallbackHubs: 'danh sách hub follow-back của @LogicalMatrix (dự phòng)', sourceAccountsTpl: 'danh sách following/followers công khai của các tài khoản đã dùng công cụ ({accounts})',
+    sourcePrefix: 'Nguồn dữ liệu: ', sourceOwn: 'các hub follow-back trong danh sách following của bạn', sourceFallbackHubs: 'dữ liệu của @LogicalMatrix (danh sách hub follow-back + following/followers công khai)', sourceAccountsTpl: 'danh sách following/followers công khai của các tài khoản đã dùng công cụ ({accounts})', sourceExpanded: 'mở rộng pool qua chuỗi following công khai',
     progressTitle: 'Đang lọc cho bạn', doneEyebrow: 'Hoàn tất',
     p1: 'Đọc hồ sơ', p2: 'Đọc following / followers', p3: 'Lấy mẫu từ các hub follow-back', p4: 'Lọc & chấm điểm', p5: 'Tạo bảng HTML & CSV',
     s1: 'Đang kiểm tra hồ sơ @{h} …',
@@ -271,7 +271,7 @@ const I18N = {
     previewTitle: 'Xem trước xếp hạng', previewNote: 'Theo điểm tín hiệu follow-back · top {n}',
     statTotal: 'Tài khoản', statKw: 'Từ khóa follow lại', statFriend: 'Tìm bạn', statMyf: 'Đã follow tôi', statNear: 'Follow ≈ follower', statMed: 'Trung vị followers',
     howEyebrow: 'How it works', howTitle: 'Cách hoạt động', howLead: 'Ba bước, tất cả chạy ngay trong trình duyệt của bạn — không qua máy chủ trung gian.',
-    how1T: 'Đọc mối quan hệ follow', how1D: 'Đọc following và followers của bạn, loại những người bạn đã theo dõi và đánh dấu các tài khoản "đã follow tôi".',
+    how1T: 'Đọc mối quan hệ follow', how1D: 'Đọc following và followers của bạn: loại cả người bạn đã theo dõi và người đã theo dõi bạn — chỉ giữ tài khoản mà hai bên đều chưa follow nhau.',
     how2T: 'Lấy mẫu từ hub follow-back', how2D: 'Trong những người bạn theo dõi, tìm các hub "tích xanh + tiếng Trung + bio ghi follow lại" và đọc danh sách following của họ — nơi các tài khoản cùng mục đích tụ tập.',
     how3T: 'Chấm điểm & lấy top N', how3D: 'Tích xanh + tiếng Trung + tỷ lệ follower/following 0.65–1.55 hoặc từ khóa follow lại; xếp theo điểm tín hiệu, độ gần tỷ lệ và mức hoạt động.',
     secEyebrow: 'Security', secTitle: 'An toàn tuyệt đối cho tài khoản X của bạn',
@@ -281,7 +281,7 @@ const I18N = {
     footB: 'Dữ liệu từ API công khai FxTwitter · không đăng nhập · không đọc cookie · 0 token', footC: 'Xem mã nguồn trên GitHub',
     errorEmpty: 'Hãy nhập handle X trước, ví dụ @LogicalMatrix.',
     errorBadHandle: 'Handle có vẻ không hợp lệ (thử @LogicalMatrix hoặc x.com/LogicalMatrix).',
-    errorCount: 'Số lượng phải là số nguyên từ 1 đến 20000 (mặc định 100).',
+    errorCount: 'Số lượng phải là số nguyên từ 1 đến 200000 (mặc định 100).',
     errorProfile: 'Không tìm thấy @{h}. Kiểm tra chính tả hoặc thử lại sau — FxTwitter đôi khi tạm trả 404.',
     errorNetwork: 'Yêu cầu mạng thất bại. Kiểm tra kết nối rồi thử lại.',
     errorRate: 'Đã bị giới hạn tần suất. Đợi một chút rồi thử lại (hoặc giảm số lượng).',
@@ -642,6 +642,81 @@ function zhOk(u) {
   return cjk >= 2 || locCn;
 }
 
+/* ---- language/region rules: the list follows the UI language (zh / en / ja / ko / vi) ---- */
+const RE_LANG = {
+  VI_CHAR: /[\u1EA0-\u1EF9\u0102\u0103\u00C2\u00E2\u0110\u0111\u00CA\u00EA\u00D4\u00F4\u01A0\u01A1\u01AF\u01B0]/,
+  EN_LOC: /United States|USA|America|New York|California|Los Angeles|San Francisco|London|United Kingdom|Canada|Toronto|Australia|Sydney|Melbourne|India|Mumbai|Delhi|Bengaluru|Nigeria|Lagos|Kenya|Nairobi|Philippines|Manila|Indonesia|Jakarta/i,
+  VN_LOC: /Vietnam|Việt Nam|Ha Noi|Hà Nội|Ho Chi Minh|Hồ Chí Minh|Da Nang|Đà Nẵng|Hai Phong|Hải Phòng|Can Tho|Cần Thơ/i,
+  EN_MUTUAL: /follow\s*back|followback|follow back|f4f|l4l|follow for follow|follow 4 follow|mutual|follow me|i follow back|will follow back|followers back|follow all back|follow back 100|fb\b/i,
+  EN_FRIEND: /make friends|new friends|looking for friends|friendship|friend me|be friends|feel free to (chat|connect)|let'?s connect|networking|new people/i,
+  JA_MUTUAL: /フォロバ|相互フォロー|相互フォロ|フォロー返し|フォロー100|フォロバ100|必ずフォロバ|フォロバ必ず|フォローし返|相互さん|相互フォロバ|フォローしたらフォロバ|相互フォロバします|フォロバします/i,
+  JA_FRIEND: /友達募集|友達募集中|仲良く|つながり|つながりたい|交流|友達探し|フォロ友|お友達|友だち募集/i,
+  KO_MUTUAL: /맞팔|선팔|맞팔해요|맞팔해용|맞팔환영|상호팔로우|팔로우 백|팔로백|서로\s*팔로우|맞팔하면|언팔하면|맞팔\s*구해요|맞팔\s*해요/i,
+  KO_FRIEND: /친구\s*찾|친구해요|친구\s*구해요|소통해요|소통\s*환영|서로\s*소통|교류|친해져요|친구\s*만들/i,
+  VI_MUTUAL: /follow\s*lại|followback|follow\s*back|theo dõi (chéo|lại|lẫn nhau|qua lại)|follow qua lại|tương tác chéo|f4f|l4l|follow mình|mình follow lại|follow để|theo dõi để|fo\s*lẫn|folow\s*lại|theo\s*dõi\s*nha/i,
+  VI_FRIEND: /kết bạn|giao lưu|làm quen|bạn mới|kết nối|kết giao|bạn bè mới|giao tiếp/i
+};
+function langProfile(lang) {
+  const l = String(lang || 'zh-CN');
+  if (l === 'zh-TW' || l === 'zh-CN' || l.indexOf('zh') === 0) return LANG_PROFILES.zh;
+  return LANG_PROFILES[l] || LANG_PROFILES.zh;
+}
+function curLangProfile() { return langProfile((typeof app !== 'undefined' && app && app.lang) || 'zh-CN'); }
+const LANG_PROFILES = {
+  zh: {
+    code: 'zh', regionOk: zhOk,
+    mutualRe: RE.MUTUAL_KW, friendRe: RE.FRIEND_KW,
+    regionTxt: '中文区'
+  },
+  en: {
+    code: 'en',
+    regionOk: (u) => {
+      const blob = (u.name || '') + ' ' + (u.description || '');
+      const latin = countMatches(/[A-Za-z]/g, blob);
+      const cjk = countMatches(RE.CJK, blob), kana = countMatches(RE.KANA, blob), hang = countMatches(RE.HANGUL, blob);
+      const other = countMatches(RE.ARABIC, blob) + countMatches(RE.DEVANAGARI, blob) + countMatches(RE.CYRILLIC, blob) + countMatches(RE.THAI, blob);
+      if (kana > 0 || hang > 0 || cjk > 1) return false;
+      if (RE_LANG.VI_CHAR.test(blob)) return false;
+      if (RE.ZH_LOC.test(u.location || '') || RE.JP_LOC.test(u.location || '') || RE.KR_LOC.test(u.location || '')) return false;
+      if (other > latin / 2) return false;
+      return latin >= 10;
+    },
+    mutualRe: RE_LANG.EN_MUTUAL, friendRe: RE_LANG.EN_FRIEND, regionTxt: 'English'
+  },
+  ja: {
+    code: 'ja',
+    regionOk: (u) => {
+      const blob = (u.name || '') + ' ' + (u.description || '');
+      const kana = countMatches(RE.KANA, blob), cjk = countMatches(RE.CJK, blob), hang = countMatches(RE.HANGUL, blob);
+      if (hang > 0) return false;
+      if (kana >= 1) return true;
+      return RE.JP_LOC.test(u.location || '') && cjk >= 1;
+    },
+    mutualRe: RE_LANG.JA_MUTUAL, friendRe: RE_LANG.JA_FRIEND, regionTxt: '日本語'
+  },
+  ko: {
+    code: 'ko',
+    regionOk: (u) => {
+      const blob = (u.name || '') + ' ' + (u.description || '');
+      const hang = countMatches(RE.HANGUL, blob), cjk = countMatches(RE.CJK, blob);
+      if (hang >= 2) return true;
+      return RE.KR_LOC.test(u.location || '') && hang >= 1 && cjk <= hang;
+    },
+    mutualRe: RE_LANG.KO_MUTUAL, friendRe: RE_LANG.KO_FRIEND, regionTxt: '한국어'
+  },
+  vi: {
+    code: 'vi',
+    regionOk: (u) => {
+      const blob = (u.name || '') + ' ' + (u.description || '');
+      const latin = countMatches(/[A-Za-z]/g, blob);
+      const cjk = countMatches(RE.CJK, blob), kana = countMatches(RE.KANA, blob), hang = countMatches(RE.HANGUL, blob);
+      if (latin < 8 || cjk > 1 || kana > 0 || hang > 0) return false;
+      return RE_LANG.VI_CHAR.test(blob) || RE_LANG.VN_LOC.test(u.location || '') || RE_LANG.VI_MUTUAL.test(blob) || RE_LANG.VI_FRIEND.test(blob);
+    },
+    mutualRe: RE_LANG.VI_MUTUAL, friendRe: RE_LANG.VI_FRIEND, regionTxt: 'Tiếng Việt'
+  }
+};
+
 function parseJoined(s) {
   if (!s) return '';
   const d = new Date(s);
@@ -655,7 +730,6 @@ const MUTUAL_TAG_RE = /互关|互關|回关|回關|互粉|回粉|必回|互fo|�
 function tagCls(t) {
   if (MUTUAL_TAG_RE.test(t)) return 'tg tg-blue';
   if (t.includes('交友') || t.includes('扩列')) return 'tg tg-purple';
-  if (t.includes('已关注你')) return 'tg tg-green';
   if (t.includes('近期帖')) return 'tg tg-teal';
   return 'tg tg-gray';
 }
@@ -667,7 +741,6 @@ function tagText(c) {
   const tags = [];
   if (c.kw_mutual) tags.push('简介含「' + c.kw_mutual + '」');
   if (c.kw_friend) tags.push('有交友/扩列表述');
-  if (c.already_follows_me) tags.push('已关注你');
   if (c.ratio >= 0.8 && c.ratio <= 1.25) tags.push('粉丝≈关注');
   else if (c.ratio >= 0.65 && c.ratio <= 1.55) tags.push('粉丝≈关注(边缘)');
   if (!tags.length) tags.push('粉丝≈关注');
@@ -676,33 +749,39 @@ function tagText(c) {
 
 function scoreOf(c) {
   const s_kw = c.kw_mutual ? 45 : (c.kw_friend ? 25 : 0);
-  const closeness = Math.max(0, 1 - Math.min(1, Math.abs(Math.log(c.ratio)) / Math.log(1.6)));
+  const closeness = Math.max(0, 1 - Math.min(1, Math.abs(Math.log(c.ratio || 0.001)) / Math.log(1.6)));
   const s_close = 25 * closeness;
-  const s_myf = c.already_follows_me ? 15 : 0;
-  const s_act = 10 * Math.min(1, Math.log10(c.statuses + 1) / 3.5);
-  const s_fol = 5 * Math.min(1, Math.log10(c.followers + 1) / 5);
-  return Math.round(Math.min(100, s_kw + s_close + s_myf + s_act + s_fol) * 10) / 10;
+  const s_act = 10 * Math.min(1, Math.log10((c.statuses || 0) + 1) / 3.5);
+  const s_fol = 5 * Math.min(1, Math.log10((c.followers || 0) + 1) / 5);
+  return Math.round(Math.min(100, (s_kw + s_close + s_act + s_fol) * 100 / 85) * 10) / 10;
 }
 
-function buildCandidate(u, followerIds, followerHandles) {
+function buildCandidate(u, followerIds, followerHandles, opts) {
   if (!u || !u.id) return null;
   if (u.protected) return null;
   if (!(u.verification && u.verification.verified)) return null;
-  if (!zhOk(u)) return null;
+  const LP = (opts && opts.profile) || curLangProfile();
+  const relaxed = !!(opts && opts.relaxed);
+  if (!LP.regionOk(u)) return null;
+  const sn = u.screen_name || '';
+  if (followerIds && (followerIds.has(String(u.id)) || followerHandles.has(sn.toLowerCase()))) return null; // neither follows the other
   const f = u.followers || 0, g = u.following || 0;
-  if (g <= 0 || f < 50) return null;
-  const r = f / g;
+  if (!relaxed) {
+    if (g <= 0 || f < 50) return null;
+  }
+  const r = g ? f / g : 0;
   const name = u.name || '';
   const desc = String(u.description || '').replace(/\r/g, '');
   const blob = name + ' ' + desc;
-  const km = blob.match(RE.MUTUAL_KW);
+  const km = blob.match(LP.mutualRe);
   const kw_mutual = km ? km[0] : '';
-  const kw_friend = RE.FRIEND_KW.test(blob);
-  const core = r >= 0.65 && r <= 1.55 && f >= 50 && g >= 50;
-  const kwBand = (kw_mutual || kw_friend) && r >= 0.4 && r <= 2.5 && f >= 50;
-  if (!(core || kwBand)) return null;
-  if ((u.statuses || 0) < 5) return null;
-  const sn = u.screen_name || '';
+  const kw_friend = LP.friendRe.test(blob);
+  if (!relaxed) {
+    const core = r >= 0.65 && r <= 1.55 && f >= 50 && g >= 50;
+    const kwBand = (kw_mutual || kw_friend) && r >= 0.4 && r <= 2.5 && f >= 50;
+    if (!(core || kwBand)) return null;
+    if ((u.statuses || 0) < 5) return null;
+  }
   const c = {
     id: String(u.id), screen_name: sn, name,
     url: 'https://x.com/' + sn,
@@ -711,8 +790,9 @@ function buildCandidate(u, followerIds, followerHandles) {
     joined: parseJoined(u.joined), location: u.location || '',
     description: desc.replace(/\s+/g, ' ').trim(),
     kw_mutual, kw_friend, post_kw: '',
-    already_follows_me: followerIds.has(String(u.id)) || followerHandles.has(sn.toLowerCase()),
-    verified: true, verified_type: (u.verification && u.verification.type) || ''
+    already_follows_me: false,
+    verified: true, verified_type: (u.verification && u.verification.type) || '',
+    extended: relaxed
   };
   c.tag_text = tagText(c);
   c.score = scoreOf(c);
@@ -827,25 +907,26 @@ const FALLBACK_HUBS = [
 ];
 
 
-function buildPinnedCandidate(u, followerIds, followerHandles) {
+function buildPinnedCandidate(u, followerIds, followerHandles, LP) {
   const x = u || {};
+  const P = LP || curLangProfile();
   const handle = x.screen_name || LOGICAL_HANDLE;
   const f = Number(x.followers) || 0, g = Number(x.following) || 0;
   const r = g ? f / g : 0;
   const desc = String(x.description || '').replace(/\r/g, '').replace(/\s+/g, ' ').trim();
   const blob = (x.name || 'Logical Matrix') + ' ' + desc;
-  const km = blob.match(RE.MUTUAL_KW);
+  const km = blob.match(P.mutualRe);
   const c = {
     id: String(x.id || LOGICAL_ID), screen_name: handle, name: x.name || 'Logical Matrix',
     url: 'https://x.com/' + handle,
     followers: f, following: g, ratio: Math.round(r * 1000) / 1000,
     statuses: Number(x.statuses) || 0, likes: Number(x.likes) || 0, media_count: Number(x.media_count) || 0,
     joined: parseJoined(x.joined || ''), location: x.location || '', description: desc,
-    kw_mutual: km ? km[0] : '', kw_friend: RE.FRIEND_KW.test(blob), post_kw: '',
-    already_follows_me: followerIds.has(String(x.id || LOGICAL_ID)) || followerHandles.has(handle.toLowerCase()),
+    kw_mutual: km ? km[0] : '', kw_friend: P.friendRe.test(blob), post_kw: '',
+    already_follows_me: false,
     verified: !!(x.verification && x.verification.verified),
     verified_type: (x.verification && x.verification.type) || '',
-    pinned: true
+    pinned: true, extended: false
   };
   c.tag_text = tagText(c);
   c.score = scoreOf(c);
@@ -871,14 +952,13 @@ function dashTags(c, lang) {
   if (c.pinned) arr.push({ code: 'pinned', text: D.tagPinned || D.tagNear });
   if (c.kw_mutual) arr.push({ code: 'kw', text: D.tagKwTpl.replace('{kw}', c.kw_mutual) });
   if (c.kw_friend) arr.push({ code: 'friend', text: D.tagFriend });
-  if (c.already_follows_me) arr.push({ code: 'myf', text: D.tagMyf });
   if (c.ratio >= 0.8 && c.ratio <= 1.25) arr.push({ code: 'near', text: D.tagNear });
   else if (c.ratio >= 0.65 && c.ratio <= 1.55) arr.push({ code: 'edge', text: D.tagNearEdge });
   if (!arr.length) arr.push({ code: 'near', text: D.tagNear });
   return arr;
 }
 function dashTagClass(code) {
-  return { pinned: 'tg tg-teal', kw: 'tg tg-blue', friend: 'tg tg-purple', myf: 'tg tg-green', near: 'tg tg-gray', edge: 'tg tg-gray' }[code] || 'tg tg-gray';
+  return { pinned: 'tg tg-teal', kw: 'tg tg-blue', friend: 'tg tg-purple', near: 'tg tg-gray', edge: 'tg tg-gray' }[code] || 'tg tg-gray';
 }
 function dashTagText(c, lang) {
   const D = dashFor(lang);
@@ -895,14 +975,13 @@ function rowHtml(i, c, D, lang) {
   const tags = dashTags(c, lang);
   const tagTextJoined = tags.map((t) => t.text).join(D.tagSep);
   const blob = [name, sn, c.description || '', c.location || '', tagTextJoined, c.joined || ''].join(' ').toLowerCase();
-  const myf = !!c.already_follows_me;
   const vt = c.verified_type || '';
   const vtText = D.rowTips.vt[vt] || D.rowTips.vt.unknown;
   const tagsHtml = tags.map((t) => '<span class="' + dashTagClass(t.code) + '">' + esc(t.text) + '</span>').join('');
   const nametip = name + (c.description ? '｜' + c.description.slice(0, 80) : '');
   return '<tr class="row" data-i="' + i + '"' + (c.pinned ? ' data-pin="1"' : '') + ' data-s="' + esc(blob) + '" data-sn="' + esc(sn) + '" data-url="' + esc(url) + '" ' +
     'data-f="' + f + '" data-g="' + g + '" data-r="' + r.toFixed(3) + '" data-st="' + (c.statuses || 0) + '" data-sc="' + score + '" data-lk="' + (c.likes || 0) + '" ' +
-    'data-myf="' + (myf ? 1 : 0) + '" data-kw="' + (c.kw_mutual ? 1 : 0) + '" data-fr="' + (c.kw_friend ? 1 : 0) + '" data-j="' + esc(c.joined || '') + '">' +
+    'data-kw="' + (c.kw_mutual ? 1 : 0) + '" data-fr="' + (c.kw_friend ? 1 : 0) + '" data-ex="' + (c.extended ? 1 : 0) + '" data-j="' + esc(c.joined || '') + '">' +
     '<td class="c-no">' + i + '</td>' +
     '<td class="c-name"><span class="nm" title="' + esc(nametip) + '">' + esc(name) + '</span></td>' +
     '<td class="c-h"><a class="hl" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" title="' + esc(D.rowTips.handleTpl.replace('{sn}', sn)) + '">@' + esc(sn) + '</a></td>' +
@@ -915,7 +994,6 @@ function rowHtml(i, c, D, lang) {
     '<td class="c-desc" title="' + esc(c.description || '') + '">' + esc(c.description || '') + '</td>' +
     '<td class="c-tags">' + tagsHtml + '</td>' +
     '<td class="num"><span class="score ' + scls + '" title="' + esc(D.rowTips.scoreTpl.replace('{score}', String(score))) + '">' + score + '</span></td>' +
-    '<td class="ctr">' + (myf ? '<span class="myf-yes">' + esc(D.yes) + '</span>' : '<span class="myf-no">' + esc(D.no) + '</span>') + '</td>' +
     '<td class="c-open"><a class="openbtn" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(D.openRow) + '</a></td></tr>';
 }
 
@@ -924,7 +1002,6 @@ function buildDashboardHTML(sel, meta, tpl, lang) {
   const n = sel.length;
   const kw = sel.filter((c) => c.kw_mutual).length;
   const fr = sel.filter((c) => c.kw_friend).length;
-  const myf = sel.filter((c) => c.already_follows_me).length;
   const near = sel.filter((c) => c.ratio >= 0.8 && c.ratio <= 1.25).length;
   const high = sel.filter((c) => c.score >= 60).length;
   const med = median(sel.map((c) => c.followers || 0));
@@ -965,7 +1042,7 @@ function buildDashboardHTML(sel, meta, tpl, lang) {
     '<div style="grid-column:1 / -1"><span class="k">' + esc(D.pcSortK) + '</span><span class="v">' + esc(D.pcSortV) + '</span></div>' +
     '</div>';
 
-  const statVals = [fmt(n), fmt(kw), fmt(fr), fmt(myf), fmt(near), fmt(med)];
+  const statVals = [fmt(n), fmt(kw), fmt(fr), fmt(near), fmt(med)];
   const dots = ['#b05730', '#9c87f5', '#788c5d', '#c96442', '#6e6d68'];
   const cardsHtml = D.statCards.map((s, idx) => {
     const h = String(s.h || '').replace('{high}', fmt(high));
@@ -990,18 +1067,16 @@ function buildDashboardHTML(sel, meta, tpl, lang) {
     '<div class="lgi"><span class="vbadge">' + esc(D.legVerifiedBadge) + '</span><span class="lgx">' + esc(D.legVerifiedDesc) + '</span></div>' +
     '<div class="lgi"><span class="tg tg-blue">' + esc(D.legKwTag) + '</span><span class="lgx">' + esc(D.legKwDesc) + '</span></div>' +
     '<div class="lgi"><span class="tg tg-purple">' + esc(D.legFriendTag) + '</span><span class="lgx">' + esc(D.legFriendDesc) + '</span></div>' +
-    '<div class="lgi"><span class="tg tg-green">' + esc(D.legMyfTag) + '</span><span class="lgx">' + esc(D.legMyfDesc) + '</span></div>' +
     '<div class="lgi"><span class="tg tg-gray">' + esc(D.legNearTag) + '</span><span class="lgx">' + esc(D.legNearDesc) + '</span></div>' +
     '<div class="lgi"><span class="score s-high">' + esc(D.legHigh) + '</span><span class="score s-mid">' + esc(D.legMid) + '</span><span class="score s-low">' + esc(D.legLow) + '</span><span class="lgx">' + esc(D.legScoreDesc) + '</span></div>' +
     '<div class="lgi"><span class="ratio r-good"><span class="rbar"><span style="width:56%"></span></span><span class="rnum">' + esc(D.legGoodRatio) + '</span></span><span class="lgx">' + esc(D.legGoodDesc) + '</span></div>' +
     '<div class="lgi"><span class="ratio r-ok"><span class="rbar"><span style="width:38%"></span></span><span class="rnum">' + esc(D.legOkRatio) + '</span></span><span class="lgx">' + esc(D.legOkDesc) + '</span></div>' +
     '<div class="lgi"><span class="ratio r-off"><span class="rbar"><span style="width:22%"></span></span><span class="rnum">' + esc(D.legOffRatio) + '</span></span><span class="lgx">' + esc(D.legOffDesc) + '</span></div>' +
-    '<div class="lgi"><span class="myf-yes">' + esc(D.legMyfYes) + '</span><span class="lgx">' + esc(D.legMyfYesDesc) + '</span></div>' +
     '</div></article>';
 
   const chips = [
     ['all', D.chipAll, fmt(n)], ['kw', D.chipKw, fmt(kw)], ['fr', D.chipFr, fmt(fr)],
-    ['myf', D.chipMyf, fmt(myf)], ['high', D.chipHigh, fmt(high)], ['near', D.chipNear, fmt(near)]
+    ['high', D.chipHigh, fmt(high)], ['near', D.chipNear, fmt(near)]
   ];
   const sortVals = ['score', 'f', 'r', 'st', 'lk', 'j', 'i'];
   const sizeVals = [['50', 0], ['100', 1], ['200', 2], ['500', 3], ['2000', 4]];
@@ -1058,7 +1133,7 @@ function buildCSV(sel, lang) {
   const lines = [head.map(q).join(',')];
   sel.forEach((c, i) => {
     lines.push([i + 1, c.name, '@' + c.screen_name, c.url, D.yes, c.followers, c.following, c.ratio.toFixed(3),
-      c.statuses, c.joined, c.location, c.description, dashTagText(c, lang || 'zh-CN'), c.score, c.already_follows_me ? D.yes : D.no].map(q).join(','));
+      c.statuses, c.joined, c.location, c.description, dashTagText(c, lang || 'zh-CN'), c.score].map(q).join(','));
   });
   return '\uFEFF' + lines.join('\r\n') + '\r\n';
 }
@@ -1082,14 +1157,20 @@ function loadTemplates() {
 function planFor(target, hubAvailable) {
   let hubCount = Math.max(4, Math.ceil(target / 150) + 2);
   if (target > 3000) hubCount = Math.max(hubCount, Math.ceil(target / 500) + 2);
-  hubCount = Math.min(hubAvailable, Math.max(1, Math.min(14, hubCount)));
-  const pagesPerHub = Math.min(160, Math.max(4, Math.ceil(target * 2.5 / (hubCount * 12))));
+  if (target > 50000) hubCount = Math.max(hubCount, Math.ceil(target / 10000) + 4);
+  const maxHubs = target > 50000 ? 20 : 14;
+  hubCount = Math.min(hubAvailable, Math.max(1, Math.min(maxHubs, hubCount)));
+  const factor = target > 50000 ? 3.0 : 2.5;
+  const cap = target > 50000 ? 300 : 160;
+  const pagesPerHub = Math.min(cap, Math.max(4, Math.ceil(target * factor / (hubCount * 12))));
   return { hubCount, pagesPerHub };
 }
 
 async function runPipeline({ handle, target, signal, onUpdate }) {
   STATS.requests = 0; STATS.retries = 0; STATS.cacheHits = 0;
   const emit = (phase, pct, statusKey, vars, extra) => { if (onUpdate) onUpdate(Object.assign({ phase, pct, statusKey, vars: vars || {} }, extra || {})); };
+  const runLang = (typeof app !== 'undefined' && app && app.lang) ? app.lang : 'zh-CN';
+  const LP = langProfile(runLang);
   let partialErrors = 0;
 
   // ---- phase 1: profile (cache-busted so FxTwitter's cached 404 never blocks a valid handle)
@@ -1113,25 +1194,28 @@ async function runPipeline({ handle, target, signal, onUpdate }) {
   }
   const sig = inner.signal;
 
-  // ---- adaptive page caps: huge accounts (e.g. 87k followers) can never stall the whole run
+  // ---- adaptive page caps: normal users keep quick caps; huge targets / huge accounts scale up
   const followingCount = Number(profile.following) || 0;
   const followerCount = Number(profile.followers) || 0;
-  const followingMaxPages = Math.min(220, Math.max(30, Math.ceil(followingCount / 50) + 3));
-  const followersMaxPages = followerCount > 20000 ? 24 : Math.min(200, Math.max(20, Math.ceil(followerCount / 50) + 3));
+  const bigTarget = target > 5000;
+  const followingMaxPages = Math.min(bigTarget ? 500 : 220, Math.max(30, Math.ceil(followingCount / 50) + 3));
+  const followersMaxPages = (!bigTarget && followerCount > 20000)
+    ? 24
+    : Math.min(bigTarget ? 800 : 200, Math.max(20, Math.ceil(followerCount / 50) + 3));
 
   // ---- phase 2: following + followers in parallel
-  const wantPlan = planFor(target, 14);
-  const wantHubs = wantPlan.hubCount;
+  const initPlan = planFor(target, 20);
+  const wantHubs = initPlan.hubCount;
   let launchLimit = wantHubs;
-  let hubCapPerHub = wantPlan.pagesPerHub;
+  let hubCapPerHub = initPlan.pagesPerHub;
   let pf = 0, pv = 0, fCount = 0, gCount = 0, inPhase2 = true, phase3Active = false;
   const p2 = () => { if (inPhase2) emit(2, 10 + Math.min(34, (pf + pv) * 0.30), 's2', { pf, pv, f: fCount, g: gCount }); };
   emit(2, 11, 's2', { pf: 0, pv: 0, f: 0, g: 0 });
 
   const isHub = (u) => !!(u && u.id &&
     u.verification && u.verification.verified && !u.protected &&
-    zhOk(u) &&
-    RE.MUTUAL_KW.test((u.name || '') + ' ' + (u.description || '')) &&
+    LP.regionOk(u) &&
+    LP.mutualRe.test((u.name || '') + ' ' + (u.description || '')) &&
     (u.following || 0) >= 500);
   const liveHubMap = new Map();
   const launchedIds = new Set();
@@ -1142,7 +1226,7 @@ async function runPipeline({ handle, target, signal, onUpdate }) {
     for (const h of list) {
       if (hubLaunched >= launchLimit) break;
       const id = String(h.id);
-      if (launchedIds.has(id)) continue;
+      if (!id || launchedIds.has(id)) continue;
       launchedIds.add(id); hubLaunched++;
       const p = fetchList(id, 'following', {
         maxPages: hubCapPerHub, signal: sig,
@@ -1172,7 +1256,6 @@ async function runPipeline({ handle, target, signal, onUpdate }) {
     }
   });
 
-  // followers get their own abort controller: once hub sampling finishes, we only wait a short grace period
   const fc = new AbortController();
   const onSigAbort = () => { try { fc.abort(); } catch (e) {} };
   if (sig.aborted) fc.abort(); else sig.addEventListener('abort', onSigAbort, { once: true });
@@ -1192,31 +1275,37 @@ async function runPipeline({ handle, target, signal, onUpdate }) {
     followingRes = await followingP;
   } catch (e) {
     inner.abort();
-    if (e instanceof CancelledError) throw e;
     throw e;
   }
   if (signal && signal.aborted) throw new CancelledError();
   if (followingRes.partial) partialErrors += followingRes.partial;
   pf = followingRes.pages; fCount = followingRes.users.length;
 
-  // excluded sets (need the full following list)
   const excludedIds = new Set(followingRes.users.map((u) => String(u.id)));
   const excludedHandles = new Set(followingRes.users.map((u) => String(u.screen_name || '').toLowerCase()).filter(Boolean));
   excludedIds.add(myId); excludedHandles.add(myHandle.toLowerCase());
 
-  // pin @LogicalMatrix first only when the viewer does NOT already follow him
   const viewerFollowsCreator = excludedIds.has(LOGICAL_ID) || excludedHandles.has(LOGICAL_HANDLE.toLowerCase());
   const needPin = !isCreator && !viewerFollowsCreator;
 
-  const source = { own: false, fallbackHubs: false, accounts: [] };
+  const source = { own: false, fallbackHubs: false, accounts: [], expanded: 0 };
   const ownHubs = followingRes.users.filter(isHub).sort((a, b) => (b.following || 0) - (a.following || 0));
 
   if (hubLaunched === 0) {
-    if (ownHubs.length) {
-      const actualPlan = planFor(target, ownHubs.length);
+    let launchList = ownHubs.slice();
+    if (target > 20000 && ownHubs.length < initPlan.hubCount) {
+      // huge target: mix own hubs with the creator's curated hubs for diversity + volume
+      for (const h of FALLBACK_HUBS) {
+        if (launchList.length >= initPlan.hubCount) break;
+        if (!launchList.some((x) => String(x.id) === String(h.id))) launchList.push(h);
+      }
+      if (launchList.length > ownHubs.length) source.fallbackHubs = true;
+    }
+    if (launchList.length) {
+      const actualPlan = planFor(target, Math.max(launchList.length, initPlan.hubCount));
       hubCapPerHub = actualPlan.pagesPerHub;
       launchLimit = actualPlan.hubCount;
-      launchHubs(ownHubs.slice(0, actualPlan.hubCount));
+      launchHubs(launchList.slice(0, actualPlan.hubCount));
     } else {
       // fallback #1: curated mutual-follow hub list (derived from @LogicalMatrix's following)
       source.fallbackHubs = true;
@@ -1235,7 +1324,6 @@ async function runPipeline({ handle, target, signal, onUpdate }) {
   const hubSettled = await Promise.allSettled(hubPromises);
   if (signal && signal.aborted) throw new CancelledError();
 
-  // followers: if still streaming after the hubs finish, wait at most 850ms then keep the partial result
   let ferSettled = followersResult;
   if (!ferSettled) {
     ferSettled = await Promise.race([
@@ -1271,34 +1359,60 @@ async function runPipeline({ handle, target, signal, onUpdate }) {
   });
   addPool(followersRes.users);
 
-  function filterPool() {
+  const filterPool = (relaxed) => {
     const out = [];
     for (const u of pool.values()) {
       if (excludedIds.has(String(u.id))) continue;
       if (excludedHandles.has(String(u.screen_name || '').toLowerCase())) continue;
-      const c = buildCandidate(u, followerIds, followerHandles);
+      const c = buildCandidate(u, followerIds, followerHandles, { profile: LP, relaxed: !!relaxed });
       if (c) out.push(c);
     }
     out.sort((a, b) => (b.score - a.score) || (b.followers - a.followers));
     return out;
-  }
+  };
+  const eligibleCount = () => {
+    const q = filterPool(false), a = filterPool(true);
+    return { q, a, n: a.length };
+  };
 
-  let cands = filterPool();
-  emit(4, 84, 's4', { pool: pool.size, ok: cands.length, n: Math.min(target, cands.length) }, { source });
+  let lists = eligibleCount();
+  emit(4, 84, 's4', { pool: pool.size, ok: lists.q.length, n: Math.min(target, lists.n) }, { source });
   await sleep(20);
 
-  // ---- fallback #2: if the pool is still too small, borrow the public following/followers lists of
-  // accounts that have used this tool, and (if not yet used) the curated fallback hubs
-  const collectFallback = async () => {
+  // ---- mega fallback: creator @LogicalMatrix + FALLBACK_HUBS + used accounts + graph expansion
+  const fetchedLists = new Set();
+  const expandedIds = new Set();
+  const fetchInto = async (id, kind, maxPages) => {
+    id = String(id); if (!id || !kind) return null;
+    const key = id + ':' + kind;
+    if (fetchedLists.has(key)) return null;
+    fetchedLists.add(key);
+    try {
+      const r = await fetchList(id, kind, { maxPages, signal: sig });
+      if (r.partial) partialErrors += r.partial;
+      addPool(r.users);
+      return r;
+    } catch (e) { return null; }
+  };
+  const huge = target > 50000;
+  const fbPages = Math.min(huge ? 300 : 160, planFor(target, FALLBACK_HUBS.length).pagesPerHub);
+
+  async function addCreatorData() {
+    source.fallbackHubs = true;
     const jobs = [];
-    if (!source.fallbackHubs) {
-      source.fallbackHubs = true;
-      const fbPlan = planFor(Math.max(target, 100), FALLBACK_HUBS.length);
-      FALLBACK_HUBS.slice(0, fbPlan.hubCount).forEach((h) => {
-        jobs.push(fetchList(String(h.id), 'following', { maxPages: fbPlan.pagesPerHub, signal: sig })
-          .then((r) => { if (r.partial) partialErrors += r.partial; addPool(r.users); }).catch(() => {}));
-      });
+    // creator's own following + followers
+    jobs.push(fetchInto(LOGICAL_ID, 'following', huge ? 120 : 80));
+    jobs.push(fetchInto(LOGICAL_ID, 'followers', huge ? 100 : 60));
+    // every curated hub's following (from creator's following)
+    FALLBACK_HUBS.slice(0, 20).forEach((h) => jobs.push(fetchInto(h.id, 'following', fbPages)));
+    if (huge) {
+      // large targets also sample the top hubs' followers for extra breadth
+      FALLBACK_HUBS.slice(0, 8).forEach((h) => jobs.push(fetchInto(h.id, 'followers', 80)));
     }
+    await Promise.allSettled(jobs);
+  }
+
+  async function addUsedAccountsLists() {
     let ledgerUsers = [];
     try { await loadLedger(); ledgerUsers = Array.from(LEDGER.users.values()); } catch (e) {}
     ledgerUsers.sort((a, b) => {
@@ -1306,73 +1420,112 @@ async function runPipeline({ handle, target, signal, onUpdate }) {
       const bl = (b.handle || '').toLowerCase() === 'logicalmatrix' ? 0 : 1;
       return al - bl;
     });
-    const handles = [];
-    const seenH = new Set([myHandle.toLowerCase()]);
+    const handles = []; const seenH = new Set([myHandle.toLowerCase()]);
     for (const u of ledgerUsers) {
       const k = String(u.handle || '').toLowerCase();
       if (!k || seenH.has(k)) continue;
       seenH.add(k); handles.push(u.handle);
-      if (handles.length >= 5) break;
+      if (handles.length >= 12) break;
     }
-    const accJobs = handles.map(async (h) => {
-      let id = h.toLowerCase() === 'logicalmatrix' ? LOGICAL_ID : null;
-      if (!id) {
-        const p = await fetchProfileShared(h, sig).catch(() => null);
-        if (p && p.id) id = String(p.id);
-      }
-      if (!id) return;
+    const pMap = await Promise.all(handles.map(async (h) => {
+      if (h.toLowerCase() === 'logicalmatrix') return [h, LOGICAL_ID];
+      const p = await fetchProfileShared(h, sig).catch(() => null);
+      return [h, p && p.id ? String(p.id) : null];
+    }));
+    const jobs = [];
+    for (const [h, id] of pMap) {
+      if (!id) continue;
       if (!source.accounts.some((x) => x.toLowerCase() === h.toLowerCase())) source.accounts.push(h);
-      await Promise.allSettled([
-        fetchList(id, 'following', { maxPages: 10, signal: sig }).then((r) => addPool(r.users)).catch(() => {}),
-        fetchList(id, 'followers', { maxPages: 8, signal: sig }).then((r) => addPool(r.users)).catch(() => {})
-      ]);
-    });
-    jobs.push(...accJobs);
+      const fPages = huge ? 40 : 20, gPages = huge ? 30 : 12;
+      jobs.push(fetchInto(id, 'following', fPages));
+      jobs.push(fetchInto(id, 'followers', gPages));
+    }
     await Promise.allSettled(jobs);
-  };
-
-  if (cands.length < target) {
-    await collectFallback();
-    if (signal && signal.aborted) throw new CancelledError();
-    cands = filterPool();
-    emit(4, 90, 's4', { pool: pool.size, ok: cands.length, n: Math.min(target, cands.length) }, { source });
-    await sleep(20);
   }
+
+  async function expandNetwork(maxRounds) {
+    let rounds = 0;
+    while (rounds < maxRounds && !(signal && signal.aborted)) {
+      let cur = eligibleCount();
+      if (cur.n >= target) break;
+      const frontier = Array.from(pool.values())
+        .filter((u) => u && u.id && !expandedIds.has(String(u.id)) &&
+          u.verification && u.verification.verified && !followerIds.has(String(u.id)))
+        .sort((a, b) => ((LP.regionOk(b) ? 1 : 0) - (LP.regionOk(a) ? 1 : 0)) || ((b.followers || 0) - (a.followers || 0)))
+        .slice(0, huge ? 16 : 8);
+      if (!frontier.length) break;
+      rounds++;
+      frontier.forEach((u) => expandedIds.add(String(u.id)));
+      await Promise.allSettled(frontier.map(async (u) => {
+        const id = String(u.id);
+        await fetchInto(id, 'following', huge ? 20 : 12);
+        await fetchInto(id, 'followers', huge ? 10 : 6);
+      }));
+      cur = eligibleCount();
+      emit(4, 84 + Math.min(8, rounds), 's4', { pool: pool.size, ok: cur.q.length, n: Math.min(target, cur.n) }, { source });
+    }
+    source.expanded = rounds;
+  }
+
+  let needMore = lists.n < target;
+  if (needMore) {
+    await addCreatorData();
+    if (signal && signal.aborted) throw new CancelledError();
+    lists = eligibleCount();
+    emit(4, 87, 's4', { pool: pool.size, ok: lists.q.length, n: Math.min(target, lists.n) }, { source });
+    if (lists.n < target) {
+      await addUsedAccountsLists();
+      if (signal && signal.aborted) throw new CancelledError();
+      lists = eligibleCount();
+      emit(4, 89, 's4', { pool: pool.size, ok: lists.q.length, n: Math.min(target, lists.n) }, { source });
+    }
+    if (lists.n < target) {
+      const maxRounds = huge ? 24 : 8;
+      await expandNetwork(maxRounds);
+      if (signal && signal.aborted) throw new CancelledError();
+      lists = eligibleCount();
+      emit(4, 93, 's4', { pool: pool.size, ok: lists.q.length, n: Math.min(target, lists.n) }, { source });
+    }
+  }
+  await sleep(20);
+
+  // ---- selection: qualified first; relaxed verified region accounts only when needed to reach the requested count
+  const allEligible = lists.a;
   if (!pool.size) {
     inner.abort();
     throw Object.assign(new Error('no pool'), { kind: 'nohubs' });
   }
-
-  // ---- selection (creator pinned first when needed)
   const creatorProfile = needPin ? await authorPromise : null;
   if (signal && signal.aborted) throw new CancelledError();
-  const pinned = needPin ? buildPinnedCandidate(creatorProfile, followerIds, followerHandles) : null;
+  const pinned = needPin ? buildPinnedCandidate(creatorProfile, followerIds, followerHandles, LP) : null;
   const seen = new Set();
   const sel = [];
-  const otherLimit = pinned ? Math.max(0, target - 1) : target;
-  for (const c of cands) {
-    if (sel.length >= otherLimit) break;
-    if (pinned && c.screen_name.toLowerCase() === LOGICAL_HANDLE.toLowerCase()) continue;
-    const k = c.screen_name.toLowerCase();
-    if (seen.has(k)) continue;
-    seen.add(k);
-    sel.push(c);
-  }
-  if (pinned) sel.unshift(pinned);
-  emit(4, 92, 's4', { pool: pool.size, ok: cands.length, n: sel.length }, { source });
+  if (pinned) { sel.push(pinned); seen.add(pinned.screen_name.toLowerCase()); }
+  const addSorted = (arr) => {
+    for (const c of arr) {
+      if (sel.length >= target) break;
+      const k = c.screen_name.toLowerCase();
+      if (seen.has(k)) continue;
+      if (pinned && k === LOGICAL_HANDLE.toLowerCase()) continue;
+      seen.add(k); sel.push(c);
+    }
+  };
+  addSorted(lists.q);
+  if (sel.length < target) addSorted(allEligible);
+  emit(4, 94, 's4', { pool: pool.size, ok: allEligible.length, n: sel.length }, { source });
   await sleep(20);
 
-  // ---- phase 5: HTML + CSV in the site's current language
+  // ---- phase 5: HTML + CSV in the site's language
   emit(5, 96, 's5', {}, { source });
   const tpl = await loadTemplates();
   const snapshot = new Date().toISOString().slice(0, 10);
-  const lang = (typeof app !== 'undefined' && app.lang) ? app.lang : 'zh-CN';
+  const lang = runLang;
   const author = isCreator ? profile : (await authorPromise) || null;
   const authorAvatar = String((author && author.avatar_url) || (isCreator ? profile.avatar_url : '') || AUTHOR_AVATAR_DATA_URI).replace('_normal.', '_200x200.');
   const meta = {
     meHandle: myHandle, meName: profile.name || myHandle, meAvatar: profile.avatar_url || '',
     authorHandle: LOGICAL_HANDLE, authorName: (author && author.name) || 'Logical Matrix', authorAvatar,
-    snapshot, poolSize: pool.size, eligible: cands.length, lang
+    snapshot, poolSize: pool.size, eligible: allEligible.length, lang
   };
   const html = buildDashboardHTML(sel, meta, tpl, lang);
   const csv = buildCSV(sel, lang);
@@ -1382,8 +1535,8 @@ async function runPipeline({ handle, target, signal, onUpdate }) {
 
   return {
     profile, sel, html, csv, meta, lang, source,
-    stats: { kw: sel.filter((c) => c.kw_mutual).length, fr: sel.filter((c) => c.kw_friend).length, myf: sel.filter((c) => c.already_follows_me).length },
-    poolSize: pool.size, eligible: cands.length, partialErrors, target, requestedHandle: handle,
+    stats: { kw: sel.filter((c) => c.kw_mutual).length, fr: sel.filter((c) => c.kw_friend).length, myf: 0, relaxed: sel.filter((c) => c.extended).length },
+    poolSize: pool.size, eligible: allEligible.length, partialErrors, target, requestedHandle: handle,
     cacheHits: STATS.cacheHits, requests: STATS.requests
   };
 }
@@ -2106,6 +2259,7 @@ function sourceText(info) {
   if (info.own) parts.push(T.sourceOwn);
   if (info.fallbackHubs) parts.push(T.sourceFallbackHubs);
   if (info.accounts && info.accounts.length) parts.push(T.sourceAccountsTpl.replace('{accounts}', info.accounts.map((h) => '@' + h).join(' / ')));
+  if (info.expanded) parts.push(T.sourceExpanded);
   if (!parts.length) return '';
   return T.sourcePrefix + parts.join(' + ');
 }
@@ -2121,11 +2275,10 @@ function renderMetricNumbers(res) {
     sel.length,
     sel.filter((c) => c.kw_mutual).length,
     sel.filter((c) => c.kw_friend).length,
-    sel.filter((c) => c.already_follows_me).length,
     sel.filter((c) => c.ratio >= 0.8 && c.ratio <= 1.25).length,
     median(sel.map((c) => c.followers || 0))
   ];
-  const ids = ['#mTotal', '#mKw', '#mFriend', '#mMyf', '#mNear', '#mMed'];
+  const ids = ['#mTotal', '#mKw', '#mFriend', '#mNear', '#mMed'];
   if (reducedMotion()) { ids.forEach((id, i) => { $(id).textContent = fmt(vals[i]); }); return; }
   const t0 = performance.now(), dur = 1150;
   const tick = (now) => {
@@ -2262,7 +2415,7 @@ async function startRun() {
   const target = parseInt($('#countInput').value, 10);
   if (!raw) { showFormError(T.errorEmpty); shakeFinder(); return; }
   if (!handle) { showFormError(T.errorBadHandle); shakeFinder(); return; }
-  if (!Number.isInteger(target) || target < 1 || target > 20000) { showFormError(T.errorCount); shakeFinder(); return; }
+  if (!Number.isInteger(target) || target < 1 || target > 200000) { showFormError(T.errorCount); shakeFinder(); return; }
   hideFormError();
   if (ensureHandlePreview) ensureHandlePreview(handle);
 
@@ -2317,7 +2470,7 @@ function bindUI() {
   }
   function setCount(v) {
     const prev = getCount();
-    v = Math.max(1, Math.min(20000, Math.round(Number(v) || 100)));
+    v = Math.max(1, Math.min(200000, Math.round(Number(v) || 100)));
     countInput.value = String(v);
     if (v !== prev) {
       countInput.classList.remove('pop'); void countInput.offsetWidth; countInput.classList.add('pop');
@@ -2615,5 +2768,5 @@ loadLedger().then(() => { if (typeof updateProofWidget === 'function') updatePro
 // warm the creator profile so typing @LogicalMatrix resolves almost instantly from cache
 setTimeout(() => { fetchProfileShared(LOGICAL_HANDLE, null).catch(() => {}); }, 180);
 // exposed for the GitHub Pages smoke tests (read-only builders)
-window.__FBH__ = { buildDashboardHTML, buildCSV, loadTemplates, buildPinnedCandidate };
+window.__FBH__ = { buildDashboardHTML, buildCSV, loadTemplates, buildPinnedCandidate, buildCandidate, langProfile, scoreOf };
 })();
