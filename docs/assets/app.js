@@ -111,15 +111,15 @@ const I18N = {
     metaDesc: 'Type your X handle and find verified Chinese accounts you do not follow yet — follower count ≈ following count, with mutual-follow bios. Default 100, any amount. One click → HTML dashboard + CSV. No login, no cookies.',
     used: 'Total runs', times: '', eyebrow: 'X · Follow-back Index',
     h1: 'Find the blue-checks who\'ll <span class="hl">follow back</span><span class="dot">.</span>',
-    lede: 'Enter your X handle to screen verified accounts where neither follows the other, followers ≈ following, and the bio signals mutual/friend-seeking. Default 100, up to 200,000; toggle target-language region matching; export HTML dashboard + CSV.',
-    handleLabel: 'Your X handle', countLabel: 'How many', run: 'Generate list', running: 'Generating…', cancel: 'Cancel', quickPresets: 'Quick amounts',
-    trust1: 'No login', trust2: 'No cookies', trust3: 'Read-only FxTwitter public API',
+    lede: 'Screen verified blue checks where neither follows the other, followers ≈ following, and bio signals follow-back. Up to 200,000; export HTML + CSV.',
+    handleLabel: 'Your X handle', countLabel: 'How many', run: 'Generate list', running: 'Generating…', cancel: 'Cancel', quickPresets: 'Quick',
+    trust1: 'No login', trust2: 'No cookies', trust3: 'Read-only FxTwitter API',
     capacityNote: 'Note: up to 200,000 accounts per run. The tool reads your following/followers and mutual-follow hubs first; when the pool is short it falls back to @LogicalMatrix\'s public data and the public following/followers lists of accounts that used this tool, and labels the data source in progress and results.',
     ppFollowers: '{n} followers', ppFollowing: '{n} following', ppVerified: 'Verified', ppNotVerified: 'Not verified',
     proofRuns: 'completed runs', proofUsers: 'accounts used', sphereHint: 'Drag to rotate',
     ppLoading: 'Loading profile…', ppUnavailable: 'Profile is slow to respond — generation will retry automatically',
     sourcePrefix: 'Data source: ', sourceOwn: 'mutual-follow hubs in your following list', sourceFallbackHubs: "@LogicalMatrix's data (mutual-follow hub list + public following/followers)", sourceAccountsTpl: 'public following/followers lists of accounts that used this tool ({accounts})', sourceExpanded: 'expanded via public following chains',
-    regionMatch: 'Target-language region match', regionMatchOn: 'Checked: only the current UI language region (English)', regionMatchOff: 'Unchecked: no region limit — strict-qualified blue checks worldwide', regionBadge: 'EN', regionBadgeAll: 'Global',
+    regionMatch: 'Language region', regionMatchOn: 'Checked: only the current UI language region (English)', regionMatchOff: 'Unchecked: no region limit — strict-qualified blue checks worldwide', regionBadge: 'EN', regionBadgeAll: 'Global',
     progressTitle: 'Finding your follow-backs', doneEyebrow: 'Done',
     p1: 'Reading your profile', p2: 'Reading following / followers', p3: 'Sampling mutual-follow hubs', p4: 'Filtering & scoring', p5: 'Building HTML & CSV',
     s1: 'Checking @{h} …',
@@ -159,15 +159,15 @@ const I18N = {
     metaDesc: 'X のハンドルを入力すると、まだフォローしていない「フォロワー数 ≈ フォロー数」「相互フォロー記載」の認証アカウントを抽出。既定 100 件、件数自由。HTML ダッシュボード + CSV を生成。ログイン不要・Cookie 不要。',
     used: '累計生成', times: '回', eyebrow: 'X · Follow-back Index',
     h1: 'フォローバックしてくれる<span class="hl">認証アカウント</span><span class="dot">.</span>',
-    lede: 'X アカウントを入力すると、双方フォローなし・フォロワー≈フォロー・プロフィールに相互フォロー/友達募集がある認証アカウントを抽出します。既定 100、最大 200,000。対象言語の地域一致を切替可能。HTML ダッシュボード + CSV を生成。',
-    handleLabel: 'あなたの X ハンドル', countLabel: '生成件数', run: 'リストを生成', running: '生成中…', cancel: 'キャンセル', quickPresets: 'かんたん指定',
-    trust1: 'ログイン不要', trust2: 'Cookie 不要', trust3: 'FxTwitter 公開 API・読み取り専用',
+    lede: 'X アカウントを入力。双方フォローなし・フォロワー≈フォロー・プロフィールに相互フォロー/友達募集がある認証アカウントを抽出。最大 200,000 件、HTML + CSV で出力。',
+    handleLabel: 'あなたの X ハンドル', countLabel: '生成件数', run: 'リストを生成', running: '生成中…', cancel: 'キャンセル', quickPresets: 'かんたん',
+    trust1: 'ログイン不要', trust2: 'Cookie 不要', trust3: 'FxTwitter API（読取専用）',
     capacityNote: 'ご注意：1 回最大 200,000 件。まずあなたの following/followers と相互フォロー hub を読み、候補が不足する場合は @LogicalMatrix の公開データ、次にこのツールを使ったアカウントの公開 following/followers にフォールバックし、進捗と結果にデータ元を表示します。',
     ppFollowers: 'フォロワー {n}', ppFollowing: 'フォロー {n}', ppVerified: '認証済み', ppNotVerified: '未認証',
     proofRuns: '回の生成完了', proofUsers: 'アカウントが利用', sphereHint: 'ドラッグで回転',
     ppLoading: 'プロフィールを取得中…', ppUnavailable: 'プロフィールを取得できません。生成時に自動で再試行します',
     sourcePrefix: 'データ元：', sourceOwn: 'あなたのフォロー一覧にある相互フォロー hub', sourceFallbackHubs: '@LogicalMatrix のデータ（相互フォロー hub リスト + 公開フォロー/フォロワー）', sourceAccountsTpl: 'このツールを使ったアカウント（{accounts}）の公開フォロー/フォロワー一覧', sourceExpanded: '公開フォロー連鎖で候補プールを自動拡張',
-    regionMatch: '対象言語の地域一致', regionMatchOn: 'チェック：現在の表示言語の地域のみ（日本語）', regionMatchOff: '未チェック：地域制限なし — 世界の厳格合格アカウントを対象', regionBadge: '日本語', regionBadgeAll: '世界',
+    regionMatch: '地域一致', regionMatchOn: 'チェック：現在の表示言語の地域のみ（日本語）', regionMatchOff: '未チェック：地域制限なし — 世界の厳格合格アカウントを対象', regionBadge: '日本語', regionBadgeAll: '世界',
     progressTitle: 'フォローバック候補を選別中', doneEyebrow: '完了',
     p1: 'プロフィールを取得', p2: 'フォロー / フォロワーを取得', p3: '相互フォロー hub から候補を抽出', p4: 'フィルタとスコアリング', p5: 'HTML ダッシュボードと CSV を生成',
     s1: '@{h} のプロフィールを確認中 …',
@@ -207,15 +207,15 @@ const I18N = {
     metaDesc: 'X 핸들을 입력하면 아직 팔로우하지 않은, 팔로워≈팔로잉이고 바이오에 맞팔/친구 찾기를 명시한 인증 계정을 자동으로 추려 드립니다. 기본 100개, 개수 자유. HTML 대시보드 + CSV 생성. 로그인·쿠키 불필요.',
     used: '누적 생성', times: '회', eyebrow: 'X · Follow-back Index',
     h1: '맞팔 해줄 <span class="hl">블루 배지</span> 계정 찾기<span class="dot">.</span>',
-    lede: 'X 계정을 입력하면 서로 팔로우하지 않음 · 팔로워≈팔로잉 · 바이오에 맞팔/친구 찾기 신호가 있는 인증 계정을선별합니다. 기본 100, 최대 200,000. 대상 언어 지역 일치 전환 가능. HTML 대시보드 + CSV 생성.',
+    lede: 'X 계정을 입력하면 서로 팔로우하지 않음 · 팔로워≈팔로잉 · 바이오에 맞팔/친구 신호가 있는 인증 계정을 선별합니다. 최대 200,000개, HTML + CSV 출력.',
     handleLabel: '내 X 핸들', countLabel: '생성 개수', run: '목록 생성', running: '생성 중…', cancel: '취소', quickPresets: '빠른 선택',
-    trust1: '로그인 불필요', trust2: '쿠키 없음', trust3: 'FxTwitter 공개 API · 읽기 전용',
+    trust1: '로그인 불필요', trust2: '쿠키 없음', trust3: 'FxTwitter API · 읽기 전용',
     capacityNote: '참고: 한 번에 최대 200,000개까지 입력할 수 있습니다. 먼저 내 following/followers와 맞팔 허브를 읽고, 부족하면 @LogicalMatrix의 공개 데이터와 이 도구를 사용한 계정의 공개 following/followers 목록으로 폴백하며 진행/결과에 데이터 출처를 표시합니다.',
     ppFollowers: '팔로워 {n}', ppFollowing: '팔로잉 {n}', ppVerified: '인증됨', ppNotVerified: '미인증',
     proofRuns: '회 완료된 생성', proofUsers: '계정 사용', sphereHint: '드래그하여 회전',
     ppLoading: '프로필을 불러오는 중…', ppUnavailable: '프로필을 불러오지 못했습니다. 생성 시 자동으로 다시 시도합니다',
     sourcePrefix: '데이터 출처: ', sourceOwn: '내 팔로잉 목록의 맞팔 허브', sourceFallbackHubs: '@LogicalMatrix의 데이터(맞팔 허브 목록 + 공개 팔로잉/팔로워)', sourceAccountsTpl: '이 도구를 사용한 계정({accounts})의 공개 팔로잉/팔로워 목록', sourceExpanded: '공개 팔로잉 체인으로 후보 풀 자동 확장',
-    regionMatch: '대상 언어 지역 일치', regionMatchOn: '체크: 현재 UI 언어 지역만 일치(한국어)', regionMatchOff: '체크 해제: 지역 제한 없음 — 전 세계 엄격 합격 계정 포함', regionBadge: '한국어', regionBadgeAll: '전체',
+    regionMatch: '지역 일치', regionMatchOn: '체크: 현재 UI 언어 지역만 일치(한국어)', regionMatchOff: '체크 해제: 지역 제한 없음 — 전 세계 엄격 합격 계정 포함', regionBadge: '한국어', regionBadgeAll: '전체',
     progressTitle: '맞팔 후보를 찾는 중', doneEyebrow: '완료',
     p1: '프로필 읽는 중', p2: '팔로잉 / 팔로워 읽는 중', p3: '맞팔 허브에서 후보 샘플링', p4: '필터링 및 점수 계산', p5: 'HTML 대시보드 & CSV 생성',
     s1: '@{h} 프로필을 확인하는 중 …',
@@ -255,15 +255,15 @@ const I18N = {
     metaDesc: 'Nhập handle X của bạn để lọc các tài khoản tích xanh chưa theo dõi, có follow ≈ followers và ghi rõ "follow lại / kết bạn" trong bio. Mặc định 100, đổi tùy ý. Tạo bảng HTML + CSV. Không đăng nhập, không đọc cookie.',
     used: 'Lượt tạo', times: 'lần', eyebrow: 'X · Follow-back Index',
     h1: 'Tìm <span class="hl">tích xanh</span> sẽ theo dõi lại bạn<span class="dot">.</span>',
-    lede: 'Nhập tài khoản X để lọc tài khoản tích xanh mà hai bên chưa follow nhau, followers ≈ following, bio có tín hiệu follow lại/kết bạn. Mặc định 100, tối đa 200.000; bật/tắt khớp khu vực ngôn ngữ mục tiêu; xuất HTML dashboard + CSV.',
+    lede: 'Nhập tài khoản X để lọc tích xanh mà hai bên chưa follow nhau, followers ≈ following, bio có tín hiệu follow lại/kết bạn. Tối đa 200.000; xuất HTML + CSV.',
     handleLabel: 'Handle X của bạn', countLabel: 'Số lượng', run: 'Tạo danh sách', running: 'Đang tạo…', cancel: 'Hủy', quickPresets: 'Số nhanh',
-    trust1: 'Không cần đăng nhập', trust2: 'Không đọc cookie', trust3: 'API công khai FxTwitter · chỉ đọc',
+    trust1: 'Không cần login', trust2: 'Không đọc cookie', trust3: 'FxTwitter API (chỉ đọc)',
     capacityNote: 'Lưu ý: tối đa 200.000 tài khoản mỗi lần. Công cụ đọc following/followers và hub follow-back của bạn trước; khi thiếu sẽ fallback dữ liệu công khai của @LogicalMatrix và danh sách following/followers công khai của các tài khoản đã dùng công cụ, đồng thời ghi rõ nguồn dữ liệu trong tiến trình và kết quả.',
     ppFollowers: '{n} followers', ppFollowing: '{n} following', ppVerified: 'Đã xác minh', ppNotVerified: 'Chưa xác minh',
     proofRuns: 'lượt tạo hoàn tất', proofUsers: 'tài khoản đã dùng', sphereHint: 'Kéo để xoay',
     ppLoading: 'Đang tải hồ sơ…', ppUnavailable: 'Tạm thời chưa tải được hồ sơ — khi tạo danh sách sẽ tự thử lại',
     sourcePrefix: 'Nguồn dữ liệu: ', sourceOwn: 'các hub follow-back trong danh sách following của bạn', sourceFallbackHubs: 'dữ liệu của @LogicalMatrix (danh sách hub follow-back + following/followers công khai)', sourceAccountsTpl: 'danh sách following/followers công khai của các tài khoản đã dùng công cụ ({accounts})', sourceExpanded: 'mở rộng pool qua chuỗi following công khai',
-    regionMatch: 'Khớp khu vực ngôn ngữ mục tiêu', regionMatchOn: 'Đã chọn: chỉ khu vực ngôn ngữ giao diện hiện tại (Tiếng Việt)', regionMatchOff: 'Bỏ chọn: không giới hạn khu vực — gồm mọi tài khoản đạt chuẩn nghiêm ngặt toàn cầu', regionBadge: 'VI', regionBadgeAll: 'Toàn cầu',
+    regionMatch: 'Ngôn ngữ', regionMatchOn: 'Đã chọn: chỉ khu vực ngôn ngữ giao diện hiện tại (Tiếng Việt)', regionMatchOff: 'Bỏ chọn: không giới hạn khu vực — gồm mọi tài khoản đạt chuẩn nghiêm ngặt toàn cầu', regionBadge: 'VI', regionBadgeAll: 'Toàn cầu',
     progressTitle: 'Đang lọc cho bạn', doneEyebrow: 'Hoàn tất',
     p1: 'Đọc hồ sơ', p2: 'Đọc following / followers', p3: 'Lấy mẫu từ các hub follow-back', p4: 'Lọc & chấm điểm', p5: 'Tạo bảng HTML & CSV',
     s1: 'Đang kiểm tra hồ sơ @{h} …',
@@ -2710,13 +2710,20 @@ function animateHeadline(el) {
       if (k.nodeType === 3) {
         const text = k.textContent; if (!text) continue;
         const frag = document.createDocumentFragment();
+        let word = null;
         for (const ch of Array.from(text)) {
-          const span = document.createElement('span');
           const isSpace = /\s/.test(ch);
-          span.className = 'ch' + (isSpace ? ' sp' : '');
-          span.style.setProperty('--ci', idx++);
-          span.textContent = isSpace ? '\u00a0' : ch;
-          frag.appendChild(span);
+          if (isSpace) {
+            word = null;
+            const sp = document.createElement('span');
+            sp.className = 'ch sp'; sp.style.setProperty('--ci', idx++); sp.textContent = '\u00a0';
+            frag.appendChild(sp);
+          } else {
+            if (!word) { word = document.createElement('span'); word.className = 'word'; frag.appendChild(word); }
+            const span = document.createElement('span');
+            span.className = 'ch'; span.style.setProperty('--ci', idx++); span.textContent = ch;
+            word.appendChild(span);
+          }
         }
         k.replaceWith(frag);
       } else if (k.nodeType === 1 && !k.classList.contains('ch')) {

@@ -105,8 +105,14 @@ h1 .hl{color:var(--brand-600);font-style:italic;white-space:nowrap;background:li
 h1 .dot{color:var(--brand-500);}
 .ch{display:inline-block;opacity:0;transform:translateY(.5em) rotate(1.5deg);filter:blur(8px);animation:charIn .86s var(--ease-out) both;
   animation-delay:calc(var(--ci,0) * 22ms + 100ms);will-change:transform,opacity,filter;}
+.word{display:inline-block;white-space:nowrap;}
 .ch.sp{width:.24em;}
-.lede{margin:24px auto 0;max-width:800px;font-family:var(--font-sans);font-size:18px;font-weight:400;line-height:1.7;color:var(--text-600);}
+.lede{margin:24px auto 0;max-width:800px;font-family:var(--font-sans);font-size:18px;font-weight:400;line-height:1.7;color:var(--text-600);text-wrap:balance;}
+/* keep longer Latin/Japanese/Vietnamese headlines on one line and the same vertical rhythm as the Chinese hero */
+html[lang="en"] h1{font-size:clamp(34px,3.9vw,58px);min-height:clamp(90px,6.1vw,95px);letter-spacing:-.022em;display:flex;align-items:center;justify-content:center;}
+html[lang="ja"] h1{font-size:clamp(30px,3.45vw,50px);min-height:clamp(90px,6.1vw,95px);letter-spacing:-.02em;display:flex;align-items:center;justify-content:center;}
+html[lang="vi"] h1{font-size:clamp(30px,3.55vw,52px);min-height:clamp(90px,6.1vw,95px);letter-spacing:-.022em;display:flex;align-items:center;justify-content:center;}
+html[lang="ko"] h1{min-height:clamp(90px,6.1vw,95px);display:flex;align-items:center;justify-content:center;}
 
 /* ---------------- finder ---------------- */
 .finder{position:relative;max-width:1040px;margin:38px auto 0;display:flex;align-items:stretch;gap:0;padding:10px;
@@ -170,17 +176,17 @@ h1 .dot{color:var(--brand-500);}
 .cta.busy .cta-ico{animation:spin 1.1s linear infinite;}
 .cta .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.34);transform:scale(0);animation:ripple .62s ease-out forwards;pointer-events:none;}
 
-.under-row{max-width:1040px;margin:18px auto 0;display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap;}
-.presets{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
-.preset-lbl{font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--text-500);margin-right:4px;}
-.preset{border:1px solid var(--border-300);background:rgba(255,255,255,.68);border-radius:999px;padding:5px 12px;
+.under-row{max-width:1040px;margin:18px auto 0;display:flex;justify-content:space-between;align-items:center;gap:10px 14px;flex-wrap:wrap;}
+.presets{display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+.preset-lbl{font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--text-500);margin-right:2px;}
+.preset{border:1px solid var(--border-300);background:rgba(255,255,255,.68);border-radius:999px;padding:5px 10px;
   font-size:12.5px;font-weight:500;color:var(--text-600);cursor:pointer;font-variant-numeric:tabular-nums;
   transition:transform .24s var(--ease-spring),background .15s,border-color .15s,color .15s;}
 .preset:hover{background:var(--brand-50);border-color:var(--brand-200);color:var(--brand-700);transform:translateY(-1px);}
 .preset:active{transform:scale(.92);}
 .preset.on{background:var(--text-800);color:#fff;border-color:var(--text-800);}
 .preset.bounce{animation:pop .34s var(--ease-spring);}
-.trust-line{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;}
+.trust-line{display:flex;align-items:center;gap:8px 11px;flex-wrap:wrap;}
 .trust-chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;color:var(--text-600);white-space:nowrap;}
 .dot-ok{width:6px;height:6px;border-radius:50%;background:var(--success-500);box-shadow:0 0 0 3px rgba(120,140,93,.15);display:inline-block;flex:none;}
 /* live profile preview under the finder */

@@ -1,5 +1,12 @@
 # Changelog
 
+## 26.12.26 — Round 13 · align en/ja/ko/vi homepage layout with the Chinese version
+
+- Headline character animation now groups letters by word (`.word` nowrap), so “blue-checks” never breaks mid-word; Latin/Japanese/Vietnamese headline sizes are tuned to one line inside the same 90–95px hero block as Chinese.
+- en/ja/ko/vi lede copy shortened to two lines (same finder offset as Chinese at 1440 & 2130 viewports).
+- Shortened visible en/ja/ko/vi labels (Quick, Language region, Read-only FxTwitter API, 地域一致, 지역 일치, Ngôn ngữ, …) and tightened under-row gaps so quick amounts + region pill + trust chips stay on ONE row in all six languages (1440 measured: row height 33, sameRow true, overflow 0).
+- Cache-bust bumped to `?v=20261227-r14`; refreshed screenshots/docs.
+
 ## 26.12.26 — Round 12 · “目标语言地区匹配” toggle (on = current UI language region, off = global strict)
 
 - Added a **compact inline pill switch** (177×27px) in the same row as quick presets / trust chips — check-square + “目标语言地区匹配” + region badge (简中/全球), tooltip/aria-label for full explanation; no independent card block. Default ON: only the current UI language region (zh-CN → Chinese region etc.); unchecked: no region restriction — strict-qualified blue checks worldwide (mutual/friend keywords matched across all supported languages plus extra ES/PT/FR/DE/ID/AR/RU follow-back/friend terms). Still enforces every strict rule; preference persisted in localStorage.
