@@ -120,7 +120,12 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 
 ## 测试记录
 
-- **Round 14（最新 · 手机端多语言标题溢出修复）**
+- **Round 15（最新 · 手机端控件区居中/网格重排）**
+  - 手机（≤760px）`.under-row` 改为纵向居中：`.presets` 变成居中 3×2 等宽网格（`grid-template-columns:repeat(3,1fr)`，max-width 340），标签“快捷数量/Quick/…”独占一行居中；按钮最小高度 36、等宽对齐。
+  - `.trust-line` 居中列布局：`#regionToggle` 胶囊独占一行居中；`.trust-chips` 居中 flex-wrap（gap 7×10），信任标记成组居中换行（320–360px 为 2+1 居中，360px 中文/en/ko 单行，vi 单行或 2+1 居中）；`.capacity-note` 居中。
+  - 实测 320/360/390/430 × 六语言：`labelOff=0`、`regionOff=0`、`chipsOff=0`（相对视口中线偏差 0px），快捷按钮每行均严格 3 个（`[100,500,2000] / [10000,100000,200000]`），`docOverflow=0`、`main` 越界元素 0；360 中文与 360 越南语截图目检排版整齐。
+  - `.trust-chips` 包一层后桌面（1440/2053）单行布局保持不变。
+- **Round 14**
   - 根因：桌面端给 en/ja/vi/ko 的 `h1` 设了 `display:flex` 单行不换行 + `.word{white-space:nowrap}`；到 320–430px 手机视口时整行单词不折行，`main`/`hero` scrollWidth 超出视口 110–124px（en/ja/ko/vi）。
   - 修复：≤760px 媒体查询将所有语言 h1 改回 `display:block; min-height:0; max-width:100%; text-wrap:balance`，按语言给手机字号（en 28–44 / ja 24–38 / vi 24–38 / ko 28–42px）并允许 `.word` 正常折行；highlight `.hl` 保持 nowrap。桌面端保持此前对齐规则。
   - 实测 320/360/390/430/761/768/900 七宽度 × 六语言：`document.scrollWidth - innerWidth = 0`，`main` 内无超出视口元素；320px vi 与 390px en 截图目检无溢出/无截字；缓存版本升到 `?v=20261227-r15`。

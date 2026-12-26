@@ -187,6 +187,7 @@ html[lang="ko"] h1{min-height:clamp(90px,6.1vw,95px);display:flex;align-items:ce
 .preset.on{background:var(--text-800);color:#fff;border-color:var(--text-800);}
 .preset.bounce{animation:pop .34s var(--ease-spring);}
 .trust-line{display:flex;align-items:center;gap:8px 11px;flex-wrap:wrap;}
+.trust-chips{display:inline-flex;align-items:center;gap:8px 11px;flex-wrap:wrap;justify-content:center;min-width:0;}
 .trust-chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;color:var(--text-600);white-space:nowrap;}
 .dot-ok{width:6px;height:6px;border-radius:50%;background:var(--success-500);box-shadow:0 0 0 3px rgba(120,140,93,.15);display:inline-block;flex:none;}
 /* live profile preview under the finder */
@@ -492,9 +493,15 @@ html[lang="ko"] h1{min-height:clamp(90px,6.1vw,95px);display:flex;align-items:ce
   .lede{font-size:16px;line-height:1.7;margin-top:20px;}
   .hero-eyebrow{margin-bottom:14px;}
   .finder{margin-top:26px;}
-  .under-row{flex-direction:column;align-items:flex-start;gap:12px;}
-  .trust-line{justify-content:flex-start;}
-  .capacity-note{text-align:left;font-size:12.5px;margin-top:16px;}
+  .under-row{flex-direction:column;align-items:center;gap:16px;width:100%;}
+  .presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 8px;width:min(100%,340px);margin:0 auto;align-items:stretch;}
+  .preset-lbl{grid-column:1 / -1;text-align:center;margin:0 0 1px;font-size:11.5px;letter-spacing:.04em;}
+  .preset{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:36px;padding:6px 4px;text-align:center;font-size:13px;}
+  .trust-line{flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;}
+  .trust-chips{display:flex;justify-content:center;gap:7px 10px;width:100%;max-width:360px;}
+  .trust-chip{justify-content:center;font-size:12px;}
+  .region-chip{height:29px;padding:0 11px 0 8px;font-size:12.5px;}
+  .capacity-note{text-align:center;font-size:12.5px;margin-top:16px;}
   .proof-strip{gap:10px 14px;margin-top:20px;}
   .proof-strip.mode-single{min-height:78px;margin-top:14px;}
   .proof-strip.mode-single .proof-avatars{height:74px;padding:8px 12px;}

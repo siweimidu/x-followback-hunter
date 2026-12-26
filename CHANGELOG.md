@@ -1,5 +1,10 @@
 # Changelog
 
+## 26.12.26 — Round 15 · mobile control area redesign: centered 3×2 quick grid, centered region pill & trust chips
+
+- On ≤760px screens the under-row controls are now intentionally centered in every language: quick-amount presets become a centered 3×2 equal-width grid (label on its own centered line, 6 buttons in [100,500,2000]/[10000,100000,200000] rows), the region-match pill gets its own centered row, and the three trust chips are grouped in a centered wrapping trust-chips cluster; the capacity note is centered too.
+- Verified across 320/360/390/430px × zh-CN/zh-TW/en/ja/ko/vi: label/region/chips center offsets = 0px, 3 buttons per preset row, doc overflow 0, no main elements beyond viewport; 360px zh and vi screenshots inspected. Desktop 1440/2053 single-row alignment unchanged.
+
 ## 26.12.26 — Round 14 · fix mobile text overflow in all languages
 
 - Root cause: desktop-only language rules forced en/ja/vi/ko `h1` into a non-wrapping single-line flex row; at 320–430px widths words could not wrap and `main`/`hero` overflowed the viewport by up to 124px.
