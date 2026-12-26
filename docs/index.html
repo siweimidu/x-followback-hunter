@@ -107,7 +107,7 @@
         </div>
       </div>
       <div class="profile-preview" id="profilePreview" hidden aria-live="polite">
-        <span class="pp-avatar"><img id="ppAvatar" alt=""></span>
+        <span class="pp-avatar"><span class="pp-initial" id="ppInitial">@</span><img id="ppAvatar" alt="" hidden></span>
         <div class="pp-main">
           <div class="pp-line">
             <strong id="ppName"></strong>
@@ -147,7 +147,10 @@
         <div class="phase" data-phase="5"><span class="ph-dot">5</span><span class="ph-txt" data-i18n="p5">生成 HTML 看板与 CSV</span></div>
       </div>
       <div class="prog-foot">
-        <p class="prog-status" id="progStatus">准备中…</p>
+        <div class="prog-foot-copy">
+          <p class="prog-status" id="progStatus">准备中…</p>
+          <p class="prog-source" id="progSource" hidden></p>
+        </div>
         <button class="btn-ghost" id="cancelBtn" type="button" data-i18n="cancel">取消</button>
       </div>
     </article>
@@ -158,6 +161,7 @@
           <p class="eyebrow res-eyebrow"><span class="ok-dot"></span><span data-i18n="doneEyebrow">已完成</span></p>
           <h2 class="res-title" id="resTitle"></h2>
           <p class="res-sub" id="resSub"></p>
+          <p class="res-source" id="resSource" hidden></p>
         </div>
         <div class="res-stamp" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M5 12.5l4.3 4.3L19 6.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>

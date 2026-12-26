@@ -120,7 +120,16 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 
 ## 测试记录
 
-- **Round 7（最新 · 资料秒出 / 作者卡一键关注 / 站长置顶）**
+- **Round 8（最新 · 加载过渡 / 无 hub 回退 / 大账号防卡死 / 作者卡固定 / 置顶修复）**
+  - 头像加载：`setPreviewAvatar` 渐变底 + 首字母，`img` 成功 `onload` 后才淡入；破图 onerror 只移除 src。实测 `zzzznotexist` 预览 `is-loading`、首字母 Z、`img.hidden=true`、无破图。
+  - 头像墙首屏：初始化即 `proof-pending` 骨架；静态快照 0.8s 延迟时显示 2 个 skeleton；加载完成直接 `mode-few` 多人一次呈现（无 1 人中途闪烁）；实时账本追加用 190ms crossfade。
+  - 大账号防卡死：关注/粉丝页按 profile 规模封顶（粉丝 >20k 上限 24 页），hub 结束后 followers 仅 850ms 宽限即 abort 保留部分结果。实测 `@CuiMao`（87k 粉 / 1.6k 关注）**108.8s** 完成 100 条，不再卡 80%。
+  - 无 hub 回退：内置 20 个来自 `@LogicalMatrix` 关注列表的互关 hub；不足时再取使用过工具账号的公开 following/followers。实测 `@jack`（关注 3）**16.7s** 生成 100 条，进度/结果均显示「数据来源：@LogicalMatrix 的互关 hub 列表（备用）」。
+  - 作者卡固定：`buildDashboardHTML` / Python `step5_html.py` 的作者卡读取独立 author 字段（默认 `LogicalMatrix`，数据 URI 头像）；`@CuiMao` 导出 HTML 经正则与运行时确认 `pc-name=Logical Matrix`、`pc-role=作者账号`、`fc-handle=@LogicalMatrix`；Python 用 `--me SomeOther` 生成后 hero 仍显示 SomeOther，而作者卡固定 LogicalMatrix。
+  - 置顶修复：`rowHtml` 给 pinned 行加 `data-pin="1"`，dashboard runtime 在任意排序后把 pinned 行重新前置；`@CuiMao` 导出看板运行时首行 `data-sn=LogicalMatrix`、`data-pin=1`、`data-i=1`，共 100 条；`@jack` 同样。
+  - 作者卡点击：follow intent 改为 550×420 popup（`fbh_follow`），再开主页；两卡片 mock `window.open` 记录同一对 URL；X 自己的确认按钮由 X 站点控制。
+  - 本地/文件预览禁止写入公共账本：`LEDGER_WRITE_ENABLED` 在 localhost/file/noLedgerWrite 下为 false，避免测试污染。
+- **Round 7**
   - 资料读取：`fastProfileLookup` 并行 race `v2?cb` / `v1?cb` / `v2?x` × 大小写变体（4.5s 超时），首个有效 user 即写 20 分钟缓存；失败回退原重试链。页面加载后 380ms 预热 `@LogicalMatrix`。实测：输入后 **66–90ms** 弹出资料条，**0.30s** 补齐资料（`2,198 粉丝 · 3,177 关注`），再次输入 **195ms** 命中缓存。
   - 名单置顶：`buildPinnedCandidate` 生成 `pinned:true` 的 LogicalMatrix 候选（market 站长置顶 tag）；仅当 `!isCreator && !viewerFollowsCreator`（following 集合 id + handle 均不含 LogicalMatrix）时 `needPin=true`，`otherLimit=target-1` 后 `sel.unshift(pinned)`。单元验证：首行 `@LogicalMatrix`、HTML 含「站长置顶」、CSV 第一行 `1,Logical Matrix,@LogicalMatrix,...,站长置顶；简介含「互关」；…`，无 `__TOKEN__` 残留；6 语言看板构建仍 0 报错。
   - 作者卡一键关注：`.profile-card` / `.follow-card` click 拦截（保留 Ctrl/⌘/Shift/Alt 原生行为与选中文本），顺序 `window.open(followIntent)` + `window.open(profile)`；第一个失败则当前页跳 followIntent，第二个失败当前页跳 profile。Playwright mock `window.open` 记录：两个卡片均得到 `['https://x.com/intent/follow?screen_name=LogicalMatrix', 'https://x.com/LogicalMatrix']`，toast 显示「正在打开 @LogicalMatrix 的主页，并同时提交关注请求…」。网页版导出与 Python 2000 行看板（重新生成 verify 全通过）均验证一致。

@@ -1,5 +1,15 @@
 # Changelog
 
+## 26.12.26 — Round 8 · smooth loading, no-hub fallback with source credit, big-account guard, fixed author cards & pinned #1
+
+- **加载头像**：资料条加载态不再显示可能 404 的头像图，换成渐变底 + 首字母；真实头像加载成功后才淡入；输入框图标破图也清除并回退 X 标志。
+- **头像墙平滑出现**：首屏骨架 → 静态账本快照一次性铺多头像 → 实时账本增量 190ms 淡入淡出；不再先弹单头像再跳成多人。
+- **无互关 hub 回退 + 数据来源**：使用 `@LogicalMatrix` 互关 hub 清单（20 个，备用）；不足时再补充使用过工具账号的公开关注/粉丝列表。进度卡与结果卡显示「数据来源：…」。`@jack` 实测 16.7s 产出 100 条。
+- **大粉丝账号防卡死**：关注/粉丝分页按规模封顶，hub 结束后 followers 宽限 850ms 即截断带部分结果继续；`@CuiMao`（87k 粉）109s 完成，不再卡 80%。
+- **作者卡固定 @LogicalMatrix**：网页导出与 Python `step5_html.py` 的两张作者卡无论谁生成都显示 Logical Matrix / @LogicalMatrix；角色标签改为作者账号。
+- **置顶行排序修复**：pinned 行加 `data-pin="1"`，看板运行时任意排序都保持第一行；`@CuiMao` 实测首行 LogicalMatrix（站长置顶）共 100 条。
+- 关注请求窗口改为 X 官方推荐的 550×420 popup；README / docs / 截图 / GitHub About 同步更新。
+
 ## 26.12.26 — Round 7 · instant profile stats, one-click profile+follow on both author cards, pinned @LogicalMatrix #1 for non-followers
 
 - **资料读取大提速**：新增 `fastProfileLookup` —— 并行 race FxTwitter v1/v2 多个公开入口（带随机 query 防缓存 404、4.5s 超时），首个有效 user 立刻写入 20 分钟 IndexedDB 缓存；失败才回退原重试链；页面加载 380ms 后预热 `@LogicalMatrix`。实测输入后 66–90ms 弹出资料条、0.30s 补齐资料、重复输入 0.2s。

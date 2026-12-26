@@ -10,7 +10,7 @@ window.FBH_DASH = {
     leadTpl: '为 {meLink} 筛出的中文区蓝V候选。未关注 · 粉丝数≈关注数 · 简介明示互关或交友，共 <b>{n}</b> 位，按回关信号分从高到低排列。',
     htagZh: '中文区', htagVerified: '蓝V 认证', htagUnfollowed: '未关注', htagNear: '粉丝 ≈ 关注', htagMutual: '互关 / 交友',
     profileAria: '账号与数据说明',
-    pcCta: '点击关注作者', pcRole: '目标账号',
+    pcCta: '点击关注作者', pcRole: '作者账号',
     pcSourceK: 'Source', pcSnapshotK: 'Snapshot', pcScreenedK: 'Screened', pcSortK: 'Sort', pcSortV: '回关信号分 ↓',
     statsAria: '名单统计',
     statCards: [
@@ -94,7 +94,7 @@ window.FBH_DASH = {
     leadTpl: '為 {meLink} 篩出的中文區藍V候選。未追蹤 · 粉絲數≈追蹤數 · 簡介明示互關或交友，共 <b>{n}</b> 位，依回關訊號分由高到低排列。',
     htagZh: '中文區', htagVerified: '藍V 認證', htagUnfollowed: '未追蹤', htagNear: '粉絲 ≈ 追蹤', htagMutual: '互關 / 交友',
     profileAria: '帳號與資料說明',
-    pcCta: '點擊追蹤作者', pcRole: '目標帳號',
+    pcCta: '點擊追蹤作者', pcRole: '作者帳號',
     pcSourceK: 'Source', pcSnapshotK: 'Snapshot', pcScreenedK: 'Screened', pcSortK: 'Sort', pcSortV: '回關訊號分 ↓',
     statsAria: '名單統計',
     statCards: [
@@ -167,7 +167,7 @@ window.FBH_DASH = {
     leadTpl: 'Verified Chinese-region candidates screened for {meLink}. Not followed · followers ≈ following · bio mentions mutual-follow or friend-seeking. <b>{n}</b> accounts, ranked by follow-back signal score.',
     htagZh: 'Chinese region', htagVerified: 'Verified', htagUnfollowed: 'Not followed', htagNear: 'Followers ≈ following', htagMutual: 'Mutual / friends',
     profileAria: 'Account & data notes',
-    pcCta: 'Follow the author', pcRole: 'Target account',
+    pcCta: 'Follow the author', pcRole: 'Author',
     pcSourceK: 'Source', pcSnapshotK: 'Snapshot', pcScreenedK: 'Screened', pcSortK: 'Sort', pcSortV: 'Follow-back score ↓',
     statsAria: 'List stats',
     statCards: [
@@ -240,7 +240,7 @@ window.FBH_DASH = {
     leadTpl: '{meLink} 向けに抽出した中国語圏の認証アカウント候補。未フォロー · フォロワー≈フォロー · プロフィールに相互フォロー／友達募集を明記。全 <b>{n}</b> 件、フォローバックシグナル順。',
     htagZh: '中国語圏', htagVerified: '認証済み', htagUnfollowed: '未フォロー', htagNear: 'フォロワー ≈ フォロー', htagMutual: '相互 / 友達',
     profileAria: 'アカウントとデータの説明',
-    pcCta: '投稿者をフォロー', pcRole: '対象アカウント',
+    pcCta: '投稿者をフォロー', pcRole: '作者アカウント',
     pcSourceK: 'Source', pcSnapshotK: 'Snapshot', pcScreenedK: 'Screened', pcSortK: 'Sort', pcSortV: 'フォローバック点 ↓',
     statsAria: '名簿統計',
     statCards: [
@@ -313,7 +313,7 @@ window.FBH_DASH = {
     leadTpl: '{meLink}을(를) 위해 선별한 중국어권 인증 계정 후보. 미팔로우 · 팔로워≈팔로잉 · 바이오에 맞팔/친구 찾기 명시. 총 <b>{n}</b>개, 맞팔 신호 점수 순.',
     htagZh: '중국어권', htagVerified: '인증됨', htagUnfollowed: '미팔로우', htagNear: '팔로워 ≈ 팔로잉', htagMutual: '맞팔 / 친구',
     profileAria: '계정 및 데이터 설명',
-    pcCta: '작성자 팔로우', pcRole: '대상 계정',
+    pcCta: '작성자 팔로우', pcRole: '작성자 계정',
     pcSourceK: 'Source', pcSnapshotK: 'Snapshot', pcScreenedK: 'Screened', pcSortK: 'Sort', pcSortV: '맞팔 신호 점수 ↓',
     statsAria: '명단 통계',
     statCards: [
@@ -386,7 +386,7 @@ window.FBH_DASH = {
     leadTpl: 'Các ứng viên tích xanh khu vực tiếng Trung được lọc cho {meLink}. Chưa theo dõi · followers ≈ following · bio ghi rõ follow lại hoặc kết bạn. Tổng <b>{n}</b> tài khoản, xếp theo điểm tín hiệu follow-back.',
     htagZh: 'Khu vực tiếng Trung', htagVerified: 'Đã xác minh', htagUnfollowed: 'Chưa theo dõi', htagNear: 'Follower ≈ following', htagMutual: 'Follow lại / kết bạn',
     profileAria: 'Ghi chú tài khoản & dữ liệu',
-    pcCta: 'Theo dõi tác giả', pcRole: 'Tài khoản mục tiêu',
+    pcCta: 'Theo dõi tác giả', pcRole: 'Tài khoản tác giả',
     pcSourceK: 'Source', pcSnapshotK: 'Snapshot', pcScreenedK: 'Screened', pcSortK: 'Sort', pcSortV: 'Điểm follow-back ↓',
     statsAria: 'Thống kê danh sách',
     statCards: [

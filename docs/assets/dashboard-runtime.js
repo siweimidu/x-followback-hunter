@@ -40,6 +40,9 @@
   function render() {
     setBarH(); wrap.scrollTop = 0;
     cur = all.filter(match).sort(cmp[st.sort] || cmp.score);
+    // a pinned creator row (data-pin="1") always stays at the very top of the list, regardless of sort
+    var pinRows = cur.filter(function (r) { return r.dataset.pin === '1'; });
+    if (pinRows.length) cur = pinRows.concat(cur.filter(function (r) { return r.dataset.pin !== '1'; }));
     var total = cur.length, pages = Math.max(1, Math.ceil(total / st.size));
     if (st.page > pages) st.page = pages;
     if (st.page < 1) st.page = 1;
@@ -147,7 +150,11 @@
     e.preventDefault();
     var followUrl = 'https://x.com/intent/follow?screen_name=' + encodeURIComponent(author);
     var wFollow = null, wProfile = null;
-    try { wFollow = window.open(followUrl, '_blank'); if (wFollow) wFollow.opener = null; } catch (err) {}
+    // X's official follow web intent is designed for a ~550×420 child window
+    var w = Math.max(520, Math.min(600, window.innerWidth - 80));
+    var left = Math.round((window.screenX || 0) + Math.max(0, (window.innerWidth - w) / 2));
+    var top = Math.round((window.screenY || 0) + 90);
+    try { wFollow = window.open(followUrl, 'fbh_follow', 'popup=yes,width=' + w + ',height=420,left=' + left + ',top=' + top); if (wFollow) wFollow.opener = null; } catch (err) {}
     try { wProfile = window.open(profile, '_blank'); if (wProfile) wProfile.opener = null; } catch (err) {}
     if (wFollow) {
       if (!wProfile) window.location.href = profile;

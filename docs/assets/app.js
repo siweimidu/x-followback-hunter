@@ -22,6 +22,7 @@ const I18N = {
     ppFollowers: '{n} 粉丝', ppFollowing: '{n} 关注', ppVerified: '蓝V 认证', ppNotVerified: '未认证',
     proofRuns: '次已完成的生成', proofUsers: '位账号用过', sphereHint: '拖动旋转',
     ppLoading: '正在读取账号资料…', ppUnavailable: '资料暂时读取失败，生成时会自动重试',
+    sourcePrefix: '数据来源：', sourceOwn: '你关注列表里的互关 hub', sourceFallbackHubs: '@LogicalMatrix 的互关 hub 列表（备用）', sourceAccountsTpl: '使用过本工具的账号（{accounts}）的公开关注/粉丝列表',
     progressTitle: '正在为你筛选', doneEyebrow: '已完成',
     p1: '读取账号资料', p2: '读取你的关注 / 粉丝', p3: '从互关 hub 采样候选', p4: '筛选与打分', p5: '生成 HTML 看板与 CSV',
     s1: '正在确认 @{h} 的资料 …',
@@ -68,6 +69,7 @@ const I18N = {
     ppFollowers: '{n} 粉絲', ppFollowing: '{n} 追蹤', ppVerified: '藍V 認證', ppNotVerified: '未認證',
     proofRuns: '次已完成的生成', proofUsers: '個帳號用過', sphereHint: '拖曳旋轉',
     ppLoading: '正在讀取帳號資料…', ppUnavailable: '資料暫時讀取失敗，生成時會自動重試',
+    sourcePrefix: '資料來源：', sourceOwn: '你追蹤清單裡的互關 hub', sourceFallbackHubs: '@LogicalMatrix 的互關 hub 清單（備用）', sourceAccountsTpl: '使用過本工具的帳號（{accounts}）的公開追蹤/粉絲清單',
     progressTitle: '正在為你篩選', doneEyebrow: '已完成',
     p1: '讀取帳號資料', p2: '讀取你的追蹤 / 粉絲', p3: '從互關 hub 取樣候選', p4: '篩選與評分', p5: '產生 HTML 看板與 CSV',
     s1: '正在確認 @{h} 的資料 …',
@@ -114,6 +116,7 @@ const I18N = {
     ppFollowers: '{n} followers', ppFollowing: '{n} following', ppVerified: 'Verified', ppNotVerified: 'Not verified',
     proofRuns: 'completed runs', proofUsers: 'accounts used', sphereHint: 'Drag to rotate',
     ppLoading: 'Loading profile…', ppUnavailable: 'Profile is slow to respond — generation will retry automatically',
+    sourcePrefix: 'Data source: ', sourceOwn: 'mutual-follow hubs in your following list', sourceFallbackHubs: '@LogicalMatrix\'s mutual-follow hub list (fallback)', sourceAccountsTpl: 'public following/followers lists of accounts that used this tool ({accounts})',
     progressTitle: 'Finding your follow-backs', doneEyebrow: 'Done',
     p1: 'Reading your profile', p2: 'Reading following / followers', p3: 'Sampling mutual-follow hubs', p4: 'Filtering & scoring', p5: 'Building HTML & CSV',
     s1: 'Checking @{h} …',
@@ -160,6 +163,7 @@ const I18N = {
     ppFollowers: 'フォロワー {n}', ppFollowing: 'フォロー {n}', ppVerified: '認証済み', ppNotVerified: '未認証',
     proofRuns: '回の生成完了', proofUsers: 'アカウントが利用', sphereHint: 'ドラッグで回転',
     ppLoading: 'プロフィールを取得中…', ppUnavailable: 'プロフィールを取得できません。生成時に自動で再試行します',
+    sourcePrefix: 'データ元：', sourceOwn: 'あなたのフォロー一覧にある相互フォロー hub', sourceFallbackHubs: '@LogicalMatrix の相互フォロー hub リスト（予備）', sourceAccountsTpl: 'このツールを使ったアカウント（{accounts}）の公開フォロー/フォロワー一覧',
     progressTitle: 'フォローバック候補を選別中', doneEyebrow: '完了',
     p1: 'プロフィールを取得', p2: 'フォロー / フォロワーを取得', p3: '相互フォロー hub から候補を抽出', p4: 'フィルタとスコアリング', p5: 'HTML ダッシュボードと CSV を生成',
     s1: '@{h} のプロフィールを確認中 …',
@@ -206,6 +210,7 @@ const I18N = {
     ppFollowers: '팔로워 {n}', ppFollowing: '팔로잉 {n}', ppVerified: '인증됨', ppNotVerified: '미인증',
     proofRuns: '회 완료된 생성', proofUsers: '계정 사용', sphereHint: '드래그하여 회전',
     ppLoading: '프로필을 불러오는 중…', ppUnavailable: '프로필을 불러오지 못했습니다. 생성 시 자동으로 다시 시도합니다',
+    sourcePrefix: '데이터 출처: ', sourceOwn: '내 팔로잉 목록의 맞팔 허브', sourceFallbackHubs: '@LogicalMatrix의 맞팔 허브 목록(예비)', sourceAccountsTpl: '이 도구를 사용한 계정({accounts})의 공개 팔로잉/팔로워 목록',
     progressTitle: '맞팔 후보를 찾는 중', doneEyebrow: '완료',
     p1: '프로필 읽는 중', p2: '팔로잉 / 팔로워 읽는 중', p3: '맞팔 허브에서 후보 샘플링', p4: '필터링 및 점수 계산', p5: 'HTML 대시보드 & CSV 생성',
     s1: '@{h} 프로필을 확인하는 중 …',
@@ -252,6 +257,7 @@ const I18N = {
     ppFollowers: '{n} followers', ppFollowing: '{n} following', ppVerified: 'Đã xác minh', ppNotVerified: 'Chưa xác minh',
     proofRuns: 'lượt tạo hoàn tất', proofUsers: 'tài khoản đã dùng', sphereHint: 'Kéo để xoay',
     ppLoading: 'Đang tải hồ sơ…', ppUnavailable: 'Tạm thời chưa tải được hồ sơ — khi tạo danh sách sẽ tự thử lại',
+    sourcePrefix: 'Nguồn dữ liệu: ', sourceOwn: 'các hub follow-back trong danh sách following của bạn', sourceFallbackHubs: 'danh sách hub follow-back của @LogicalMatrix (dự phòng)', sourceAccountsTpl: 'danh sách following/followers công khai của các tài khoản đã dùng công cụ ({accounts})',
     progressTitle: 'Đang lọc cho bạn', doneEyebrow: 'Hoàn tất',
     p1: 'Đọc hồ sơ', p2: 'Đọc following / followers', p3: 'Lấy mẫu từ các hub follow-back', p4: 'Lọc & chấm điểm', p5: 'Tạo bảng HTML & CSV',
     s1: 'Đang kiểm tra hồ sơ @{h} …',
@@ -591,8 +597,8 @@ async function fetchList(profileId, kind, { maxPages = 250, signal = null, onPag
       try {
         d = await apiGet('/2/profile/id:' + profileId + '/' + kind, { params, signal, retries: 4 });
       } catch (e) {
-        if (e instanceof CancelledError) throw e;
         if (pages === 0) throw e;
+        // keep the partial pages we already collected (also when followers are cut for speed)
         partial++;
         break;
       }
@@ -717,6 +723,110 @@ function buildCandidate(u, followerIds, followerHandles) {
 /* Creator @LogicalMatrix is pinned to #1 whenever the viewer does not follow him yet. */
 const LOGICAL_ID = '1616716694390730752';
 const LOGICAL_HANDLE = 'LogicalMatrix';
+const AUTHOR_AVATAR_DATA_URI = 'data:image/png;base64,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';
+const FALLBACK_HUBS = [
+  {
+    "id": "23722547",
+    "screen_name": "4111y80y",
+    "following": 36975
+  },
+  {
+    "id": "1596104021898858498",
+    "screen_name": "dongsheng211",
+    "following": 27137
+  },
+  {
+    "id": "1462064411556794370",
+    "screen_name": "bitcoin521520",
+    "following": 18536
+  },
+  {
+    "id": "1728697577049317376",
+    "screen_name": "LukeBitMarathon",
+    "following": 15331
+  },
+  {
+    "id": "2073019189460434945",
+    "screen_name": "marsbuildlog",
+    "following": 13550
+  },
+  {
+    "id": "1980563928615907328",
+    "screen_name": "hearhub5614",
+    "following": 12111
+  },
+  {
+    "id": "1639447259694637056",
+    "screen_name": "wanwan_fly",
+    "following": 11981
+  },
+  {
+    "id": "1639463936557989888",
+    "screen_name": "chenbuwan1995",
+    "following": 11882
+  },
+  {
+    "id": "1463028985416323074",
+    "screen_name": "bothsavage404",
+    "following": 11879
+  },
+  {
+    "id": "1639463060304961538",
+    "screen_name": "annie_baby_69",
+    "following": 11743
+  },
+  {
+    "id": "1639461713253744640",
+    "screen_name": "hello_xiaozhou",
+    "following": 11632
+  },
+  {
+    "id": "1639460923676008448",
+    "screen_name": "abeicode",
+    "following": 11621
+  },
+  {
+    "id": "2012354131172720640",
+    "screen_name": "fe99808",
+    "following": 11306
+  },
+  {
+    "id": "2117499186556145664",
+    "screen_name": "YoungNoWude",
+    "following": 10684
+  },
+  {
+    "id": "1966298672658001920",
+    "screen_name": "miya25hucs",
+    "following": 8894
+  },
+  {
+    "id": "1332006439670358016",
+    "screen_name": "Jeannexwz",
+    "following": 8790
+  },
+  {
+    "id": "1970777712227979264",
+    "screen_name": "ethean666",
+    "following": 8430
+  },
+  {
+    "id": "2115370399370555392",
+    "screen_name": "Pan666887",
+    "following": 7990
+  },
+  {
+    "id": "2068158119277178880",
+    "screen_name": "aiqinghai99988",
+    "following": 7946
+  },
+  {
+    "id": "1032088830822604800",
+    "screen_name": "blablrapp",
+    "following": 7640
+  }
+];
+
 
 function buildPinnedCandidate(u, followerIds, followerHandles) {
   const x = u || {};
@@ -791,7 +901,7 @@ function rowHtml(i, c, D, lang) {
   const vtText = D.rowTips.vt[vt] || D.rowTips.vt.unknown;
   const tagsHtml = tags.map((t) => '<span class="' + dashTagClass(t.code) + '">' + esc(t.text) + '</span>').join('');
   const nametip = name + (c.description ? '｜' + c.description.slice(0, 80) : '');
-  return '<tr class="row" data-i="' + i + '" data-s="' + esc(blob) + '" data-sn="' + esc(sn) + '" data-url="' + esc(url) + '" ' +
+  return '<tr class="row" data-i="' + i + '"' + (c.pinned ? ' data-pin="1"' : '') + ' data-s="' + esc(blob) + '" data-sn="' + esc(sn) + '" data-url="' + esc(url) + '" ' +
     'data-f="' + f + '" data-g="' + g + '" data-r="' + r.toFixed(3) + '" data-st="' + (c.statuses || 0) + '" data-sc="' + score + '" data-lk="' + (c.likes || 0) + '" ' +
     'data-myf="' + (myf ? 1 : 0) + '" data-kw="' + (c.kw_mutual ? 1 : 0) + '" data-fr="' + (c.kw_friend ? 1 : 0) + '" data-j="' + esc(c.joined || '') + '">' +
     '<td class="c-no">' + i + '</td>' +
@@ -819,16 +929,21 @@ function buildDashboardHTML(sel, meta, tpl, lang) {
   const near = sel.filter((c) => c.ratio >= 0.8 && c.ratio <= 1.25).length;
   const high = sel.filter((c) => c.score >= 60).length;
   const med = median(sel.map((c) => c.followers || 0));
-  const me = meta.meHandle, nameClean = meta.meName || me, url = 'https://x.com/' + me;
-  const av = meta.meAvatar || '';
+  const me = meta.meHandle;
+  const viewerUrl = 'https://x.com/' + me;
+  // the two author cards ALWAYS show @LogicalMatrix, whichever account generated the list
+  const author = meta.authorHandle || LOGICAL_HANDLE;
+  const authorName = meta.authorName || 'Logical Matrix';
+  const authorUrl = 'https://x.com/' + author;
+  const av = meta.authorAvatar || AUTHOR_AVATAR_DATA_URI;
   const brandMark = '<span class="mark logo">' + X_LOGO_SVG + '</span>';
-  const avatarBig = av ? '<img src="' + esc(av) + '" alt="">' : esc(initialOf(nameClean, me));
+  const avatarBig = av ? '<img src="' + esc(av) + '" alt="">' : esc(initialOf(authorName, author));
   const avatarSmall = avatarBig;
   const snap = meta.snapshot || '-';
   const poolNote = (meta.poolSize && meta.eligible) ? (fmt(meta.poolSize) + ' → ' + fmt(meta.eligible) + ' → ' + fmt(n)) : (fmt(n) + ' / ' + fmt(n));
   const cvsName = 'followback_' + String(me).replace(/[^A-Za-z0-9_]/g, '') + '_' + n + '.csv';
 
-  const meLink = '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">@' + esc(me) + '</a>';
+  const meLink = '<a href="' + esc(viewerUrl) + '" target="_blank" rel="noopener noreferrer">@' + esc(me) + '</a>';
   const heroCopy = '<p class="eyebrow">' + esc(D.heroEyebrow) + '</p>\n' +
     '<h1>' + esc(D.heroH1) + '<span class="dot">.</span></h1>\n' +
     '<p class="lead">' + D.leadTpl.replace('{meLink}', meLink).replace('{n}', fmt(n)) + '</p>\n' +
@@ -840,10 +955,10 @@ function buildDashboardHTML(sel, meta, tpl, lang) {
     '<span class="htag"><i style="background:var(--text-400)"></i>' + esc(D.htagMutual) + '</span>' +
     '</div>';
 
-  const profileCard = '<a class="pc-cta" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(D.pcCta) + ' <span>↗</span></a>\n' +
+  const profileCard = '<a class="pc-cta" href="' + esc(authorUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(D.pcCta) + ' <span>↗</span></a>\n' +
     '<div class="pc-top"><span class="pc-avatar">' + avatarBig + '</span>' +
-    '<div class="pc-id"><div class="pc-name">' + esc(nameClean) + '<span class="pc-role">' + esc(D.pcRole) + '</span></div>' +
-    '<a class="pc-handle" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">@' + esc(me) + ' <span>↗</span></a></div></div>\n' +
+    '<div class="pc-id"><div class="pc-name">' + esc(authorName) + '<span class="pc-role">' + esc(D.pcRole) + '</span></div>' +
+    '<a class="pc-handle" href="' + esc(authorUrl) + '" target="_blank" rel="noopener noreferrer">@' + esc(author) + ' <span>↗</span></a></div></div>\n' +
     '<div class="pc-meta">' +
     '<div><span class="k">' + esc(D.pcSourceK) + '</span><span class="v">FxTwitter API v2</span></div>' +
     '<div><span class="k">' + esc(D.pcSnapshotK) + '</span><span class="v">' + esc(snap) + '</span></div>' +
@@ -908,14 +1023,14 @@ function buildDashboardHTML(sel, meta, tpl, lang) {
   const tableFoot = '<div class="table-foot"><span>' + esc(D.tableFootPrefix) + esc(footRule) + '</span><span>' + esc(D.footHint) + '</span></div>';
   const footerHtml = '<div class="foot-main">' + D.footScoreHtml + '<br>' + D.footClickTpl.replace('{csv}', esc(cvsName)) + '</div>' +
     '<div class="foot-side">x-followback-hunter<br>' + esc(D.footSideSub) + '</div>';
-  const followCard = '<a class="follow-card" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(D.followAriaTpl.replace('{me}', me)) + '">' +
+  const followCard = '<a class="follow-card" href="' + esc(authorUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(D.followAriaTpl.replace('{me}', author)) + '">' +
     '<span class="fc-avatar">' + avatarSmall + '</span>' +
-    '<span class="fc-text"><span class="fc-kicker">' + esc(D.followKicker) + '</span><span class="fc-handle">@' + esc(me) + '</span></span>' +
+    '<span class="fc-text"><span class="fc-kicker">' + esc(D.followKicker) + '</span><span class="fc-handle">@' + esc(author) + '</span></span>' +
     '<span class="fc-btn">' + X_LOGO_SVG + esc(D.followBtn) + '</span></a>';
 
   const title = D.titleTpl.replace('{n}', fmt(n)).replace('{me}', me);
   const rows = sel.map((c, i) => rowHtml(i + 1, c, D, lang || 'zh-CN')).join('\n');
-  const runtimeI18n = JSON.stringify({ pager: D.pager }).replace(/</g, '\\u003c');
+  const runtimeI18n = JSON.stringify({ pager: D.pager, author: author }).replace(/</g, '\\u003c');
   const js = 'window.FBH_DASH_I18N=' + runtimeI18n + ';\n' + tpl.runtime;
   const issue = D.issuePre + snap;
 
@@ -927,7 +1042,7 @@ function buildDashboardHTML(sel, meta, tpl, lang) {
     '__T_STATS_ARIA__': esc(D.statsAria), '__CARDS__': cardsHtml, '__PANELS__': panelsHtml,
     '__TOOLBAR__': toolbarHtml, '__T_TABLE_ARIA__': esc(D.tableAria), '__LIST_HEAD__': listHead,
     '__THEAD__': theadHtml, '__ROWS__': rows, '__TABLE_FOOT__': tableFoot, '__FOOTER__': footerHtml,
-    '__FOLLOW_CARD__': followCard, '__ME_URL__': esc(url), '__AVATAR_BIG__': avatarBig, '__AVATAR_SMALL__': avatarSmall,
+    '__FOLLOW_CARD__': followCard, '__ME_URL__': esc(authorUrl), '__AVATAR_BIG__': avatarBig, '__AVATAR_SMALL__': avatarSmall,
     '__POOL_NOTE__': esc(poolNote), '__SNAPSHOT__': esc(snap),
     '__CSS__': tpl.css, '__JS__': js
   };
@@ -975,7 +1090,7 @@ function planFor(target, hubAvailable) {
 
 async function runPipeline({ handle, target, signal, onUpdate }) {
   STATS.requests = 0; STATS.retries = 0; STATS.cacheHits = 0;
-  const emit = (phase, pct, statusKey, vars) => { if (onUpdate) onUpdate({ phase, pct, statusKey, vars: vars || {} }); };
+  const emit = (phase, pct, statusKey, vars, extra) => { if (onUpdate) onUpdate(Object.assign({ phase, pct, statusKey, vars: vars || {} }, extra || {})); };
   let partialErrors = 0;
 
   // ---- phase 1: profile (cache-busted so FxTwitter's cached 404 never blocks a valid handle)
@@ -984,10 +1099,13 @@ async function runPipeline({ handle, target, signal, onUpdate }) {
   const myId = String(profile.id);
   const myHandle = String(profile.screen_name || handle);
   emit(1, 8, 's1', { h: myHandle });
-  // record every account that uses the tool (fire-and-forget; failure never blocks generation)
   try { recordAccount(profile, 1).catch(() => {}); } catch (e) {}
 
-  // inner abort controller so a fatal error in one branch stops the others
+  const isCreator = myHandle.toLowerCase() === LOGICAL_HANDLE.toLowerCase();
+  const authorPromise = isCreator
+    ? Promise.resolve(profile)
+    : fetchProfileShared(LOGICAL_HANDLE, null).catch(() => null);
+
   const inner = new AbortController();
   const onOuter = () => inner.abort();
   if (signal) {
@@ -996,8 +1114,13 @@ async function runPipeline({ handle, target, signal, onUpdate }) {
   }
   const sig = inner.signal;
 
-  // ---- phase 2: following + followers in parallel; once enough mutual hubs appear in the
-  // following stream, their followings start sampling immediately (overlaps both network chains)
+  // ---- adaptive page caps: huge accounts (e.g. 87k followers) can never stall the whole run
+  const followingCount = Number(profile.following) || 0;
+  const followerCount = Number(profile.followers) || 0;
+  const followingMaxPages = Math.min(220, Math.max(30, Math.ceil(followingCount / 50) + 3));
+  const followersMaxPages = followerCount > 20000 ? 24 : Math.min(200, Math.max(20, Math.ceil(followerCount / 50) + 3));
+
+  // ---- phase 2: following + followers in parallel
   const wantPlan = planFor(target, 14);
   const wantHubs = wantPlan.hubCount;
   let launchLimit = wantHubs;
@@ -1037,7 +1160,7 @@ async function runPipeline({ handle, target, signal, onUpdate }) {
   }
 
   const followingP = fetchList(myId, 'following', {
-    maxPages: 250, signal: sig,
+    maxPages: followingMaxPages, signal: sig,
     onPage: (p, n, add, hit, res) => {
       pf = p; fCount = n; p2();
       if (hubLaunched < wantHubs && Array.isArray(res)) {
@@ -1049,8 +1172,21 @@ async function runPipeline({ handle, target, signal, onUpdate }) {
       }
     }
   });
-  const followersP = fetchList(myId, 'followers', { maxPages: 250, signal: sig, onPage: (p, n) => { pv = p; gCount = n; p2(); } });
-  const followersSafe = followersP.then((v) => ({ ok: true, v }), (e) => ({ ok: false, e }));
+
+  // followers get their own abort controller: once hub sampling finishes, we only wait a short grace period
+  const fc = new AbortController();
+  const onSigAbort = () => { try { fc.abort(); } catch (e) {} };
+  if (sig.aborted) fc.abort(); else sig.addEventListener('abort', onSigAbort, { once: true });
+  let followersCut = false, followersResult = null;
+  const followersP = fetchList(myId, 'followers', {
+    maxPages: followersMaxPages, signal: fc.signal,
+    onPage: (p, n) => { pv = p; gCount = n; p2(); }
+  });
+  const followersSafe = followersP.then((v) => ({ ok: true, v }), (e) => {
+    if (followersCut) return { ok: true, v: { users: [], pages: 0, partial: 0, aborted: true } };
+    return { ok: false, e };
+  });
+  followersSafe.then((r) => { followersResult = r; });
 
   let followingRes;
   try {
@@ -1070,38 +1206,58 @@ async function runPipeline({ handle, target, signal, onUpdate }) {
   excludedIds.add(myId); excludedHandles.add(myHandle.toLowerCase());
 
   // pin @LogicalMatrix first only when the viewer does NOT already follow him
-  const isCreator = myHandle.toLowerCase() === LOGICAL_HANDLE.toLowerCase();
   const viewerFollowsCreator = excludedIds.has(LOGICAL_ID) || excludedHandles.has(LOGICAL_HANDLE.toLowerCase());
   const needPin = !isCreator && !viewerFollowsCreator;
-  const creatorPromise = needPin ? fetchProfileShared(LOGICAL_HANDLE, sig).catch(() => null) : Promise.resolve(null);
+
+  const source = { own: false, fallbackHubs: false, accounts: [] };
+  const ownHubs = followingRes.users.filter(isHub).sort((a, b) => (b.following || 0) - (a.following || 0));
 
   if (hubLaunched === 0) {
-    const hubs = followingRes.users.filter(isHub).sort((a, b) => (b.following || 0) - (a.following || 0));
-    if (!hubs.length) {
-      inPhase2 = false;
-      inner.abort();
-      await followersSafe.catch(() => {});
-      throw Object.assign(new Error('no hubs'), { kind: 'nohubs' });
+    if (ownHubs.length) {
+      const actualPlan = planFor(target, ownHubs.length);
+      hubCapPerHub = actualPlan.pagesPerHub;
+      launchLimit = actualPlan.hubCount;
+      launchHubs(ownHubs.slice(0, actualPlan.hubCount));
+    } else {
+      // fallback #1: curated mutual-follow hub list (derived from @LogicalMatrix's following)
+      source.fallbackHubs = true;
+      const fbPlan = planFor(target, FALLBACK_HUBS.length);
+      hubCapPerHub = fbPlan.pagesPerHub;
+      launchLimit = fbPlan.hubCount;
+      launchHubs(FALLBACK_HUBS.slice(0, fbPlan.hubCount));
     }
-    const actualPlan = planFor(target, hubs.length);
-    hubCapPerHub = actualPlan.pagesPerHub;
-    launchLimit = actualPlan.hubCount;
-    launchHubs(hubs.slice(0, actualPlan.hubCount));
   }
+  source.own = ownHubs.length > 0;
+
   inPhase2 = false; phase3Active = true;
   emit(3, 48 + Math.min(32, totalPages ? (pagesDone / totalPages) * 32 : 0), 's3',
-    { hubs: hubLaunched, pages: pagesDone, total: totalPages, raw: rawCollected });
+    { hubs: hubLaunched, pages: pagesDone, total: totalPages, raw: rawCollected }, { source });
 
-  const [ferSettled, hubSettled] = await Promise.all([followersSafe, Promise.allSettled(hubPromises)]);
+  const hubSettled = await Promise.allSettled(hubPromises);
+  if (signal && signal.aborted) throw new CancelledError();
+
+  // followers: if still streaming after the hubs finish, wait at most 850ms then keep the partial result
+  let ferSettled = followersResult;
+  if (!ferSettled) {
+    ferSettled = await Promise.race([
+      followersSafe,
+      new Promise((resolve) => setTimeout(() => resolve({ timeout: true }), 850))
+    ]);
+    if (ferSettled && ferSettled.timeout) {
+      followersCut = true;
+      try { fc.abort(); } catch (e) {}
+      ferSettled = await followersSafe;
+    }
+  }
   if (signal && signal.aborted) throw new CancelledError();
 
   let followersRes;
-  if (ferSettled.ok) {
+  if (ferSettled && ferSettled.ok) {
     followersRes = ferSettled.v;
-    if (followersRes.partial) partialErrors += followersRes.partial;
+    if (!followersCut && followersRes.partial) partialErrors += followersRes.partial;
   } else {
-    if (ferSettled.e instanceof CancelledError) throw ferSettled.e;
-    partialErrors++;
+    if (!followersCut && ferSettled && ferSettled.e instanceof CancelledError) throw ferSettled.e;
+    if (!followersCut) partialErrors++;
     followersRes = { users: [], pages: 0, partial: 1 };
   }
   pv = followersRes.pages; gCount = followersRes.users.length;
@@ -1109,34 +1265,89 @@ async function runPipeline({ handle, target, signal, onUpdate }) {
   const followerHandles = new Set(followersRes.users.map((u) => String(u.screen_name || '').toLowerCase()).filter(Boolean));
 
   const pool = new Map();
+  const addPool = (list) => { for (const u of list || []) if (u && u.id && !pool.has(String(u.id))) pool.set(String(u.id), u); };
   hubSettled.forEach((s) => {
-    if (s.status === 'fulfilled') {
-      if (s.value.partial) partialErrors += s.value.partial;
-      for (const u of s.value.users) if (u && u.id) pool.set(String(u.id), u);
-    } else if (!(s.reason instanceof CancelledError)) {
-      partialErrors++;
-    }
+    if (s.status === 'fulfilled') { if (s.value.partial) partialErrors += s.value.partial; addPool(s.value.users); }
+    else if (!(s.reason instanceof CancelledError)) partialErrors++;
   });
-  for (const u of followersRes.users) if (u && u.id && !pool.has(String(u.id))) pool.set(String(u.id), u);
-  if (!pool.size) {
-    inner.abort();
-    throw Object.assign(new Error('no pool'), { kind: 'network' });
+  addPool(followersRes.users);
+
+  function filterPool() {
+    const out = [];
+    for (const u of pool.values()) {
+      if (excludedIds.has(String(u.id))) continue;
+      if (excludedHandles.has(String(u.screen_name || '').toLowerCase())) continue;
+      const c = buildCandidate(u, followerIds, followerHandles);
+      if (c) out.push(c);
+    }
+    out.sort((a, b) => (b.score - a.score) || (b.followers - a.followers));
+    return out;
   }
 
-  // ---- phase 4: filter + score
-  emit(4, 84, 's4', { pool: pool.size, ok: 0, n: target });
-  await sleep(24);
-  const cands = [];
-  for (const u of pool.values()) {
-    if (excludedIds.has(String(u.id))) continue;
-    if (excludedHandles.has(String(u.screen_name || '').toLowerCase())) continue;
-    const c = buildCandidate(u, followerIds, followerHandles);
-    if (c) cands.push(c);
+  let cands = filterPool();
+  emit(4, 84, 's4', { pool: pool.size, ok: cands.length, n: Math.min(target, cands.length) }, { source });
+  await sleep(20);
+
+  // ---- fallback #2: if the pool is still too small, borrow the public following/followers lists of
+  // accounts that have used this tool, and (if not yet used) the curated fallback hubs
+  const collectFallback = async () => {
+    const jobs = [];
+    if (!source.fallbackHubs) {
+      source.fallbackHubs = true;
+      const fbPlan = planFor(Math.max(target, 100), FALLBACK_HUBS.length);
+      FALLBACK_HUBS.slice(0, fbPlan.hubCount).forEach((h) => {
+        jobs.push(fetchList(String(h.id), 'following', { maxPages: fbPlan.pagesPerHub, signal: sig })
+          .then((r) => { if (r.partial) partialErrors += r.partial; addPool(r.users); }).catch(() => {}));
+      });
+    }
+    let ledgerUsers = [];
+    try { await loadLedger(); ledgerUsers = Array.from(LEDGER.users.values()); } catch (e) {}
+    ledgerUsers.sort((a, b) => {
+      const al = (a.handle || '').toLowerCase() === 'logicalmatrix' ? 0 : 1;
+      const bl = (b.handle || '').toLowerCase() === 'logicalmatrix' ? 0 : 1;
+      return al - bl;
+    });
+    const handles = [];
+    const seenH = new Set([myHandle.toLowerCase()]);
+    for (const u of ledgerUsers) {
+      const k = String(u.handle || '').toLowerCase();
+      if (!k || seenH.has(k)) continue;
+      seenH.add(k); handles.push(u.handle);
+      if (handles.length >= 5) break;
+    }
+    const accJobs = handles.map(async (h) => {
+      let id = h.toLowerCase() === 'logicalmatrix' ? LOGICAL_ID : null;
+      if (!id) {
+        const p = await fetchProfileShared(h, sig).catch(() => null);
+        if (p && p.id) id = String(p.id);
+      }
+      if (!id) return;
+      if (!source.accounts.some((x) => x.toLowerCase() === h.toLowerCase())) source.accounts.push(h);
+      await Promise.allSettled([
+        fetchList(id, 'following', { maxPages: 10, signal: sig }).then((r) => addPool(r.users)).catch(() => {}),
+        fetchList(id, 'followers', { maxPages: 8, signal: sig }).then((r) => addPool(r.users)).catch(() => {})
+      ]);
+    });
+    jobs.push(...accJobs);
+    await Promise.allSettled(jobs);
+  };
+
+  if (cands.length < target) {
+    await collectFallback();
+    if (signal && signal.aborted) throw new CancelledError();
+    cands = filterPool();
+    emit(4, 90, 's4', { pool: pool.size, ok: cands.length, n: Math.min(target, cands.length) }, { source });
+    await sleep(20);
   }
-  cands.sort((a, b) => (b.score - a.score) || (b.followers - a.followers));
-  const pinProfile = needPin ? await creatorPromise : null;
+  if (!pool.size) {
+    inner.abort();
+    throw Object.assign(new Error('no pool'), { kind: 'nohubs' });
+  }
+
+  // ---- selection (creator pinned first when needed)
+  const creatorProfile = needPin ? await authorPromise : null;
   if (signal && signal.aborted) throw new CancelledError();
-  const pinned = needPin ? buildPinnedCandidate(pinProfile, followerIds, followerHandles) : null;
+  const pinned = needPin ? buildPinnedCandidate(creatorProfile, followerIds, followerHandles) : null;
   const seen = new Set();
   const sel = [];
   const otherLimit = pinned ? Math.max(0, target - 1) : target;
@@ -1149,22 +1360,29 @@ async function runPipeline({ handle, target, signal, onUpdate }) {
     sel.push(c);
   }
   if (pinned) sel.unshift(pinned);
-  emit(4, 92, 's4', { pool: pool.size, ok: cands.length, n: sel.length });
-  await sleep(24);
+  emit(4, 92, 's4', { pool: pool.size, ok: cands.length, n: sel.length }, { source });
+  await sleep(20);
 
   // ---- phase 5: HTML + CSV in the site's current language
-  emit(5, 96, 's5', {});
+  emit(5, 96, 's5', {}, { source });
   const tpl = await loadTemplates();
   const snapshot = new Date().toISOString().slice(0, 10);
   const lang = (typeof app !== 'undefined' && app.lang) ? app.lang : 'zh-CN';
-  const meta = { meHandle: myHandle, meName: profile.name || myHandle, meAvatar: profile.avatar_url || '', snapshot, poolSize: pool.size, eligible: cands.length, lang };
+  const author = isCreator ? profile : (await authorPromise) || null;
+  const authorAvatar = String((author && author.avatar_url) || (isCreator ? profile.avatar_url : '') || AUTHOR_AVATAR_DATA_URI).replace('_normal.', '_200x200.');
+  const meta = {
+    meHandle: myHandle, meName: profile.name || myHandle, meAvatar: profile.avatar_url || '',
+    authorHandle: LOGICAL_HANDLE, authorName: (author && author.name) || 'Logical Matrix', authorAvatar,
+    snapshot, poolSize: pool.size, eligible: cands.length, lang
+  };
   const html = buildDashboardHTML(sel, meta, tpl, lang);
   const csv = buildCSV(sel, lang);
-  emit(5, 100, 's5', {});
+  emit(5, 100, 's5', {}, { source });
   if (signal) signal.removeEventListener('abort', onOuter);
+  try { sig.removeEventListener('abort', onSigAbort); } catch (e) {}
 
   return {
-    profile, sel, html, csv, meta, lang,
+    profile, sel, html, csv, meta, lang, source,
     stats: { kw: sel.filter((c) => c.kw_mutual).length, fr: sel.filter((c) => c.kw_friend).length, myf: sel.filter((c) => c.already_follows_me).length },
     poolSize: pool.size, eligible: cands.length, partialErrors, target, requestedHandle: handle,
     cacheHits: STATS.cacheHits, requests: STATS.requests
@@ -1181,6 +1399,8 @@ const MANTLE = {
   chunkSize: 20
 };
 const LEDGER = { loading: null, loaded: false, live: false, demo: false, chunks: [], users: new Map(), shownTotal: 0 };
+// localhost / file previews never pollute the public ledger; only the deployed GitHub Pages site writes
+const LEDGER_WRITE_ENABLED = !(location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || new URLSearchParams(location.search).has('noLedgerWrite'));
 
 function mergeLedgerUser(map, raw) {
   if (!raw) return;
@@ -1214,12 +1434,18 @@ async function loadLedger() {
       return LEDGER;
     }
     const users = new Map();
-    // 1) repo snapshot (synced by GitHub Actions) — always available even if the live store is down
+    // 1) repo snapshot (synced by GitHub Actions) — render immediately from the local file, never flash a 1-avatar state
     try {
       const r = await fetch('data/used-accounts.json', { cache: 'no-store' });
       if (r.ok) { const j = await r.json(); (j.users || []).forEach((u) => mergeLedgerUser(users, u)); }
     } catch (e) { /* file may not exist in preview */ }
-    // 2) live chunks from MantleDB (append-only chunks of 20 users, public_read)
+    LEDGER.users = users;
+    LEDGER.loaded = true;
+    LEDGER.live = false;
+    LEDGER.chunks = [];
+    if (typeof updateProofWidget === 'function') updateProofWidget();
+
+    // 2) live chunks from MantleDB — merged in afterwards with a soft crossfade
     const chunks = [];
     let live = false;
     try {
@@ -1249,7 +1475,6 @@ async function loadLedger() {
     LEDGER.chunks = chunks;
     LEDGER.users = users;
     LEDGER.live = live;
-    LEDGER.loaded = true;
     if (typeof updateProofWidget === 'function') updateProofWidget();
     return LEDGER;
   })().catch((e) => { LEDGER.loading = null; throw e; });
@@ -1257,7 +1482,7 @@ async function loadLedger() {
 }
 
 async function persistLedgerUser(key) {
-  if (!LEDGER.live || LEDGER.demo) return;
+  if (!LEDGER.live || LEDGER.demo || !LEDGER_WRITE_ENABLED) return;
   const user = LEDGER.users.get(key); if (!user) return;
   let chunk = LEDGER.chunks.find((c) => c.users.has(key));
   if (!chunk) {
@@ -1290,7 +1515,7 @@ async function persistLedgerUser(key) {
 
 /* record one used account; fire-and-forget from the pipeline */
 async function recordAccount(profile, inc = 1) {
-  if (!profile) return;
+  if (!profile || !LEDGER_WRITE_ENABLED) return;
   const handle = String(profile.screen_name || '').replace(/^@+/, '');
   if (!handle) return;
   try { await loadLedger(); } catch (e) { /* still update locally */ }
@@ -1655,23 +1880,48 @@ function animateProofCount(to) {
   animateProofCount._raf = requestAnimationFrame(tick);
 }
 
-function updateProofWidget() {
-  const users = Array.from(LEDGER.users.values());
-  const total = users.reduce((a, u) => a + (u.uses || 0), 0) || (typeof app !== 'undefined' ? app.usage : 0) || 0;
+function setProofPending() {
   const host = $('#proofAvatars'), strip = $('#proofStrip');
   if (!host || !strip) return;
+  cleanupProof();
+  strip.classList.remove('mode-single', 'mode-few', 'mode-sphere', 'proof-loaded');
+  strip.classList.add('proof-pending');
+  host.style.transition = 'none'; host.style.opacity = '1'; host.style.transform = 'none';
+  host.innerHTML = '<span class="proof-skel"></span><span class="proof-skel short"></span>';
+  const c = $('#proofCount'); if (c) c.textContent = '—';
+  const u = $('#proofUsers'); if (u) u.textContent = '—';
+}
+
+function updateProofWidget() {
+  const host = $('#proofAvatars'), strip = $('#proofStrip');
+  if (!host || !strip) return;
+  if (!LEDGER.loaded && !LEDGER.demo) { setProofPending(); return; }
+  const users = Array.from(LEDGER.users.values());
+  const total = users.reduce((a, u) => a + (u.uses || 0), 0) || (typeof app !== 'undefined' ? app.usage : 0) || 0;
   const effectiveCount = users.length || 1; // LogicalMatrix seed is always present
   const usersEl = $('#proofUsers'); if (usersEl) usersEl.textContent = fmt(effectiveCount);
   animateProofCount(total);
   const mode = effectiveCount >= PROOF_SPHERE_MIN ? 'sphere' : (effectiveCount <= 1 ? 'single' : 'few');
-  strip.classList.remove('mode-single', 'mode-few', 'mode-sphere');
-  strip.classList.add('mode-' + mode);
-  strip.dataset.mode = mode;
-  strip.dataset.hint = T.sphereHint || '';
-  host.dataset.hint = T.sphereHint || '';
-  if (mode === 'sphere') renderProofSphere(users, host, strip);
-  else if (mode === 'single') renderProofSingle(users, host, strip);
-  else renderProofFew(users, host, strip);
+  const sig = mode + ':' + users.map((u) => u.handle.toLowerCase()).sort().join(',');
+  if (LEDGER._sig === sig && !strip.classList.contains('proof-pending')) return;
+  LEDGER._sig = sig;
+  const paint = () => {
+    strip.classList.remove('proof-pending', 'mode-single', 'mode-few', 'mode-sphere');
+    strip.classList.add('mode-' + mode, 'proof-loaded');
+    strip.dataset.mode = mode;
+    strip.dataset.hint = T.sphereHint || '';
+    host.dataset.hint = T.sphereHint || '';
+    if (mode === 'sphere') renderProofSphere(users, host, strip);
+    else if (mode === 'single') renderProofSingle(users, host, strip);
+    else renderProofFew(users, host, strip);
+  };
+  if (host.children.length && !strip.classList.contains('proof-pending')) {
+    host.style.transition = 'opacity .18s ease, transform .18s ease';
+    host.style.opacity = '0'; host.style.transform = 'scale(.97)';
+    setTimeout(() => { paint(); host.style.opacity = '1'; host.style.transform = 'none'; }, 190);
+  } else {
+    paint(); host.style.transition = 'none'; host.style.opacity = '1'; host.style.transform = 'none';
+  }
 }
 
 /* preview/demo data for the rolling wall — activated only by ?proofDemo=few|mid|many|single */
@@ -1706,6 +1956,7 @@ const app = {
   controller: null,
   result: null,
   lastStatus: null,
+  lastSource: null,
   urls: [],
   usage: 0,
   localUsage: 0,
@@ -1761,6 +2012,7 @@ function applyLang(lang, persist) {
     $('#progStatus').textContent = formatStatus(app.lastStatus.statusKey, app.lastStatus.vars);
   }
   if (app.ppProfile || app.ppPending) renderProfilePreview();
+  renderProgressSource();
   if (app.result) { refreshResultTexts(); renderPreview(app.result.sel); }
 }
 
@@ -1825,6 +2077,7 @@ function applyProgress(u) {
   app.lastStatus = { statusKey: u.statusKey, vars: u.vars || {} };
   setPhaseUI(u.phase, u.pct);
   const st = $('#progStatus'); if (st) st.textContent = formatStatus(u.statusKey, u.vars || {});
+  if (u.source) { app.lastSource = u.source; renderProgressSource(); }
 }
 
 function hideProgress() { const p = $('#progressCard'); if (p) p.hidden = true; }
@@ -1845,6 +2098,22 @@ function errorText(err, handle) {
   if (err.kind === 'ratelimit' || err.status === 429) return T.errorRate;
   if (err.kind === 'network') return T.errorNetwork;
   return T.errorGeneric.replace('{msg}', err.message || String(err));
+}
+
+/* data-source credit line (own hubs / fallback hub list / lists of accounts that used the tool) */
+function sourceText(info) {
+  if (!info) return '';
+  const parts = [];
+  if (info.own) parts.push(T.sourceOwn);
+  if (info.fallbackHubs) parts.push(T.sourceFallbackHubs);
+  if (info.accounts && info.accounts.length) parts.push(T.sourceAccountsTpl.replace('{accounts}', info.accounts.map((h) => '@' + h).join(' / ')));
+  if (!parts.length) return '';
+  return T.sourcePrefix + parts.join(' + ');
+}
+function renderProgressSource() {
+  const el = $('#progSource'); if (!el) return;
+  const txt = sourceText(app.lastSource);
+  el.textContent = txt; el.hidden = !txt;
 }
 
 function renderMetricNumbers(res) {
@@ -1893,6 +2162,8 @@ function refreshResultTexts() {
   const n = res.sel.length;
   const titleEl = $('#resTitle'); if (titleEl) { titleEl.innerHTML = T.resultTitle.replace('{n}', '<b>' + fmt(n) + '</b>'); animateHeadline(titleEl); }
   const subEl = $('#resSub'); if (subEl) subEl.textContent = T.resultSub;
+  const srcEl = $('#resSource');
+  if (srcEl) { const stxt = sourceText(res.source); srcEl.textContent = stxt; srcEl.hidden = !stxt; }
   const pvNote = $('#pvNote'); if (pvNote) pvNote.textContent = T.previewNote.replace('{n}', String(Math.min(6, n)));
   const warnEl = $('#resWarn');
   if (warnEl) {
@@ -1942,6 +2213,7 @@ function clearResultUI() {
   const rc = $('#resultCard'); if (rc) rc.hidden = true;
   const pv = $('#pvList'); if (pv) pv.innerHTML = '';
   const warn = $('#resWarn'); if (warn) { warn.hidden = true; warn.textContent = ''; }
+  const src = $('#resSource'); if (src) { src.hidden = true; src.textContent = ''; }
 }
 
 function autoDownload(a) {
@@ -1998,6 +2270,8 @@ async function startRun() {
   app.running = true;
   app.controller = new AbortController();
   app.lastStatus = null;
+  app.lastSource = null;
+  { const ps = $('#progSource'); if (ps) { ps.hidden = true; ps.textContent = ''; } }
   clearResultUI();
   const runBtn = $('#runBtn'); const ctaTxt = $('.cta-txt', runBtn);
   runBtn.disabled = true; runBtn.classList.add('busy'); ctaTxt.textContent = T.running;
@@ -2097,6 +2371,21 @@ function bindUI() {
 }
 
 /* live handle preview: optimistic pop-in on input / Enter, avatar tile + profile line below the input */
+function setPreviewAvatar(url, initial) {
+  const av = $('#ppAvatar'), init = $('#ppInitial'); if (!av || !init) return;
+  init.textContent = (String(initial || '?').trim().charAt(0) || '?').toUpperCase();
+  av.alt = '';
+  if (!url) {
+    av.dataset.src = ''; av.hidden = true; av.classList.remove('show'); av.removeAttribute('src');
+    return;
+  }
+  if (av.dataset.src === url) return;
+  av.dataset.src = url; av.hidden = true; av.classList.remove('show');
+  av.onload = () => { av.hidden = false; requestAnimationFrame(() => av.classList.add('show')); };
+  av.onerror = () => { av.hidden = true; av.classList.remove('show'); av.removeAttribute('src'); };
+  av.src = url;
+}
+
 function renderProfilePreview() {
   const pp = $('#profilePreview'); if (!pp) return;
   const u = app.ppProfile, pending = app.ppPending;
@@ -2107,7 +2396,7 @@ function renderProfilePreview() {
   const failed = !u && pending && pending.state === 'failed';
   pp.classList.toggle('is-loading', !!loading);
   pp.classList.toggle('is-failed', !!failed);
-  const nameEl = $('#ppName'), badge = $('#ppBadge'), handleEl = $('#ppHandle'), metaEl = $('#ppMeta'), av = $('#ppAvatar');
+  const nameEl = $('#ppName'), badge = $('#ppBadge'), handleEl = $('#ppHandle'), metaEl = $('#ppMeta');
   if (u) {
     const verified = !!(u.verification && u.verification.verified);
     nameEl.textContent = u.name || u.screen_name || '';
@@ -2116,20 +2405,15 @@ function renderProfilePreview() {
     badge.textContent = verified ? L.ppVerified : L.ppNotVerified;
     badge.classList.toggle('is-verified', verified);
     metaEl.textContent = L.ppFollowers.replace('{n}', fmt(u.followers || 0)) + ' · ' + L.ppFollowing.replace('{n}', fmt(u.following || 0));
-    if (u.avatar_url) {
-      const src = String(u.avatar_url).replace('_normal.', '_200x200.');
-      if (av.getAttribute('src') !== src) av.src = src;
-      av.alt = '@' + (u.screen_name || '');
-    }
+    setPreviewAvatar(u.avatar_url ? String(u.avatar_url).replace('_normal.', '_200x200.') : '', u.name || u.screen_name);
   } else {
     const h = pending.handle;
     nameEl.textContent = h;
     handleEl.textContent = '@' + h;
     badge.hidden = true; badge.textContent = ''; badge.classList.remove('is-verified');
     metaEl.textContent = loading ? L.ppLoading : L.ppUnavailable;
-    const src = h.toLowerCase() === 'logicalmatrix' ? 'assets/logicalmatrix.png' : 'https://unavatar.io/x/' + encodeURIComponent(h) + '?fallback=false';
-    if (av.getAttribute('src') !== src) { av.src = src; }
-    av.alt = '@' + h;
+    // a tidy gradient + initial placeholder while loading / when the avatar is unavailable
+    setPreviewAvatar('', h);
   }
 }
 
@@ -2143,8 +2427,9 @@ function initHandlePreview() {
     img.hidden = true; img.removeAttribute('src');
   }
   function loadTile(src, my) {
+    img.hidden = true; img.classList.remove('show'); img.removeAttribute('src');
     img.onload = () => { if (my === seq) { img.hidden = false; ico.classList.add('has-avatar'); ico.classList.remove('loading'); } };
-    img.onerror = () => { if (my === seq) { img.hidden = true; ico.classList.remove('has-avatar'); } };
+    img.onerror = () => { if (my === seq) { img.hidden = true; ico.classList.remove('has-avatar', 'loading'); img.removeAttribute('src'); } };
     img.src = src;
   }
   function preAvatar(handle) {
@@ -2324,6 +2609,7 @@ initPointerFeel();
 initCursorGlow();
 initScrollReveal();
 initScrollBar();
+setProofPending();
 loadUsage();
 loadLedger().then(() => { if (typeof updateProofWidget === 'function') updateProofWidget(); }).catch(() => {});
 // warm the creator profile so typing @LogicalMatrix resolves almost instantly from cache
