@@ -8,7 +8,7 @@
 - **大粉丝账号防卡死**：关注/粉丝分页按规模封顶，hub 结束后 followers 宽限 850ms 即截断带部分结果继续；`@CuiMao`（87k 粉）109s 完成，不再卡 80%。
 - **作者卡固定 @LogicalMatrix**：网页导出与 Python `step5_html.py` 的两张作者卡无论谁生成都显示 Logical Matrix / @LogicalMatrix；角色标签改为作者账号。
 - **置顶行排序修复**：pinned 行加 `data-pin="1"`，看板运行时任意排序都保持第一行；`@CuiMao` 实测首行 LogicalMatrix（站长置顶）共 100 条。
-- 关注请求窗口改为 X 官方推荐的 550×420 popup；README / docs / 截图 / GitHub About 同步更新。
+- 关注请求窗口改为 X 官方推荐的 550×420 popup，并附上官方嵌入式 Follow Button 同款 `original_referer` / `ref_src` 参数；README / docs / 截图 / GitHub About 同步更新。
 
 ## 26.12.26 — Round 7 · instant profile stats, one-click profile+follow on both author cards, pinned @LogicalMatrix #1 for non-followers
 

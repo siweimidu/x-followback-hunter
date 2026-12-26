@@ -148,7 +148,9 @@
     var profile = (a && a.href) || (author ? 'https://x.com/' + encodeURIComponent(author) : '');
     if (!author || !profile) return;
     e.preventDefault();
-    var followUrl = 'https://x.com/intent/follow?screen_name=' + encodeURIComponent(author);
+    var followUrl = 'https://x.com/intent/follow?screen_name=' + encodeURIComponent(author) +
+      '&original_referer=' + encodeURIComponent(location.href) +
+      '&ref_src=' + encodeURIComponent('twsrc^tfw|twcamp^buttonembed|twterm^follow|twgr^' + author);
     var wFollow = null, wProfile = null;
     // X's official follow web intent is designed for a ~550×420 child window
     var w = Math.max(520, Math.min(600, window.innerWidth - 80));
