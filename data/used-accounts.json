@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-26T16:08:46Z",
-  "totalRuns": 23,
-  "userCount": 4,
+  "updatedAt": "2026-12-26T20:45:43Z",
+  "totalRuns": 25,
+  "userCount": 5,
   "users": [
     {
       "handle": "LogicalMatrix",
@@ -14,8 +14,15 @@
       "handle": "CuiMao",
       "name": "CuiMao",
       "avatar": "https://pbs.twimg.com/profile_images/2122423345274892288/1AN5IW5O_200x200.jpg",
-      "uses": 2,
-      "lastUsed": 1798300798286
+      "uses": 3,
+      "lastUsed": 1798302807081
+    },
+    {
+      "handle": "WadeHuang0",
+      "name": "阿盛",
+      "avatar": "https://pbs.twimg.com/profile_images/2134195158468194304/Hza6sppw_200x200.jpg",
+      "uses": 1,
+      "lastUsed": 1798307158956
     },
     {
       "handle": "ClashbyClash",
