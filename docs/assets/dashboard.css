@@ -170,6 +170,12 @@ select:focus-visible,button:focus-visible,a:focus-visible,.search input:focus-vi
 .btn.primary:hover{background:var(--brand-600);border-color:var(--brand-600);}
 .btn.ghost{background:transparent;border-color:transparent;color:var(--text-500);}
 .btn.ghost:hover{background:var(--bg-200);color:var(--text-700);}
+.range-open{display:inline-flex;align-items:center;gap:4px;flex:none;}
+.range-open input{width:56px;height:36px;border:1px solid var(--border);border-radius:9px;background:var(--popover);color:var(--text-700);font:inherit;font-size:13px;padding:0 4px;text-align:center;box-sizing:border-box;}
+.range-open input:focus{outline:2px solid var(--brand-200);outline-offset:1px;border-color:var(--brand-400);}
+.range-open .range-dash{color:var(--text-400);font-size:12px;}
+.range-open .btn{padding-left:10px;padding-right:10px;}
+html:not(.sort-score) .tg-pin{display:none;}
 
 /* ---------- list card ---------- */
 .list-wrap{padding-top:4px;padding-bottom:6px;}

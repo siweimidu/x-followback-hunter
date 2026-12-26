@@ -120,7 +120,12 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 
 ## 测试记录
 
-- **Round 9（最新 · 双方互不关注 / 移除已关注我 / 六语言区域策略 / 20 万级回退池 / 始终新标签）**
+- **Round 10（最新 · 批量打开修复 / 可编辑区间打开 / 置顶只在默认回关信号排序生效）**
+  - 批量打开：移除 `confirm` 与 `setTimeout`，改为点击事件内同步 `window.open`（无 `noopener` 特性以免返回 null 误判）；失败时同步 target=_blank 锚点兜底。Playwright 真实弹出页计数：`open10` 新开 10 页、`range 11–13` 新开 3 页且与第 11–13 行 URL 对应、筛选后 `openall` 新开 1 页。
+  - 可编辑区间：工具栏新增 `rangeFrom`/`rangeTo` 两个数字输入（默认 11–20）+ `openRange` 按钮；校验 1–total 且 from ≤ to，非法则提示不打开；6 语言 i18n；网页构建器与 Python `step5_html.py` 同步。
+  - 置顶范围：runtime 仅 `st.sort === 'score'` 时执行 pinned 前置并给 `<html>` 加 `.sort-score`；其他排序按真实字段排序且 `.tg-pin` 隐藏。Playwright 样本：默认 score → [LogicalMatrix, Older, Newest]；切到 joined → [Newest, Older, LogicalMatrix]；切回 score 恢复置顶。Python runtime 同步。
+  - Python 2000 行看板重新生成 + verify.py 全部通过。
+- **Round 9**
   - 硬条件：`buildCandidate` 对 followerIds / followerHandles 命中直接返回 null，`filterPool` 再排除 following；网页与 Python `step4_build` 同步。Python 重建候选池 48960 → 硬条件 11623 → 取 2000，`verify.py` 全部通过；CSV 从 15 列变 14 列，无「已关注我」。
   - 看板清理：6 语言 `headers` 17 列 / `csvHeaders` 14 列 / `statCards` 5 张；主站指标从 6 变 5（`#mMyf` 移除）、HTML/CSS/JS 同步；Python `step5_html` 同。
   - 区域策略：`LANG_PROFILES` 定义 zh/en/ja/ko/vi；单测矩阵：zh 样本仅在 zh 通过、en 仅在 en、ja 仅在 ja、ko 仅 ko、vi 在 vi 通过（en 误判已修正为 false）；6 语言看板文案均不含 Follows me/已关注我，en lead 含 English region / Neither follows。

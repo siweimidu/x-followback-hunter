@@ -249,11 +249,16 @@ window.FBH_DASH = {
       "jumpPrefix": "跳到",
       "jumpSuffix": "页",
       "confirmOpen": "即将在新标签页打开 {n} 个 X 主页，继续？",
-      "opened": "已请求打开 {n} 个标签页；若只开了 1 个，请允许本页弹出窗口",
+      "opened": "已尝试在新标签页打开 {n} 个；如只弹出部分，请允许本页弹出窗口",
       "copied": "已复制当前筛选结果 {n} 个 Handle",
       "copyFail": "复制失败，请手动选择",
-      "followToast": "正在打开 @{me} 的主页，并同时提交关注请求…"
-    }
+      "followToast": "正在打开 @{me} 的主页，并同时提交关注请求…",
+      "rangeErr": "请输入有效区间（1–{max}，起始 ≤ 结束）"
+    },
+    "openRange": "打开区间",
+    "openRangeTitle": "打开当前筛选/排序结果的第 X–Y 个（可编辑）",
+    "rangeFromAria": "起始序号",
+    "rangeToAria": "结束序号"
   },
   "zh-TW": {
     "langName": "繁體中文",
@@ -504,11 +509,16 @@ window.FBH_DASH = {
       "jumpPrefix": "跳到",
       "jumpSuffix": "頁",
       "confirmOpen": "即將在新分頁開啟 {n} 個 X 主頁，繼續？",
-      "opened": "已請求開啟 {n} 個分頁；若只開了 1 個，請允許本頁彈出視窗",
+      "opened": "已嘗試在新分頁開啟 {n} 個；如只彈出部分，請允許本頁彈出視窗",
       "copied": "已複製目前篩選結果 {n} 個 Handle",
       "copyFail": "複製失敗，請手動選取",
-      "followToast": "正在開啟 @{me} 的主頁，並同時提交追蹤請求…"
-    }
+      "followToast": "正在開啟 @{me} 的主頁，並同時提交追蹤請求…",
+      "rangeErr": "請輸入有效區間（1–{max}，起始 ≤ 結束）"
+    },
+    "openRange": "開啟區間",
+    "openRangeTitle": "開啟目前篩選/排序結果的第 X–Y 個（可編輯）",
+    "rangeFromAria": "起始序號",
+    "rangeToAria": "結束序號"
   },
   "en": {
     "langName": "English",
@@ -759,11 +769,16 @@ window.FBH_DASH = {
       "jumpPrefix": "Go to",
       "jumpSuffix": "page",
       "confirmOpen": "Open {n} X profiles in new tabs?",
-      "opened": "Requested {n} tabs — if only 1 opened, allow pop-ups for this page",
+      "opened": "Requested {n} new tabs; if only some opened, allow pop-ups for this page",
       "copied": "Copied {n} handles from the current result",
       "copyFail": "Copy failed — select manually",
-      "followToast": "Opening @{me}'s profile and sending a follow request…"
-    }
+      "followToast": "Opening @{me}'s profile and sending a follow request…",
+      "rangeErr": "Enter a valid range (1–{max}, start ≤ end)"
+    },
+    "openRange": "Open range",
+    "openRangeTitle": "Open positions X–Y of the current filtered/sorted list (editable)",
+    "rangeFromAria": "Start position",
+    "rangeToAria": "End position"
   },
   "ja": {
     "langName": "日本語",
@@ -1014,11 +1029,16 @@ window.FBH_DASH = {
       "jumpPrefix": "移動",
       "jumpSuffix": "ページ",
       "confirmOpen": "X プロフィールを {n} 件新しいタブで開きますか？",
-      "opened": "{n} 件のタブを開くよう要求しました。1 件だけの場合、このページのポップアップを許可してください",
+      "opened": "{n} 件を新しいタブで開こうとしました。一部だけ開く場合はこのページのポップアップを許可してください",
       "copied": "現在の絞り込み結果の Handle を {n} 件コピーしました",
       "copyFail": "コピーに失敗しました。手動で選択してください",
-      "followToast": "@{me} のプロフィールを開き、同時にフォローリクエストを送信しています…"
-    }
+      "followToast": "@{me} のプロフィールを開き、同時にフォローリクエストを送信しています…",
+      "rangeErr": "有効な範囲を入力してください（1–{max}、開始 ≤ 終了）"
+    },
+    "openRange": "範囲を開く",
+    "openRangeTitle": "現在の絞り込み/並び順の X–Y 番目を開く（編集可）",
+    "rangeFromAria": "開始番号",
+    "rangeToAria": "終了番号"
   },
   "ko": {
     "langName": "한국어",
@@ -1269,11 +1289,16 @@ window.FBH_DASH = {
       "jumpPrefix": "이동",
       "jumpSuffix": "페이지",
       "confirmOpen": "X 프로필 {n}개를 새 탭에서 열까요?",
-      "opened": "{n}개 탭을 열도록 요청했습니다. 1개만 열렸다면 이 페이지의 팝업을 허용하세요",
+      "opened": "새 탭으로 {n}개를 열려고 했습니다. 일부만 열리면 이 페이지의 팝업을 허용하세요",
       "copied": "현재 결과의 Handle {n}개를 복사했습니다",
       "copyFail": "복사 실패 — 직접 선택하세요",
-      "followToast": "@{me} 님의 프로필을 열고 동시에 팔로우 요청을 보내는 중…"
-    }
+      "followToast": "@{me} 님의 프로필을 열고 동시에 팔로우 요청을 보내는 중…",
+      "rangeErr": "유효한 범위를 입력하세요(1–{max}, 시작 ≤ 끝)"
+    },
+    "openRange": "범위 열기",
+    "openRangeTitle": "현재 필터/정렬 결과의 X–Y번째 열기(편집 가능)",
+    "rangeFromAria": "시작 번호",
+    "rangeToAria": "끝 번호"
   },
   "vi": {
     "langName": "Tiếng Việt",
@@ -1524,10 +1549,15 @@ window.FBH_DASH = {
       "jumpPrefix": "Đến",
       "jumpSuffix": "trang",
       "confirmOpen": "Mở {n} hồ sơ X trong tab mới?",
-      "opened": "Đã yêu cầu mở {n} tab — nếu chỉ mở 1, hãy cho phép pop-up cho trang này",
+      "opened": "Đã yêu cầu mở {n} tab mới; nếu chỉ mở một phần, hãy cho phép cửa sổ bật lên cho trang này",
       "copied": "Đã sao chép {n} Handle từ kết quả hiện tại",
       "copyFail": "Sao chép thất bại — hãy chọn thủ công",
-      "followToast": "Đang mở hồ sơ @{me} và gửi yêu cầu theo dõi cùng lúc…"
-    }
+      "followToast": "Đang mở hồ sơ @{me} và gửi yêu cầu theo dõi cùng lúc…",
+      "rangeErr": "Nhập khoảng hợp lệ (1–{max}, bắt đầu ≤ kết thúc)"
+    },
+    "openRange": "Mở khoảng",
+    "openRangeTitle": "Mở vị trí X–Y của danh sách đang lọc/sắp xếp (có thể sửa)",
+    "rangeFromAria": "Vị trí bắt đầu",
+    "rangeToAria": "Vị trí kết thúc"
   }
 };

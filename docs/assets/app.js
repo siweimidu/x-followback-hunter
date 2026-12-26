@@ -958,7 +958,7 @@ function dashTags(c, lang) {
   return arr;
 }
 function dashTagClass(code) {
-  return { pinned: 'tg tg-teal', kw: 'tg tg-blue', friend: 'tg tg-purple', near: 'tg tg-gray', edge: 'tg tg-gray' }[code] || 'tg tg-gray';
+  return { pinned: 'tg tg-teal tg-pin', kw: 'tg tg-blue', friend: 'tg tg-purple', near: 'tg tg-gray', edge: 'tg tg-gray' }[code] || 'tg tg-gray';
 }
 function dashTagText(c, lang) {
   const D = dashFor(lang);
@@ -1089,6 +1089,7 @@ function buildDashboardHTML(sel, meta, tpl, lang) {
     '<select id="size" aria-label="' + esc(D.sizeAria) + '">' + sizeVals.map(([v, i]) => '<option value="' + v + '"' + (v === '100' ? ' selected' : '') + '>' + esc(D.sizeOptions[i]) + '</option>').join('') + '</select>' +
     '<button class="btn" id="open10" type="button" title="' + esc(D.open10Title) + '">' + esc(D.open10) + '</button>' +
     '<button class="btn primary" id="openall" type="button" title="' + esc(D.openAllTitle) + '">' + esc(D.openAll) + '</button>' +
+    '<span class="range-open"><input id="rangeFrom" type="number" min="1" step="1" value="11" inputmode="numeric" aria-label="' + esc(D.rangeFromAria) + '" title="' + esc(D.rangeFromAria) + '"><span class="range-dash">–</span><input id="rangeTo" type="number" min="1" step="1" value="20" inputmode="numeric" aria-label="' + esc(D.rangeToAria) + '" title="' + esc(D.rangeToAria) + '"><button class="btn" id="openRange" type="button" title="' + esc(D.openRangeTitle) + '">' + esc(D.openRange) + '</button></span>' +
     '<button class="btn ghost" id="copyh" type="button" title="' + esc(D.copyHTitle) + '">' + esc(D.copyH) + '</button>';
 
   const listHead = '<div class="card-head"><div><p class="eyebrow">' + esc(D.listEyebrow) + '</p><h2 class="card-title">' + esc(D.listTitle) + '<small>' + esc(D.listSub) + '</small></h2></div><div class="count" id="count"></div></div>';

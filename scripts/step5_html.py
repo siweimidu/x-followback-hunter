@@ -57,12 +57,12 @@ MUTUAL_TAG_RE = re.compile(
 
 
 def tag_cls(t):
+    if "置顶" in t:
+        return "tg tg-teal tg-pin"
     if MUTUAL_TAG_RE.search(t):
         return "tg tg-blue"
     if "交友" in t or "扩列" in t:
         return "tg tg-purple"
-    if "已关注你" in t:
-        return "tg tg-green"
     if "近期帖" in t:
         return "tg tg-teal"
     return "tg tg-gray"
@@ -331,6 +331,12 @@ select:focus-visible,button:focus-visible,a:focus-visible,.search input:focus-vi
 .btn.primary:hover{background:var(--brand-600);border-color:var(--brand-600);}
 .btn.ghost{background:transparent;border-color:transparent;color:var(--text-500);}
 .btn.ghost:hover{background:var(--bg-200);color:var(--text-700);}
+.range-open{display:inline-flex;align-items:center;gap:4px;flex:none;}
+.range-open input{width:56px;height:36px;border:1px solid var(--border);border-radius:9px;background:var(--popover);color:var(--text-700);font:inherit;font-size:13px;padding:0 4px;text-align:center;box-sizing:border-box;}
+.range-open input:focus{outline:2px solid var(--brand-200);outline-offset:1px;border-color:var(--brand-400);}
+.range-open .range-dash{color:var(--text-400);font-size:12px;}
+.range-open .btn{padding-left:10px;padding-right:10px;}
+html:not(.sort-score) .tg-pin{display:none;}
 
 /* ---------- list card ---------- */
 .list-wrap{padding-top:4px;padding-bottom:6px;}
@@ -538,8 +544,11 @@ JS = r"""
   function render() {
     setBarH(); wrap.scrollTop = 0;
     cur = all.filter(match).sort(cmp[st.sort] || cmp.score);
-    var pinRows = cur.filter(function (r) { return r.dataset.pin === '1'; });
-    if (pinRows.length) cur = pinRows.concat(cur.filter(function (r) { return r.dataset.pin !== '1'; }));
+    if (st.sort === 'score') {
+      var pinRows = cur.filter(function (r) { return r.dataset.pin === '1'; });
+      if (pinRows.length) cur = pinRows.concat(cur.filter(function (r) { return r.dataset.pin !== '1'; }));
+    }
+    document.documentElement.classList.toggle('sort-score', st.sort === 'score');
     var total = cur.length, pages = Math.max(1, Math.ceil(total / st.size));
     if (st.page > pages) st.page = pages;
     if (st.page < 1) st.page = 1;
@@ -603,16 +612,34 @@ JS = r"""
     window.open(tr.dataset.url, '_blank', 'noopener');
   });
 
-  function openBatch(rows) {
-    if (!rows.length) return;
-    if (rows.length > 1 && !window.confirm('即将在新标签页打开 ' + rows.length + ' 个 X 主页，继续？')) return;
-    rows.forEach(function (r, i) {
-      setTimeout(function () { window.open(r.dataset.url, '_blank', 'noopener'); }, i * 180);
-    });
-    toast('已请求打开 ' + rows.length + ' 个标签页；若只开了 1 个，请允许本页弹出窗口');
+  function openOne(url) {
+    if (!url) return false;
+    try { var w = window.open(url, '_blank'); if (w) { try { w.opener = null; } catch (e) {} return true; } } catch (e) {}
+    try { var a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.style.display = 'none';
+      document.body.appendChild(a); a.click(); setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 0); } catch (e) {}
+    return false;
   }
-  document.getElementById('open10').addEventListener('click', function () { openBatch(pageRows.slice(0, 10)); });
+  function openBatch(rows) {
+    if (!rows || !rows.length) { toast('没有可打开的账号'); return; }
+    var n = 0;
+    // synchronous inside the click handler so browsers keep the user gesture for every tab
+    rows.forEach(function (r) {
+      var url = r.dataset.url || (r.querySelector('a.openbtn') ? r.querySelector('a.openbtn').href : '');
+      if (url) { openOne(url); n++; }
+    });
+    toast('已尝试在新标签页打开 ' + n + ' 个；如只弹出部分，请允许本页弹出窗口');
+  }
+  document.getElementById('open10').addEventListener('click', function () { openBatch(cur.slice(0, 10)); });
   document.getElementById('openall').addEventListener('click', function () { openBatch(pageRows); });
+  var rangeFrom = document.getElementById('rangeFrom'), rangeTo = document.getElementById('rangeTo'), openRangeBtn = document.getElementById('openRange');
+  if (openRangeBtn && rangeFrom && rangeTo) {
+    openRangeBtn.addEventListener('click', function () {
+      var total = cur.length, a = parseInt(rangeFrom.value, 10), b = parseInt(rangeTo.value, 10);
+      if (!isFinite(a) || !isFinite(b) || a < 1 || b < a || b > total) { toast('请输入有效区间（1–' + total + '，起始 ≤ 结束）'); return; }
+      openBatch(cur.slice(a - 1, b));
+    });
+    [rangeFrom, rangeTo].forEach(function (el) { el.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); openRangeBtn.click(); } }); });
+  }
 
   function toast(msg) {
     var t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
@@ -793,8 +820,9 @@ __FAVICON__
       <option value="500">500 / 页</option>
       <option value="2000">全部</option>
     </select>
-    <button class="btn" id="open10" type="button" title="在新标签页打开当前页前 10 个（被拦截时请允许本页弹出窗口）">打开前 10 个</button>
+    <button class="btn" id="open10" type="button" title="在新标签页打开当前筛选/排序结果的前 10 个（被拦截时请允许本页弹出窗口）">打开前 10 个</button>
     <button class="btn primary" id="openall" type="button" title="在新标签页打开当前页全部">打开本页全部</button>
+    <span class="range-open"><input id="rangeFrom" type="number" min="1" step="1" value="11" inputmode="numeric" aria-label="起始序号" title="起始序号"><span class="range-dash">–</span><input id="rangeTo" type="number" min="1" step="1" value="20" inputmode="numeric" aria-label="结束序号" title="结束序号"><button class="btn" id="openRange" type="button" title="打开当前筛选/排序结果的第 X–Y 个（可编辑）">打开区间</button></span>
     <button class="btn ghost" id="copyh" type="button" title="把当前筛选结果的全部 Handle 复制到剪贴板">复制 Handle</button>
   </div>
 </div>

@@ -39,9 +39,13 @@
   function render() {
     setBarH(); wrap.scrollTop = 0;
     cur = all.filter(match).sort(cmp[st.sort] || cmp.score);
-    // a pinned creator row (data-pin="1") always stays at the very top of the list, regardless of sort
-    var pinRows = cur.filter(function (r) { return r.dataset.pin === '1'; });
-    if (pinRows.length) cur = pinRows.concat(cur.filter(function (r) { return r.dataset.pin !== '1'; }));
+    // the pinned creator stays first ONLY in the default follow-back-score view;
+    // every other sort shows the true order of all rows (including the creator row)
+    if (st.sort === 'score') {
+      var pinRows = cur.filter(function (r) { return r.dataset.pin === '1'; });
+      if (pinRows.length) cur = pinRows.concat(cur.filter(function (r) { return r.dataset.pin !== '1'; }));
+    }
+    document.documentElement.classList.toggle('sort-score', st.sort === 'score');
     var total = cur.length, pages = Math.max(1, Math.ceil(total / st.size));
     if (st.page > pages) st.page = pages;
     if (st.page < 1) st.page = 1;
@@ -107,16 +111,43 @@
     window.open(tr.dataset.url, '_blank', 'noopener');
   });
 
-  function openBatch(rows) {
-    if (!rows.length) return;
-    if (rows.length > 1 && !window.confirm(fill(tx('confirmOpen', '即将在新标签页打开 {n} 个 X 主页，继续？'), { n: rows.length }))) return;
-    rows.forEach(function (r, i) {
-      setTimeout(function () { window.open(r.dataset.url, '_blank', 'noopener'); }, i * 180);
-    });
-    toast(fill(tx('opened', '已请求打开 {n} 个标签页；若只开了 1 个，请允许本页弹出窗口'), { n: rows.length }));
+  function openOne(url) {
+    if (!url) return false;
+    try { var w = window.open(url, '_blank'); if (w) { try { w.opener = null; } catch (e) {} return true; } } catch (e) {}
+    // popup blocked: synchronous target=_blank anchor (still counts as the same click gesture)
+    try {
+      var a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.style.display = 'none'; document.body.appendChild(a); a.click();
+      setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 0);
+    } catch (e) {}
+    return false;
   }
-  document.getElementById('open10').addEventListener('click', function () { openBatch(pageRows.slice(0, 10)); });
+  function openBatch(rows) {
+    if (!rows || !rows.length) { toast(fill(tx('opened', '已请求打开 {n} 个标签页；若只开了 1 个，请允许本页弹出窗口'), { n: 0 })); return; }
+    var n = 0;
+    // must stay synchronous inside the click handler: setTimeout breaks the user gesture and browsers block all later popups
+    rows.forEach(function (r) {
+      var url = r.dataset.url || (r.querySelector('a.openbtn') ? r.querySelector('a.openbtn').href : '');
+      if (url) { openOne(url); n++; }
+    });
+    toast(fill(tx('opened', '已请求打开 {n} 个标签页；若只开了 1 个，请允许本页弹出窗口'), { n: n }));
+  }
+  document.getElementById('open10').addEventListener('click', function () { openBatch(cur.slice(0, 10)); });
   document.getElementById('openall').addEventListener('click', function () { openBatch(pageRows); });
+  var rangeFrom = document.getElementById('rangeFrom'), rangeTo = document.getElementById('rangeTo'), openRangeBtn = document.getElementById('openRange');
+  if (openRangeBtn && rangeFrom && rangeTo) {
+    openRangeBtn.addEventListener('click', function () {
+      var total = cur.length;
+      var a = parseInt(rangeFrom.value, 10), b = parseInt(rangeTo.value, 10);
+      if (!isFinite(a) || !isFinite(b) || a < 1 || b < a || b > total) {
+        toast(fill(tx('rangeErr', '请输入有效区间（1–{max}，起始 ≤ 结束）'), { max: total })); return;
+      }
+      openBatch(cur.slice(a - 1, b));
+    });
+    [rangeFrom, rangeTo].forEach(function (el) {
+      el.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); openRangeBtn.click(); } });
+    });
+  }
 
   function toast(msg) {
     var t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');

@@ -1,5 +1,12 @@
 # Changelog
 
+## 26.12.26 — Round 10 · working batch-open, editable range-open button, pinned only under default score sort
+
+- **Batch open fixed**: `打开前 10 个` / `打开本页全部` now call `window.open` synchronously inside the click handler (removed popup-blocking `setTimeout` and blocking `confirm`), fallback to target=_blank anchors, and set opener=null. Verified real popups: 10 tabs, range 3 tabs, filtered open-all 1 tab.
+- **Editable range button**: new toolbar inputs `第 [X] – [Y] 个` + `打开区间` button (defaults 11–20, Enter submits, validates 1–total and from ≤ to; applies to current filter/sort positions); localized in 6 languages; web export and Python dashboard both updated.
+- **Pinned only in default score sort**: @LogicalMatrix stays row #1 (tag 站长置顶 visible) only when sort = 回关信号分; switching to 加入时间 / 粉丝数 / 比值 / 发帖数 / 获赞数 / 原序号 sorts that row by its true value and hides the pinned tag; returning to score restores pin. Web & Python runtime identical.
+- Regenerated 2000-row Python dashboard + verify.py pass; refreshed screenshots/docs/README.
+
 ## 26.12.26 — Round 9 · neither-follows only, remove “Follows me”, six-language regional strategies, 200k fallback pool, always new-tab links
 
 - **Only accounts where neither follows the other**: web pipeline & Python step4 exclude both the viewer's following and followers (id + handle). Removed the “已关注我 / Follows me” column, metric card, legend entry, filter chip and CSV field across web and Python dashboards (17 table columns / 14 CSV columns / 5 stat cards).
