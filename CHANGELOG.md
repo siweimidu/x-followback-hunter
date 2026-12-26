@@ -4,6 +4,7 @@
 
 - Root cause: desktop-only language rules forced en/ja/vi/ko `h1` into a non-wrapping single-line flex row; at 320–430px widths words could not wrap and `main`/`hero` overflowed the viewport by up to 124px.
 - Fix: at ≤760px all language headlines switch back to block flow (no flex lock, no min-height), get mobile font scales (en 28–44 / ja 24–38 / vi 24–38 / ko 28–42px), balanced wrapping, and `.word` is allowed to wrap; `.hl` stays unbreakable.
+- Mobile topbar brand now ellipsizes cleanly under 360px instead of being cut by the language button.
 - Verified at 320/360/390/430/761/768/900 widths × zh-CN/zh-TW/en/ja/ko/vi: document scrollWidth equals innerWidth, no main elements beyond viewport; 320px vi and 390px en screenshots inspected. Cache-bust bumped to `?v=20261227-r15`.
 
 ## 26.12.26 — Round 13 · align en/ja/ko/vi homepage layout with the Chinese version
