@@ -82,21 +82,21 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 - **滚动墙**：`.proof-strip` = 重叠圆头像 marquee（`translateX(-50%) → 0`，即从左到右滚动，时长 `max(22, 序列长度×2.2)` 秒，hover 暂停）+ 大号总次数（所有 users 的 uses 之和）+ 账号数。序列第一位固定 `LogicalMatrix`（本地 `assets/logicalmatrix.png`），其余从账本随机洗牌抽取最多 18 个，不足 14 个时循环补位；头像加载失败回退 `unavatar.io`，再失败隐藏。总次数与账号数带数字滚动动画。
 - **跟旧计数兼容**：仍会调用 Abacus `/hit/`；当账本读取失败时回退显示 Abacus 计数，页面静态快照保证正常情况下至少显示 `LogicalMatrix`。
 
-## 使用次数计数
-
 ## 动效（Q 弹 / spring-first）
 
 参考 `motion-web` 规范实现的动效层（纯 CSS/rAF，无库）：
 
-- **入场**：hero 标题 / 表单 / 按钮以 `cubic-bezier(.16,1,.3,1)` 错峰上浮 + 模糊清除（50–460 ms 延迟）；下方编辑式列表与安全卡由 `IntersectionObserver` 逐项上浮揭示（90 ms 错峰）。
+- **入场**：hero 标题逐字模糊上浮（`--ci` 错峰 22ms）再叠加容器 reveal；表单 / 按钮以 `cubic-bezier(.16,1,.3,1)` 错峰上浮 + 模糊清除（50–580 ms 延迟）；下方编辑式列表与安全卡由 `IntersectionObserver` 逐项上浮揭示（90 ms 错峰）。
+- **光标跟随**：固定 440px 暖色 radial 光斑以 rAF lerp（0.12）跟随桌面指针；Finder 细指针 hover 时另有径向光晕（`--mx/--my`）+ `perspective(1100px)` 轻微倾斜；触屏与 `prefers-reduced-motion` 不启用。
 - **Finder 磁吸感**：桌面细指针 hover 时，径向陶土光晕跟随光标（`--mx/--my`），整体以 `perspective(1100px) rotateX/rotateY` 最多 ±1.8°/±1.4° 轻微倾斜；聚焦时整体抬升 3px；`prefers-reduced-motion` 或触屏不启用。
-- **输入框**：聚焦时 X 图标陶土填充 + 轻弹；输入 handle 后加载环旋转 → 真实头像 `avatarIn` 弹入；`+ / − / 预设` 点击触发 `pop` 过冲与数字 `numPop` 回弹；`#countInput` 改变时高亮弹跳。
+- **输入框**：聚焦时 X 图标陶土填充 + 轻弹；输入 handle 后加载环旋转 → 真实头像 `avatarIn` 弹入；实时资料条从上方弹入（`ppIn`）；`+ / − / 预设` 点击触发 `pop` 过冲与数字 `numPop` 回弹。
+- **滚动头像墙**：`.proof-track` 以 `translateX(-50%)→0` 从右向左内容移动（即视觉从左到右滚动）无缝循环；hover 暂停 + 单个头像上浮放大；总次数数字 0.95s 缓动滚动。
 - **CTA**：hover 上浮 + 箭头前移；按下缩放；点击处生成白色涟漪（`ripple`）。
-- **语言下拉**：`translateY(-8px) scale(.95)` → 原位，300 ms `cubic-bezier(.34,1.56,.64,1)`。
+- **语言下拉**：菜单 `translateY(-8px) scale(.95)` → 原位，6 个语言项按 30ms 交错弹出。
 - **进度卡片**：阶段圆点 `pulseDot` 呼吸、完成变 ✓；进度条 `scaleX` 以 `cubic-bezier(.16,1,.3,1)` 过渡，并叠加 2.4 s 流光。
-- **结果卡片**：`cardIn` 弹出；印章旋转压入；六项指标错峰 65 ms 依次数字滚动（1.15 s ease-out-cubic）；前 6 名逐行 55 ms 错峰入场；Canvas 纸屑 64 片（1.7 s）从结果卡位置炸开。
+- **结果卡片**：`cardIn` 弹出；标题逐字上浮；印章旋转压入；六项指标错峰 65 ms 依次数字滚动（1.15 s ease-out-cubic）；前 6 名逐行 55 ms 错峰入场；Canvas 纸屑 64 片（1.7 s）从结果卡位置炸开。
 - **滚动进度线**：顶部 2px 陶土渐变线随滚动以 rAF 实时 `scaleX`。
-- **背景**：两团暖色 / 橄榄色光斑 24–28 s 低速漂移；纸面细点纹理。
+- **背景**：两团低饱和暖色 / 橄榄色光斑 24–28 s 低速漂移；纸面细点纹理。
 - `prefers-reduced-motion: reduce` 时全部动画、过渡、滚动揭示降级为即时状态。
 
 ## 响应式
@@ -112,9 +112,15 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 
 ## 测试记录
 
-- Playwright（Edge headless）实测 `@LogicalMatrix`、默认 100：读取 following + followers → 2 个 hub × 11 页 → 自动下载
-  `followback_LogicalMatrix_100.html` / `.csv`，HTML 100 行、CSV 101 行（含表头），无模板残留；多次运行无报错、无警告。
-- 头像预览：输入 `@LogicalMatrix` 后 `.field-ico` 进入 `.has-avatar`，`img.src = https://unavatar.io/x/LogicalMatrix?fallback=false`，图片加载成功。
-- 小字说明：6 语言 `capacityNote` 全部渲染，首页输入框下方可见。
-- 语言：通过 UI 切换 6 种语言正常；系统 locale `en-US / ja-JP / ko-KR / vi-VN / zh-TW / fr-FR` 分别映射到 `en / ja / ko / vi / zh-TW / zh-CN`。
-- 尺寸：1440/1024/768/390 无横向溢出；390×844 移动端通过。
+- **Round 3（最新）**
+  - Handle 修复：`GET /2/profile/LogicalMatrix` 裸 URL 404，带任意唯一 query（`_fbh=…`）稳定 200；`LogicalMatrix`（无 @）与 `@LogicalMatrix` 均显示资料条：`Logical Matrix · 蓝V认证 · 2,133 粉丝 · 3,174 关注`。
+  - 头像预览 + `#handleIco.has-avatar`：unavatar 先出图，FxTwitter 头像兜底。
+  - 账本：MantleDB `ledger-0`（public_read）→ `.github/workflows/sync-ledger.yml` 手动触发成功 → 自动 commit `chore(ledger): sync used accounts` → GitHub 仓库 `data/used-accounts.json` 为 `userCount:1, totalRuns:14`；首页滚动墙 28 个头像元素、30.8s 无缝右移，显示「14 次已完成的生成 · 1 位账号用过」。
+  - 并行/缓存：冷启动 `@LogicalMatrix` 100 条完成（4 hub 并行链 + 提前开抓，无警告、无报错）；同页二次点击命中内存/IndexedDB 缓存 **0.1 秒**。
+  - 导出多语言：6 语言全部 `buildDashboardHTML` / `buildCSV` 渲染通过，无 `__TOKEN__` 残留、无 `undefined`、无 pageerror；英文导出 `<html lang="en">`、100 行，CSV 表头 `No.,Name,Handle,Profile,...`。
+  - 看板布局：1440 下 `.hero-copy` 左（x=28）· `.profile-card` 右（x=1032）；1024 以下变单列（copyTop 345）；1440/1024/768/390 `scrollWidth === innerWidth`。
+  - 首页：1440/1024/768/390 无横向溢出；6 语言切换后标题重新逐字拆分、资料条与计数标签同步刷新；控制台 0 报错。
+- **Round 2**
+  - `@LogicalMatrix` 默认 100 自动下载 `followback_LogicalMatrix_100.html` / `.csv`，HTML 100 行、CSV 101 行；无模板残留。
+  - 系统 locale `en-US / ja-JP / ko-KR / vi-VN / zh-TW / fr-FR` → `en / ja / ko / vi / zh-TW / zh-CN`；6 语言文案完整。
+  - 390×844 移动端 `innerWidth = scrollWidth = 390`。
