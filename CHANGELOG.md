@@ -1,5 +1,16 @@
 # Changelog
 
+## 26.12.26 — Round 3 · reliable handle lookup, live profile line, account ledger, localized dashboard, faster parallel runs
+
+- **修复 handle 查询 404**：FxTwitter 对 `/2/profile/{handle}` 的裸 URL 会缓存 404；请求统一带唯一 query 串（`_fbh=…`），404 重试也会 cache-bust，`LogicalMatrix` / `@LogicalMatrix` 加不加 `@` 都稳定成功
+- **输入框下方实时资料**：输入 handle 解析成功后显示头像 + 昵称 + `@handle` + 蓝V认证/未认证 + 粉丝数 + 关注数（`resolveProfile` 20 分钟缓存；unavatar 头像 300ms 防抖）
+- **账号滚动墙 + 累计次数**：替换右上角小计数。首页显示重叠头像无缝从左到右滚动条（首头像固定 `LogicalMatrix`，其余每页随机抽取已用账号）+「N 次已完成的生成 · M 位账号用过」
+- **公开账本**：每个用过的账号写入 MantleDB（namespace `fbh-siweimidu-26x12x26`，每块 20 人，`public_read`），`.github/workflows/sync-ledger.yml` 每 15 分钟把汇总写入 `data/used-accounts.json` 与 `docs/data/used-accounts.json`（新增 `scripts/sync_ledger.py`）；页面加载静态快照 + 实时分块
+- **并行 & 缓存提速**：hub 采样改成更多并行链（默认 100 条 = 4 hub × 6 页；大目标最多 14 hub 并行）；following 流中一凑够 hub 就提前开抓；followers 与 hub 抓取重叠；IndexedDB 页面级缓存（列表 15 分钟 / 资料 20 分钟）—— 同账号二次生成实测 **0.1 秒**
+- **HTML 看板与 CSV 跟随网站语言**：新增 `docs/assets/dash-i18n.js`（6 语言完整字典）；`dashboard-shell.html` token 化、`dashboard-runtime.js` 注入分页/筛选/复制等文案；CSV 表头、标签、是否值全部本地化；6 语言无残留 token、无报错
+- **看板布局**：桌面端「回关型蓝V账号名单」在左、作者资料卡在右（CSS grid 顺序调整，Python 版同步）；≤1250px 自动标题在上资料卡在下；1440/1024/768/390 无横向溢出
+- **动效再升级**：标题逐字模糊上浮、鼠标跟随柔光、语言菜单逐项弹出、滚动头像墙、顶部滚动进度线等；全部支持 `prefers-reduced-motion`
+
 ## 26.12.26 — UI polish · readability, editorial layout, live avatar, richer motion
 
 - 首页输入框下方新增**数量上限小字说明**（6 语言）：单次可筛出数量取决于关注列表里的互关 hub 规模（常见几千到一万个左右），超出实际符合数时给出全部并提示

@@ -22,25 +22,32 @@
 
 **打开即用：https://siweimidu.github.io/x-followback-hunter/**
 
-1. 输入你的 X 账号 —— 输入框默认灰色 placeholder 就是 `@LogicalMatrix`；输入 handle 后，左侧 X 图标会**自动获取并显示你的真实头像**（unavatar 公开头像，失败时回退 FxTwitter 头像）
+1. 输入你的 X 账号 —— **加不加 `@` 都可以**（`LogicalMatrix` / `@LogicalMatrix` / `x.com/LogicalMatrix`）；输入框默认灰色 placeholder 是 `@LogicalMatrix`。输入后左侧图标自动变成你的真实头像，输入框下方实时显示**昵称 / 粉丝数 / 关注数 / 是否蓝V**（unavatar 公开头像 + FxTwitter 资料，20 分钟缓存）
 2. 数量默认 **100**，可改任意正整数（输入框 / ± 按钮 / 快捷 `100 · 500 · 1000 · 2000 · 3000`）。输入框下方小字已提前说明：单次可筛出的数量取决于你关注列表里的互关 hub 规模（常见几千到一万个左右）；填写数量超过实际符合条件的账号数时，会把找到的全部给你并在结果里提示
 3. 点 **开始生成** —— 全程在你的浏览器里通过 FxTwitter 公开接口完成，结束后**自动下载**
    `followback_<handle>_<N>.html`（Claude 亮色看板）与 `followback_<handle>_<N>.csv` 到浏览器下载目录；
-   如果浏览器拦截了自动下载，结果卡片里有「下载 HTML 看板」「下载 CSV 表格」「在新标签页预览」按钮。
+   如果浏览器拦截了自动下载，结果卡片里有「下载 HTML 看板」「下载 CSV 表格」「在新标签页预览」按钮
+   —— **导出的 HTML 看板与 CSV 会跟随网站当前语言**（6 种语言全量翻译，含表头、标签、筛选器、分页、文件名说明等）
 
 其他特性：
 
 - **右上角语言切换**：简体中文 / 繁體中文 / English / 日本語 / 한국어 / Tiếng Việt；默认跟随系统语言，兜底简体中文。
-- **累计生成次数**：右上角显示全球累计生成次数（Abacus 公开计数器，失败时回退为本地计数）。
+- **账号滚动墙 + 累计生成次数**：首页滚动头像条（第一个固定为 `@LogicalMatrix`，后面每次随机抽取已用过的账号、从左到右无缝滚动）+「N 次已完成的生成 · M 位账号用过」。**每个用过的账号都会写入公开账本**（MantleDB 分块存储），并由 GitHub Actions 每 15 分钟同步进仓库的 `data/used-accounts.json` 与 `docs/data/used-accounts.json`，可在 GitHub 直接统计有多少账号用过。
+- **更快的并行抓取与结果缓存**：
+  - 多个互关 hub 同时采样（默认 100 条时 4 个 hub 并行 × 6 页；目标越大并行 hub 最多 14 个）；following 流里凑够 hub 就提前开抓，不等整条列表跑完；
+  - 关注 / 粉丝列表共用 10 req/s 限速的并行链，hub 抓取与粉丝抓取重叠；
+  - IndexedDB 缓存：列表 15 分钟、资料 20 分钟；同账号重复生成实测 **0.1 秒完成**（命中内存缓存），冷启动耗时取决于 FxTwitter 分页延迟（每页约 50 条，cursor 顺序翻页）。
+- **看板版面**：导出看板的「回关型蓝V账号名单」标题区域在**左**、「点击关注作者」资料卡在**右**（1024px 以下自动改为标题在上、资料卡在下）；桌面 / 平板 / 手机全响应式。
 - **高可读性排版**：全站只用两种字体（Newsreader 衬线用于大标题，其余全部 Poppins / 系统中文黑体）；正文 15–18px、标签 12.5px 起、提高对比度，去掉低可读性的细衬线与 9px 小字。
-- **编辑式版面**：三步说明改为「左侧粘性标题 + 右侧细线编号行」，去掉挤压的卡片网格；安全声明区单独成页、留出 56px 呼吸间距。
-- **Q 弹微动效**：错峰模糊上浮入场、输入框磁吸 3D 倾斜与跟随光晕、头像弹入、CTA 点击涟漪、数字步进回弹、顶部滚动进度线、五项指标错峰数字滚动、进度条流光、阶段脉冲、滚动揭示、成功纸屑；支持「减少动态效果」系统偏好；响应式适配桌面 / 平板 / 手机。
+- **编辑式版面**：三步说明为「左侧粘性标题 + 右侧细线编号行」，去掉挤压的卡片网格；安全声明区单独成页、留出 56px 呼吸间距。
+- **Q 弹微动效**：标题逐字模糊上浮、跟随鼠标的柔和光斑、输入框磁吸 3D 倾斜与跟随光晕、头像弹入、CTA 点击涟漪、数字步进回弹、顶部滚动进度线、六项指标错峰数字滚动、进度条流光、阶段脉冲、滚动揭示、语言菜单逐项弹出、成功纸屑、滚动头像墙；支持「减少动态效果」系统偏好；响应式适配桌面 / 平板 / 手机。
 - **纯静态站点**：GitHub Pages 只托管 `docs/` 里的 HTML/CSS/JS。所有 API 请求从你的浏览器直接发往 `api.fxtwitter.com`，不经过任何中转服务器。
 - 实现细节、采样公式、限流、i18n、动效与测试记录：[`docs/WEB.md`](docs/WEB.md)
 
 ![网页版首页](assets/web-home.png)
 ![网页版生成结果](assets/web-result.png)
 ![编辑式说明与安全区](assets/web-sections.png)
+![英文导出的看板（标题在左、作者卡在右）](assets/web-dashboard-en.png)
 
 ---
 
@@ -287,18 +294,25 @@ requirements.txt                requests（仅此一个必需依赖）
 SKILL.md                        给 AI Agent 的完整技能说明
 SECURITY.md                     安全声明（对你的 X 账号绝对安全）
 CHANGELOG.md                    版本记录（当前 26.12.26）
+.github/workflows/sync-ledger.yml  每 15 分钟把公开账本同步进仓库
 assets/preview.png              看板预览截图
+data/used-accounts.json         公开账本（每个用过的 handle / 昵称 / 头像 / 次数）
 docs/                           GitHub Pages 站点（纯静态）
   index.html                    网页版首页：输入 handle + 数量 → 自动下载 HTML + CSV
   .nojekyll                     禁用 Jekyll 处理
   DESIGN.md                     看板视觉规范（Claude light tokens）
+  WEB.md                        网页版技术说明（采样、并行、缓存、账本、动效、测试）
+  data/used-accounts.json       账本的 GitHub Pages 静态副本（页面加载即读）
   assets/site.css               Claude 亮色 UI + Q 弹动效 + 响应式
-  assets/app.js                 浏览器端全流程：FxTwitter API、筛选打分、i18n、生成与下载
-  assets/dashboard-shell.html   导出看板的 HTML 骨架
-  assets/dashboard.css          导出看板的 Claude 亮色样式
-  assets/dashboard-runtime.js   导出看板的搜索 / 筛选 / 排序 / 分页脚本
+  assets/app.js                 浏览器端全流程：FxTwitter API、并行抓取、缓存、筛选、i18n、看板生成
+  assets/dash-i18n.js           看板 6 语言字典（导出 HTML / CSV 跟随网站语言）
+  assets/dashboard-shell.html   导出看板的 HTML 骨架（token 化）
+  assets/dashboard.css          导出看板的 Claude 亮色样式（标题左 / 作者卡右）
+  assets/dashboard-runtime.js   导出看板的筛选 / 排序 / 分页脚本（i18n）
+  assets/logicalmatrix.png      滚动头像墙的固定首位头像
   assets/favicon.svg            X 标志 favicon
 scripts/
+  sync_ledger.py                从 MantleDB 汇总账本 → 写入 data/ 与 docs/data/
   fx.py                         FxTwitter v2 客户端：限速/预算/代理轮换/id 兜底
   crawl.py                      分页抓取 + cursor 断点续跑
   common.py                     配置、语言判定、筛选、打分
@@ -322,6 +336,7 @@ examples/sample_candidates.csv  输出格式示例（虚构数据）
 
 - **只读公开数据**：不登录、不写 X、不碰密码与 cookie。
 - `raw/` 里是你自己的关注关系和公开账号快照，属于你的个人数据；`.gitignore` 已排除 `raw/`、`out/`、`config.json`、`_data/` —— **提交到 GitHub 前请确认不要把这些目录带上去**。
+- 公开账本 `data/used-accounts.json` / `docs/data/used-accounts.json` 只记录使用过网页版的**公开账号信息**（handle、昵称、公开头像 URL、使用次数、最近使用时间），用于滚动头像墙与「多少人用过」统计；这是网页版的公开统计功能，写入 GitHub 仓库后任何人都能查看。
 - 名单里的都是公开账号；是否关注、关注多少由你决定。X 对批量关注有频率限制，建议每天 100–200 个、分 5–10 批，被限流就停当天。
 - 本项目与 X Corp.、FxTwitter 无关联；接口为第三方公开服务，可能随时变化。
 

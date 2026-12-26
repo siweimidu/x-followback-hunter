@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="__LANG__">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,131 +16,31 @@ __FAVICON__
       __BRAND_MARK__
       <div class="brand-id">
         <span class="brandname">Follow-back Hunter</span>
-        <span class="brandsub">Editorial Dashboard</span>
+        <span class="brandsub">__T_BRANDSUB__</span>
       </div>
-      <span class="issue">数据快照 · __SNAPSHOT__</span>
+      <span class="issue">__T_ISSUE__</span>
     </div>
     <div class="hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow">Follow-back Blue-Check Index</p>
-        <h1>回关型蓝V账号名单<span class="dot">.</span></h1>
-        <p class="lead">为 <a href="__ME_URL__" target="_blank" rel="noopener noreferrer">@__ME__</a> 筛出的中文区蓝V候选。未关注 · 粉丝数≈关注数 · 简介明示互关或交友，共 <b>__N__</b> 位，按回关信号分从高到低排列。</p>
-        <div class="htags">
-          <span class="htag"><i style="background:var(--brand-500)"></i>中文区</span>
-          <span class="htag"><i style="background:var(--brand-400)"></i>蓝V 认证</span>
-          <span class="htag"><i style="background:var(--success-500)"></i>未关注</span>
-          <span class="htag"><i style="background:var(--chart-2)"></i>粉丝 ≈ 关注</span>
-          <span class="htag"><i style="background:var(--text-400)"></i>互关 / 交友</span>
-        </div>
-      </div>
-      <aside class="profile-card" aria-label="账号与数据说明">
-        <a class="pc-cta" href="__ME_URL__" target="_blank" rel="noopener noreferrer">点击关注作者 <span>↗</span></a>
-        <div class="pc-top">
-          <span class="pc-avatar">__AVATAR_BIG__</span>
-          <div class="pc-id">
-            <div class="pc-name">__ME_NAME__<span class="pc-role">目标账号</span></div>
-            <a class="pc-handle" href="__ME_URL__" target="_blank" rel="noopener noreferrer">@__ME__ <span>↗</span></a>
-          </div>
-        </div>
-        <div class="pc-meta">
-          <div><span class="k">Source</span><span class="v">FxTwitter API v2</span></div>
-          <div><span class="k">Snapshot</span><span class="v">__SNAPSHOT__</span></div>
-          <div style="grid-column:1 / -1"><span class="k">Screened</span><span class="v small">__POOL_NOTE__</span></div>
-          <div style="grid-column:1 / -1"><span class="k">Sort</span><span class="v">回关信号分 ↓</span></div>
-        </div>
-      </aside>
+      <div class="hero-copy">__HERO_COPY__</div>
+      <aside class="profile-card" aria-label="__T_PROFILE_ARIA__">__PROFILE_CARD__</aside>
     </div>
   </div>
 </header>
 
 <main class="wrap">
-  <section class="stats" aria-label="名单统计">
+  <section class="stats" aria-label="__T_STATS_ARIA__">
     __CARDS__
   </section>
-
-  <section class="panels">
-    <article class="panel">
-      <div class="panel-head">
-        <div>
-          <p class="eyebrow" style="margin-bottom:5px">Distribution</p>
-          <h2 class="panel-title">回关信号分分布</h2>
-        </div>
-        <span class="panel-note">满分 100</span>
-      </div>
-      <div class="distbar">__DIST__</div>
-      <div class="dlegend">__DIST_LEGEND__</div>
-    </article>
-    <article class="panel">
-      <div class="panel-head">
-        <div>
-          <p class="eyebrow" style="margin-bottom:5px">Reading key</p>
-          <h2 class="panel-title">颜色与标签说明</h2>
-        </div>
-        <span class="panel-note">悬停表头可看列释义</span>
-      </div>
-      <div class="lgrid">
-        <div class="lgi"><span class="vbadge">✓ 蓝V</span><span class="lgx">X 认证账号（verification.verified）</span></div>
-        <div class="lgi"><span class="tg tg-blue">互关词</span><span class="lgx">简介明示互关 / 必回 / 互fo / Followback</span></div>
-        <div class="lgi"><span class="tg tg-purple">交友扩列</span><span class="lgx">简介含交友 / 扩列 / 找朋友</span></div>
-        <div class="lgi"><span class="tg tg-green">已关注你</span><span class="lgx">对方已关注你，回关即互关</span></div>
-        <div class="lgi"><span class="tg tg-gray">粉丝≈关注</span><span class="lgx">粉丝/关注比在区间内（≈ 1）</span></div>
-        <div class="lgi"><span class="score s-high">高</span><span class="score s-mid">中</span><span class="score s-low">一般</span><span class="lgx">信号分 ≥70 / 55–69 / &lt;55</span></div>
-        <div class="lgi"><span class="ratio r-good"><span class="rbar"><span style="width:56%"></span></span><span class="rnum">0.8–1.25</span></span><span class="lgx">绿条 · 最接近 1</span></div>
-        <div class="lgi"><span class="ratio r-ok"><span class="rbar"><span style="width:38%"></span></span><span class="rnum">0.65–1.55</span></span><span class="lgx">橙条 · 区间边缘</span></div>
-        <div class="lgi"><span class="ratio r-off"><span class="rbar"><span style="width:22%"></span></span><span class="rnum">区间外</span></span><span class="lgx">灰色 · 靠互关词放宽入选</span></div>
-        <div class="lgi"><span class="myf-yes">是</span><span class="lgx">已关注我 · 回关即互关</span></div>
-      </div>
-    </article>
-  </section>
+  <section class="panels">__PANELS__</section>
 </main>
 
 <div class="toolbar" id="bar">
-  <div class="bar-inner">
-    <label class="search">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.8"/><path d="M15.6 15.6L21 21"/></svg>
-      <input id="q" placeholder="搜索 昵称 / Handle / 简介…" autocomplete="off" aria-label="搜索账号">
-      <kbd>/</kbd>
-    </label>
-    <div class="chips" id="chips" role="group" aria-label="筛选">
-      <button class="chip on" data-chip="all" type="button">全部<span class="c">__N__</span></button>
-      <button class="chip" data-chip="kw" type="button">互关词<span class="c">__N_KW__</span></button>
-      <button class="chip" data-chip="fr" type="button">交友扩列<span class="c">__N_FR__</span></button>
-      <button class="chip" data-chip="myf" type="button">已关注我<span class="c">__N_MYF__</span></button>
-      <button class="chip" data-chip="high" type="button">高信号 ≥60<span class="c">__N_HIGH__</span></button>
-      <button class="chip" data-chip="near" type="button">比 0.8–1.25<span class="c">__N_NEAR__</span></button>
-    </div>
-    <div class="spacer"></div>
-    <select id="sort" aria-label="排序">
-      <option value="score">排序：回关信号分 ↓</option>
-      <option value="f">粉丝数 ↓</option>
-      <option value="r">粉丝/关注比 最接近 1</option>
-      <option value="st">发帖数 ↓</option>
-      <option value="lk">获赞数 ↓</option>
-      <option value="j">加入时间 ↓</option>
-      <option value="i">序号 ↑</option>
-    </select>
-    <select id="size" aria-label="每页条数">
-      <option value="50">50 / 页</option>
-      <option value="100" selected>100 / 页</option>
-      <option value="200">200 / 页</option>
-      <option value="500">500 / 页</option>
-      <option value="2000">全部</option>
-    </select>
-    <button class="btn" id="open10" type="button" title="在新标签页打开当前页前 10 个（被拦截时请允许本页弹出窗口）">打开前 10 个</button>
-    <button class="btn primary" id="openall" type="button" title="在新标签页打开当前页全部">打开本页全部</button>
-    <button class="btn ghost" id="copyh" type="button" title="把当前筛选结果的全部 Handle 复制到剪贴板">复制 Handle</button>
-  </div>
+  <div class="bar-inner">__TOOLBAR__</div>
 </div>
 
 <main class="wrap list-wrap">
-  <section class="table-card" aria-label="完整名单">
-    <div class="card-head">
-      <div>
-        <p class="eyebrow">The List</p>
-        <h2 class="card-title">完整名单<small>点击任意一行，直接打开 X 主页</small></h2>
-      </div>
-      <div class="count" id="count"></div>
-    </div>
+  <section class="table-card" aria-label="__T_TABLE_ARIA__">
+    __LIST_HEAD__
     <div class="tablewrap">
       <table id="tbl">
         <colgroup>
@@ -150,60 +50,24 @@ __FAVICON__
           <col style="width:54px"><col style="width:208px"><col style="width:136px"><col style="width:52px">
           <col style="width:62px"><col style="width:62px">
         </colgroup>
-        <thead>
-        <tr>
-          <th title="按回关信号分排序后的序号"><span class="th-en">Index</span><span class="th-zh">#</span></th>
-          <th title="账号昵称（纯文字，不显示账号头像）"><span class="th-en">Account</span><span class="th-zh">昵称</span></th>
-          <th title="点击 @Handle 直接打开该账号的 X 主页"><span class="th-en">Handle</span><span class="th-zh">点击直达</span></th>
-          <th title="主页链接 https://x.com/账号名"><span class="th-en">Profile</span><span class="th-zh">主页</span></th>
-          <th class="ctr" title="X 蓝V认证：verification.verified = true"><span class="th-en">Verified</span><span class="th-zh">蓝V</span></th>
-          <th class="num" title="粉丝数（followers）"><span class="th-en">Followers</span><span class="th-zh">粉丝数</span></th>
-          <th class="num" title="关注数（following）"><span class="th-en">Following</span><span class="th-zh">关注数</span></th>
-          <th title="粉丝数 ÷ 关注数，越接近 1 越像互关号；绿=0.8–1.25，橙=0.65–1.55，灰=靠互关词放宽入选"><span class="th-en">Ratio</span><span class="th-zh">粉丝/关注比</span></th>
-          <th class="num" title="发帖数（statuses）"><span class="th-en">Posts</span><span class="th-zh">发帖数</span></th>
-          <th class="num" title="获赞总数（likes）"><span class="th-en">Likes</span><span class="th-zh">获赞数</span></th>
-          <th class="num" title="媒体帖子数（media_count）"><span class="th-en">Media</span><span class="th-zh">媒体数</span></th>
-          <th title="账号加入 X 的时间（年月）"><span class="th-en">Joined</span><span class="th-zh">加入时间</span></th>
-          <th title="账号资料里填写的地区"><span class="th-en">Location</span><span class="th-zh">地区</span></th>
-          <th title="账号简介原文（回车已压成空格）"><span class="th-en">Bio</span><span class="th-zh">简介</span></th>
-          <th title="回关信号：简介互关词 / 交友扩列 / 粉丝≈关注 / 已关注你 / 近期帖命中"><span class="th-en">Signals</span><span class="th-zh">回关信号</span></th>
-          <th class="num" title="回关信号分 0–100：互关词45 + 比例贴近25 + 近期帖20 + 已关注我15 + 活跃度10 + 粉丝量5"><span class="th-en">Score</span><span class="th-zh">信号分</span></th>
-          <th class="ctr" title="对方是否已经在关注你（在你的 followers 列表里）"><span class="th-en">Follows me</span><span class="th-zh">已关注我</span></th>
-          <th class="ctr" title="在新标签页打开该账号的 X 主页"><span class="th-en">Open</span><span class="th-zh">操作</span></th>
-        </tr>
-        </thead>
+        <thead>__THEAD__</thead>
         <tbody id="tb">
         __ROWS__
         </tbody>
       </table>
     </div>
-    <div class="table-foot">
-      <span>数据口径：__FOOT__</span>
-      <span>悬停表头 / 标签 / 比例条可看完整释义</span>
-    </div>
+    __TABLE_FOOT__
   </section>
-
   <div class="pager" id="pager"></div>
 </main>
 
 <footer class="foot">
-  <div class="wrap">
-    <div class="foot-main">
-      <b>回关信号分：</b>互关词 45 + 粉丝关注比贴近 1 得 25 + 近期帖命中 20 + 已关注我 15 + 活跃度 10 + 粉丝量 5。<br>
-      <b>点击规则：</b>单击任意一行的 @Handle、主页 URL、「打开 ↗」按钮，或整行空白处 → 新标签页打开对应 X 主页。同目录 CSV：<b>followback___N___.csv</b>。
-    </div>
-    <div class="foot-side">x-followback-hunter<br>Official dashboard</div>
-  </div>
+  <div class="wrap">__FOOTER__</div>
 </footer>
 
 </div>
 <div id="toast"></div>
-
-<a class="follow-card" href="__ME_URL__" target="_blank" rel="noopener noreferrer" aria-label="关注作者 @__ME__">
-  <span class="fc-avatar">__AVATAR_SMALL__</span>
-  <span class="fc-text"><span class="fc-kicker">关注作者</span><span class="fc-handle">@__ME__</span></span>
-  <span class="fc-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>关注</span>
-</a>
+__FOLLOW_CARD__
 <script>__JS__</script>
 </body>
 </html>

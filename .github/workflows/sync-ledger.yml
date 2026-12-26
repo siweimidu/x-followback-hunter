@@ -1,0 +1,38 @@
+name: Sync used-account ledger
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ledger-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pull live ledger from MantleDB
+        run: python scripts/sync_ledger.py
+      - name: Commit updated snapshot if changed
+        run: |
+          git config user.name "fbh-ledger-bot"
+          git config user.email "fbh-ledger-bot@users.noreply.github.com"
+          git add data/used-accounts.json docs/data/used-accounts.json
+          if git diff --cached --quiet; then
+            echo "no ledger changes"
+          else
+            git commit -m "chore(ledger): sync used accounts"
+            git pull --rebase --autostash origin main
+            git push
+          fi

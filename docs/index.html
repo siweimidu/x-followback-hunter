@@ -18,6 +18,7 @@
 <body>
 
 <div id="scrollBar" aria-hidden="true"></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 <div class="ambient" aria-hidden="true">
   <span class="orb orb-a"></span>
   <span class="orb orb-b"></span>
@@ -36,12 +37,6 @@
       </span>
     </a>
     <div class="top-actions">
-      <span class="usage-pill" id="usagePill" title="全球累计生成次数">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 3a7 7 0 0 1 5.946 3.312l-3.7 2.14A2.5 2.5 0 0 0 12 9.5a2.49 2.49 0 0 0-2.16 1.25L7.7 9.55A7 7 0 0 1 12 5zm-7 7a7 7 0 0 1 .42-2.38l3.64 2.1A2.47 2.47 0 0 0 9 12a2.5 2.5 0 0 0 .42 1.36l-3.2 1.85A7 7 0 0 1 5 12zm3.32 4.6 3.53-2.04A2.5 2.5 0 0 0 14.16 13.5l3.16 1.83A7 7 0 0 1 8.32 16.6z"/></svg>
-        <span data-i18n="used">累计生成</span>
-        <b id="useCount">—</b>
-        <span data-i18n="times">次</span>
-      </span>
       <div class="lang" id="langWrap">
         <button class="lang-btn" id="langBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Switch language">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.93 6h-2.95a15.6 15.6 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8zM12 4c.76 1.1 1.35 2.43 1.7 4h-3.4c.35-1.57.94-2.9 1.7-4zM4.26 14a8.1 8.1 0 0 1 0-4h3.38a16.6 16.6 0 0 0 0 4zm.81 2h2.95c.3 1.25.75 2.46 1.38 3.56A8.03 8.03 0 0 1 5.07 16zm2.95-8H5.07a8.03 8.03 0 0 1 4.33-3.56A15.6 15.6 0 0 0 8.02 8zM12 20c-.76-1.1-1.35-2.43-1.7-4h3.4c-.35 1.57-.94 2.9-1.7 4zm2.07-6h-4.14a14.5 14.5 0 0 1 0-4h4.14a14.5 14.5 0 0 1 0 4zm1.98 5.56c.63-1.1 1.08-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14a16.6 16.6 0 0 0 0-4h3.38a8.1 8.1 0 0 1 0 4z"/></svg>
@@ -110,6 +105,25 @@
           <span class="trust-chip"><i class="dot-ok"></i><span data-i18n="trust2">不读取 Cookie</span></span>
           <span class="trust-chip"><i class="dot-ok"></i><span data-i18n="trust3">只读 FxTwitter 公开接口</span></span>
         </div>
+      </div>
+      <div class="profile-preview" id="profilePreview" hidden aria-live="polite">
+        <span class="pp-avatar"><img id="ppAvatar" alt=""></span>
+        <div class="pp-main">
+          <div class="pp-line">
+            <strong id="ppName"></strong>
+            <span class="pp-badge" id="ppBadge"></span>
+            <span class="pp-handle" id="ppHandle"></span>
+          </div>
+          <div class="pp-meta" id="ppMeta"></div>
+        </div>
+      </div>
+      <div class="proof-strip reveal r6" id="proofStrip" aria-live="polite">
+        <div class="proof-avatars" id="proofAvatars" aria-hidden="true"></div>
+        <p class="proof-text">
+          <b id="proofCount">—</b> <span data-i18n="proofRuns">次已完成的生成</span>
+          <span class="proof-dot">·</span>
+          <span><b id="proofUsers">—</b> <span data-i18n="proofUsers">位账号用过</span></span>
+        </p>
       </div>
       <p class="capacity-note" data-i18n="capacityNote">小字说明：单次可筛出的数量，取决于你关注列表里的互关 hub 规模（通常是几千到一万个左右）。填写的数量超过实际符合条件的账号数时，会把找到的全部给你，并在结果里提示。</p>
       <p class="form-error" id="formError" role="alert" hidden></p>
@@ -252,6 +266,7 @@
 <div id="toast" role="status"></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
+<script src="assets/dash-i18n.js" defer></script>
 <script src="assets/app.js" defer></script>
 </body>
 </html>

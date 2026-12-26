@@ -21,29 +21,31 @@
 
 ## 浏览器内的完整流程（与 Python 版同规则）
 
-1. **读账号**：`GET /2/profile/{handle}`；404 时会用大小写变体重试并再做一轮（FxTwitter 偶发 404）；数字输入走 `/2/profile/id:{id}`。
-2. **读你自己的 following + followers（并发两条链）**：`/2/profile/id:{id}/following`、`/followers`，`count=50`，沿 `cursor.bottom` 翻页（最多 250 页）；按 id + handle 双集合排除已关注账号，followers 中的账号标记为「已关注我」。
-3. **发现互关 hub**：在你关注的人里筛 `verification.verified` + 中文区 + 简介含互关词 + `following ≥ 500`，按 following 降序。
-4. **按目标数量规划采样**：默认 100 时取 2 个 hub × 11 页；1000 时 5 个 hub × 42 页；2000 时 8 个 hub × 53 页；更大时自动增加 hub（上限 12，每 hub 最多 160 页），最后加入你已有的 followers 一起进候选池。
+1. **读账号**：`GET /2/profile/{handle}?_fbh=<唯一随机值>`。裸 URL 会被 FxTwitter 的 CDN 缓存成 404，加唯一 query 即稳定 200；404 重试自动换 query。结果写 IndexedDB（20 分钟缓存），数字输入走 `/2/profile/id:{id}`。
+2. **读你自己的 following + followers（并发两条链）**：`/2/profile/id:{id}/following`、`/followers`，`count=50`（FxTwitter 实测忽略 >50 的 count，每页约 50 条），沿 `cursor.bottom` 翻页（最多 250 页）；每页响应写 IndexedDB（15 分钟缓存），命中缓存不再发请求。按 id + handle 双集合排除已关注账号，followers 中的账号标记为「已关注我」。
+3. **发现互关 hub + 提前开抓**：在你关注的人里筛 `verification.verified` + 中文区 + 简介含互关词 + `following ≥ 500`。following 是流式返回的，一旦发现数量达到目标 hub 数就立刻并行启动这些 hub 的 following 抓取，不等 following 全跑完；followers 链继续并行。
+4. **按目标数量规划采样（更多并行链）**：`planFor(target,14)` 计算 hubCount；默认 100 时取 **4 个 hub × 6 页**（4 条链并行）；500 → 6 × 18 页；1000 → 9 × 24 页；2000 → 14 × 30 页；更大时最多 14 个 hub × 160 页。最后加入你已有的 followers 一起进候选池。
 5. **筛选 + 打分**：与 `scripts/common.py` 完全相同的规则——
    - 蓝V、中文区、非受保护、粉丝 ≥ 50、发帖 ≥ 5；
    - 粉丝/关注比 `[0.65, 1.55]`，或简介含互关/回关/必回/互fo/followback/浇友/交友/扩列 等（比例放宽到 `[0.4, 2.5]`）；
-   - 分数 = 互关词 45 + 比例贴近 25 + 已关注我 15 + 活跃度 10 + 粉丝量 5；按分数降序，同分按粉丝数降序，按 screen_name 去重后取前 N。
-6. **生成**：把 `dashboard-shell.html` 里的 token（`__ROWS__`、`__CARDS__`、`__DIST__`、`__CSS__`、`__JS__`…）替换为实时结果，得到与 Python 版一致的自包含 HTML 看板；同时生成 UTF-8 BOM 的 15 列 CSV。
+   - 分数 = 互关词 45 + 比例贴近 25 + 已关注我 15 + 活跃度 10 + 粉丝量 5；按分数降序，同分按粉丝数降序，按 screen_name 去重后取前 N。用三字母/文字标签 code 存储，按当前语言实时渲染标签文本。
+6. **生成**：把 `dashboard-shell.html` 的 token（`__HERO_COPY__`、`__PROFILE_CARD__`、`__CARDS__`、`__TOOLBAR__`、`__THEAD__`、`__ROWS__`、`__FOOTER__`…）用 `dash-i18n.js` 中当前语言的字典填充，得到与 Python 版同款 Claude light 看板（6 语言全量本地化）；同时生成 UTF-8 BOM 的 15 列 CSV（表头、是/否、标签均本地化）。
 7. **自动下载**：Blob + `<a download>` 依次触发 `followback_<handle>_<N>.html` / `.csv`；结果卡片同时保留下载按钮与「在新标签页预览」（Blob URL）。
 
-### 限流与容错
+### 限流、容错、提速
 
 - 全局节流：**10 次/秒** + **800 次/滚动 60 秒**上限（低于接口约 1000 次/分钟/IP 的公开说明）。
-- 退避重试：404 重试 2 次；429/403/451、5xx、网络错误指数退避（最多 4 次）。
+- 退避重试：404 重试 2 次并更换 cache-buster；429/403/451、5xx、网络错误指数退避（最多 4 次）。
 - 取消：`AbortController` 立即中止所有在途请求，进度卡片的「取消」按钮触发。
 - 部分页面失败不会让整次生成失败：会带入警告「有 N 个请求没有成功，结果可能不完整」；hub 采样到达页数上限不算失败。
+- **页面级缓存**：`fbh-cache-v1`（IndexedDB，内存 Map 兜底）；键 `list:{profileId}:{kind}:{cursor}` TTL 15 分钟、`profile:{handle}` TTL 20 分钟。同账号二次生成实测 0.1 秒。
+- 冷启动速度受 FxTwitter 分页延迟约束：following 的用户关注列表 cursor 只能顺序翻页（每页约 50 条，接口单页上限无法放大），两条我的列表 + 多条 hub 链并行、提前开抓能把并行度吃满；命中缓存后秒出。
 
 ### 候选用量规划公式（`planFor`）
 
 ```text
-hubCount    = clamp(ceil(target/300) + 1, 2, 12)          # target > 3000 时再按 ceil(target/1000)+2 提高
-pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 8, 160)
+hubCount    = clamp(max(4, ceil(target/150)+2), 4, 14)         # target > 3000 时再按 ceil(target/500)+2 提高
+pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 ```
 
 ## 多语言
@@ -53,8 +55,9 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 8, 160)
   - `zh-TW / zh-HK / zh-MO / zh-Hant` → 繁體中文，其余 `zh` → 简体中文
   - `en*` → English，`ja*` → 日本語，`ko*` → 한국어，`vi*` → Tiếng Việt
   - 其它语言 → 简体中文
-- 右上角语言按钮可手动切换，并写入 `localStorage.fbh_lang`；切换即时刷新全部 `[data-i18n]` 文案、`placeholder`、`<html lang>`、标题与动态状态文本。
-- 导出的 HTML 看板为中文界面（与本地脚本版输出一致）。
+- 右上角语言按钮可手动切换，并写入 `localStorage.fbh_lang`；切换即时刷新全部 `[data-i18n]` 文案、`placeholder`、`<html lang>`、标题、动态状态文本、结果卡片与头像资料条。
+- **导出的 HTML 看板与 CSV 跟随当前网站语言**：`docs/assets/dash-i18n.js` 提供 6 语言字典（标题、统计卡、分布、图例、工具栏、18 个表头、页脚、分页/筛选/复制/批量打开提示、标签、CSV 表头、是/否），`buildDashboardHTML`/`buildCSV` 传入 `app.lang`；运行时文案通过注入的 `window.FBH_DASH_I18N.pager` 本地化。
+- 导出看板布局：桌面端 `hero-grid` 为 `minmax(0,1fr) 380px`，`.hero-copy`（「回关型蓝V账号名单」）在左、`.profile-card`（点击关注作者）在右；≤1250px 变单列、标题在上资料卡在下。
 
 ## 排版与可读性
 
@@ -63,16 +66,23 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 8, 160)
 - 提升对比度：文字主色 `#2f2b21`、次要 `#646158`（在纸白 `#faf9f5` 上对比度 ≥5:1）；不再使用浅灰 `#9b988c` 承载重要标签。
 - 版面留白：`.how` 使用双栏编辑式布局（左标题 sticky，右三步细线列表，行高 30px padding）；安全区与上文间隔 56px；结果指标改为无边框细线账本式横排。
 
-## Handle 头像预览
+## Handle 头像与实时资料
 
-- 输入框有效 handle 后 360ms 触发：先加载 `https://unavatar.io/x/{handle}?fallback=false`（公开头像 CDN）；失败则回退到 FxTwitter `profile.avatar_url`（`_normal` 替换为 `_200x200`）；仍失败保持 X 标志。
-- `.field-ico` 在加载时显示旋转环（`.loading`），成功后 `.has-avatar` 淡入头像并做 `avatarIn` 弹入动画；输入为空或无效 handle 恢复 X 标志。
-- 头像请求不读取任何登录态 / Cookie；unavatar 只接收公开 handle。
+- 输入 handle（`LogicalMatrix`、`@LogicalMatrix`、`x.com/LogicalMatrix`、数字 id 均可）后 300ms 防抖触发：先加载 `https://unavatar.io/x/{handle}?fallback=false` 头像；同时用 cache-busted `resolveProfile()` 拉公开资料（20 分钟缓存），成功后把头像换成 FxTwitter `avatar_url`（`_normal` → `_200x200`），失败保留 unavatar 头像。
+- `.field-ico` 加载时旋转环（`.loading`）→ `.has-avatar` 淡入弹跳（`avatarIn`）；无头像/无效 handle 恢复 X 标志。
+- 输入框下方 `.profile-preview` 实时显示：头像、昵称、`@handle`、蓝V认证/未认证 pill、粉丝数、关注数；语言切换时同步刷新（`renderProfilePreview`）。
+- 头像/资料只读公开数据，不读取任何登录态 / Cookie。
+
+## 账号滚动墙与公开账本
+
+- **记录**：`runPipeline` 一解析出账号就调用 `recordAccount(profile, 1)`（fire-and-forget，失败不影响生成）→ 并入 `LEDGER.users`；每个 handle 记 `{handle,name,avatar,uses,lastUsed}`。
+- **写入**：MantleDB `https://mantledb.sh/v2/fbh-siweimidu-26x12x26/ledger-N`，每 20 个账号一块，`POST` 覆盖写块、`PUT /v2/visibility/...` 设 `public_read:true`；块用完自动开新块。写入 key 在前端（公开账本数据，本身无隐私）。
+- **读取**：页面加载先读 `docs/data/used-accounts.json`（仓库快照），再 `list` + 读所有 `ledger-*` 块，按 handle 合并（uses 取最大、lastUsed 取最新）。
+- **同步进 GitHub**：`.github/workflows/sync-ledger.yml` 每 15 分钟（`*/15 * * * *`）+ 手动 `workflow_dispatch` 运行 `scripts/sync_ledger.py`，把合并结果写成 `data/used-accounts.json` 与 `docs/data/used-accounts.json` 并 commit/push；因此即使实时存储挂了，仓库里仍保留历史账本。
+- **滚动墙**：`.proof-strip` = 重叠圆头像 marquee（`translateX(-50%) → 0`，即从左到右滚动，时长 `max(22, 序列长度×2.2)` 秒，hover 暂停）+ 大号总次数（所有 users 的 uses 之和）+ 账号数。序列第一位固定 `LogicalMatrix`（本地 `assets/logicalmatrix.png`），其余从账本随机洗牌抽取最多 18 个，不足 14 个时循环补位；头像加载失败回退 `unavatar.io`，再失败隐藏。总次数与账号数带数字滚动动画。
+- **跟旧计数兼容**：仍会调用 Abacus `/hit/`；当账本读取失败时回退显示 Abacus 计数，页面静态快照保证正常情况下至少显示 `LogicalMatrix`。
 
 ## 使用次数计数
-
-- 每次成功生成后调用 `GET https://abacus.jasoncameron.dev/hit/siweimidu/x-followback-hunter`（返回 `{value}`），顶栏显示全球累计次数。
-- 页面加载时调用 `/get/...`；失败则回退显示 `localStorage.fbh_usage_local` 的本机计数。
 
 ## 动效（Q 弹 / spring-first）
 

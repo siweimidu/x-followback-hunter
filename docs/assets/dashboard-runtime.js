@@ -1,5 +1,8 @@
-
 (function () {
+  var I = window.FBH_DASH_I18N || {};
+  var P = I.pager || {};
+  function tx(k, fallback) { return (P[k] != null ? P[k] : fallback); }
+  function fill(s, map) { for (var k in map) s = s.split('{' + k + '}').join(map[k]); return s; }
   var tb = document.getElementById('tb');
   var all = Array.prototype.slice.call(tb.querySelectorAll('tr.row'));
   var st = { q: '', chip: 'all', sort: 'score', page: 1, size: 100 };
@@ -46,11 +49,13 @@
     tb.innerHTML = '';
     pageRows.forEach(function (r) { r.style.display = ''; tb.appendChild(r); });
     elCount.textContent = total
-      ? '第 ' + (start + 1) + '–' + (start + pageRows.length) + ' 条 · 共 ' + total.toLocaleString() + ' 条 · 第 ' + st.page + ' / ' + pages + ' 页'
-      : '没有匹配的账号';
+      ? fill(tx('pageInfo', '第 {a}–{b} 条 · 共 {t} 条 · 第 {p} / {pg} 页'), {
+          a: start + 1, b: start + pageRows.length, t: total.toLocaleString(), p: st.page, pg: pages
+        })
+      : tx('noMatch', '没有匹配的账号');
     var html = '', p = st.page;
-    html += '<button data-p="1"' + (p === 1 ? ' disabled' : '') + '>« 首页</button>';
-    html += '<button data-p="' + (p - 1) + '"' + (p === 1 ? ' disabled' : '') + '>‹ 上一页</button>';
+    html += '<button data-p="1"' + (p === 1 ? ' disabled' : '') + '>' + tx('first', '« 首页') + '</button>';
+    html += '<button data-p="' + (p - 1) + '"' + (p === 1 ? ' disabled' : '') + '>' + tx('prev', '‹ 上一页') + '</button>';
     var nums = [];
     for (var k = 2; k <= pages - 1; k++) {
       if (Math.abs(k - p) <= 2) nums.push(k);
@@ -60,9 +65,9 @@
       if (n === '…') html += '<span class="dots">…</span>';
       else html += '<button data-p="' + n + '"' + (n === p ? ' class="on"' : '') + '>' + n + '</button>';
     });
-    html += '<button data-p="' + (p + 1) + '"' + (p === pages ? ' disabled' : '') + '>下一页 ›</button>';
-    html += '<button data-p="' + pages + '"' + (p === pages ? ' disabled' : '') + '>末页 »</button>';
-    html += '<span class="jump">跳到 <input id="jump" type="number" min="1" max="' + pages + '" value="' + p + '"> 页</span>';
+    html += '<button data-p="' + (p + 1) + '"' + (p === pages ? ' disabled' : '') + '>' + tx('next', '下一页 ›') + '</button>';
+    html += '<button data-p="' + pages + '"' + (p === pages ? ' disabled' : '') + '>' + tx('last', '末页 »') + '</button>';
+    html += '<span class="jump">' + tx('jumpPrefix', '跳到') + ' <input id="jump" type="number" min="1" max="' + pages + '" value="' + p + '"> ' + tx('jumpSuffix', '页') + '</span>';
     elPager.innerHTML = html;
     var jump = document.getElementById('jump');
     if (jump) jump.addEventListener('keydown', function (e) {
@@ -102,11 +107,11 @@
 
   function openBatch(rows) {
     if (!rows.length) return;
-    if (rows.length > 1 && !window.confirm('即将在新标签页打开 ' + rows.length + ' 个 X 主页，继续？')) return;
+    if (rows.length > 1 && !window.confirm(fill(tx('confirmOpen', '即将在新标签页打开 {n} 个 X 主页，继续？'), { n: rows.length }))) return;
     rows.forEach(function (r, i) {
       setTimeout(function () { window.open(r.dataset.url, '_blank', 'noopener'); }, i * 180);
     });
-    toast('已请求打开 ' + rows.length + ' 个标签页；若只开了 1 个，请允许本页弹出窗口');
+    toast(fill(tx('opened', '已请求打开 {n} 个标签页；若只开了 1 个，请允许本页弹出窗口'), { n: rows.length }));
   }
   document.getElementById('open10').addEventListener('click', function () { openBatch(pageRows.slice(0, 10)); });
   document.getElementById('openall').addEventListener('click', function () { openBatch(pageRows); });
@@ -117,14 +122,14 @@
   }
   document.getElementById('copyh').addEventListener('click', function () {
     var txt = cur.map(function (r) { return r.dataset.sn; }).join('\n');
-    function done() { toast('已复制当前筛选结果 ' + cur.length + ' 个 Handle'); }
+    function done() { toast(fill(tx('copied', '已复制当前筛选结果 {n} 个 Handle'), { n: cur.length })); }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function () { fallback(txt, done); });
     else fallback(txt, done);
   });
   function fallback(txt, done) {
     var ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.left = '-9999px';
     document.body.appendChild(ta); ta.select();
-    try { document.execCommand('copy'); done(); } catch (e) { toast('复制失败，请手动选择'); }
+    try { document.execCommand('copy'); done(); } catch (e) { toast(tx('copyFail', '复制失败，请手动选择')); }
     document.body.removeChild(ta);
   }
   render();

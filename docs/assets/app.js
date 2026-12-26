@@ -19,6 +19,8 @@ const I18N = {
     handleLabel: '你的 X 账号', countLabel: '生成数量', run: '开始生成', running: '正在生成…', cancel: '取消', quickPresets: '快捷数量',
     trust1: '无需登录', trust2: '不读取 Cookie', trust3: '只读 FxTwitter 公开接口',
     capacityNote: '小字说明：单次可筛出的数量，取决于你关注列表里的互关 hub 规模（通常是几千到一万个左右）。填写的数量超过实际符合条件的账号数时，会把找到的全部给你，并在结果里提示。',
+    ppFollowers: '{n} 粉丝', ppFollowing: '{n} 关注', ppVerified: '蓝V 认证', ppNotVerified: '未认证',
+    proofRuns: '次已完成的生成', proofUsers: '位账号用过',
     progressTitle: '正在为你筛选', doneEyebrow: '已完成',
     p1: '读取账号资料', p2: '读取你的关注 / 粉丝', p3: '从互关 hub 采样候选', p4: '筛选与打分', p5: '生成 HTML 看板与 CSV',
     s1: '正在确认 @{h} 的资料 …',
@@ -62,6 +64,8 @@ const I18N = {
     handleLabel: '你的 X 帳號', countLabel: '生成數量', run: '開始生成', running: '正在生成…', cancel: '取消', quickPresets: '快捷數量',
     trust1: '無需登入', trust2: '不讀取 Cookie', trust3: '唯讀 FxTwitter 公開 API',
     capacityNote: '小字說明：單次可篩出的數量，取決於你追蹤清單裡的互關 hub 規模（通常是幾千到一萬個左右）。填寫的數量超過實際符合條件的帳號數時，會把找到的全部給你，並在結果裡提示。',
+    ppFollowers: '{n} 粉絲', ppFollowing: '{n} 追蹤', ppVerified: '藍V 認證', ppNotVerified: '未認證',
+    proofRuns: '次已完成的生成', proofUsers: '個帳號用過',
     progressTitle: '正在為你篩選', doneEyebrow: '已完成',
     p1: '讀取帳號資料', p2: '讀取你的追蹤 / 粉絲', p3: '從互關 hub 取樣候選', p4: '篩選與評分', p5: '產生 HTML 看板與 CSV',
     s1: '正在確認 @{h} 的資料 …',
@@ -105,6 +109,8 @@ const I18N = {
     handleLabel: 'Your X handle', countLabel: 'How many', run: 'Generate list', running: 'Generating…', cancel: 'Cancel', quickPresets: 'Quick amounts',
     trust1: 'No login', trust2: 'No cookies', trust3: 'Read-only FxTwitter public API',
     capacityNote: 'Good to know: the maximum per run depends on the mutual-follow hubs inside your following list — usually a few thousand to around 10,000 accounts. If you ask for more than the number of qualified accounts found, you will receive all of them with a note in the result.',
+    ppFollowers: '{n} followers', ppFollowing: '{n} following', ppVerified: 'Verified', ppNotVerified: 'Not verified',
+    proofRuns: 'completed runs', proofUsers: 'accounts used',
     progressTitle: 'Finding your follow-backs', doneEyebrow: 'Done',
     p1: 'Reading your profile', p2: 'Reading following / followers', p3: 'Sampling mutual-follow hubs', p4: 'Filtering & scoring', p5: 'Building HTML & CSV',
     s1: 'Checking @{h} …',
@@ -148,6 +154,8 @@ const I18N = {
     handleLabel: 'あなたの X ハンドル', countLabel: '生成件数', run: 'リストを生成', running: '生成中…', cancel: 'キャンセル', quickPresets: 'かんたん指定',
     trust1: 'ログイン不要', trust2: 'Cookie 不要', trust3: 'FxTwitter 公開 API・読み取り専用',
     capacityNote: 'ご注意：1 回で抽出できる件数は、あなたのフォロー一覧にある相互フォロー hub の規模によって決まります（通常は数千〜1 万件ほど）。希望件数が実際の条件一致数を超えた場合、見つかった全件を提示し、結果にその旨を表示します。',
+    ppFollowers: 'フォロワー {n}', ppFollowing: 'フォロー {n}', ppVerified: '認証済み', ppNotVerified: '未認証',
+    proofRuns: '回の生成完了', proofUsers: 'アカウントが利用',
     progressTitle: 'フォローバック候補を選別中', doneEyebrow: '完了',
     p1: 'プロフィールを取得', p2: 'フォロー / フォロワーを取得', p3: '相互フォロー hub から候補を抽出', p4: 'フィルタとスコアリング', p5: 'HTML ダッシュボードと CSV を生成',
     s1: '@{h} のプロフィールを確認中 …',
@@ -191,6 +199,8 @@ const I18N = {
     handleLabel: '내 X 핸들', countLabel: '생성 개수', run: '목록 생성', running: '생성 중…', cancel: '취소', quickPresets: '빠른 선택',
     trust1: '로그인 불필요', trust2: '쿠키 없음', trust3: 'FxTwitter 공개 API · 읽기 전용',
     capacityNote: '참고: 한 번에 찾을 수 있는 최대 개수는 팔로우 목록 안의 맞팔 허브 규모에 따라 달라집니다(보통 수천~1만 개 정도). 요청한 개수가 실제 조건 충족 계정 수보다 많으면 찾은 계정을 모두 제공하고 결과에 안내를 표시합니다.',
+    ppFollowers: '팔로워 {n}', ppFollowing: '팔로잉 {n}', ppVerified: '인증됨', ppNotVerified: '미인증',
+    proofRuns: '회 완료된 생성', proofUsers: '계정 사용',
     progressTitle: '맞팔 후보를 찾는 중', doneEyebrow: '완료',
     p1: '프로필 읽는 중', p2: '팔로잉 / 팔로워 읽는 중', p3: '맞팔 허브에서 후보 샘플링', p4: '필터링 및 점수 계산', p5: 'HTML 대시보드 & CSV 생성',
     s1: '@{h} 프로필을 확인하는 중 …',
@@ -234,6 +244,8 @@ const I18N = {
     handleLabel: 'Handle X của bạn', countLabel: 'Số lượng', run: 'Tạo danh sách', running: 'Đang tạo…', cancel: 'Hủy', quickPresets: 'Số nhanh',
     trust1: 'Không cần đăng nhập', trust2: 'Không đọc cookie', trust3: 'API công khai FxTwitter · chỉ đọc',
     capacityNote: 'Lưu ý: số lượng tối đa mỗi lần phụ thuộc vào quy mô các hub follow-back trong danh sách following của bạn — thường vài nghìn đến khoảng 10.000 tài khoản. Nếu số bạn nhập vượt quá số tài khoản đủ điều kiện, công cụ sẽ trả toàn bộ số tìm được kèm ghi chú trong kết quả.',
+    ppFollowers: '{n} followers', ppFollowing: '{n} following', ppVerified: 'Đã xác minh', ppNotVerified: 'Chưa xác minh',
+    proofRuns: 'lượt tạo hoàn tất', proofUsers: 'tài khoản đã dùng',
     progressTitle: 'Đang lọc cho bạn', doneEyebrow: 'Hoàn tất',
     p1: 'Đọc hồ sơ', p2: 'Đọc following / followers', p3: 'Lấy mẫu từ các hub follow-back', p4: 'Lọc & chấm điểm', p5: 'Tạo bảng HTML & CSV',
     s1: 'Đang kiểm tra hồ sơ @{h} …',
@@ -301,7 +313,50 @@ class ApiError extends Error {
  * ===================================================================== */
 const API_BASE = 'https://api.fxtwitter.com';
 const RATE = { next: 0, recent: [], interval: 100, perMinute: 800 };
-const STATS = { requests: 0, retries: 0 };
+const STATS = { requests: 0, retries: 0, cacheHits: 0 };
+const CACHE_TTL = { list: 15 * 60 * 1000, profile: 20 * 60 * 1000 };
+const MEM_CACHE = new Map();
+let cacheDbPromise = null;
+
+/* IndexedDB-backed response cache (15 min for lists, 20 min for profiles) */
+function openCacheDb() {
+  if (cacheDbPromise) return cacheDbPromise;
+  cacheDbPromise = new Promise((resolve) => {
+    try {
+      if (typeof indexedDB === 'undefined') return resolve(null);
+      const req = indexedDB.open('fbh-cache-v1', 1);
+      req.onupgradeneeded = () => { const db = req.result; if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv'); };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => resolve(null);
+      req.onblocked = () => resolve(null);
+    } catch (e) { resolve(null); }
+  });
+  return cacheDbPromise;
+}
+async function cacheGet(key, ttl) {
+  const now = Date.now();
+  const mem = MEM_CACHE.get(key);
+  if (mem && (now - mem.t) < ttl) return mem.v;
+  const db = await openCacheDb();
+  if (!db) return null;
+  const rec = await new Promise((resolve) => {
+    try {
+      const r = db.transaction('kv', 'readonly').objectStore('kv').get(key);
+      r.onsuccess = () => resolve(r.result || null);
+      r.onerror = () => resolve(null);
+    } catch (e) { resolve(null); }
+  });
+  if (!rec || !rec.v || (now - rec.t) >= ttl) return null;
+  MEM_CACHE.set(key, rec);
+  return rec.v;
+}
+async function cacheSet(key, value) {
+  const rec = { t: Date.now(), v: value };
+  MEM_CACHE.set(key, rec);
+  const db = await openCacheDb();
+  if (!db) return;
+  try { db.transaction('kv', 'readwrite').objectStore('kv').put(rec, key); } catch (e) { /* quota / private mode */ }
+}
 
 function abortableSleep(ms, signal) {
   return new Promise((resolve, reject) => {
@@ -329,17 +384,20 @@ async function apiGet(path, { params = null, signal = null, retries = 4, timeout
     if (params[k] !== undefined && params[k] !== null && params[k] !== '') url.searchParams.set(k, params[k]);
   }
   let lastErr = null;
+  let bustNext = false;
   for (let attempt = 0; attempt < retries; attempt++) {
     if (signal && signal.aborted) throw new CancelledError();
     await gate(signal);
     STATS.requests++;
+    const reqUrl = new URL(url.toString());
+    if (bustNext) reqUrl.searchParams.set('_fbh', Date.now() + '-' + Math.random().toString(36).slice(2, 8));
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), timeout);
     const onOuterAbort = () => ctrl.abort();
     if (signal) signal.addEventListener('abort', onOuterAbort, { once: true });
     let resp;
     try {
-      resp = await fetch(url.toString(), { signal: ctrl.signal, headers: { Accept: 'application/json' }, cache: 'no-store' });
+      resp = await fetch(reqUrl.toString(), { signal: ctrl.signal, headers: { Accept: 'application/json' }, cache: 'no-store' });
     } catch (err) {
       clearTimeout(timer);
       if (signal) signal.removeEventListener('abort', onOuterAbort);
@@ -364,10 +422,10 @@ async function apiGet(path, { params = null, signal = null, retries = 4, timeout
     }
     if (resp.status === 404) {
       lastErr = new ApiError('not found', 404, 'notfound');
-      // FxTwitter occasionally 404s transiently (even on valid ids/cursors) — retry a couple of times
+      bustNext = true; // FxTwitter's edge sometimes caches a transient 404 — bypass it on the next try
       if (attempt < Math.min(2, retries - 1)) {
         STATS.retries++;
-        await abortableSleep(450 + Math.random() * 300 + attempt * 300, signal);
+        await abortableSleep(320 + Math.random() * 220 + attempt * 220, signal);
         continue;
       }
       throw lastErr;
@@ -412,11 +470,19 @@ function parseHandle(raw) {
   return '';
 }
 
-async function resolveProfile(handle, signal) {
+async function resolveProfile(handle, signal, { useCache = true } = {}) {
+  const pkey = 'profile:' + String(handle).toLowerCase();
+  if (useCache) {
+    const cached = await cacheGet(pkey, CACHE_TTL.profile);
+    if (cached && cached.id) { STATS.cacheHits++; return cached; }
+  }
+  let user = null;
   if (/^\d+$/.test(handle)) {
     const d = await apiGet('/2/profile/id:' + handle, { signal, retries: 4 });
-    if (d && d.user) return d.user;
-    throw new ApiError('not found', 404, 'notfound');
+    user = d && d.user ? d.user : null;
+    if (!user) throw new ApiError('not found', 404, 'notfound');
+    await cacheSet(pkey, user);
+    return user;
   }
   const variants = [handle, handle.toLowerCase()];
   if (handle.toUpperCase() !== handle && !variants.includes(handle.toUpperCase())) variants.push(handle.toUpperCase());
@@ -424,48 +490,53 @@ async function resolveProfile(handle, signal) {
   for (let round = 0; round < 2; round++) {
     for (const h of variants) {
       try {
-        const d = await apiGet('/2/profile/' + encodeURIComponent(h), { signal, retries: 2 });
-        if (d && d.user) return d.user;
+        const d = await apiGet('/2/profile/' + encodeURIComponent(h), {
+          params: { _fbh: Date.now().toString(36) + Math.random().toString(36).slice(2, 6) },
+          signal, retries: 2
+        });
+        if (d && d.user) { await cacheSet(pkey, d.user); return d.user; }
       } catch (e) {
         if (e instanceof CancelledError) throw e;
         lastErr = e;
         if (e.kind !== 'notfound' && e.kind !== 'http') throw e;
       }
     }
-    if (round === 0) await abortableSleep(650, signal);
+    if (round === 0) await abortableSleep(420, signal);
   }
   throw lastErr || new ApiError('not found', 404, 'notfound');
 }
 
-async function fetchList(profileId, kind, { maxPages = 250, signal = null, onPage = null } = {}) {
+async function fetchList(profileId, kind, { maxPages = 250, signal = null, onPage = null, ttl = CACHE_TTL.list } = {}) {
   let cursor = null;
-  let pages = 0;
+  let pages = 0, hits = 0, fresh = 0;
   const users = [];
   let partial = 0;
-  let finished = false;
   for (let i = 0; i < maxPages; i++) {
+    const key = 'list:' + profileId + ':' + kind + ':' + (cursor || 'start');
     const params = { count: 50 };
     if (cursor) params.cursor = cursor;
-    let d;
-    try {
-      d = await apiGet('/2/profile/id:' + profileId + '/' + kind, { params, signal, retries: 4 });
-    } catch (e) {
-      if (e instanceof CancelledError) throw e;
-      if (pages === 0) throw e;
-      partial++;
-      break;
+    let d = await cacheGet(key, ttl);
+    let hit = false;
+    if (d) { hits++; hit = true; STATS.cacheHits++; }
+    else {
+      try {
+        d = await apiGet('/2/profile/id:' + profileId + '/' + kind, { params, signal, retries: 4 });
+      } catch (e) {
+        if (e instanceof CancelledError) throw e;
+        if (pages === 0) throw e;
+        partial++;
+        break;
+      }
+      if (d) { await cacheSet(key, d); fresh++; }
     }
     const res = Array.isArray(d.results) ? d.results : [];
     users.push(...res);
     pages++;
     cursor = d.cursor ? d.cursor.bottom : null;
-    if (onPage) onPage(pages, users.length, res.length);
-    if (!res.length || !cursor) { finished = true; break; }
+    if (onPage) onPage(pages, users.length, res.length, hit, res);
+    if (!res.length || !cursor) break;
   }
-  if (!finished && pages >= maxPages) {
-    // intentional sampling cap (e.g. pagesPerHub) — not a failed request
-  }
-  return { users, pages, partial };
+  return { users, pages, partial, hits, fresh };
 }
 
 /* =====================================================================
@@ -575,45 +646,73 @@ function buildCandidate(u, followerIds, followerHandles) {
 }
 
 /* =====================================================================
- * 5. dashboard HTML + CSV builders (same Claude-light design as step5)
+ * 5. dashboard HTML + CSV builders (localized, Claude-light design)
  * ===================================================================== */
 const X_LOGO_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
 const X_FAVICON = '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\'%3E%3Crect width=\'24\' height=\'24\' rx=\'5\' fill=\'%230f1419\'/%3E%3Cpath fill=\'%23fff\' d=\'M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z\'/%3E%3C/svg%3E">';
 
+function dashFor(lang) {
+  const db = window.FBH_DASH || {};
+  return db[lang] || db['zh-CN'];
+}
 function initialOf(name, handle) { const s = String(name || handle || '?').trim(); return s ? s[0].toUpperCase() : '?'; }
 
-function rowHtml(i, c) {
+/* localized tag objects: {code, text} — code drives color, text drives copy */
+function dashTags(c, lang) {
+  const D = dashFor(lang);
+  const arr = [];
+  if (c.kw_mutual) arr.push({ code: 'kw', text: D.tagKwTpl.replace('{kw}', c.kw_mutual) });
+  if (c.kw_friend) arr.push({ code: 'friend', text: D.tagFriend });
+  if (c.already_follows_me) arr.push({ code: 'myf', text: D.tagMyf });
+  if (c.ratio >= 0.8 && c.ratio <= 1.25) arr.push({ code: 'near', text: D.tagNear });
+  else if (c.ratio >= 0.65 && c.ratio <= 1.55) arr.push({ code: 'edge', text: D.tagNearEdge });
+  if (!arr.length) arr.push({ code: 'near', text: D.tagNear });
+  return arr;
+}
+function dashTagClass(code) {
+  return { kw: 'tg tg-blue', friend: 'tg tg-purple', myf: 'tg tg-green', near: 'tg tg-gray', edge: 'tg tg-gray' }[code] || 'tg tg-gray';
+}
+function dashTagText(c, lang) {
+  const D = dashFor(lang);
+  return dashTags(c, lang).map((t) => t.text).join(D.tagSep);
+}
+
+function rowHtml(i, c, D, lang) {
   const sn = c.screen_name;
   const url = c.url || ('https://x.com/' + sn);
   const name = c.name || sn;
   const f = c.followers || 0, g = c.following || 0, r = c.ratio || 0, score = c.score || 0;
   const scls = scoreCls(score), rcls = ratioCls(r);
   const barW = Math.min(100, Math.max(6, r / 2 * 100));
-  const blob = [name, sn, c.description || '', c.location || '', c.tag_text || '', c.joined || ''].join(' ').toLowerCase();
+  const tags = dashTags(c, lang);
+  const tagTextJoined = tags.map((t) => t.text).join(D.tagSep);
+  const blob = [name, sn, c.description || '', c.location || '', tagTextJoined, c.joined || ''].join(' ').toLowerCase();
   const myf = !!c.already_follows_me;
   const vt = c.verified_type || '';
-  const vtText = { individual: '个人', business: '企业', government: '政府' }[vt] || vt || '未标注';
+  const vtText = D.rowTips.vt[vt] || D.rowTips.vt.unknown;
+  const tagsHtml = tags.map((t) => '<span class="' + dashTagClass(t.code) + '">' + esc(t.text) + '</span>').join('');
   const nametip = name + (c.description ? '｜' + c.description.slice(0, 80) : '');
   return '<tr class="row" data-i="' + i + '" data-s="' + esc(blob) + '" data-sn="' + esc(sn) + '" data-url="' + esc(url) + '" ' +
     'data-f="' + f + '" data-g="' + g + '" data-r="' + r.toFixed(3) + '" data-st="' + (c.statuses || 0) + '" data-sc="' + score + '" data-lk="' + (c.likes || 0) + '" ' +
     'data-myf="' + (myf ? 1 : 0) + '" data-kw="' + (c.kw_mutual ? 1 : 0) + '" data-fr="' + (c.kw_friend ? 1 : 0) + '" data-j="' + esc(c.joined || '') + '">' +
     '<td class="c-no">' + i + '</td>' +
     '<td class="c-name"><span class="nm" title="' + esc(nametip) + '">' + esc(name) + '</span></td>' +
-    '<td class="c-h"><a class="hl" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" title="点击打开 @' + esc(sn) + ' 的 X 主页">@' + esc(sn) + '</a></td>' +
+    '<td class="c-h"><a class="hl" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" title="' + esc(D.rowTips.handleTpl.replace('{sn}', sn)) + '">@' + esc(sn) + '</a></td>' +
     '<td class="c-url"><a class="ul" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" title="' + esc(url) + '">' + esc(url) + '</a></td>' +
-    '<td class="ctr"><span class="vbadge" title="X 蓝V认证 · ' + esc(vtText) + '">✓ 蓝V</span></td>' +
+    '<td class="ctr"><span class="vbadge" title="' + esc('X · ' + vtText) + '">' + esc(D.verifiedBadge) + '</span></td>' +
     '<td class="num">' + fmt(f) + '</td><td class="num">' + fmt(g) + '</td>' +
-    '<td><span class="ratio ' + rcls + '" title="粉丝 ÷ 关注 = ' + r.toFixed(3) + '（越接近 1 越像互关号）"><span class="rbar"><span style="width:' + barW.toFixed(0) + '%"></span></span><span class="rnum">' + r.toFixed(3) + '</span></span></td>' +
+    '<td><span class="ratio ' + rcls + '" title="' + esc(D.rowTips.ratioTpl.replace('{r}', r.toFixed(3))) + '"><span class="rbar"><span style="width:' + barW.toFixed(0) + '%"></span></span><span class="rnum">' + r.toFixed(3) + '</span></span></td>' +
     '<td class="num">' + (c.statuses || 0) + '</td><td class="num">' + (c.likes || 0) + '</td><td class="num">' + (c.media_count || 0) + '</td>' +
     '<td class="c-j">' + esc(c.joined || '') + '</td><td class="c-loc" title="' + esc(c.location || '') + '">' + esc(c.location || '') + '</td>' +
     '<td class="c-desc" title="' + esc(c.description || '') + '">' + esc(c.description || '') + '</td>' +
-    '<td class="c-tags">' + tagsHtml(c.tag_text || '') + '</td>' +
-    '<td class="num"><span class="score ' + scls + '" title="回关信号分 ' + score + '">' + score + '</span></td>' +
-    '<td class="ctr">' + (myf ? '<span class="myf-yes">是</span>' : '<span class="myf-no">否</span>') + '</td>' +
-    '<td class="c-open"><a class="openbtn" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">打开 ↗</a></td></tr>';
+    '<td class="c-tags">' + tagsHtml + '</td>' +
+    '<td class="num"><span class="score ' + scls + '" title="' + esc(D.rowTips.scoreTpl.replace('{score}', String(score))) + '">' + score + '</span></td>' +
+    '<td class="ctr">' + (myf ? '<span class="myf-yes">' + esc(D.yes) + '</span>' : '<span class="myf-no">' + esc(D.no) + '</span>') + '</td>' +
+    '<td class="c-open"><a class="openbtn" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(D.openRow) + '</a></td></tr>';
 }
 
-function buildDashboardHTML(sel, meta, tpl) {
+function buildDashboardHTML(sel, meta, tpl, lang) {
+  const D = dashFor(lang || 'zh-CN');
   const n = sel.length;
   const kw = sel.filter((c) => c.kw_mutual).length;
   const fr = sel.filter((c) => c.kw_friend).length;
@@ -627,61 +726,130 @@ function buildDashboardHTML(sel, meta, tpl) {
   const avatarBig = av ? '<img src="' + esc(av) + '" alt="">' : esc(initialOf(nameClean, me));
   const avatarSmall = avatarBig;
   const snap = meta.snapshot || '-';
-  const poolNote = (meta.poolSize && meta.eligible) ? (fmt(meta.poolSize) + ' → ' + fmt(meta.eligible) + ' → ' + fmt(n)) : (fmt(n) + ' 位入选');
+  const poolNote = (meta.poolSize && meta.eligible) ? (fmt(meta.poolSize) + ' → ' + fmt(meta.eligible) + ' → ' + fmt(n)) : (fmt(n) + ' / ' + fmt(n));
+  const cvsName = 'followback_' + String(me).replace(/[^A-Za-z0-9_]/g, '') + '_' + n + '.csv';
 
-  const cards = [
-    { hero: true, k: 'Total', v: fmt(n), l: '最终名单', h: '蓝V · 未关注 · 中文区' },
-    { dot: '#b05730', k: 'Mutual keywords', v: fmt(kw), l: '简介明示互关词', h: '互关 / 回关 / 必回 / 互fo' },
-    { dot: '#9c87f5', k: 'Friend seeking', v: fmt(fr), l: '交友 / 扩列', h: '简介含交友类表述' },
-    { dot: '#788c5d', k: 'Follows me', v: fmt(myf), l: '已关注我', h: '回关即互关' },
-    { dot: '#c96442', k: 'Near 1 : 1', v: fmt(near), l: '粉丝≈关注', h: '粉丝/关注比 0.8–1.25' },
-    { dot: '#6e6d68', k: 'Median followers', v: fmt(med), l: '粉丝数中位数', h: '高信号(≥60) ' + fmt(high) + ' 个' }
-  ];
-  const cardsHtml = cards.map((c) => c.hero
-    ? '<article class="stat stat-hero"><p class="stat-k">' + c.k + '</p><p class="stat-v">' + c.v + '</p><p class="stat-l">' + c.l + '</p><p class="stat-h">' + c.h + '</p></article>'
-    : '<article class="stat"><p class="stat-k"><i style="background:' + c.dot + '"></i>' + c.k + '</p><p class="stat-v">' + c.v + '</p><p class="stat-l">' + c.l + '</p><p class="stat-h">' + c.h + '</p></article>'
-  ).join('');
+  const meLink = '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">@' + esc(me) + '</a>';
+  const heroCopy = '<p class="eyebrow">' + esc(D.heroEyebrow) + '</p>\n' +
+    '<h1>' + esc(D.heroH1) + '<span class="dot">.</span></h1>\n' +
+    '<p class="lead">' + D.leadTpl.replace('{meLink}', meLink).replace('{n}', fmt(n)) + '</p>\n' +
+    '<div class="htags">' +
+    '<span class="htag"><i style="background:var(--brand-500)"></i>' + esc(D.htagZh) + '</span>' +
+    '<span class="htag"><i style="background:var(--brand-400)"></i>' + esc(D.htagVerified) + '</span>' +
+    '<span class="htag"><i style="background:var(--success-500)"></i>' + esc(D.htagUnfollowed) + '</span>' +
+    '<span class="htag"><i style="background:var(--chart-2)"></i>' + esc(D.htagNear) + '</span>' +
+    '<span class="htag"><i style="background:var(--text-400)"></i>' + esc(D.htagMutual) + '</span>' +
+    '</div>';
 
-  const bins = [['80+', '#934828', 80, 1e9], ['70–79', '#c96442', 70, 80], ['60–69', '#d6866a', 60, 70], ['<60', '#e0dacf', -10, 60]];
+  const profileCard = '<a class="pc-cta" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(D.pcCta) + ' <span>↗</span></a>\n' +
+    '<div class="pc-top"><span class="pc-avatar">' + avatarBig + '</span>' +
+    '<div class="pc-id"><div class="pc-name">' + esc(nameClean) + '<span class="pc-role">' + esc(D.pcRole) + '</span></div>' +
+    '<a class="pc-handle" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">@' + esc(me) + ' <span>↗</span></a></div></div>\n' +
+    '<div class="pc-meta">' +
+    '<div><span class="k">' + esc(D.pcSourceK) + '</span><span class="v">FxTwitter API v2</span></div>' +
+    '<div><span class="k">' + esc(D.pcSnapshotK) + '</span><span class="v">' + esc(snap) + '</span></div>' +
+    '<div style="grid-column:1 / -1"><span class="k">' + esc(D.pcScreenedK) + '</span><span class="v small">' + esc(poolNote) + '</span></div>' +
+    '<div style="grid-column:1 / -1"><span class="k">' + esc(D.pcSortK) + '</span><span class="v">' + esc(D.pcSortV) + '</span></div>' +
+    '</div>';
+
+  const statVals = [fmt(n), fmt(kw), fmt(fr), fmt(myf), fmt(near), fmt(med)];
+  const dots = ['#b05730', '#9c87f5', '#788c5d', '#c96442', '#6e6d68'];
+  const cardsHtml = D.statCards.map((s, idx) => {
+    const h = String(s.h || '').replace('{high}', fmt(high));
+    if (idx === 0) return '<article class="stat stat-hero"><p class="stat-k">' + esc(s.k) + '</p><p class="stat-v">' + statVals[idx] + '</p><p class="stat-l">' + esc(s.l) + '</p><p class="stat-h">' + esc(h) + '</p></article>';
+    return '<article class="stat"><p class="stat-k"><i style="background:' + dots[idx - 1] + '"></i>' + esc(s.k) + '</p><p class="stat-v">' + statVals[idx] + '</p><p class="stat-l">' + esc(s.l) + '</p><p class="stat-h">' + esc(h) + '</p></article>';
+  }).join('\n');
+
+  const binDefs = [[80, 1e9, '#934828'], [70, 80, '#c96442'], [60, 70, '#d6866a'], [-10, 60, '#e0dacf']];
   let dist = '', dLegend = '';
-  for (const [label, color, lo, hi] of bins) {
-    const cnt = sel.filter((c) => (c.score || 0) >= lo && (c.score || 0) < hi).length;
-    const pct = n ? (100 * cnt / n) : 0;
-    dist += '<span style="width:' + pct.toFixed(2) + '%;background:' + color + '" title="' + label + ' 分：' + cnt + ' 个（' + pct.toFixed(1) + '%）"></span>';
-    dLegend += '<span><i style="background:' + color + '"></i>' + label + ' 分 <b>' + fmt(cnt) + '</b></span>';
-  }
+  binDefs.forEach((b, idx) => {
+    const cnt = sel.filter((c) => (c.score || 0) >= b[0] && (c.score || 0) < b[1]).length;
+    const pct = n ? 100 * cnt / n : 0;
+    const label = D.distBins[idx] || '';
+    dist += '<span style="width:' + pct.toFixed(2) + '%;background:' + b[2] + '" title="' + esc(label + ': ' + cnt + ' (' + pct.toFixed(1) + '%)') + '"></span>';
+    dLegend += '<span><i style="background:' + b[2] + '"></i>' + esc(label) + ' <b>' + fmt(cnt) + '</b></span>';
+  });
 
-  const title = 'X 回关型蓝V名单 · ' + fmt(n) + ' · @' + me;
-  const foot = '蓝V（verification.verified=true）· 中文区（中文主导，剔除日文 / 韩文主导）· 未关注（不在 @' + esc(me) + ' 的 following 列表内，按 id 与 handle 双匹配）· ' +
-    '回关型（粉丝/关注比 0.65–1.55，或简介含互关/回关/必回/互fo/follow back，或交友/扩列）· 非受保护 · 发帖 ≥ 5。数据源：api.fxtwitter.com 公开接口。';
-  const rows = sel.map((c, i) => rowHtml(i + 1, c)).join('\n');
+  const panelsHtml = '<article class="panel"><div class="panel-head"><div><p class="eyebrow" style="margin-bottom:5px">' + esc(D.distEyebrow) + '</p><h2 class="panel-title">' + esc(D.distTitle) + '</h2></div><span class="panel-note">' + esc(D.distNote) + '</span></div>' +
+    '<div class="distbar">' + dist + '</div><div class="dlegend">' + dLegend + '</div></article>\n' +
+    '<article class="panel"><div class="panel-head"><div><p class="eyebrow" style="margin-bottom:5px">' + esc(D.readEyebrow) + '</p><h2 class="panel-title">' + esc(D.readTitle) + '</h2></div><span class="panel-note">' + esc(D.readNote) + '</span></div>' +
+    '<div class="lgrid">' +
+    '<div class="lgi"><span class="vbadge">' + esc(D.legVerifiedBadge) + '</span><span class="lgx">' + esc(D.legVerifiedDesc) + '</span></div>' +
+    '<div class="lgi"><span class="tg tg-blue">' + esc(D.legKwTag) + '</span><span class="lgx">' + esc(D.legKwDesc) + '</span></div>' +
+    '<div class="lgi"><span class="tg tg-purple">' + esc(D.legFriendTag) + '</span><span class="lgx">' + esc(D.legFriendDesc) + '</span></div>' +
+    '<div class="lgi"><span class="tg tg-green">' + esc(D.legMyfTag) + '</span><span class="lgx">' + esc(D.legMyfDesc) + '</span></div>' +
+    '<div class="lgi"><span class="tg tg-gray">' + esc(D.legNearTag) + '</span><span class="lgx">' + esc(D.legNearDesc) + '</span></div>' +
+    '<div class="lgi"><span class="score s-high">' + esc(D.legHigh) + '</span><span class="score s-mid">' + esc(D.legMid) + '</span><span class="score s-low">' + esc(D.legLow) + '</span><span class="lgx">' + esc(D.legScoreDesc) + '</span></div>' +
+    '<div class="lgi"><span class="ratio r-good"><span class="rbar"><span style="width:56%"></span></span><span class="rnum">' + esc(D.legGoodRatio) + '</span></span><span class="lgx">' + esc(D.legGoodDesc) + '</span></div>' +
+    '<div class="lgi"><span class="ratio r-ok"><span class="rbar"><span style="width:38%"></span></span><span class="rnum">' + esc(D.legOkRatio) + '</span></span><span class="lgx">' + esc(D.legOkDesc) + '</span></div>' +
+    '<div class="lgi"><span class="ratio r-off"><span class="rbar"><span style="width:22%"></span></span><span class="rnum">' + esc(D.legOffRatio) + '</span></span><span class="lgx">' + esc(D.legOffDesc) + '</span></div>' +
+    '<div class="lgi"><span class="myf-yes">' + esc(D.legMyfYes) + '</span><span class="lgx">' + esc(D.legMyfYesDesc) + '</span></div>' +
+    '</div></article>';
+
+  const chips = [
+    ['all', D.chipAll, fmt(n)], ['kw', D.chipKw, fmt(kw)], ['fr', D.chipFr, fmt(fr)],
+    ['myf', D.chipMyf, fmt(myf)], ['high', D.chipHigh, fmt(high)], ['near', D.chipNear, fmt(near)]
+  ];
+  const sortVals = ['score', 'f', 'r', 'st', 'lk', 'j', 'i'];
+  const sizeVals = [['50', 0], ['100', 1], ['200', 2], ['500', 3], ['2000', 4]];
+  const toolbarHtml = '<label class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.8"/><path d="M15.6 15.6L21 21"/></svg>' +
+    '<input id="q" placeholder="' + esc(D.searchPh) + '" autocomplete="off" aria-label="' + esc(D.searchAria) + '"><kbd>/</kbd></label>' +
+    '<div class="chips" id="chips" role="group" aria-label="' + esc(D.chipsAria) + '">' +
+    chips.map(([key, label, cnt], i) => '<button class="chip' + (i === 0 ? ' on' : '') + '" data-chip="' + key + '" type="button">' + esc(label) + '<span class="c">' + cnt + '</span></button>').join('') +
+    '</div><div class="spacer"></div>' +
+    '<select id="sort" aria-label="' + esc(D.sortAria) + '">' + D.sortOptions.map((o, i) => '<option value="' + sortVals[i] + '"' + (i === 0 ? ' selected' : '') + '>' + esc(o) + '</option>').join('') + '</select>' +
+    '<select id="size" aria-label="' + esc(D.sizeAria) + '">' + sizeVals.map(([v, i]) => '<option value="' + v + '"' + (v === '100' ? ' selected' : '') + '>' + esc(D.sizeOptions[i]) + '</option>').join('') + '</select>' +
+    '<button class="btn" id="open10" type="button" title="' + esc(D.open10Title) + '">' + esc(D.open10) + '</button>' +
+    '<button class="btn primary" id="openall" type="button" title="' + esc(D.openAllTitle) + '">' + esc(D.openAll) + '</button>' +
+    '<button class="btn ghost" id="copyh" type="button" title="' + esc(D.copyHTitle) + '">' + esc(D.copyH) + '</button>';
+
+  const listHead = '<div class="card-head"><div><p class="eyebrow">' + esc(D.listEyebrow) + '</p><h2 class="card-title">' + esc(D.listTitle) + '<small>' + esc(D.listSub) + '</small></h2></div><div class="count" id="count"></div></div>';
+  const theadHtml = '<tr>' + D.headers.map((h) => '<th' + (h.cls ? ' class="' + h.cls + '"' : '') + ' title="' + esc(h.title) + '"><span class="th-zh">' + esc(h.label) + '</span></th>').join('') + '</tr>';
+  const footRule = D.footRuleTpl.replace('{me}', me);
+  const tableFoot = '<div class="table-foot"><span>' + esc(D.tableFootPrefix) + esc(footRule) + '</span><span>' + esc(D.footHint) + '</span></div>';
+  const footerHtml = '<div class="foot-main">' + D.footScoreHtml + '<br>' + D.footClickTpl.replace('{csv}', esc(cvsName)) + '</div>' +
+    '<div class="foot-side">x-followback-hunter<br>' + esc(D.footSideSub) + '</div>';
+  const followCard = '<a class="follow-card" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(D.followAriaTpl.replace('{me}', me)) + '">' +
+    '<span class="fc-avatar">' + avatarSmall + '</span>' +
+    '<span class="fc-text"><span class="fc-kicker">' + esc(D.followKicker) + '</span><span class="fc-handle">@' + esc(me) + '</span></span>' +
+    '<span class="fc-btn">' + X_LOGO_SVG + esc(D.followBtn) + '</span></a>';
+
+  const title = D.titleTpl.replace('{n}', fmt(n)).replace('{me}', me);
+  const rows = sel.map((c, i) => rowHtml(i + 1, c, D, lang || 'zh-CN')).join('\n');
+  const runtimeI18n = JSON.stringify({ pager: D.pager }).replace(/</g, '\\u003c');
+  const js = 'window.FBH_DASH_I18N=' + runtimeI18n + ';\n' + tpl.runtime;
+  const issue = D.issuePre + snap;
 
   let html = tpl.shell;
   const rep = {
-    '__TITLE__': esc(title), '__FAVICON__': X_FAVICON, '__SNAPSHOT__': esc(snap),
-    '__BRAND_MARK__': brandMark, '__AVATAR_BIG__': avatarBig, '__AVATAR_SMALL__': avatarSmall,
-    '__ME_URL__': esc(url), '__ME_NAME__': esc(nameClean), '__ME__': esc(me),
-    '__POOL_NOTE__': esc(poolNote), '__CARDS__': cardsHtml, '__DIST__': dist, '__DIST_LEGEND__': dLegend,
-    '__N_KW__': fmt(kw), '__N_FR__': fmt(fr), '__N_MYF__': fmt(myf), '__N_HIGH__': fmt(high), '__N_NEAR__': fmt(near),
-    '__N__': fmt(n), '___N___': String(n), '__FOOT__': foot, '__ROWS__': rows,
-    '__CSS__': tpl.css, '__JS__': tpl.runtime
+    '__TITLE__': esc(title), '__LANG__': esc(lang || 'zh-CN'), '__FAVICON__': X_FAVICON,
+    '__BRAND_MARK__': brandMark, '__T_BRANDSUB__': esc(D.brandSub), '__T_ISSUE__': esc(issue),
+    '__HERO_COPY__': heroCopy, '__T_PROFILE_ARIA__': esc(D.profileAria), '__PROFILE_CARD__': profileCard,
+    '__T_STATS_ARIA__': esc(D.statsAria), '__CARDS__': cardsHtml, '__PANELS__': panelsHtml,
+    '__TOOLBAR__': toolbarHtml, '__T_TABLE_ARIA__': esc(D.tableAria), '__LIST_HEAD__': listHead,
+    '__THEAD__': theadHtml, '__ROWS__': rows, '__TABLE_FOOT__': tableFoot, '__FOOTER__': footerHtml,
+    '__FOLLOW_CARD__': followCard, '__ME_URL__': esc(url), '__AVATAR_BIG__': avatarBig, '__AVATAR_SMALL__': avatarSmall,
+    '__POOL_NOTE__': esc(poolNote), '__SNAPSHOT__': esc(snap),
+    '__CSS__': tpl.css, '__JS__': js
   };
-  // replace longer tokens first (e.g. ___N___ before __N__)
+  // replace longer tokens first so shorter tokens never eat longer ones
   const order = Object.keys(rep).sort((a, b) => b.length - a.length);
   for (const k of order) html = html.split(k).join(rep[k]);
   return html;
 }
 
-function buildCSV(sel) {
-  const head = ['序号', '昵称', 'Handle', '主页', '蓝V', '粉丝数', '关注数', '粉丝/关注比', '发帖数', '加入时间', '地区', '简介', '回关信号', '回关信号分', '已关注我'];
+function buildCSV(sel, lang) {
+  const D = dashFor(lang || 'zh-CN');
+  const head = D.csvHeaders;
   const q = (v) => { const s = String(v == null ? '' : v); return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
   const lines = [head.map(q).join(',')];
   sel.forEach((c, i) => {
-    lines.push([i + 1, c.name, '@' + c.screen_name, c.url, '是', c.followers, c.following, c.ratio.toFixed(3),
-      c.statuses, c.joined, c.location, c.description, c.tag_text, c.score, c.already_follows_me ? '是' : '否'].map(q).join(','));
+    lines.push([i + 1, c.name, '@' + c.screen_name, c.url, D.yes, c.followers, c.following, c.ratio.toFixed(3),
+      c.statuses, c.joined, c.location, c.description, dashTagText(c, lang || 'zh-CN'), c.score, c.already_follows_me ? D.yes : D.no].map(q).join(','));
   });
   return '\uFEFF' + lines.join('\r\n') + '\r\n';
 }
+
 
 let templatesPromise = null;
 function loadTemplates() {
@@ -697,27 +865,30 @@ function loadTemplates() {
 /* =====================================================================
  * 6. pipeline
  * ===================================================================== */
+/* More hub chains in parallel, fewer pages each: same sample size, much lower wall-clock latency. */
 function planFor(target, hubAvailable) {
-  let hubCount = Math.min(hubAvailable, Math.max(2, Math.ceil(target / 300) + 1));
-  if (target > 3000) hubCount = Math.min(hubAvailable, Math.max(hubCount, Math.min(12, Math.ceil(target / 1000) + 2)));
-  hubCount = Math.min(hubAvailable, Math.max(1, Math.min(12, hubCount)));
-  let pagesPerHub = Math.min(160, Math.max(8, Math.ceil(target * 2.5 / (hubCount * 12))));
+  let hubCount = Math.max(4, Math.ceil(target / 150) + 2);
+  if (target > 3000) hubCount = Math.max(hubCount, Math.ceil(target / 500) + 2);
+  hubCount = Math.min(hubAvailable, Math.max(1, Math.min(14, hubCount)));
+  const pagesPerHub = Math.min(160, Math.max(4, Math.ceil(target * 2.5 / (hubCount * 12))));
   return { hubCount, pagesPerHub };
 }
 
 async function runPipeline({ handle, target, signal, onUpdate }) {
-  STATS.requests = 0; STATS.retries = 0;
+  STATS.requests = 0; STATS.retries = 0; STATS.cacheHits = 0;
   const emit = (phase, pct, statusKey, vars) => { if (onUpdate) onUpdate({ phase, pct, statusKey, vars: vars || {} }); };
   let partialErrors = 0;
 
-  // ---- phase 1: profile
+  // ---- phase 1: profile (cache-busted so FxTwitter's cached 404 never blocks a valid handle)
   emit(1, 3, 's1', { h: handle });
   const profile = await resolveProfile(handle, signal);
   const myId = String(profile.id);
   const myHandle = String(profile.screen_name || handle);
   emit(1, 8, 's1', { h: myHandle });
+  // record every account that uses the tool (fire-and-forget; failure never blocks generation)
+  try { recordAccount(profile, 1).catch(() => {}); } catch (e) {}
 
-  // inner abort controller so a fatal error in one branch stops the other
+  // inner abort controller so a fatal error in one branch stops the others
   const inner = new AbortController();
   const onOuter = () => inner.abort();
   if (signal) {
@@ -726,80 +897,121 @@ async function runPipeline({ handle, target, signal, onUpdate }) {
   }
   const sig = inner.signal;
 
-  // ---- phase 2: my following + followers (in parallel)
-  let pf = 0, pv = 0, fCount = 0, gCount = 0;
-  const p2 = () => emit(2, 10 + Math.min(40, (pf + pv) * 0.35), 's2', { pf, pv, f: fCount, g: gCount });
+  // ---- phase 2: following + followers in parallel; once enough mutual hubs appear in the
+  // following stream, their followings start sampling immediately (overlaps both network chains)
+  const wantPlan = planFor(target, 14);
+  const wantHubs = wantPlan.hubCount;
+  let launchLimit = wantHubs;
+  let hubCapPerHub = wantPlan.pagesPerHub;
+  let pf = 0, pv = 0, fCount = 0, gCount = 0, inPhase2 = true, phase3Active = false;
+  const p2 = () => { if (inPhase2) emit(2, 10 + Math.min(34, (pf + pv) * 0.30), 's2', { pf, pv, f: fCount, g: gCount }); };
   emit(2, 11, 's2', { pf: 0, pv: 0, f: 0, g: 0 });
-  const followingP = fetchList(myId, 'following', { maxPages: 250, signal: sig, onPage: (p, n) => { pf = p; fCount = n; p2(); } });
+
+  const isHub = (u) => !!(u && u.id &&
+    u.verification && u.verification.verified && !u.protected &&
+    zhOk(u) &&
+    RE.MUTUAL_KW.test((u.name || '') + ' ' + (u.description || '')) &&
+    (u.following || 0) >= 500);
+  const liveHubMap = new Map();
+  const launchedIds = new Set();
+  const hubPromises = [];
+  let hubLaunched = 0, totalPages = 0, pagesDone = 0, rawCollected = 0;
+
+  function launchHubs(list) {
+    for (const h of list) {
+      if (hubLaunched >= launchLimit) break;
+      const id = String(h.id);
+      if (launchedIds.has(id)) continue;
+      launchedIds.add(id); hubLaunched++;
+      const p = fetchList(id, 'following', {
+        maxPages: hubCapPerHub, signal: sig,
+        onPage: (pp, nn, add) => {
+          pagesDone++; rawCollected += add || 0;
+          if (phase3Active) emit(3, 48 + Math.min(32, totalPages ? (pagesDone / totalPages) * 32 : 0), 's3',
+            { hubs: hubLaunched, pages: pagesDone, total: totalPages, raw: rawCollected });
+        }
+      });
+      p.catch(() => {});
+      hubPromises.push(p);
+    }
+    totalPages = hubLaunched * hubCapPerHub;
+  }
+
+  const followingP = fetchList(myId, 'following', {
+    maxPages: 250, signal: sig,
+    onPage: (p, n, add, hit, res) => {
+      pf = p; fCount = n; p2();
+      if (hubLaunched < wantHubs && Array.isArray(res)) {
+        for (const u of res) if (isHub(u)) { const id = String(u.id); if (!liveHubMap.has(id)) liveHubMap.set(id, u); }
+        if (liveHubMap.size >= wantHubs) {
+          const sorted = Array.from(liveHubMap.values()).sort((a, b) => (b.following || 0) - (a.following || 0));
+          launchHubs(sorted);
+        }
+      }
+    }
+  });
   const followersP = fetchList(myId, 'followers', { maxPages: 250, signal: sig, onPage: (p, n) => { pv = p; gCount = n; p2(); } });
-  const settled = await Promise.allSettled([followingP, followersP]);
-  if (signal && signal.aborted) throw new CancelledError();
-  if (settled[0].status === 'rejected') {
-    const e = settled[0].reason;
+  const followersSafe = followersP.then((v) => ({ ok: true, v }), (e) => ({ ok: false, e }));
+
+  let followingRes;
+  try {
+    followingRes = await followingP;
+  } catch (e) {
     inner.abort();
     if (e instanceof CancelledError) throw e;
     throw e;
   }
-  const followingRes = settled[0].value;
-  let followersRes;
-  if (settled[1].status === 'fulfilled') {
-    followersRes = settled[1].value;
-    if (followersRes.partial) partialErrors += followersRes.partial;
-  } else {
-    if (settled[1].reason instanceof CancelledError) throw settled[1].reason;
-    partialErrors++;
-    followersRes = { users: [], pages: 0, partial: 1 };
-  }
+  if (signal && signal.aborted) throw new CancelledError();
   if (followingRes.partial) partialErrors += followingRes.partial;
   pf = followingRes.pages; fCount = followingRes.users.length;
-  pv = followersRes.pages; gCount = followersRes.users.length;
-  emit(2, 50, 's2', { pf, pv, f: fCount, g: gCount });
 
-  // excluded sets
+  // excluded sets (need the full following list)
   const excludedIds = new Set(followingRes.users.map((u) => String(u.id)));
   const excludedHandles = new Set(followingRes.users.map((u) => String(u.screen_name || '').toLowerCase()).filter(Boolean));
   excludedIds.add(myId); excludedHandles.add(myHandle.toLowerCase());
+
+  if (hubLaunched === 0) {
+    const hubs = followingRes.users.filter(isHub).sort((a, b) => (b.following || 0) - (a.following || 0));
+    if (!hubs.length) {
+      inPhase2 = false;
+      inner.abort();
+      await followersSafe.catch(() => {});
+      throw Object.assign(new Error('no hubs'), { kind: 'nohubs' });
+    }
+    const actualPlan = planFor(target, hubs.length);
+    hubCapPerHub = actualPlan.pagesPerHub;
+    launchLimit = actualPlan.hubCount;
+    launchHubs(hubs.slice(0, actualPlan.hubCount));
+  }
+  inPhase2 = false; phase3Active = true;
+  emit(3, 48 + Math.min(32, totalPages ? (pagesDone / totalPages) * 32 : 0), 's3',
+    { hubs: hubLaunched, pages: pagesDone, total: totalPages, raw: rawCollected });
+
+  const [ferSettled, hubSettled] = await Promise.all([followersSafe, Promise.allSettled(hubPromises)]);
+  if (signal && signal.aborted) throw new CancelledError();
+
+  let followersRes;
+  if (ferSettled.ok) {
+    followersRes = ferSettled.v;
+    if (followersRes.partial) partialErrors += followersRes.partial;
+  } else {
+    if (ferSettled.e instanceof CancelledError) throw ferSettled.e;
+    partialErrors++;
+    followersRes = { users: [], pages: 0, partial: 1 };
+  }
+  pv = followersRes.pages; gCount = followersRes.users.length;
   const followerIds = new Set(followersRes.users.map((u) => String(u.id)));
   const followerHandles = new Set(followersRes.users.map((u) => String(u.screen_name || '').toLowerCase()).filter(Boolean));
 
-  // ---- hubs
-  const hubs = followingRes.users.filter((u) => u && u.id &&
-    u.verification && u.verification.verified && !u.protected &&
-    zhOk(u) &&
-    RE.MUTUAL_KW.test((u.name || '') + ' ' + (u.description || '')) &&
-    (u.following || 0) >= 500
-  ).sort((a, b) => (b.following || 0) - (a.following || 0));
-  if (!hubs.length) {
-    inner.abort();
-    throw Object.assign(new Error('no hubs'), { kind: 'nohubs' });
-  }
-  const plan = planFor(target, hubs.length);
-  const chosenHubs = hubs.slice(0, plan.hubCount);
-  const totalPages = chosenHubs.length * plan.pagesPerHub;
-  let pagesDone = 0, rawCollected = 0;
-
-  // ---- phase 3: hub followings
-  emit(3, 53, 's3', { hubs: chosenHubs.length, pages: 0, total: totalPages, raw: 0 });
-  const hubSettled = await Promise.allSettled(chosenHubs.map((h) => fetchList(String(h.id), 'following', {
-    maxPages: plan.pagesPerHub, signal: sig,
-    onPage: (p, n, add) => {
-      pagesDone++; rawCollected += add || 0;
-      emit(3, 53 + Math.min(29, totalPages ? (pagesDone / totalPages) * 29 : 0), 's3',
-        { hubs: chosenHubs.length, pages: pagesDone, total: totalPages, raw: rawCollected });
-    }
-  })));
-  if (signal && signal.aborted) throw new CancelledError();
   const pool = new Map();
-  hubSettled.forEach((s, idx) => {
+  hubSettled.forEach((s) => {
     if (s.status === 'fulfilled') {
       if (s.value.partial) partialErrors += s.value.partial;
       for (const u of s.value.users) if (u && u.id) pool.set(String(u.id), u);
-    } else {
-      if (s.reason instanceof CancelledError) return;
+    } else if (!(s.reason instanceof CancelledError)) {
       partialErrors++;
     }
   });
-  // followers (already follow me) are prime follow-back candidates
   for (const u of followersRes.users) if (u && u.id && !pool.has(String(u.id))) pool.set(String(u.id), u);
   if (!pool.size) {
     inner.abort();
@@ -808,7 +1020,7 @@ async function runPipeline({ handle, target, signal, onUpdate }) {
 
   // ---- phase 4: filter + score
   emit(4, 84, 's4', { pool: pool.size, ok: 0, n: target });
-  await sleep(30);
+  await sleep(24);
   const cands = [];
   for (const u of pool.values()) {
     if (excludedIds.has(String(u.id))) continue;
@@ -827,24 +1039,205 @@ async function runPipeline({ handle, target, signal, onUpdate }) {
     if (sel.length >= target) break;
   }
   emit(4, 92, 's4', { pool: pool.size, ok: cands.length, n: sel.length });
-  await sleep(30);
+  await sleep(24);
 
-  // ---- phase 5: HTML + CSV
+  // ---- phase 5: HTML + CSV in the site's current language
   emit(5, 96, 's5', {});
   const tpl = await loadTemplates();
   const snapshot = new Date().toISOString().slice(0, 10);
-  const meta = { meHandle: myHandle, meName: profile.name || myHandle, meAvatar: profile.avatar_url || '', snapshot, poolSize: pool.size, eligible: cands.length };
-  const html = buildDashboardHTML(sel, meta, tpl);
-  const csv = buildCSV(sel);
+  const lang = (typeof app !== 'undefined' && app.lang) ? app.lang : 'zh-CN';
+  const meta = { meHandle: myHandle, meName: profile.name || myHandle, meAvatar: profile.avatar_url || '', snapshot, poolSize: pool.size, eligible: cands.length, lang };
+  const html = buildDashboardHTML(sel, meta, tpl, lang);
+  const csv = buildCSV(sel, lang);
   emit(5, 100, 's5', {});
   if (signal) signal.removeEventListener('abort', onOuter);
 
   return {
-    profile, sel, html, csv, meta,
+    profile, sel, html, csv, meta, lang,
     stats: { kw: sel.filter((c) => c.kw_mutual).length, fr: sel.filter((c) => c.kw_friend).length, myf: sel.filter((c) => c.already_follows_me).length },
-    poolSize: pool.size, eligible: cands.length, partialErrors, target, requestedHandle: handle
+    poolSize: pool.size, eligible: cands.length, partialErrors, target, requestedHandle: handle,
+    cacheHits: STATS.cacheHits, requests: STATS.requests
   };
 }
+
+/* =====================================================================
+ * 6.5 account ledger (every used handle is recorded in MantleDB + GitHub)
+ * ===================================================================== */
+const MANTLE = {
+  base: 'https://mantledb.sh',
+  ns: 'fbh-siweimidu-26x12x26',
+  key: '55dea43244c94898fff2ceecc95a524874124d1315df5cb323b8341067414446',
+  chunkSize: 20
+};
+const LEDGER = { loading: null, loaded: false, live: false, chunks: [], users: new Map(), shownTotal: 0 };
+
+function mergeLedgerUser(map, raw) {
+  if (!raw) return;
+  const handle = String(raw.handle || raw.h || '').replace(/^@+/, '');
+  if (!handle) return;
+  const key = handle.toLowerCase();
+  const avatar = String(raw.avatar || raw.a || ('https://unavatar.io/x/' + encodeURIComponent(handle) + '?fallback=false')).replace('_normal.', '_200x200.');
+  const u = {
+    handle,
+    name: raw.name || raw.n || handle,
+    avatar,
+    uses: Number(raw.uses != null ? raw.uses : raw.u) || 0,
+    lastUsed: Number(raw.lastUsed != null ? raw.lastUsed : raw.t) || 0
+  };
+  const ex = map.get(key);
+  if (!ex) { map.set(key, u); return; }
+  if (u.uses > ex.uses) ex.uses = u.uses;
+  if (u.lastUsed >= ex.lastUsed) { ex.name = u.name; ex.avatar = u.avatar; ex.lastUsed = u.lastUsed; }
+}
+
+async function loadLedger() {
+  if (LEDGER.loading) return LEDGER.loading;
+  LEDGER.loading = (async () => {
+    const users = new Map();
+    // 1) repo snapshot (synced by GitHub Actions) — always available even if the live store is down
+    try {
+      const r = await fetch('data/used-accounts.json', { cache: 'no-store' });
+      if (r.ok) { const j = await r.json(); (j.users || []).forEach((u) => mergeLedgerUser(users, u)); }
+    } catch (e) { /* file may not exist in preview */ }
+    // 2) live chunks from MantleDB (append-only chunks of 20 users, public_read)
+    const chunks = [];
+    let live = false;
+    try {
+      const headers = { 'X-Mantle-Key': MANTLE.key, 'Accept': 'application/json' };
+      const lr = await fetch(MANTLE.base + '/v2/list/' + MANTLE.ns, { headers, cache: 'no-store' });
+      if (lr.ok) {
+        live = true;
+        const lj = await lr.json();
+        const entries = (lj.entries || []).filter((e) => String(e.path || '').startsWith('ledger-'))
+          .sort((a, b) => parseInt(a.path.split('-')[1] || '0', 10) - parseInt(b.path.split('-')[1] || '0', 10));
+        const payloads = await Promise.all(entries.map((e) =>
+          fetch(MANTLE.base + '/v2/' + MANTLE.ns + '/' + e.path, { headers, cache: 'no-store' })
+            .then((r) => r.ok ? r.json() : null).catch(() => null)
+        ));
+        entries.forEach((e, i) => {
+          const chunk = { path: e.path, users: new Map(), isNew: false, publicRead: !!e.public_read };
+          const arr = payloads[i] && Array.isArray(payloads[i].users) ? payloads[i].users : [];
+          arr.forEach((raw) => {
+            const tmp = new Map(); mergeLedgerUser(tmp, raw);
+            for (const [k, u] of tmp) { chunk.users.set(k, u); mergeLedgerUser(users, u); }
+          });
+          chunks.push(chunk);
+        });
+      }
+    } catch (e) { /* fall back to snapshot */ }
+    if (!chunks.length) chunks.push({ path: 'ledger-0', users: new Map(), isNew: true, publicRead: false });
+    LEDGER.chunks = chunks;
+    LEDGER.users = users;
+    LEDGER.live = live;
+    LEDGER.loaded = true;
+    if (typeof updateProofWidget === 'function') updateProofWidget();
+    return LEDGER;
+  })().catch((e) => { LEDGER.loading = null; throw e; });
+  return LEDGER.loading;
+}
+
+async function persistLedgerUser(key) {
+  if (!LEDGER.live) return;
+  const user = LEDGER.users.get(key); if (!user) return;
+  let chunk = LEDGER.chunks.find((c) => c.users.has(key));
+  if (!chunk) {
+    chunk = LEDGER.chunks.find((c) => c.users.size < MANTLE.chunkSize && !c.isNew && c.publicRead);
+    if (!chunk) chunk = LEDGER.chunks.find((c) => c.users.size < MANTLE.chunkSize);
+    if (!chunk) {
+      let maxIdx = -1;
+      LEDGER.chunks.forEach((c) => { maxIdx = Math.max(maxIdx, parseInt(c.path.split('-')[1] || '0', 10)); });
+      chunk = { path: 'ledger-' + (maxIdx + 1), users: new Map(), isNew: true, publicRead: false };
+      LEDGER.chunks.push(chunk);
+    }
+  }
+  chunk.users.set(key, user);
+  const payload = { users: Array.from(chunk.users.values()).map((u) => ({ h: u.handle, n: u.name, a: u.avatar, u: u.uses, t: u.lastUsed })) };
+  const headers = { 'Content-Type': 'application/json', 'X-Mantle-Key': MANTLE.key };
+  const res = await fetch(MANTLE.base + '/v2/' + MANTLE.ns + '/' + chunk.path, {
+    method: 'POST', headers, body: JSON.stringify(payload)
+  });
+  if (!res.ok) throw new Error('ledger write ' + res.status);
+  if (!chunk.publicRead) {
+    try {
+      const vr = await fetch(MANTLE.base + '/v2/visibility/' + MANTLE.ns + '/' + chunk.path, {
+        method: 'PUT', headers: { 'Content-Type': 'application/json', 'X-Mantle-Key': MANTLE.key },
+        body: JSON.stringify({ public_read: true })
+      });
+      if (vr.ok) chunk.publicRead = true;
+    } catch (e) { /* ignore */ }
+  }
+}
+
+/* record one used account; fire-and-forget from the pipeline */
+async function recordAccount(profile, inc = 1) {
+  if (!profile) return;
+  const handle = String(profile.screen_name || '').replace(/^@+/, '');
+  if (!handle) return;
+  try { await loadLedger(); } catch (e) { /* still update locally */ }
+  const key = handle.toLowerCase();
+  const now = Date.now();
+  const avatar = String(profile.avatar_url || ('https://unavatar.io/x/' + encodeURIComponent(handle) + '?fallback=false')).replace('_normal.', '_200x200.');
+  const ex = LEDGER.users.get(key);
+  if (ex) { ex.uses = (ex.uses || 0) + inc; ex.name = profile.name || ex.name; ex.avatar = avatar; ex.lastUsed = now; }
+  else LEDGER.users.set(key, { handle, name: profile.name || handle, avatar, uses: inc, lastUsed: now });
+  if (typeof updateProofWidget === 'function') updateProofWidget();
+  try { await persistLedgerUser(key); } catch (e) { /* repo sync catches up from next write */ }
+}
+
+function shuffleArr(arr) {
+  for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = arr[i]; arr[i] = arr[j]; arr[j] = t; }
+  return arr;
+}
+
+function buildProofMarquee(users) {
+  const host = $('#proofAvatars'); if (!host) return;
+  const seed = users.find((u) => u.handle.toLowerCase() === 'logicalmatrix') || { handle: 'LogicalMatrix', avatar: 'assets/logicalmatrix.png' };
+  const others = shuffleArr(users.filter((u) => u.handle.toLowerCase() !== 'logicalmatrix')).slice(0, 18);
+  let seq = [seed].concat(others);
+  const base = seq.slice();
+  let k = 0;
+  while (seq.length < 14 && base.length) { seq.push(base[k % base.length]); k++; }
+  const track = seq.concat(seq);
+  const html = track.map((u) => {
+    const isSeed = u.handle.toLowerCase() === 'logicalmatrix';
+    const av = isSeed ? 'assets/logicalmatrix.png' : (u.avatar || ('https://unavatar.io/x/' + encodeURIComponent(u.handle) + '?fallback=false'));
+    return '<img class="proof-ava" src="' + esc(av) + '" alt="" loading="lazy" data-fb="' +
+      esc('https://unavatar.io/x/' + encodeURIComponent(u.handle) + '?fallback=false') + '">';
+  }).join('');
+  host.innerHTML = '<div class="proof-track" style="--proof-dur:' + Math.max(22, seq.length * 2.2).toFixed(1) + 's">' + html + '</div>';
+  $$('img.proof-ava', host).forEach((img) => {
+    img.addEventListener('error', function onErr() {
+      img.removeEventListener('error', onErr);
+      if (img.dataset.fb && img.src.indexOf('unavatar.io') < 0) img.src = img.dataset.fb;
+      else img.style.visibility = 'hidden';
+    });
+  });
+}
+
+function animateProofCount(to) {
+  const el = $('#proofCount'); if (!el) return;
+  const from = LEDGER.shownTotal || 0;
+  LEDGER.shownTotal = to;
+  if (reducedMotion() || from === to) { el.textContent = fmt(to); return; }
+  const t0 = performance.now(), dur = 950;
+  if (animateProofCount._raf) cancelAnimationFrame(animateProofCount._raf);
+  const tick = (now) => {
+    const k = Math.min(1, (now - t0) / dur);
+    const eased = 1 - Math.pow(1 - k, 3);
+    el.textContent = fmt(Math.round(from + (to - from) * eased));
+    if (k < 1) animateProofCount._raf = requestAnimationFrame(tick);
+  };
+  animateProofCount._raf = requestAnimationFrame(tick);
+}
+
+function updateProofWidget() {
+  const users = Array.from(LEDGER.users.values());
+  const total = users.reduce((a, u) => a + (u.uses || 0), 0) || (typeof app !== 'undefined' ? app.usage : 0) || 0;
+  const usersEl = $('#proofUsers'); if (usersEl) usersEl.textContent = fmt(users.length);
+  animateProofCount(total);
+  buildProofMarquee(users);
+}
+
 
 /* =====================================================================
  * 7. site UI
@@ -857,7 +1250,8 @@ const app = {
   lastStatus: null,
   urls: [],
   usage: 0,
-  localUsage: 0
+  localUsage: 0,
+  ppProfile: null
 };
 let T = I18N['zh-CN'];
 
@@ -891,6 +1285,7 @@ function applyLang(lang, persist) {
   if (meta) meta.setAttribute('content', T.metaDesc);
   $$('[data-i18n]').forEach((el) => { const k = el.dataset.i18n; if (T[k] != null) el.textContent = T[k]; });
   $$('[data-i18n-html]').forEach((el) => { const k = el.dataset.i18nHtml; if (T[k] != null) el.innerHTML = T[k]; });
+  const h1El = $('h1'); if (h1El) animateHeadline(h1El);
   const langLabel = $('#langLabel'); if (langLabel) langLabel.textContent = T.langName;
   const langBtn = $('#langBtn'); if (langBtn) langBtn.setAttribute('aria-label', T.langAria);
   $$('.lang-item').forEach((b) => {
@@ -903,12 +1298,13 @@ function applyLang(lang, persist) {
   if (app.lastStatus && $('#progressCard') && !$('#progressCard').hidden) {
     $('#progStatus').textContent = formatStatus(app.lastStatus.statusKey, app.lastStatus.vars);
   }
-  if (app.result) refreshResultTexts();
+  if (app.ppProfile) renderProfilePreview();
+  if (app.result) { refreshResultTexts(); renderPreview(app.result.sel); }
 }
 
 function setUsage(n) {
   app.usage = Number(n) || 0;
-  const el = $('#useCount'); if (el) el.textContent = fmt(app.usage);
+  if (!LEDGER.loaded && typeof updateProofWidget === 'function') updateProofWidget();
 }
 async function loadUsage() {
   try { app.localUsage = parseInt(localStorage.getItem('fbh_usage_local') || '0', 10) || 0; } catch (e) { app.localUsage = 0; }
@@ -1019,7 +1415,7 @@ function renderMetricNumbers(res) {
 function renderPreview(sel) {
   const pv = $('#pvList'); if (!pv) return;
   pv.innerHTML = sel.slice(0, 6).map((c, idx) => {
-    const tags = (c.tag_text || '').split('；').filter(Boolean).slice(0, 2).map((t) => '<span class="' + tagCls(t) + '">' + esc(t) + '</span>').join('');
+    const tags = dashTags(c, app.lang).slice(0, 2).map((t) => '<span class="' + dashTagClass(t.code) + '">' + esc(t.text) + '</span>').join('');
     return '<li class="pv-row" style="--i:' + idx + '">' +
       '<span class="pv-rank">' + String(idx + 1).padStart(2, '0') + '</span>' +
       '<span class="pv-name" title="' + esc(c.name) + '">' + esc(c.name) + '</span>' +
@@ -1033,7 +1429,7 @@ function renderPreview(sel) {
 function refreshResultTexts() {
   const res = app.result; if (!res) return;
   const n = res.sel.length;
-  const titleEl = $('#resTitle'); if (titleEl) titleEl.innerHTML = T.resultTitle.replace('{n}', '<b>' + fmt(n) + '</b>');
+  const titleEl = $('#resTitle'); if (titleEl) { titleEl.innerHTML = T.resultTitle.replace('{n}', '<b>' + fmt(n) + '</b>'); animateHeadline(titleEl); }
   const subEl = $('#resSub'); if (subEl) subEl.textContent = T.resultSub;
   const pvNote = $('#pvNote'); if (pvNote) pvNote.textContent = T.previewNote.replace('{n}', String(Math.min(6, n)));
   const warnEl = $('#resWarn');
@@ -1237,61 +1633,120 @@ function bindUI() {
   setTimeout(() => { loadTemplates().catch(() => {}); }, 900);
 }
 
-/* live handle preview: as soon as the user types a handle, swap the X tile for their avatar */
-function initAvatarPreview() {
+/* live handle preview: avatar tile + profile line (name / followers / verified) below the input */
+function renderProfilePreview() {
+  const pp = $('#profilePreview'); if (!pp) return;
+  const u = app.ppProfile;
+  if (!u) { pp.hidden = true; return; }
+  const L = I18N[app.lang] || I18N['zh-CN'];
+  const verified = !!(u.verification && u.verification.verified);
+  pp.hidden = false;
+  $('#ppName').textContent = u.name || u.screen_name || '';
+  $('#ppHandle').textContent = '@' + (u.screen_name || '');
+  const badge = $('#ppBadge');
+  badge.textContent = verified ? L.ppVerified : L.ppNotVerified;
+  badge.classList.toggle('is-verified', verified);
+  $('#ppMeta').textContent = L.ppFollowers.replace('{n}', fmt(u.followers || 0)) + ' · ' + L.ppFollowing.replace('{n}', fmt(u.following || 0));
+  const av = $('#ppAvatar');
+  if (u.avatar_url) {
+    av.src = String(u.avatar_url).replace('_normal.', '_200x200.');
+    av.alt = '@' + (u.screen_name || '');
+  } else {
+    av.removeAttribute('src'); av.alt = '';
+  }
+}
+
+function initHandlePreview() {
   const input = $('#handleInput'), ico = $('#handleIco'), img = $('#handleAvatar');
   if (!input || !ico || !img) return;
-  const cache = new Map();
+  const seen = new Map();
   let timer = null, seq = 0;
 
-  async function lookup(handle) {
-    const tries = [handle];
-    if (handle.toLowerCase() !== handle) tries.push(handle.toLowerCase());
-    for (const h of tries) {
-      try {
-        const d = await apiGet('/2/profile/' + encodeURIComponent(h), { retries: 2, timeout: 10000 });
-        if (d && d.user) return d.user;
-      } catch (e) { /* try next variant */ }
-    }
-    return null;
-  }
   function resetIcon() {
     ico.classList.remove('loading', 'has-avatar');
     img.hidden = true; img.removeAttribute('src');
   }
   input.addEventListener('input', () => {
     clearTimeout(timer);
-    const raw = input.value.trim();
-    const handle = parseHandle(raw);
+    const handle = parseHandle(input.value.trim());
     const my = ++seq;
+    app.ppProfile = null; renderProfilePreview();
     if (!handle) { resetIcon(); return; }
     ico.classList.add('loading');
     ico.classList.remove('has-avatar');
     img.hidden = true;
-    timer = setTimeout(() => {
+    timer = setTimeout(async () => {
       if (my !== seq) return;
-      const failFinal = () => { if (my === seq) { ico.classList.remove('loading', 'has-avatar'); img.hidden = true; } };
-      const fallbackFx = () => {
-        if (my !== seq) return;
-        const cached = cache.get(handle.toLowerCase());
-        if (cached === null) { failFinal(); return; }
-        const loadFx = (u) => {
-          if (my !== seq) return;
-          if (u && u.avatar_url) {
-            img.onload = () => { if (my === seq) { img.hidden = false; ico.classList.add('has-avatar'); ico.classList.remove('loading'); } };
-            img.onerror = failFinal;
-            img.src = String(u.avatar_url).replace('_normal.', '_200x200.');
-          } else failFinal();
-        };
-        if (cached && cached.avatar_url) { loadFx(cached); return; }
-        lookup(handle).then((u) => { cache.set(handle.toLowerCase(), u || null); loadFx(u); });
-      };
-      // primary: unavatar (fast, cached by its CDN) — fallback: FxTwitter public profile avatar
+      // 1) fast public avatar (unavatar CDN)
       img.onload = () => { if (my === seq) { img.hidden = false; ico.classList.add('has-avatar'); ico.classList.remove('loading'); } };
-      img.onerror = fallbackFx;
+      img.onerror = () => { if (my === seq) { img.hidden = true; ico.classList.remove('has-avatar'); } };
       img.src = 'https://unavatar.io/x/' + encodeURIComponent(handle) + '?fallback=false';
-    }, 360);
+      // 2) profile info from FxTwitter (cache-busted handle lookup; 20 min cache)
+      const key = handle.toLowerCase();
+      let u = seen.get(key);
+      if (u === undefined) {
+        try { u = await resolveProfile(handle, null, { useCache: true }); } catch (e) { u = null; }
+        seen.set(key, u);
+      }
+      if (my !== seq) return;
+      if (!u) { if (!ico.classList.contains('has-avatar')) ico.classList.remove('loading'); return; }
+      app.ppProfile = u;
+      renderProfilePreview();
+      if (!ico.classList.contains('has-avatar') && u.avatar_url) {
+        img.onload = () => { if (my === seq) { img.hidden = false; ico.classList.add('has-avatar'); ico.classList.remove('loading'); } };
+        img.onerror = () => { if (my === seq) { img.hidden = true; ico.classList.remove('loading'); } };
+        img.src = String(u.avatar_url).replace('_normal.', '_200x200.');
+      } else {
+        ico.classList.remove('loading');
+      }
+    }, 300);
   });
+}
+
+/* per-character blur-up headline reveal (keeps nested .hl / .dot spans) */
+function animateHeadline(el) {
+  if (!el || reducedMotion()) return;
+  let idx = 0;
+  const walk = (node) => {
+    const kids = Array.from(node.childNodes);
+    for (const k of kids) {
+      if (k.nodeType === 3) {
+        const text = k.textContent; if (!text) continue;
+        const frag = document.createDocumentFragment();
+        for (const ch of Array.from(text)) {
+          const span = document.createElement('span');
+          const isSpace = /\s/.test(ch);
+          span.className = 'ch' + (isSpace ? ' sp' : '');
+          span.style.setProperty('--ci', idx++);
+          span.textContent = isSpace ? '\u00a0' : ch;
+          frag.appendChild(span);
+        }
+        k.replaceWith(frag);
+      } else if (k.nodeType === 1 && !k.classList.contains('ch')) {
+        walk(k);
+      }
+    }
+  };
+  walk(el);
+}
+
+/* soft spotlight following the cursor across the paper */
+function initCursorGlow() {
+  const g = $('#cursorGlow'); if (!g) return;
+  if (reducedMotion() || !window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  let tx = 0, ty = 0, cx = window.innerWidth / 2, cy = window.innerHeight / 2, raf = 0, visible = false;
+  const tick = () => {
+    cx += (tx - cx) * 0.12; cy += (ty - cy) * 0.12;
+    g.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
+    if (Math.abs(tx - cx) > 0.4 || Math.abs(ty - cy) > 0.4) raf = requestAnimationFrame(tick); else raf = 0;
+  };
+  window.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') return;
+    tx = e.clientX; ty = e.clientY;
+    if (!visible) { visible = true; cx = tx; cy = ty; g.classList.add('on'); }
+    if (!raf) raf = requestAnimationFrame(tick);
+  }, { passive: true });
+  document.addEventListener('mouseleave', () => { visible = false; g.classList.remove('on'); });
 }
 
 /* pointer-reactive tilt / spotlight on the finder (fine pointers only) */
@@ -1347,9 +1802,13 @@ function initScrollBar() {
 const initialLang = detectLang();
 applyLang(initialLang, false);
 bindUI();
-initAvatarPreview();
+initHandlePreview();
 initPointerFeel();
+initCursorGlow();
 initScrollReveal();
 initScrollBar();
 loadUsage();
+loadLedger().then(() => { if (typeof updateProofWidget === 'function') updateProofWidget(); }).catch(() => {});
+// exposed for the GitHub Pages smoke tests (read-only builders)
+window.__FBH__ = { buildDashboardHTML, buildCSV, loadTemplates };
 })();
