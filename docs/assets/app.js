@@ -493,7 +493,6 @@ async function fastProfileLookup(handle, signal) {
     const e = encodeURIComponent(h);
     urls.push(API_BASE + '/2/profile/' + e + '?cb=' + base + 'a');
     urls.push(API_BASE + '/' + e + '?cb=' + base + 'b');
-    urls.push(API_BASE + '/2/profile/' + e + '?x=' + base + 'c');
   }
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 4500);
@@ -2408,12 +2407,13 @@ function renderProfilePreview() {
     setPreviewAvatar(u.avatar_url ? String(u.avatar_url).replace('_normal.', '_200x200.') : '', u.name || u.screen_name);
   } else {
     const h = pending.handle;
-    nameEl.textContent = h;
+    const known = (typeof LEDGER !== 'undefined' && LEDGER.users) ? LEDGER.users.get(h.toLowerCase()) : null;
+    nameEl.textContent = (known && known.name) || h;
     handleEl.textContent = '@' + h;
     badge.hidden = true; badge.textContent = ''; badge.classList.remove('is-verified');
     metaEl.textContent = loading ? L.ppLoading : L.ppUnavailable;
-    // a tidy gradient + initial placeholder while loading / when the avatar is unavailable
-    setPreviewAvatar('', h);
+    // a tidy gradient + initial placeholder while loading; known ledger accounts also show their cached name/avatar (img only fades in after onload)
+    setPreviewAvatar((known && known.avatar && known.avatar.indexOf('unavatar.io') === -1) ? known.avatar : '', (known && known.name) || h);
   }
 }
 
@@ -2613,7 +2613,7 @@ setProofPending();
 loadUsage();
 loadLedger().then(() => { if (typeof updateProofWidget === 'function') updateProofWidget(); }).catch(() => {});
 // warm the creator profile so typing @LogicalMatrix resolves almost instantly from cache
-setTimeout(() => { fetchProfileShared(LOGICAL_HANDLE, null).catch(() => {}); }, 380);
+setTimeout(() => { fetchProfileShared(LOGICAL_HANDLE, null).catch(() => {}); }, 180);
 // exposed for the GitHub Pages smoke tests (read-only builders)
 window.__FBH__ = { buildDashboardHTML, buildCSV, loadTemplates, buildPinnedCandidate };
 })();
