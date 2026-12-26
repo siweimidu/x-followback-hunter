@@ -1,7 +1,10 @@
 # X Follow-back Hunter
 
-> 只给一个 X 账号，自动筛出「蓝V · 我没关注过 · 粉丝≈关注 / 明示互关」的候选名单，
-> 输出一张 **Claude 亮色可视化看板（HTML）** + 一份 **CSV 表格**。
+**版本：`26.12.26`**
+
+> 找到会回关你的蓝V —— 输入你自己的 X 账号，自动筛出「蓝V · 我还没关注 · 粉丝≈关注 / 明示互关」的候选名单，
+> 输出一张 **Claude 亮色可视化 HTML 看板** + 一份 **CSV 表格**。
+> 有 **网页版（GitHub Pages）** 与 **本地 Python 脚本** 两种用法 —— 全部 **不登录、不读 Cookie、不要 API Key、零 token**。
 
 <p>
   <img alt="Python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-c96442?style=flat-square&labelColor=3d3929">
@@ -13,21 +16,41 @@
 
 ![看板预览](assets/preview.png)
 
-**纯本地 Python 脚本 —— 不调用任何大模型，不消耗 token；不需要 API key、不需要登录、不读 cookie、不用浏览器。**
+---
+
+## 🌐 在线网页版（GitHub Pages）
+
+**打开即用：https://siweimidu.github.io/x-followback-hunter/**
+
+1. 输入你的 X 账号 —— 输入框默认灰色 placeholder 就是 `@LogicalMatrix`
+2. 数量默认 **100**，可改任意正整数（输入框 / ± 按钮 / 快捷 `100 · 500 · 1000 · 2000 · 3000`）
+3. 点 **开始生成** —— 全程在你的浏览器里通过 FxTwitter 公开接口完成，结束后**自动下载**
+   `followback_<handle>_<N>.html`（Claude 亮色看板）与 `followback_<handle>_<N>.csv` 到浏览器下载目录；
+   如果浏览器拦截了自动下载，结果卡片里有「下载 HTML 看板」「下载 CSV 表格」「在新标签页预览」按钮。
+
+其他特性：
+
+- **右上角语言切换**：简体中文 / 繁體中文 / English / 日本語 / 한국어 / Tiếng Việt；默认跟随系统语言，兜底简体中文。
+- **累计生成次数**：右上角显示全球累计生成次数（Abacus 公开计数器，失败时回退为本地计数）。
+- **Q 弹微动效 + Claude 亮色 UI**：弹性入场、聚焦浮起、数字滚动、进度阶段脉冲、生成成功彩屑，支持「减少动态效果」系统偏好；响应式适配桌面 / 平板 / 手机。
+- **纯静态站点**：GitHub Pages 只托管 `docs/` 里的 HTML/CSS/JS。所有 API 请求从你的浏览器直接发往 `api.fxtwitter.com`，不经过任何中转服务器。
+- 实现细节、采样公式、限流、i18n、动效与测试记录：[`docs/WEB.md`](docs/WEB.md)
+
+![网页版首页](assets/web-home.png)
+![网页版生成结果](assets/web-result.png)
 
 ---
 
-## 安全声明（Security）
+## 🔒 安全声明：对你的 X 账号绝对安全
 
-- **零登录、零 Cookie、零密码、零 API Key**：全程不登录 X，不读取浏览器数据，不接触任何账号凭据。
-- **只读公开接口**：只调用 **FxTwitter 的公开只读 JSON 接口** `https://api.fxtwitter.com`（v2）查询公开资料、公开关注 / 粉丝列表、最近公开帖；**不点赞、不关注、不发帖、不修改任何账号数据**。
-- **纯本机运行**：不调用任何大模型，不消耗 token；所有请求只发往 `api.fxtwitter.com`。看板 HTML 会尝试加载 Google Fonts，断网时自动回退本地字体；页面不向 `pbs.twimg.com` 请求任何候选头像。
-- **账号凭据维度是安全的**：工具从头到尾拿不到、也不需要你的 X 身份 —— 没有 Cookie 可泄露，没有密码可被窃取，也没有账号操作可触发 X 的账号风控。在「账号凭据安全」这一维度上可以放心使用。
-- **诚实说明**：任何依赖第三方公开接口的软件都没有法律或技术意义上的「绝对零风险」—— FxTwitter 是第三方免费服务，可能限流、变动或停服；抓取到的公开资料能否再分发取决于你的用途与当地法规。本项目的安全基线是：**凭据零接触 + 只读公开数据 + 本地执行**。
+- **对你的 X 账号绝对安全**：全程**不登录 X、不读取 Cookie、不接触密码、不索取 API Key**；不关注、不点赞、不发帖、不改资料。工具从始至终拿不到你的 X 身份，你的账号不会有被风控或凭据泄露的路径。
+- **只读公开接口**：数据来自 **FxTwitter 的公开只读 JSON 接口** `https://api.fxtwitter.com`（v2），直接请求 JSON，不抓取 x.com 网页。
+- **纯本地运行**：网页版在你的浏览器里完成；脚本版在你自己的电脑上完成；不调用任何大模型，不消耗 token，零服务器中转。
+- **只下载到你的电脑**：生成的文件只落到浏览器默认下载目录（本地脚本版落到 `out/`）。
 
 ---
 
-## 使用方法（3 步）
+## 使用方法（本地脚本 · 3 步）
 
 1. 安装 Python 3.9+，然后 `pip install -r requirements.txt`（只有一个依赖：`requests`）。
 2. 运行（账号写你自己的，不带 `@` 也行；数量可省略，默认 2000）：
@@ -254,14 +277,24 @@ python scripts/step0_import.py --config config.json --kind followers data/follow
 ## 仓库结构
 
 ```
-fbh.py / fbh.cmd / fbh          一键入口（只敲 handle）
-fbh                           macOS / Linux 可执行脚本
+fbh.py / fbh.cmd / fbh          一键入口（只敲 handle + 数量）
 pyproject.toml                  pip install -e . → 命令 `fbh`
 config.example.json             配置模板
 requirements.txt                requests（仅此一个必需依赖）
 SKILL.md                        给 AI Agent 的完整技能说明
+SECURITY.md                     安全声明（对你的 X 账号绝对安全）
+CHANGELOG.md                    版本记录（当前 26.12.26）
 assets/preview.png              看板预览截图
-docs/DESIGN.md                  看板视觉规范（Claude light tokens）
+docs/                           GitHub Pages 站点（纯静态）
+  index.html                    网页版首页：输入 handle + 数量 → 自动下载 HTML + CSV
+  .nojekyll                     禁用 Jekyll 处理
+  DESIGN.md                     看板视觉规范（Claude light tokens）
+  assets/site.css               Claude 亮色 UI + Q 弹动效 + 响应式
+  assets/app.js                 浏览器端全流程：FxTwitter API、筛选打分、i18n、生成与下载
+  assets/dashboard-shell.html   导出看板的 HTML 骨架
+  assets/dashboard.css          导出看板的 Claude 亮色样式
+  assets/dashboard-runtime.js   导出看板的搜索 / 筛选 / 排序 / 分页脚本
+  assets/favicon.svg            X 标志 favicon
 scripts/
   fx.py                         FxTwitter v2 客户端：限速/预算/代理轮换/id 兜底
   crawl.py                      分页抓取 + cursor 断点续跑

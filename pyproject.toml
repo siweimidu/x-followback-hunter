@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "x-followback-hunter"
-version = "2.3.0"
+version = "26.12.26"
 description = "Find Chinese blue-check X accounts likely to follow back; one command → Claude-light HTML dashboard + CSV."
 readme = "README.md"
 requires-python = ">=3.9"

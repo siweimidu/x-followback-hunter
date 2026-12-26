@@ -39,6 +39,12 @@ python fbh.py LogicalMatrix --steps 4,5,7     # 复用已有 raw，只重算名�
 python fbh.py LogicalMatrix --skip-doctor --no-open
 ```
 
+## 在线网页版（GitHub Pages）
+
+https://siweimidu.github.io/x-followback-hunter/
+
+浏览器打开即用：输入 X 账号（placeholder 灰字是 `@LogicalMatrix`）→ 数量默认 **100**、可改任意值 → 点「开始生成」。全部在浏览器本地请求 FxTwitter 公开接口，结束后**自动下载** HTML 看板 + CSV 到下载目录。右上角可切换 简中 / 繁體中文 / English / 日本語 / 한국어 / Tiếng Việt（默认跟随系统语言），右上角同时显示全球累计生成次数。适用于不想装 Python 的用户；本地脚本版仍是功能最完整的版本。
+
 ## 开始前向使用者要什么
 
 | 要什么 | 示例 | 缺失时默认 |
@@ -207,6 +213,6 @@ handle 唯一 / 全部蓝V / URL 与 handle 一致 / ratio>0 / 按 id 未混入�
 
 ## 边界
 
-- 只读公开数据；不登录、不写 X、不碰密码与 cookie。
+- **对你的 X 账号绝对安全**：全程不登录 X、不读取 Cookie、不接触密码，不执行任何关注 / 点赞 / 发帖操作 —— 只读 FxTwitter 的公开只读接口。
 - 公开账号名单；是否关注、关注多少由你决定。X 对批量关注有频率限制，建议每天 100–200 个、分 5–10 批。
 - `raw/`、`out/`、`config.json` 属个人数据，`.gitignore` 已排除，别提交到仓库。

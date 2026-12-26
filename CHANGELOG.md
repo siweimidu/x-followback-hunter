@@ -1,5 +1,18 @@
 # Changelog
 
+## 26.12.26 — GitHub Pages website + absolute-safety for your X account
+
+- **在线网页版（GitHub Pages）**：https://siweimidu.github.io/x-followback-hunter/
+  - 输入 X 账号（placeholder `@LogicalMatrix`）+ 数量（默认 100，可任意修改）→ 浏览器内直接调用 FxTwitter 公开接口完成抓取、筛选、打分、生成
+  - 自动下载 **HTML 看板 + CSV**；被拦截时提供按钮与新标签页预览
+  - Claude 亮色 UI + Q 弹微动效（入场、聚焦、数字滚动、进度阶段、彩屑），响应式适配手机 / 平板 / 桌面
+  - 右上角语言切换：简中 / 繁體 / English / 日本語 / 한국어 / Tiếng Việt，默认按系统语言
+  - 右上角全球累计生成次数（Abacus 公开计数器 + 本地回退）
+  - 网页版与看板均支持多端响应式；看板表格 1366 / 1024 / 768 无横向溢出
+- **README / SECURITY 更新为「对你的 X 账号绝对安全」**（不登录、不读 Cookie、不接触密码、无写操作，只读 FxTwitter 公开接口）
+- 版本号改为 `26.12.26`，release 附件同步更新
+- 修复输入框双 `@`：改为 X 图标 + 单一 `@LogicalMatrix` 输入样式
+
 ## v2.3.0 — GitHub release: usage + security statement
 
 - README 顶部加入「安全声明（Security）」「使用方法（3 步）」两节，并新增 `SECURITY.md`；

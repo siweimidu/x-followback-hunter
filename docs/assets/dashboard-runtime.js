@@ -1,0 +1,131 @@
+
+(function () {
+  var tb = document.getElementById('tb');
+  var all = Array.prototype.slice.call(tb.querySelectorAll('tr.row'));
+  var st = { q: '', chip: 'all', sort: 'score', page: 1, size: 100 };
+  var elQ = document.getElementById('q'), elCount = document.getElementById('count'),
+      elPager = document.getElementById('pager'), elSort = document.getElementById('sort'),
+      elSize = document.getElementById('size'), elBar = document.getElementById('bar');
+  var wrap = document.querySelector('.tablewrap');
+  var cur = [], pageRows = [];
+
+  function setBarH() {
+    if (elBar) document.documentElement.style.setProperty('--barh', (elBar.offsetHeight + 2) + 'px');
+  }
+  window.addEventListener('resize', setBarH); setBarH();
+
+  function match(r) {
+    var d = r.dataset;
+    if (st.chip === 'kw' && d.kw !== '1') return false;
+    if (st.chip === 'fr' && d.fr !== '1') return false;
+    if (st.chip === 'myf' && d.myf !== '1') return false;
+    if (st.chip === 'high' && parseFloat(d.sc) < 60) return false;
+    if (st.chip === 'near' && !(parseFloat(d.r) >= 0.8 && parseFloat(d.r) <= 1.25)) return false;
+    if (st.q && d.s.indexOf(st.q) === -1) return false;
+    return true;
+  }
+  var cmp = {
+    score: function (a, b) { return b.dataset.sc - a.dataset.sc || a.dataset.i - b.dataset.i; },
+    f: function (a, b) { return b.dataset.f - a.dataset.f; },
+    r: function (a, b) { return Math.abs(Math.log(a.dataset.r)) - Math.abs(Math.log(b.dataset.r)); },
+    st: function (a, b) { return b.dataset.st - a.dataset.st; },
+    lk: function (a, b) { return b.dataset.lk - a.dataset.lk; },
+    j: function (a, b) { return b.dataset.j.localeCompare(a.dataset.j); },
+    i: function (a, b) { return a.dataset.i - b.dataset.i; }
+  };
+
+  function render() {
+    setBarH(); wrap.scrollTop = 0;
+    cur = all.filter(match).sort(cmp[st.sort] || cmp.score);
+    var total = cur.length, pages = Math.max(1, Math.ceil(total / st.size));
+    if (st.page > pages) st.page = pages;
+    if (st.page < 1) st.page = 1;
+    var start = (st.page - 1) * st.size;
+    pageRows = cur.slice(start, start + st.size);
+    all.forEach(function (r) { r.style.display = 'none'; });
+    tb.innerHTML = '';
+    pageRows.forEach(function (r) { r.style.display = ''; tb.appendChild(r); });
+    elCount.textContent = total
+      ? '第 ' + (start + 1) + '–' + (start + pageRows.length) + ' 条 · 共 ' + total.toLocaleString() + ' 条 · 第 ' + st.page + ' / ' + pages + ' 页'
+      : '没有匹配的账号';
+    var html = '', p = st.page;
+    html += '<button data-p="1"' + (p === 1 ? ' disabled' : '') + '>« 首页</button>';
+    html += '<button data-p="' + (p - 1) + '"' + (p === 1 ? ' disabled' : '') + '>‹ 上一页</button>';
+    var nums = [];
+    for (var k = 2; k <= pages - 1; k++) {
+      if (Math.abs(k - p) <= 2) nums.push(k);
+      else if (nums[nums.length - 1] !== '…') nums.push('…');
+    }
+    [1].concat(nums, pages > 1 ? [pages] : []).forEach(function (n) {
+      if (n === '…') html += '<span class="dots">…</span>';
+      else html += '<button data-p="' + n + '"' + (n === p ? ' class="on"' : '') + '>' + n + '</button>';
+    });
+    html += '<button data-p="' + (p + 1) + '"' + (p === pages ? ' disabled' : '') + '>下一页 ›</button>';
+    html += '<button data-p="' + pages + '"' + (p === pages ? ' disabled' : '') + '>末页 »</button>';
+    html += '<span class="jump">跳到 <input id="jump" type="number" min="1" max="' + pages + '" value="' + p + '"> 页</span>';
+    elPager.innerHTML = html;
+    var jump = document.getElementById('jump');
+    if (jump) jump.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { st.page = Math.min(pages, Math.max(1, parseInt(jump.value) || 1)); render(); }
+    });
+  }
+
+  elPager.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-p]');
+    if (!b || b.disabled) return;
+    st.page = parseInt(b.dataset.p); render();
+  });
+
+  var timer = null;
+  elQ.addEventListener('input', function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () { st.q = elQ.value.trim().toLowerCase(); st.page = 1; render(); }, 120);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === '/' && document.activeElement !== elQ) { e.preventDefault(); elQ.focus(); }
+    if (e.key === 'Escape' && document.activeElement === elQ) { elQ.value = ''; st.q = ''; st.page = 1; render(); elQ.blur(); }
+  });
+  document.getElementById('chips').addEventListener('click', function (e) {
+    var b = e.target.closest('.chip'); if (!b) return;
+    Array.prototype.forEach.call(this.querySelectorAll('.chip'), function (c) { c.classList.remove('on'); });
+    b.classList.add('on'); st.chip = b.dataset.chip; st.page = 1; render();
+  });
+  elSort.addEventListener('change', function () { st.sort = elSort.value; st.page = 1; render(); });
+  elSize.addEventListener('change', function () { st.size = parseInt(elSize.value); st.page = 1; render(); });
+
+  tb.addEventListener('click', function (e) {
+    if (e.target.closest('a, button, input, select')) return;
+    if (window.getSelection && window.getSelection().toString()) return;
+    var tr = e.target.closest('tr.row'); if (!tr) return;
+    window.open(tr.dataset.url, '_blank', 'noopener');
+  });
+
+  function openBatch(rows) {
+    if (!rows.length) return;
+    if (rows.length > 1 && !window.confirm('即将在新标签页打开 ' + rows.length + ' 个 X 主页，继续？')) return;
+    rows.forEach(function (r, i) {
+      setTimeout(function () { window.open(r.dataset.url, '_blank', 'noopener'); }, i * 180);
+    });
+    toast('已请求打开 ' + rows.length + ' 个标签页；若只开了 1 个，请允许本页弹出窗口');
+  }
+  document.getElementById('open10').addEventListener('click', function () { openBatch(pageRows.slice(0, 10)); });
+  document.getElementById('openall').addEventListener('click', function () { openBatch(pageRows); });
+
+  function toast(msg) {
+    var t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove('show'); }, 3200);
+  }
+  document.getElementById('copyh').addEventListener('click', function () {
+    var txt = cur.map(function (r) { return r.dataset.sn; }).join('\n');
+    function done() { toast('已复制当前筛选结果 ' + cur.length + ' 个 Handle'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function () { fallback(txt, done); });
+    else fallback(txt, done);
+  });
+  function fallback(txt, done) {
+    var ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { toast('复制失败，请手动选择'); }
+    document.body.removeChild(ta);
+  }
+  render();
+})();

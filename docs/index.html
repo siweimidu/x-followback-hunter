@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Follow-back Hunter — 找到会回关你的蓝V</title>
+<meta name="description" content="输入你的 X 账号，自动筛出你还没关注、粉丝≈关注、简介明示互关的蓝V。默认 100 个，一键生成 HTML 看板 + CSV。不登录、不读取 Cookie。">
+<meta name="theme-color" content="#faf9f5">
+<meta property="og:title" content="Follow-back Hunter — 找到会回关你的蓝V">
+<meta property="og:description" content="输入 X 账号，一键生成回关型蓝V名单：Claude 亮色 HTML 看板 + CSV。">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Lora:ital,wght@0,400;0,500;1,400&family=Poppins:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<div class="ambient" aria-hidden="true">
+  <span class="orb orb-a"></span>
+  <span class="orb orb-b"></span>
+  <span class="orb orb-c"></span>
+  <span class="paper-grain"></span>
+</div>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="./" aria-label="Follow-back Hunter">
+      <span class="xmark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </span>
+      <span class="brand-copy">
+        <span class="brand-name">Follow-back Hunter</span>
+        <span class="brand-sub">X · Editorial Index</span>
+      </span>
+    </a>
+    <div class="top-actions">
+      <span class="usage-pill" id="usagePill" title="全球累计生成次数">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 3a7 7 0 0 1 5.946 3.312l-3.7 2.14A2.5 2.5 0 0 0 12 9.5a2.49 2.49 0 0 0-2.16 1.25L7.7 9.55A7 7 0 0 1 12 5zm-7 7a7 7 0 0 1 .42-2.38l3.64 2.1A2.47 2.47 0 0 0 9 12a2.5 2.5 0 0 0 .42 1.36l-3.2 1.85A7 7 0 0 1 5 12zm3.32 4.6 3.53-2.04A2.5 2.5 0 0 0 14.16 13.5l3.16 1.83A7 7 0 0 1 8.32 16.6z"/></svg>
+        <span data-i18n="used">累计生成</span>
+        <b id="useCount">—</b>
+        <span data-i18n="times">次</span>
+      </span>
+      <div class="lang" id="langWrap">
+        <button class="lang-btn" id="langBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Switch language">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.93 6h-2.95a15.6 15.6 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8zM12 4c.76 1.1 1.35 2.43 1.7 4h-3.4c.35-1.57.94-2.9 1.7-4zM4.26 14a8.1 8.1 0 0 1 0-4h3.38a16.6 16.6 0 0 0 0 4zm.81 2h2.95c.3 1.25.75 2.46 1.38 3.56A8.03 8.03 0 0 1 5.07 16zm2.95-8H5.07a8.03 8.03 0 0 1 4.33-3.56A15.6 15.6 0 0 0 8.02 8zM12 20c-.76-1.1-1.35-2.43-1.7-4h3.4c-.35 1.57-.94 2.9-1.7 4zm2.07-6h-4.14a14.5 14.5 0 0 1 0-4h4.14a14.5 14.5 0 0 1 0 4zm1.98 5.56c.63-1.1 1.08-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14a16.6 16.6 0 0 0 0-4h3.38a8.1 8.1 0 0 1 0 4z"/></svg>
+          <span id="langLabel">简体中文</span>
+          <svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="lang-menu" id="langMenu" role="menu" aria-label="Language">
+          <button type="button" class="lang-item" data-lang="zh-CN" role="menuitemradio"><span>简体中文</span><small>ZH-CN</small></button>
+          <button type="button" class="lang-item" data-lang="zh-TW" role="menuitemradio"><span>繁體中文</span><small>ZH-TW</small></button>
+          <button type="button" class="lang-item" data-lang="en" role="menuitemradio"><span>English</span><small>EN</small></button>
+          <button type="button" class="lang-item" data-lang="ja" role="menuitemradio"><span>日本語</span><small>JA</small></button>
+          <button type="button" class="lang-item" data-lang="ko" role="menuitemradio"><span>한국어</span><small>KO</small></button>
+          <button type="button" class="lang-item" data-lang="vi" role="menuitemradio"><span>Tiếng Việt</span><small>VI</small></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <p class="eyebrow hero-eyebrow reveal r1"><span class="eyebrow-dash"></span><span data-i18n="eyebrow">X · Follow-back Index</span></p>
+      <h1 class="reveal r2" data-i18n-html="h1">找到会回关你的<span class="hl">蓝V</span><span class="dot">.</span></h1>
+      <p class="lede reveal r3" data-i18n-html="lede">输入你的 X 账号，自动筛出你还没关注、粉丝≈关注、简介明示互关的蓝V。默认 100 个，也可以要 500 / 1000 / 3000 —— 一键生成 HTML 看板 + CSV。</p>
+
+      <form class="finder reveal r4" id="finder" novalidate>
+        <div class="field field-handle">
+          <span class="field-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </span>
+          <div class="field-body">
+            <label for="handleInput" data-i18n="handleLabel">你的 X 账号</label>
+            <input id="handleInput" name="handle" type="text" value="" placeholder="@LogicalMatrix" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="X handle">
+          </div>
+        </div>
+        <div class="sep" aria-hidden="true"></div>
+        <div class="field field-count">
+          <label for="countInput" data-i18n="countLabel">生成数量</label>
+          <div class="stepper">
+            <button type="button" class="step" id="countMinus" aria-label="−">−</button>
+            <input id="countInput" name="count" type="number" min="1" max="20000" step="1" value="100" inputmode="numeric">
+            <button type="button" class="step" id="countPlus" aria-label="+">+</button>
+          </div>
+        </div>
+        <button class="cta" id="runBtn" type="submit">
+          <span class="cta-txt" data-i18n="run">开始生成</span>
+          <span class="cta-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </button>
+      </form>
+
+      <div class="under-row reveal r5">
+        <div class="presets" role="group" aria-label="Quick amounts">
+          <span class="preset-lbl" data-i18n="quickPresets">快捷数量</span>
+          <button type="button" class="preset" data-count="100">100</button>
+          <button type="button" class="preset" data-count="500">500</button>
+          <button type="button" class="preset" data-count="1000">1000</button>
+          <button type="button" class="preset" data-count="2000">2000</button>
+          <button type="button" class="preset" data-count="3000">3000</button>
+        </div>
+        <div class="trust-line">
+          <span class="trust-chip"><i class="dot-ok"></i><span data-i18n="trust1">无需登录</span></span>
+          <span class="trust-chip"><i class="dot-ok"></i><span data-i18n="trust2">不读取 Cookie</span></span>
+          <span class="trust-chip"><i class="dot-ok"></i><span data-i18n="trust3">只读 FxTwitter 公开接口</span></span>
+        </div>
+      </div>
+      <p class="form-error" id="formError" role="alert" hidden></p>
+    </div>
+  </section>
+
+  <section class="stage wrap" aria-live="polite">
+    <article class="progress-card" id="progressCard" hidden>
+      <div class="prog-head">
+        <div>
+          <p class="eyebrow" style="margin-bottom:6px">Working on it</p>
+          <h2 class="prog-title" id="progTitle" data-i18n="progressTitle">正在为你筛选</h2>
+        </div>
+        <div class="prog-pct"><span id="progPct">0</span><small>%</small></div>
+      </div>
+      <div class="prog-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progBar"><i id="progFill"></i></div>
+      <div class="phases" id="phases">
+        <div class="phase" data-phase="1"><span class="ph-dot">1</span><span class="ph-txt" data-i18n="p1">读取账号资料</span></div>
+        <div class="phase" data-phase="2"><span class="ph-dot">2</span><span class="ph-txt" data-i18n="p2">读取你的关注 / 粉丝</span></div>
+        <div class="phase" data-phase="3"><span class="ph-dot">3</span><span class="ph-txt" data-i18n="p3">从互关 hub 采样候选</span></div>
+        <div class="phase" data-phase="4"><span class="ph-dot">4</span><span class="ph-txt" data-i18n="p4">筛选与打分</span></div>
+        <div class="phase" data-phase="5"><span class="ph-dot">5</span><span class="ph-txt" data-i18n="p5">生成 HTML 看板与 CSV</span></div>
+      </div>
+      <div class="prog-foot">
+        <p class="prog-status" id="progStatus">准备中…</p>
+        <button class="btn-ghost" id="cancelBtn" type="button" data-i18n="cancel">取消</button>
+      </div>
+    </article>
+
+    <article class="result-card" id="resultCard" hidden>
+      <div class="res-head">
+        <div class="res-copy">
+          <p class="eyebrow" style="margin-bottom:8px"><span class="ok-dot"></span><span data-i18n="doneEyebrow">Done · 完成</span></p>
+          <h2 class="res-title" id="resTitle"></h2>
+          <p class="res-sub" id="resSub"></p>
+        </div>
+        <div class="res-stamp" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 12.5l4.3 4.3L19 6.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="resStampNum">100</span>
+        </div>
+      </div>
+
+      <div class="metrics">
+        <div class="metric"><span data-i18n="statTotal">入选账号</span><b id="mTotal">0</b></div>
+        <div class="metric"><span data-i18n="statKw">明示互关词</span><b id="mKw">0</b></div>
+        <div class="metric"><span data-i18n="statFriend">交友 / 扩列</span><b id="mFriend">0</b></div>
+        <div class="metric"><span data-i18n="statMyf">已关注我</span><b id="mMyf">0</b></div>
+        <div class="metric"><span data-i18n="statNear">粉丝≈关注</span><b id="mNear">0</b></div>
+        <div class="metric"><span data-i18n="statMed">粉丝中位数</span><b id="mMed">0</b></div>
+      </div>
+
+      <div class="res-actions">
+        <a class="btn primary" id="dlHtml" download>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.2-4.2M12 14l-4.2-4.2M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i18n="dlHtml">下载 HTML 看板</span>
+        </a>
+        <a class="btn" id="dlCsv" download>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.2-4.2M12 14l-4.2-4.2M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i18n="dlCsv">下载 CSV 表格</span>
+        </a>
+        <a class="btn ghost" id="openHtml" target="_blank" rel="noopener">
+          <span data-i18n="openPreview">在新标签页预览</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M10 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+      <p class="res-warn" id="resWarn" hidden></p>
+
+      <div class="res-preview">
+        <div class="pv-head">
+          <span class="pv-title" data-i18n="previewTitle">排名预览</span>
+          <span class="pv-note" id="pvNote"></span>
+        </div>
+        <ol class="pv-list" id="pvList"></ol>
+      </div>
+    </article>
+  </section>
+
+  <section class="how wrap" id="how">
+    <div class="sec-head">
+      <p class="eyebrow"><span data-i18n="howEyebrow">How it works</span></p>
+      <h2 class="sec-title" data-i18n="howTitle">它怎么找到这些人</h2>
+      <p class="sec-lead" data-i18n="howLead">三步，全部在你自己的浏览器里完成，不经过任何中间服务器。</p>
+    </div>
+    <div class="how-grid">
+      <article class="how-card">
+        <span class="how-no">01</span>
+        <h3 data-i18n="how1T">读出你的关注关系</h3>
+        <p data-i18n="how1D">先读你的 following 与 followers，排除已关注的人，并标记「已关注我」的账号。</p>
+      </article>
+      <article class="how-card">
+        <span class="how-no">02</span>
+        <h3 data-i18n="how2T">从互关 hub 采样</h3>
+        <p data-i18n="how2D">在你关注的人里找到「蓝V + 中文 + 简介写互关」的 hub，抓取他们的关注列表 —— 那里聚集着同样想互关的账号。</p>
+      </article>
+      <article class="how-card">
+        <span class="how-no">03</span>
+        <h3 data-i18n="how3T">打分排序，取前 N</h3>
+        <p data-i18n="how3D">蓝V、中文区、粉丝/关注比 0.65–1.55 或简介明示互关，再按信号分、比值贴近度与活跃度排序。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="trust-band wrap">
+    <div class="trust-card">
+      <div class="trust-copy">
+        <p class="eyebrow"><span data-i18n="secEyebrow">Security</span></p>
+        <h2 class="sec-title" data-i18n="secTitle">对你的 X 账号绝对安全</h2>
+        <p class="sec-lead" data-i18n="secLead">不登录、不读取 Cookie、不接触密码，不执行任何关注或发帖 —— 只调用 FxTwitter 的公开只读接口。</p>
+        <ul class="trust-list">
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.3 4.3L19 6.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="sec1">零登录 · 零 Cookie · 零 API Key</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.3 4.3L19 6.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="sec2">只读公开数据，不写 X：不关注、不点赞、不发帖</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.3 4.3L19 6.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="sec3">纯浏览器本地运行，不调用大模型，零 token</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.3 4.3L19 6.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="sec4">生成的文件只下载到你自己的电脑</span></li>
+        </ul>
+      </div>
+      <div class="trust-seal" aria-hidden="true">
+        <span class="seal-ring"></span>
+        <span class="seal-core"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-inner">
+    <div class="foot-left">
+      <span class="xmark tiny" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
+      <span class="foot-name">Follow-back Hunter</span>
+    </div>
+    <p class="foot-note" data-i18n="footB">数据来自 FxTwitter 公开接口 · 不登录 · 不读取 Cookie · 0 token</p>
+    <a class="foot-link" href="https://github.com/siweimidu/x-followback-hunter" target="_blank" rel="noopener" data-i18n="footC">查看 GitHub 源码</a>
+  </div>
+</footer>
+
+<div id="toast" role="status"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>
