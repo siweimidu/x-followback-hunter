@@ -1,5 +1,16 @@
 # Changelog
 
+## 26.12.26 — Round 4 · unique avatar wall modes (single / few / 3D sphere), circular field avatar, per-account usage kept private from the page
+
+- **一个账号的头像只显示一次**：移除旧的重复补位序列；头像墙按人数自动切换三种形态
+  - 1 位账号 → `single`：单头像 + 呼吸光环
+  - 2–11 位 → `few`：你的头像（`LogicalMatrix`）固定在左，其余账号随机排序且每个只出现一次；放不下时左右往返滚动，放得下时轻摆 + 微浮动；右缘渐隐
+  - ≥12 位 → `sphere`：Canvas 2D 自绘 **3D 头像球**（Fibonacci 球面分布、深度排序/缩放/透明度、球体背光与经纬环），你的头像固定在球心前景，支持拖拽旋转 + 自动自转；最多 27 个不重复账号
+  - 预览参数：`?proofDemo=single|few|mid|many`（不写账本，合成头像）
+- **每个账号用过多少次仍记录在 GitHub 仓库**（`data/used-accounts.json` 的 `uses` / `lastUsed`，Actions 15 分钟同步），首页只展示总次数与账号数，不展示个人次数；头像无 per-user 计数 tooltip
+- **输入框头像改成正圆**（`border-radius:50%`，焦点陶土光环）；实时资料条/头像弹入保持不变
+- 文档：`docs/WEB.md`、README、头图全部同步
+
 ## 26.12.26 — Round 3 · reliable handle lookup, live profile line, account ledger, localized dashboard, faster parallel runs
 
 - **修复 handle 查询 404**：FxTwitter 对 `/2/profile/{handle}` 的裸 URL 会缓存 404；请求统一带唯一 query 串（`_fbh=…`），404 重试也会 cache-bust，`LogicalMatrix` / `@LogicalMatrix` 加不加 `@` 都稳定成功

@@ -1069,7 +1069,7 @@ const MANTLE = {
   key: '55dea43244c94898fff2ceecc95a524874124d1315df5cb323b8341067414446',
   chunkSize: 20
 };
-const LEDGER = { loading: null, loaded: false, live: false, chunks: [], users: new Map(), shownTotal: 0 };
+const LEDGER = { loading: null, loaded: false, live: false, demo: false, chunks: [], users: new Map(), shownTotal: 0 };
 
 function mergeLedgerUser(map, raw) {
   if (!raw) return;
@@ -1093,6 +1093,15 @@ function mergeLedgerUser(map, raw) {
 async function loadLedger() {
   if (LEDGER.loading) return LEDGER.loading;
   LEDGER.loading = (async () => {
+    // visual preview mode: ?proofDemo=few|mid|many|single (never writes to the ledger)
+    const demoKind = new URLSearchParams(location.search).get('proofDemo');
+    if (demoKind) {
+      LEDGER.demo = true; LEDGER.loaded = true; LEDGER.live = false;
+      const demoUsers = makeDemoUsers(String(demoKind).toLowerCase());
+      LEDGER.users = new Map(demoUsers.map((u) => [u.handle.toLowerCase(), u]));
+      if (typeof updateProofWidget === 'function') updateProofWidget();
+      return LEDGER;
+    }
     const users = new Map();
     // 1) repo snapshot (synced by GitHub Actions) — always available even if the live store is down
     try {
@@ -1137,7 +1146,7 @@ async function loadLedger() {
 }
 
 async function persistLedgerUser(key) {
-  if (!LEDGER.live) return;
+  if (!LEDGER.live || LEDGER.demo) return;
   const user = LEDGER.users.get(key); if (!user) return;
   let chunk = LEDGER.chunks.find((c) => c.users.has(key));
   if (!chunk) {
@@ -1174,6 +1183,7 @@ async function recordAccount(profile, inc = 1) {
   const handle = String(profile.screen_name || '').replace(/^@+/, '');
   if (!handle) return;
   try { await loadLedger(); } catch (e) { /* still update locally */ }
+  if (LEDGER.demo) return;
   const key = handle.toLowerCase();
   const now = Date.now();
   const avatar = String(profile.avatar_url || ('https://unavatar.io/x/' + encodeURIComponent(handle) + '?fallback=false')).replace('_normal.', '_200x200.');
@@ -1184,34 +1194,272 @@ async function recordAccount(profile, inc = 1) {
   try { await persistLedgerUser(key); } catch (e) { /* repo sync catches up from next write */ }
 }
 
+const PROOF_SPHERE_MIN = 12;
+const PROOF_SPHERE_MAX = 27;
+const PROOF_STATE = { mode: null, raf: 0, cleanup: null, resize: null };
+
 function shuffleArr(arr) {
   for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = arr[i]; arr[i] = arr[j]; arr[j] = t; }
   return arr;
 }
 
-function buildProofMarquee(users) {
-  const host = $('#proofAvatars'); if (!host) return;
-  const seed = users.find((u) => u.handle.toLowerCase() === 'logicalmatrix') || { handle: 'LogicalMatrix', avatar: 'assets/logicalmatrix.png' };
-  const others = shuffleArr(users.filter((u) => u.handle.toLowerCase() !== 'logicalmatrix')).slice(0, 18);
-  let seq = [seed].concat(others);
-  const base = seq.slice();
-  let k = 0;
-  while (seq.length < 14 && base.length) { seq.push(base[k % base.length]); k++; }
-  const track = seq.concat(seq);
-  const html = track.map((u) => {
-    const isSeed = u.handle.toLowerCase() === 'logicalmatrix';
-    const av = isSeed ? 'assets/logicalmatrix.png' : (u.avatar || ('https://unavatar.io/x/' + encodeURIComponent(u.handle) + '?fallback=false'));
-    return '<img class="proof-ava" src="' + esc(av) + '" alt="" loading="lazy" data-fb="' +
-      esc('https://unavatar.io/x/' + encodeURIComponent(u.handle) + '?fallback=false') + '">';
-  }).join('');
-  host.innerHTML = '<div class="proof-track" style="--proof-dur:' + Math.max(22, seq.length * 2.2).toFixed(1) + 's">' + html + '</div>';
-  $$('img.proof-ava', host).forEach((img) => {
+function proofAvatarUrl(u) {
+  if (u.handle && u.handle.toLowerCase() === 'logicalmatrix') return 'assets/logicalmatrix.png';
+  return u.avatar || ('https://unavatar.io/x/' + encodeURIComponent(u.handle) + '?fallback=false');
+}
+function proofSeedUser(users) {
+  return users.find((u) => u.handle && u.handle.toLowerCase() === 'logicalmatrix') ||
+    { handle: 'LogicalMatrix', name: 'Logical Matrix', avatar: 'assets/logicalmatrix.png', uses: 0, lastUsed: 0 };
+}
+function cleanupProof() {
+  if (PROOF_STATE.raf) { cancelAnimationFrame(PROOF_STATE.raf); PROOF_STATE.raf = 0; }
+  if (PROOF_STATE.cleanup) { try { PROOF_STATE.cleanup(); } catch (e) {} PROOF_STATE.cleanup = null; }
+  if (PROOF_STATE.resize) { window.removeEventListener('resize', PROOF_STATE.resize); PROOF_STATE.resize = null; }
+  PROOF_STATE.mode = null;
+}
+function attachProofFallbacks(root, callbacks) {
+  $$('img.proof-ava', root).forEach((img, idx) => {
     img.addEventListener('error', function onErr() {
       img.removeEventListener('error', onErr);
       if (img.dataset.fb && img.src.indexOf('unavatar.io') < 0) img.src = img.dataset.fb;
       else img.style.visibility = 'hidden';
     });
+    img.addEventListener('load', () => { if (callbacks && callbacks[idx]) callbacks[idx](); });
   });
+}
+
+function renderProofSingle(users, host, strip) {
+  cleanupProof(); PROOF_STATE.mode = 'single';
+  const seed = proofSeedUser(users);
+  host.innerHTML = '<div class="proof-single"><img class="proof-ava proof-ava-lg" src="' + esc(proofAvatarUrl(seed)) +
+    '" alt="@' + esc(seed.handle) + '" data-fb="https://unavatar.io/x/' + encodeURIComponent(seed.handle) + '?fallback=false"></div>';
+  attachProofFallbacks(host);
+}
+
+/* few accounts (2–9): every account once, ordered with LogicalMatrix first;
+   narrow rows sway gently, wider rows auto ping-pong left ↔ right (no duplicated avatars). */
+function renderProofFew(users, host, strip) {
+  cleanupProof(); PROOF_STATE.mode = 'few';
+  const seed = proofSeedUser(users);
+  const seen = new Set([seed.handle.toLowerCase()]);
+  const others = shuffleArr(users.filter((u) => !seen.has((u.handle || '').toLowerCase())));
+  const seq = [];
+  for (const u of others) { const k = (u.handle || '').toLowerCase(); if (seen.has(k)) continue; seen.add(k); seq.push(u); }
+  host.innerHTML = '<div class="proof-few">' +
+    '<img class="proof-ava proof-ava-pin" src="' + esc(proofAvatarUrl(seed)) + '" alt="@' + esc(seed.handle) +
+    '" data-fb="https://unavatar.io/x/' + encodeURIComponent(seed.handle) + '?fallback=false">' +
+    '<div class="proof-window"><div class="proof-track">' +
+    seq.map((u, i) => '<img class="proof-ava" style="--ai:' + i + '" src="' + esc(proofAvatarUrl(u)) + '" alt="" loading="lazy" data-fb="' +
+      esc('https://unavatar.io/x/' + encodeURIComponent(u.handle) + '?fallback=false') + '">').join('') +
+    '</div></div></div>';
+  const win = host.querySelector('.proof-window');
+  const track = win.querySelector('.proof-track');
+  attachProofFallbacks(host);
+  const layout = () => {
+    const cs = getComputedStyle(win);
+    const pad = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+    const avail = Math.max(0, win.clientWidth - pad);
+    const tw = track.scrollWidth || 0;
+    const shift = Math.max(0, Math.ceil(tw - avail));
+    if (shift > 4) {
+      win.classList.add('scrolling');
+      track.classList.remove('is-fit'); track.classList.add('is-scroll');
+      track.style.setProperty('--shift', shift + 'px');
+      track.style.setProperty('--proof-dur', Math.min(22, Math.max(7, 5 + shift * 0.035)).toFixed(1) + 's');
+    } else {
+      win.classList.remove('scrolling');
+      track.classList.remove('is-scroll'); track.classList.add('is-fit');
+      track.style.removeProperty('--shift');
+    }
+  };
+  requestAnimationFrame(layout);
+  PROOF_STATE.resize = layout; window.addEventListener('resize', layout);
+  PROOF_STATE.cleanup = () => { PROOF_STATE.resize && window.removeEventListener('resize', PROOF_STATE.resize); };
+}
+
+function hashColors(handle) {
+  let h = 0; const s = String(handle || '?');
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  const hue = h % 360;
+  return { c1: 'hsl(' + hue + ' 58% 64%)', c2: 'hsl(' + ((hue + 38) % 360) + ' 60% 46%)' };
+}
+
+/* many accounts (≥10): a draggable, auto-rotating 3D sphere of unique avatars,
+   with LogicalMatrix pinned at the glowing front-center. */
+function renderProofSphere(users, host, strip) {
+  cleanupProof(); PROOF_STATE.mode = 'sphere';
+  const seed = proofSeedUser(users);
+  const seen = new Set([seed.handle.toLowerCase()]);
+  const others = shuffleArr(users.filter((u) => !seen.has((u.handle || '').toLowerCase())));
+  const orbit = [];
+  for (const u of others) { const k = (u.handle || '').toLowerCase(); if (seen.has(k)) continue; seen.add(k); orbit.push(u); if (orbit.length >= PROOF_SPHERE_MAX - 1) break; }
+
+  host.innerHTML = '<div class="proof-stage"><canvas aria-label="3D avatar sphere"></canvas></div>';
+  const canvas = host.querySelector('canvas'); const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const makeItem = (u) => {
+    const img = new Image(); img.decoding = 'async';
+    const it = { user: u, img, failed: false, tried: false, colors: hashColors(u.handle) };
+    img.onerror = () => {
+      const fb = 'https://unavatar.io/x/' + encodeURIComponent(u.handle) + '?fallback=false';
+      if (!it.tried && u.handle.toLowerCase() !== 'logicalmatrix') { it.tried = true; img.src = fb; }
+      else { it.failed = true; if (reducedMotion()) draw(performance.now()); }
+    };
+    img.onload = () => { if (reducedMotion()) draw(performance.now()); };
+    img.src = proofAvatarUrl(u);
+    return it;
+  };
+  const seedItem = makeItem(seed);
+  seedItem.tried = true;
+  const items = orbit.map(makeItem);
+  const M = items.length;
+
+  // Fibonacci sphere points, skipping the front cap where the seed anchor sits
+  const pts = [];
+  const K = M + Math.ceil(M * 0.36) + 10;
+  const all = [];
+  for (let k = 0; k < K; k++) {
+    const y = 1 - 2 * (k + 0.5) / K;
+    const r = Math.sqrt(Math.max(0, 1 - y * y));
+    const th = k * 2.399963229728653;
+    const x = Math.cos(th) * r, z = Math.sin(th) * r;
+    if (z <= 0.5) all.push({ x, y, z });
+  }
+  shuffleArr(all);
+  for (let i = 0; i < M; i++) pts.push(all[i % all.length] || { x: 0, y: 0, z: -0.4 });
+
+  let rotY = 0.55, rotX = -0.12, down = false, stopped = false;
+  let lastX = 0, lastY = 0;
+
+  function draw(now) {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    ctx.clearRect(0, 0, w, h);
+    const cx = w / 2, cy = h / 2;
+    const R = Math.min(w * 0.32, h * 0.40);
+    // soft globe backdrop so the 3D shell reads clearly behind the avatars
+    const bg = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.42, R * 0.08, cx, cy, R * 1.04);
+    bg.addColorStop(0, 'rgba(255,255,255,.92)');
+    bg.addColorStop(0.52, 'rgba(251,242,237,.72)');
+    bg.addColorStop(0.84, 'rgba(235,198,182,.24)');
+    bg.addColorStop(1, 'rgba(235,198,182,0)');
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, cy, R * 1.03, 0, Math.PI * 2); ctx.fillStyle = bg; ctx.fill();
+    ctx.strokeStyle = 'rgba(201,100,66,.15)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.restore();
+    // subtle orbit rings
+    ctx.save();
+    ctx.strokeStyle = 'rgba(201,100,66,.16)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.ellipse(cx, cy + 4, R * 1.12, R * 0.4, -0.18, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = 'rgba(100,97,88,.11)';
+    ctx.beginPath(); ctx.ellipse(cx, cy + 4, R * 0.8, R * 0.27, 0.24, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = 'rgba(100,97,88,.08)';
+    ctx.beginPath(); ctx.ellipse(cx, cy, R * 0.46, R * 0.94, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+
+    const cyaw = Math.cos(rotY), syaw = Math.sin(rotY), cp = Math.cos(rotX), sp = Math.sin(rotX);
+    const proj = [];
+    for (let i = 0; i < M; i++) {
+      const p = pts[i];
+      const x = p.x * cyaw - p.z * syaw;
+      const z = p.x * syaw + p.z * cyaw;
+      const y2 = p.y * cp - z * sp;
+      const z2 = p.y * sp + z * cp;
+      const depth = Math.max(0, Math.min(1, (z2 + 1.15) / 2.15));
+      const scale = Math.min(1.08, Math.max(0.85, w / 380));
+      proj.push({
+        x: cx + x * R, y: cy + y2 * R * 0.92, z: z2,
+        size: (20 + depth * 18) * scale,
+        alpha: 0.34 + depth * 0.66, item: items[i]
+      });
+    }
+    proj.sort((a, b) => a.z - b.z);
+    for (const o of proj) drawAvatar(o.item, o.x, o.y, o.size, o.alpha, false);
+    const pulse = reducedMotion() ? 0 : Math.sin((now || 0) * 0.0018) * 1.5;
+    const ar = Math.min(62, Math.max(46, w * 0.155));
+    drawAvatar(seedItem, cx, cy + 2 + pulse, ar, 1, true);
+  }
+
+  function drawAvatar(it, x, y, size, alpha, isSeed) {
+    const r = size / 2; if (r <= 0) return;
+    const img = it.img;
+    const ok = img && img.complete && img.naturalWidth > 0 && !it.failed;
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+    // soft drop shadow + paper ring
+    ctx.shadowColor = isSeed ? 'rgba(47,43,33,.30)' : 'rgba(47,43,33,.16)';
+    ctx.shadowBlur = isSeed ? 16 : 8; ctx.shadowOffsetY = isSeed ? 5 : 3;
+    ctx.beginPath(); ctx.arc(x, y, r + (isSeed ? 3.4 : 2), 0, Math.PI * 2);
+    ctx.fillStyle = isSeed ? '#faf9f5' : '#fbfaf6'; ctx.fill();
+    ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.clip();
+    if (ok) {
+      const s = Math.max(size / img.naturalWidth, size / img.naturalHeight);
+      const dw = img.naturalWidth * s, dh = img.naturalHeight * s;
+      try { ctx.drawImage(img, x - r - (dw - size) / 2, y - r - (dh - size) / 2, dw, dh); }
+      catch (e) { it.failed = true; }
+    }
+    if (!ok || it.failed) {
+      const g = ctx.createLinearGradient(x - r, y - r, x + r, y + r);
+      g.addColorStop(0, it.colors.c1); g.addColorStop(1, it.colors.c2);
+      ctx.fillStyle = g; ctx.fillRect(x - r, y - r, size, size);
+      ctx.fillStyle = 'rgba(255,255,255,.95)';
+      ctx.font = '600 ' + Math.max(10, size * 0.42) + 'px Poppins, "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText((it.user.name || it.user.handle || '?').trim().charAt(0).toUpperCase(), x, y + size * 0.02);
+    }
+    ctx.restore();
+    if (isSeed) {
+      ctx.save();
+      ctx.beginPath(); ctx.arc(x, y, r + 3.8, 0, Math.PI * 2); ctx.strokeStyle = 'rgba(201,100,66,.60)'; ctx.lineWidth = 1.8; ctx.stroke();
+      ctx.beginPath(); ctx.arc(x, y, r + 8.2, 0, Math.PI * 2); ctx.strokeStyle = 'rgba(201,100,66,.16)'; ctx.lineWidth = 1; ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  function resize() {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const w = Math.max(1, canvas.clientWidth), h = Math.max(1, canvas.clientHeight);
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw(performance.now());
+  }
+  function frame(now) {
+    if (stopped) return;
+    if (!down) {
+      rotY += 0.0026;
+      rotX += (-0.10 + Math.sin(now * 0.0005) * 0.09 - rotX) * 0.02;
+    }
+    draw(now);
+    PROOF_STATE.raf = requestAnimationFrame(frame);
+  }
+
+  canvas.addEventListener('pointerdown', (e) => {
+    down = true; lastX = e.clientX; lastY = e.clientY;
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!down) return;
+    const dx = e.clientX - lastX, dy = e.clientY - lastY;
+    lastX = e.clientX; lastY = e.clientY;
+    rotY += dx * 0.0085;
+    rotX = Math.max(-0.68, Math.min(0.55, rotX + dy * 0.0055));
+    if (reducedMotion()) draw(performance.now());
+  });
+  const endDrag = () => { down = false; };
+  canvas.addEventListener('pointerup', endDrag);
+  canvas.addEventListener('pointercancel', endDrag);
+
+  resize();
+  PROOF_STATE.resize = () => { resize(); };
+  window.addEventListener('resize', PROOF_STATE.resize);
+  PROOF_STATE.cleanup = () => {
+    stopped = true; down = false;
+    if (PROOF_STATE.resize) window.removeEventListener('resize', PROOF_STATE.resize);
+  };
+  if (!reducedMotion()) PROOF_STATE.raf = requestAnimationFrame(frame);
+  else draw(performance.now());
 }
 
 function animateProofCount(to) {
@@ -1233,9 +1481,40 @@ function animateProofCount(to) {
 function updateProofWidget() {
   const users = Array.from(LEDGER.users.values());
   const total = users.reduce((a, u) => a + (u.uses || 0), 0) || (typeof app !== 'undefined' ? app.usage : 0) || 0;
-  const usersEl = $('#proofUsers'); if (usersEl) usersEl.textContent = fmt(users.length);
+  const host = $('#proofAvatars'), strip = $('#proofStrip');
+  if (!host || !strip) return;
+  const effectiveCount = users.length || 1; // LogicalMatrix seed is always present
+  const usersEl = $('#proofUsers'); if (usersEl) usersEl.textContent = fmt(effectiveCount);
   animateProofCount(total);
-  buildProofMarquee(users);
+  const mode = effectiveCount >= PROOF_SPHERE_MIN ? 'sphere' : (effectiveCount <= 1 ? 'single' : 'few');
+  strip.classList.remove('mode-single', 'mode-few', 'mode-sphere');
+  strip.classList.add('mode-' + mode);
+  strip.dataset.mode = mode;
+  if (mode === 'sphere') renderProofSphere(users, host, strip);
+  else if (mode === 'single') renderProofSingle(users, host, strip);
+  else renderProofFew(users, host, strip);
+}
+
+/* preview/demo data for the rolling wall — activated only by ?proofDemo=few|mid|many|single */
+function makeDemoUsers(kind) {
+  const total = kind === 'single' ? 1 : kind === 'few' ? 8 : kind === 'mid' ? 12 : 36;
+  const names = ['Elon Musk', 'OpenAI', 'GitHub', 'Figma', 'Notion', 'Stripe', 'Discord', 'Anthropic', 'Vercel', 'Google',
+    'Apple', 'Netflix', 'Spotify', 'Airbnb', 'Shopify', 'Slack', 'Zoom', 'Reddit', 'Instagram', 'LinkedIn', 'Duolingo',
+    'Canva', 'Framer', 'Linear', 'Raycast', 'Perplexity', 'Cursor', 'Claude', 'Hugging Face', 'NVIDIA', 'Tesla', 'YouTube',
+    'Twitch', 'Dropbox', 'Pinterest', 'Snapchat', 'Tumblr', 'SoundCloud', 'Medium', 'Substack'];
+  const handles = ['elonmusk', 'openai', 'github', 'figma', 'notionhq', 'stripe', 'discord', 'anthropicai', 'vercel', 'google',
+    'apple', 'netflix', 'spotify', 'airbnb', 'shopify', 'slack', 'zoom', 'reddit', 'instagram', 'linkedin', 'duolingo',
+    'canva', 'framer', 'linear', 'raycast', 'perplexity_ai', 'cursor_ai', 'claudeai', 'huggingface', 'nvidia', 'tesla',
+    'youtube', 'twitch', 'dropbox', 'pinterest', 'snapchat', 'tumblr', 'soundcloud', 'medium', 'substack'];
+  const users = [{ handle: 'LogicalMatrix', name: 'Logical Matrix', avatar: 'assets/logicalmatrix.png', uses: 14, lastUsed: Date.now() }];
+  for (let i = 0; i < total - 1; i++) {
+    users.push({
+      handle: handles[i % handles.length], name: names[i % names.length],
+      avatar: 'https://i.pravatar.cc/160?img=' + (((i * 3) % 70) + 1),
+      uses: 1 + (i % 5), lastUsed: Date.now() - i * 60000
+    });
+  }
+  return users;
 }
 
 

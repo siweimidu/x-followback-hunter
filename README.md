@@ -32,7 +32,11 @@
 其他特性：
 
 - **右上角语言切换**：简体中文 / 繁體中文 / English / 日本語 / 한국어 / Tiếng Việt；默认跟随系统语言，兜底简体中文。
-- **账号滚动墙 + 累计生成次数**：首页滚动头像条（第一个固定为 `@LogicalMatrix`，后面每次随机抽取已用过的账号、从左到右无缝滚动）+「N 次已完成的生成 · M 位账号用过」。**每个用过的账号都会写入公开账本**（MantleDB 分块存储），并由 GitHub Actions 每 15 分钟同步进仓库的 `data/used-accounts.json` 与 `docs/data/used-accounts.json`，可在 GitHub 直接统计有多少账号用过。
+- **自适应头像墙 + 累计生成次数**（每个账号的头像在页面里只出现一次，绝不复制填充）：
+  - **1 位账号**：单头像 + 呼吸光环；**2–11 位**：左侧固定你的头像（LogicalMatrix）+ 右侧其余账号**不重复**左右滚动 / 轻摆；**≥12 位**：自动切成**可拖拽旋转的 3D 头像球**（Canvas 自绘球体、Fibonacci 分布、纵深缩放/透明度、球面背光与经纬环，你的头像固定在球心前景并带陶土光环，其余账号随机抽取不重复）。
+  - 展示文案为「N 次已完成的生成 · M 位账号用过」；**每个账号各自用过多少次记录在 `data/used-accounts.json` 的 `uses` 字段里供仓库查询，不在首页显示**。
+  - **每个用过的账号都会写入公开账本**（MantleDB 分块存储），并由 GitHub Actions 每 15 分钟同步进仓库的 `data/used-accounts.json` 与 `docs/data/used-accounts.json`，可在 GitHub 直接统计有多少账号用过。
+  - 想直接看效果：`?proofDemo=single` / `?proofDemo=few`（8 个）/ `?proofDemo=mid`（12 个，进 3D 球）/ `?proofDemo=many`（36 个）只做本地视觉预览，不写账本。
 - **更快的并行抓取与结果缓存**：
   - 多个互关 hub 同时采样（默认 100 条时 4 个 hub 并行 × 6 页；目标越大并行 hub 最多 14 个）；following 流里凑够 hub 就提前开抓，不等整条列表跑完；
   - 关注 / 粉丝列表共用 10 req/s 限速的并行链，hub 抓取与粉丝抓取重叠；
@@ -44,7 +48,9 @@
 - **纯静态站点**：GitHub Pages 只托管 `docs/` 里的 HTML/CSS/JS。所有 API 请求从你的浏览器直接发往 `api.fxtwitter.com`，不经过任何中转服务器。
 - 实现细节、采样公式、限流、i18n、动效与测试记录：[`docs/WEB.md`](docs/WEB.md)
 
-![网页版首页](assets/web-home.png)
+![网页版首页（1 位账号 · 单头像模式）](assets/web-home.png)
+![少人模式 · 你的头像固定左侧、其余不重复左右滚动](assets/web-proof-few.png)
+![多人模式 · 3D 头像球（可拖拽旋转）](assets/web-proof-many.png)
 ![网页版生成结果](assets/web-result.png)
 ![编辑式说明与安全区](assets/web-sections.png)
 ![英文导出的看板（标题在左、作者卡在右）](assets/web-dashboard-en.png)

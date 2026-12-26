@@ -79,7 +79,14 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 - **写入**：MantleDB `https://mantledb.sh/v2/fbh-siweimidu-26x12x26/ledger-N`，每 20 个账号一块，`POST` 覆盖写块、`PUT /v2/visibility/...` 设 `public_read:true`；块用完自动开新块。写入 key 在前端（公开账本数据，本身无隐私）。
 - **读取**：页面加载先读 `docs/data/used-accounts.json`（仓库快照），再 `list` + 读所有 `ledger-*` 块，按 handle 合并（uses 取最大、lastUsed 取最新）。
 - **同步进 GitHub**：`.github/workflows/sync-ledger.yml` 每 15 分钟（`*/15 * * * *`）+ 手动 `workflow_dispatch` 运行 `scripts/sync_ledger.py`，把合并结果写成 `data/used-accounts.json` 与 `docs/data/used-accounts.json` 并 commit/push；因此即使实时存储挂了，仓库里仍保留历史账本。
-- **滚动墙**：`.proof-strip` = 重叠圆头像 marquee（`translateX(-50%) → 0`，即从左到右滚动，时长 `max(22, 序列长度×2.2)` 秒，hover 暂停）+ 大号总次数（所有 users 的 uses 之和）+ 账号数。序列第一位固定 `LogicalMatrix`（本地 `assets/logicalmatrix.png`），其余从账本随机洗牌抽取最多 18 个，不足 14 个时循环补位；头像加载失败回退 `unavatar.io`，再失败隐藏。总次数与账号数带数字滚动动画。
+- **自适应头像墙（每个账号只出现一次，绝不复制填充）**：
+  - `effectiveCount = users.length || 1`（`LogicalMatrix` 永远在账本/种子中）；`mode = count >= 12 ? sphere : count <= 1 ? single : few`。
+  - **single（1 位）**：56px 单头像 + `proofHalo` 呼吸光环，无滚动；文案「N 次已完成的生成 · 1 位账号用过」。
+  - **few（2–11 位）**：你的头像固定在最左侧（`proof-ava-pin`，陶土光环 + 呼吸），其余账号每个只渲染一次、随机洗牌，放进右侧 `.proof-window`；溢出时 `proofPingPong` 往返左右滚动（`--shift` 由实测宽度计算，时长 `clamp(7, 5+shift×0.035, 22)` s），不溢出时 `proofSway` 轻摆 + 每个头像 `proofFloat` 微浮动；滚动窗口右缘有渐隐遮罩（`.scrolling`）。
+  - **sphere（≥12 位）**：Canvas 2D 自绘 3D 球：最多 26 个不重复随机账号（`PROOF_SPHERE_MAX=27` 含种子）以 Fibonacci 球面点均匀分布、跳过正面帽区；每帧绕 Y 轴自转 + 绕 X 轴微俯仰，按 z 深度排序并做透视缩放（20–38px）与透明度（0.34–1）；背景画柔和暖色球体渐变、球缘与三圈经纬环；`LogicalMatrix` 头像固定在球心前景（46–62px）带双陶土环与呼吸浮动。支持指针拖拽旋转，松手继续自转；`prefers-reduced-motion` 时只画静态球、不自动旋转。
+  - 头像失败回退：真实账号先回退 `unavatar.io/x/{handle}`，再失败用渐变色 + 首字母；种子头像走本地 `assets/logicalmatrix.png`。
+  - 首页只显示「总生成次数（所有 users.uses 求和）· 账号数」；**每个账号各自的 `uses` 只写进 `data/used-accounts.json` 供仓库查询，不在页面显示**。
+  - 视觉预览参数：`?proofDemo=single|few|mid|many` 用合成头像（`i.pravatar.cc`）演示 1 / 8 / 12 / 36 人的三种形态；demo 模式下 `LEDGER.demo=true`，不读写真实账本。
 - **跟旧计数兼容**：仍会调用 Abacus `/hit/`；当账本读取失败时回退显示 Abacus 计数，页面静态快照保证正常情况下至少显示 `LogicalMatrix`。
 
 ## 动效（Q 弹 / spring-first）
@@ -89,8 +96,8 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 - **入场**：hero 标题逐字模糊上浮（`--ci` 错峰 22ms）再叠加容器 reveal；表单 / 按钮以 `cubic-bezier(.16,1,.3,1)` 错峰上浮 + 模糊清除（50–580 ms 延迟）；下方编辑式列表与安全卡由 `IntersectionObserver` 逐项上浮揭示（90 ms 错峰）。
 - **光标跟随**：固定 440px 暖色 radial 光斑以 rAF lerp（0.12）跟随桌面指针；Finder 细指针 hover 时另有径向光晕（`--mx/--my`）+ `perspective(1100px)` 轻微倾斜；触屏与 `prefers-reduced-motion` 不启用。
 - **Finder 磁吸感**：桌面细指针 hover 时，径向陶土光晕跟随光标（`--mx/--my`），整体以 `perspective(1100px) rotateX/rotateY` 最多 ±1.8°/±1.4° 轻微倾斜；聚焦时整体抬升 3px；`prefers-reduced-motion` 或触屏不启用。
-- **输入框**：聚焦时 X 图标陶土填充 + 轻弹；输入 handle 后加载环旋转 → 真实头像 `avatarIn` 弹入；实时资料条从上方弹入（`ppIn`）；`+ / − / 预设` 点击触发 `pop` 过冲与数字 `numPop` 回弹。
-- **滚动头像墙**：`.proof-track` 以 `translateX(-50%)→0` 从右向左内容移动（即视觉从左到右滚动）无缝循环；hover 暂停 + 单个头像上浮放大；总次数数字 0.95s 缓动滚动。
+- **输入框**：`.field-ico` 为 44px 正圆（`border-radius:50%`），聚焦时 X 图标陶土填充 + 轻弹；输入 handle 后加载环旋转 → 真实头像 `avatarIn` 弹入并带陶土外环；实时资料条从上方弹入（`ppIn`）；`+ / − / 预设` 点击触发 `pop` 过冲与数字 `numPop` 回弹。
+- **头像墙**：single 光环呼吸；few 左侧固定头像 + 右侧唯一头像往返滚动/轻摆/浮动 + 悬念渐隐；sphere Canvas rAF 自转 + 拖拽 + 球体背光与经纬环；总次数数字 0.95s 缓动滚动。
 - **CTA**：hover 上浮 + 箭头前移；按下缩放；点击处生成白色涟漪（`ripple`）。
 - **语言下拉**：菜单 `translateY(-8px) scale(.95)` → 原位，6 个语言项按 30ms 交错弹出。
 - **进度卡片**：阶段圆点 `pulseDot` 呼吸、完成变 ✓；进度条 `scaleX` 以 `cubic-bezier(.16,1,.3,1)` 过渡，并叠加 2.4 s 流光。
@@ -112,7 +119,12 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 
 ## 测试记录
 
-- **Round 3（最新）**
+- **Round 4（最新 · 头像墙三形态）**
+  - 默认（1 位账号）：`mode=single`，页面仅 1 个 `img.proof-ava`（`assets/logicalmatrix.png`，uniqueSrcs=1），无重复；文案「14 次已完成的生成 · 1 位账号用过」；`.field-ico` 计算样式 `border-radius:50%`。
+  - `?proofDemo=few`（8 位）：`mode=few`，8 个 `img.proof-ava`、8 个唯一 src；左侧 pin 为 LogicalMatrix，右侧 `.proof-track is-scroll`，trackW=348、shift=124px，窗口右缘渐隐。
+  - `?proofDemo=mid`（12 位）：`mode=sphere`，canvas 400×240；`?proofDemo=many`（36 位）：`mode=sphere`，canvas 400×240，390 宽下 330×220，`scrollWidth=390`。
+  - 三态均无 pageerror、无 console error；1440/390 无横向溢出。
+- **Round 3**
   - Handle 修复：`GET /2/profile/LogicalMatrix` 裸 URL 404，带任意唯一 query（`_fbh=…`）稳定 200；`LogicalMatrix`（无 @）与 `@LogicalMatrix` 均显示资料条：`Logical Matrix · 蓝V认证 · 2,133 粉丝 · 3,174 关注`。
   - 头像预览 + `#handleIco.has-avatar`：unavatar 先出图，FxTwitter 头像兜底。
   - 账本：MantleDB `ledger-0`（public_read）→ `.github/workflows/sync-ledger.yml` 手动触发成功 → 自动 commit `chore(ledger): sync used accounts` → GitHub 仓库 `data/used-accounts.json` 为 `userCount:1, totalRuns:14`；首页滚动墙 28 个头像元素、30.8s 无缝右移，显示「14 次已完成的生成 · 1 位账号用过」。
