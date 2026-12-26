@@ -1,5 +1,14 @@
 # Changelog
 
+## 26.12.26 — UI polish · readability, editorial layout, live avatar, richer motion
+
+- 首页输入框下方新增**数量上限小字说明**（6 语言）：单次可筛出数量取决于关注列表里的互关 hub 规模（常见几千到一万个左右），超出实际符合数时给出全部并提示
+- 字体与可读性全面升级：全站仅保留 `Newsreader`（大标题）+ `Poppins` / 系统中文黑体；移除 Lora、Geist Mono；正文 15–18px、标签 12.5px 起、提升文字对比度、去掉 9px 小字与全大写间距
+- 版面去 AI 味：三步说明改为「左标题 sticky + 右细线编号行」编辑式双栏；安全卡单独成区并留 56px 间距；结果指标改为细线账本式横排；预览榜单单行细线；背景光斑减到两团低饱和
+- 输入 handle 后**自动显示头像**：`.field-ico` 加载态旋转环 → 真实头像弹入（unavatar 优先、FxTwitter 头像回退）；无头像/无效 handle 保持 X 标志
+- 动效升级：Finder 磁吸 3D 倾斜 + 跟随光晕、CTA 点击涟漪、数字步进回弹、全部 6 项指标错峰滚动、顶部滚动进度线、进度条流光、滚动揭示（IntersectionObserver）、按钮/语言菜单 spring
+- 新截图：`assets/web-home.png`、`assets/web-result.png`、`assets/web-sections.png`；`docs/WEB.md` 同步更新
+
 ## 26.12.26 — GitHub Pages website + absolute-safety for your X account
 
 - **在线网页版（GitHub Pages）**：https://siweimidu.github.io/x-followback-hunter/

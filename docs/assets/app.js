@@ -18,7 +18,8 @@ const I18N = {
     lede: '输入你的 X 账号，自动筛出你还没关注、粉丝≈关注、简介明示互关的蓝V。默认 100 个，也可以要 500 / 1000 / 3000 —— 一键生成 HTML 看板 + CSV。',
     handleLabel: '你的 X 账号', countLabel: '生成数量', run: '开始生成', running: '正在生成…', cancel: '取消', quickPresets: '快捷数量',
     trust1: '无需登录', trust2: '不读取 Cookie', trust3: '只读 FxTwitter 公开接口',
-    progressTitle: '正在为你筛选', doneEyebrow: 'Done · 完成',
+    capacityNote: '小字说明：单次可筛出的数量，取决于你关注列表里的互关 hub 规模（通常是几千到一万个左右）。填写的数量超过实际符合条件的账号数时，会把找到的全部给你，并在结果里提示。',
+    progressTitle: '正在为你筛选', doneEyebrow: '已完成',
     p1: '读取账号资料', p2: '读取你的关注 / 粉丝', p3: '从互关 hub 采样候选', p4: '筛选与打分', p5: '生成 HTML 看板与 CSV',
     s1: '正在确认 @{h} 的资料 …',
     s2: '已读关注 {pf} 页 · 粉丝 {pv} 页 · 关注 {f} 人 · 粉丝 {g} 人',
@@ -60,7 +61,8 @@ const I18N = {
     lede: '輸入你的 X 帳號，自動篩出你還沒追蹤、粉絲≈追蹤、簡介明示互關的藍V。預設 100 個，也可以要 500 / 1000 / 3000 —— 一鍵產生 HTML 看板 + CSV。',
     handleLabel: '你的 X 帳號', countLabel: '生成數量', run: '開始生成', running: '正在生成…', cancel: '取消', quickPresets: '快捷數量',
     trust1: '無需登入', trust2: '不讀取 Cookie', trust3: '唯讀 FxTwitter 公開 API',
-    progressTitle: '正在為你篩選', doneEyebrow: 'Done · 完成',
+    capacityNote: '小字說明：單次可篩出的數量，取決於你追蹤清單裡的互關 hub 規模（通常是幾千到一萬個左右）。填寫的數量超過實際符合條件的帳號數時，會把找到的全部給你，並在結果裡提示。',
+    progressTitle: '正在為你篩選', doneEyebrow: '已完成',
     p1: '讀取帳號資料', p2: '讀取你的追蹤 / 粉絲', p3: '從互關 hub 取樣候選', p4: '篩選與評分', p5: '產生 HTML 看板與 CSV',
     s1: '正在確認 @{h} 的資料 …',
     s2: '已讀追蹤 {pf} 頁 · 粉絲 {pv} 頁 · 追蹤 {f} 人 · 粉絲 {g} 人',
@@ -102,6 +104,7 @@ const I18N = {
     lede: 'Type your X handle. We\'ll find verified Chinese accounts you don\'t follow yet — follower count ≈ following count, with mutual-follow or friend-seeking bios. 100 by default; ask for 500 / 1000 / 3000. One click → HTML dashboard + CSV.',
     handleLabel: 'Your X handle', countLabel: 'How many', run: 'Generate list', running: 'Generating…', cancel: 'Cancel', quickPresets: 'Quick amounts',
     trust1: 'No login', trust2: 'No cookies', trust3: 'Read-only FxTwitter public API',
+    capacityNote: 'Good to know: the maximum per run depends on the mutual-follow hubs inside your following list — usually a few thousand to around 10,000 accounts. If you ask for more than the number of qualified accounts found, you will receive all of them with a note in the result.',
     progressTitle: 'Finding your follow-backs', doneEyebrow: 'Done',
     p1: 'Reading your profile', p2: 'Reading following / followers', p3: 'Sampling mutual-follow hubs', p4: 'Filtering & scoring', p5: 'Building HTML & CSV',
     s1: 'Checking @{h} …',
@@ -144,7 +147,8 @@ const I18N = {
     lede: 'X のハンドルを入力すると、まだフォローしていない「フォロワー数 ≈ フォロー数」「相互フォロー／友達募集」を明記した認証アカウントを抽出。既定は 100 件、500 / 1000 / 3000 も指定可能。HTML ダッシュボードと CSV を一括生成。',
     handleLabel: 'あなたの X ハンドル', countLabel: '生成件数', run: 'リストを生成', running: '生成中…', cancel: 'キャンセル', quickPresets: 'かんたん指定',
     trust1: 'ログイン不要', trust2: 'Cookie 不要', trust3: 'FxTwitter 公開 API・読み取り専用',
-    progressTitle: 'フォローバック候補を選別中', doneEyebrow: 'Done · 完了',
+    capacityNote: 'ご注意：1 回で抽出できる件数は、あなたのフォロー一覧にある相互フォロー hub の規模によって決まります（通常は数千〜1 万件ほど）。希望件数が実際の条件一致数を超えた場合、見つかった全件を提示し、結果にその旨を表示します。',
+    progressTitle: 'フォローバック候補を選別中', doneEyebrow: '完了',
     p1: 'プロフィールを取得', p2: 'フォロー / フォロワーを取得', p3: '相互フォロー hub から候補を抽出', p4: 'フィルタとスコアリング', p5: 'HTML ダッシュボードと CSV を生成',
     s1: '@{h} のプロフィールを確認中 …',
     s2: 'フォロー {pf} ページ · フォロワー {pv} ページ · フォロー {f} 人 · フォロワー {g} 人',
@@ -186,7 +190,8 @@ const I18N = {
     lede: 'X 핸들을 입력하면 아직 팔로우하지 않은, 팔로워≈팔로잉이고 바이오에 맞팔/친구 찾기를 명시한 인증 계정을 자동으로 골라 드립니다. 기본 100개, 500 / 1000 / 3000도 가능. 한 번에 HTML 대시보드 + CSV 생성.',
     handleLabel: '내 X 핸들', countLabel: '생성 개수', run: '목록 생성', running: '생성 중…', cancel: '취소', quickPresets: '빠른 선택',
     trust1: '로그인 불필요', trust2: '쿠키 없음', trust3: 'FxTwitter 공개 API · 읽기 전용',
-    progressTitle: '맞팔 후보를 찾는 중', doneEyebrow: 'Done · 완료',
+    capacityNote: '참고: 한 번에 찾을 수 있는 최대 개수는 팔로우 목록 안의 맞팔 허브 규모에 따라 달라집니다(보통 수천~1만 개 정도). 요청한 개수가 실제 조건 충족 계정 수보다 많으면 찾은 계정을 모두 제공하고 결과에 안내를 표시합니다.',
+    progressTitle: '맞팔 후보를 찾는 중', doneEyebrow: '완료',
     p1: '프로필 읽는 중', p2: '팔로잉 / 팔로워 읽는 중', p3: '맞팔 허브에서 후보 샘플링', p4: '필터링 및 점수 계산', p5: 'HTML 대시보드 & CSV 생성',
     s1: '@{h} 프로필을 확인하는 중 …',
     s2: '팔로잉 {pf}페이지 · 팔로워 {pv}페이지 · 팔로잉 {f}명 · 팔로워 {g}명',
@@ -228,7 +233,8 @@ const I18N = {
     lede: 'Nhập handle X của bạn. Công cụ tự lọc các tài khoản tích xanh Trung Quốc bạn chưa theo dõi — follow ≈ followers, bio ghi rõ "follow lại" hoặc "kết bạn". Mặc định 100; có thể chọn 500 / 1000 / 3000. Một cú nhấp → bảng HTML + CSV.',
     handleLabel: 'Handle X của bạn', countLabel: 'Số lượng', run: 'Tạo danh sách', running: 'Đang tạo…', cancel: 'Hủy', quickPresets: 'Số nhanh',
     trust1: 'Không cần đăng nhập', trust2: 'Không đọc cookie', trust3: 'API công khai FxTwitter · chỉ đọc',
-    progressTitle: 'Đang lọc cho bạn', doneEyebrow: 'Done · Hoàn tất',
+    capacityNote: 'Lưu ý: số lượng tối đa mỗi lần phụ thuộc vào quy mô các hub follow-back trong danh sách following của bạn — thường vài nghìn đến khoảng 10.000 tài khoản. Nếu số bạn nhập vượt quá số tài khoản đủ điều kiện, công cụ sẽ trả toàn bộ số tìm được kèm ghi chú trong kết quả.',
+    progressTitle: 'Đang lọc cho bạn', doneEyebrow: 'Hoàn tất',
     p1: 'Đọc hồ sơ', p2: 'Đọc following / followers', p3: 'Lấy mẫu từ các hub follow-back', p4: 'Lọc & chấm điểm', p5: 'Tạo bảng HTML & CSV',
     s1: 'Đang kiểm tra hồ sơ @{h} …',
     s2: 'Following {pf} trang · Followers {pv} trang · {f} following · {g} followers',
@@ -985,22 +991,27 @@ function errorText(err, handle) {
 
 function renderMetricNumbers(res) {
   const sel = res.sel;
-  const total = sel.length;
-  const kw = sel.filter((c) => c.kw_mutual).length;
-  const fr = sel.filter((c) => c.kw_friend).length;
-  const myf = sel.filter((c) => c.already_follows_me).length;
-  const near = sel.filter((c) => c.ratio >= 0.8 && c.ratio <= 1.25).length;
-  const med = median(sel.map((c) => c.followers || 0));
-  $('#mKw').textContent = fmt(kw); $('#mFriend').textContent = fmt(fr); $('#mMyf').textContent = fmt(myf);
-  $('#mNear').textContent = fmt(near); $('#mMed').textContent = fmt(med);
-  const el = $('#mTotal');
-  if (reducedMotion()) { el.textContent = fmt(total); return; }
-  const t0 = performance.now(), dur = 900;
+  const vals = [
+    sel.length,
+    sel.filter((c) => c.kw_mutual).length,
+    sel.filter((c) => c.kw_friend).length,
+    sel.filter((c) => c.already_follows_me).length,
+    sel.filter((c) => c.ratio >= 0.8 && c.ratio <= 1.25).length,
+    median(sel.map((c) => c.followers || 0))
+  ];
+  const ids = ['#mTotal', '#mKw', '#mFriend', '#mMyf', '#mNear', '#mMed'];
+  if (reducedMotion()) { ids.forEach((id, i) => { $(id).textContent = fmt(vals[i]); }); return; }
+  const t0 = performance.now(), dur = 1150;
   const tick = (now) => {
-    const k = Math.min(1, (now - t0) / dur);
-    const eased = 1 - Math.pow(1 - k, 3);
-    el.textContent = fmt(Math.round(total * eased));
-    if (k < 1) requestAnimationFrame(tick);
+    let allDone = true;
+    ids.forEach((id, i) => {
+      const k = Math.min(1, Math.max(0, (now - t0 - i * 65) / dur));
+      const eased = 1 - Math.pow(1 - k, 3);
+      $(id).textContent = fmt(Math.round(vals[i] * eased));
+      if (k < 1) allDone = false;
+    });
+    if (!allDone) requestAnimationFrame(tick);
+    else ids.forEach((id, i) => { $(id).textContent = fmt(vals[i]); });
   };
   requestAnimationFrame(tick);
 }
@@ -1173,8 +1184,14 @@ function bindUI() {
     $$('.preset').forEach((b) => b.classList.toggle('on', Number(b.dataset.count) === v));
   }
   function setCount(v) {
+    const prev = getCount();
     v = Math.max(1, Math.min(20000, Math.round(Number(v) || 100)));
-    countInput.value = String(v); syncPresets();
+    countInput.value = String(v);
+    if (v !== prev) {
+      countInput.classList.remove('pop'); void countInput.offsetWidth; countInput.classList.add('pop');
+      setTimeout(() => countInput.classList.remove('pop'), 340);
+    }
+    syncPresets();
   }
   syncPresets();
   countInput.addEventListener('input', syncPresets);
@@ -1185,6 +1202,21 @@ function bindUI() {
 
   finder.addEventListener('submit', (e) => { e.preventDefault(); startRun(); });
   $('#cancelBtn').addEventListener('click', () => { if (app.controller) app.controller.abort(); });
+
+  // springy ripple from the pointer on the primary CTA
+  const runBtnEl = $('#runBtn');
+  runBtnEl.addEventListener('pointerdown', (e) => {
+    if (runBtnEl.disabled) return;
+    const r = runBtnEl.getBoundingClientRect();
+    const d = Math.max(r.width, r.height) * 1.15;
+    const s = document.createElement('span');
+    s.className = 'ripple';
+    s.style.width = s.style.height = d + 'px';
+    s.style.left = (e.clientX - r.left - d / 2) + 'px';
+    s.style.top = (e.clientY - r.top - d / 2) + 'px';
+    runBtnEl.appendChild(s);
+    setTimeout(() => s.remove(), 700);
+  });
 
   // language menu
   function closeMenu() { langWrap.classList.remove('open'); langBtn.setAttribute('aria-expanded', 'false'); }
@@ -1205,9 +1237,119 @@ function bindUI() {
   setTimeout(() => { loadTemplates().catch(() => {}); }, 900);
 }
 
+/* live handle preview: as soon as the user types a handle, swap the X tile for their avatar */
+function initAvatarPreview() {
+  const input = $('#handleInput'), ico = $('#handleIco'), img = $('#handleAvatar');
+  if (!input || !ico || !img) return;
+  const cache = new Map();
+  let timer = null, seq = 0;
+
+  async function lookup(handle) {
+    const tries = [handle];
+    if (handle.toLowerCase() !== handle) tries.push(handle.toLowerCase());
+    for (const h of tries) {
+      try {
+        const d = await apiGet('/2/profile/' + encodeURIComponent(h), { retries: 2, timeout: 10000 });
+        if (d && d.user) return d.user;
+      } catch (e) { /* try next variant */ }
+    }
+    return null;
+  }
+  function resetIcon() {
+    ico.classList.remove('loading', 'has-avatar');
+    img.hidden = true; img.removeAttribute('src');
+  }
+  input.addEventListener('input', () => {
+    clearTimeout(timer);
+    const raw = input.value.trim();
+    const handle = parseHandle(raw);
+    const my = ++seq;
+    if (!handle) { resetIcon(); return; }
+    ico.classList.add('loading');
+    ico.classList.remove('has-avatar');
+    img.hidden = true;
+    timer = setTimeout(() => {
+      if (my !== seq) return;
+      const failFinal = () => { if (my === seq) { ico.classList.remove('loading', 'has-avatar'); img.hidden = true; } };
+      const fallbackFx = () => {
+        if (my !== seq) return;
+        const cached = cache.get(handle.toLowerCase());
+        if (cached === null) { failFinal(); return; }
+        const loadFx = (u) => {
+          if (my !== seq) return;
+          if (u && u.avatar_url) {
+            img.onload = () => { if (my === seq) { img.hidden = false; ico.classList.add('has-avatar'); ico.classList.remove('loading'); } };
+            img.onerror = failFinal;
+            img.src = String(u.avatar_url).replace('_normal.', '_200x200.');
+          } else failFinal();
+        };
+        if (cached && cached.avatar_url) { loadFx(cached); return; }
+        lookup(handle).then((u) => { cache.set(handle.toLowerCase(), u || null); loadFx(u); });
+      };
+      // primary: unavatar (fast, cached by its CDN) — fallback: FxTwitter public profile avatar
+      img.onload = () => { if (my === seq) { img.hidden = false; ico.classList.add('has-avatar'); ico.classList.remove('loading'); } };
+      img.onerror = fallbackFx;
+      img.src = 'https://unavatar.io/x/' + encodeURIComponent(handle) + '?fallback=false';
+    }, 360);
+  });
+}
+
+/* pointer-reactive tilt / spotlight on the finder (fine pointers only) */
+function initPointerFeel() {
+  const f = $('#finder'); if (!f) return;
+  if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  let raf = 0;
+  f.addEventListener('pointermove', (e) => {
+    const r = f.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+    f.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+    f.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+    if (reducedMotion()) return;
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      f.style.setProperty('--ry', ((px - 0.5) * 1.8).toFixed(2) + 'deg');
+      f.style.setProperty('--rx', ((0.5 - py) * 1.4).toFixed(2) + 'deg');
+    });
+  });
+  f.addEventListener('pointerleave', () => {
+    cancelAnimationFrame(raf);
+    f.style.setProperty('--rx', '0deg'); f.style.setProperty('--ry', '0deg');
+    f.style.setProperty('--mx', '50%'); f.style.setProperty('--my', '50%');
+  });
+}
+
+/* staggered scroll reveal for the lower sections */
+function initScrollReveal() {
+  if (reducedMotion() || !('IntersectionObserver' in window)) return;
+  const els = $$('.how-head, .how-row, .trust-card');
+  els.forEach((el, i) => { el.classList.add('io'); el.style.setProperty('--io-delay', ((i % 3) * 90) + 'ms'); });
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
+  els.forEach((el) => io.observe(el));
+}
+
+/* slim terracotta scroll-progress line under the top bar */
+function initScrollBar() {
+  const bar = $('#scrollBar'); if (!bar) return;
+  let raf = 0;
+  const update = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+  };
+  window.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+}
+
 /* init */
 const initialLang = detectLang();
 applyLang(initialLang, false);
 bindUI();
+initAvatarPreview();
+initPointerFeel();
+initScrollReveal();
+initScrollBar();
 loadUsage();
 })();

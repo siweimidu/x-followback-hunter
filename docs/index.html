@@ -12,11 +12,12 @@
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Lora:ital,wght@0,400;0,500;1,400&family=Poppins:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 
+<div id="scrollBar" aria-hidden="true"></div>
 <div class="ambient" aria-hidden="true">
   <span class="orb orb-a"></span>
   <span class="orb orb-b"></span>
@@ -32,7 +33,6 @@
       </span>
       <span class="brand-copy">
         <span class="brand-name">Follow-back Hunter</span>
-        <span class="brand-sub">X · Editorial Index</span>
       </span>
     </a>
     <div class="top-actions">
@@ -70,8 +70,9 @@
 
       <form class="finder reveal r4" id="finder" novalidate>
         <div class="field field-handle">
-          <span class="field-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          <span class="field-ico" id="handleIco" aria-hidden="true">
+            <svg class="ico-x" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            <img class="ico-avatar" id="handleAvatar" alt="" hidden>
           </span>
           <div class="field-body">
             <label for="handleInput" data-i18n="handleLabel">你的 X 账号</label>
@@ -110,6 +111,7 @@
           <span class="trust-chip"><i class="dot-ok"></i><span data-i18n="trust3">只读 FxTwitter 公开接口</span></span>
         </div>
       </div>
+      <p class="capacity-note" data-i18n="capacityNote">小字说明：单次可筛出的数量，取决于你关注列表里的互关 hub 规模（通常是几千到一万个左右）。填写的数量超过实际符合条件的账号数时，会把找到的全部给你，并在结果里提示。</p>
       <p class="form-error" id="formError" role="alert" hidden></p>
     </div>
   </section>
@@ -118,7 +120,6 @@
     <article class="progress-card" id="progressCard" hidden>
       <div class="prog-head">
         <div>
-          <p class="eyebrow" style="margin-bottom:6px">Working on it</p>
           <h2 class="prog-title" id="progTitle" data-i18n="progressTitle">正在为你筛选</h2>
         </div>
         <div class="prog-pct"><span id="progPct">0</span><small>%</small></div>
@@ -140,7 +141,7 @@
     <article class="result-card" id="resultCard" hidden>
       <div class="res-head">
         <div class="res-copy">
-          <p class="eyebrow" style="margin-bottom:8px"><span class="ok-dot"></span><span data-i18n="doneEyebrow">Done · 完成</span></p>
+          <p class="eyebrow res-eyebrow"><span class="ok-dot"></span><span data-i18n="doneEyebrow">已完成</span></p>
           <h2 class="res-title" id="resTitle"></h2>
           <p class="res-sub" id="resSub"></p>
         </div>
@@ -186,34 +187,40 @@
   </section>
 
   <section class="how wrap" id="how">
-    <div class="sec-head">
-      <p class="eyebrow"><span data-i18n="howEyebrow">How it works</span></p>
-      <h2 class="sec-title" data-i18n="howTitle">它怎么找到这些人</h2>
-      <p class="sec-lead" data-i18n="howLead">三步，全部在你自己的浏览器里完成，不经过任何中间服务器。</p>
-    </div>
-    <div class="how-grid">
-      <article class="how-card">
-        <span class="how-no">01</span>
-        <h3 data-i18n="how1T">读出你的关注关系</h3>
-        <p data-i18n="how1D">先读你的 following 与 followers，排除已关注的人，并标记「已关注我」的账号。</p>
-      </article>
-      <article class="how-card">
-        <span class="how-no">02</span>
-        <h3 data-i18n="how2T">从互关 hub 采样</h3>
-        <p data-i18n="how2D">在你关注的人里找到「蓝V + 中文 + 简介写互关」的 hub，抓取他们的关注列表 —— 那里聚集着同样想互关的账号。</p>
-      </article>
-      <article class="how-card">
-        <span class="how-no">03</span>
-        <h3 data-i18n="how3T">打分排序，取前 N</h3>
-        <p data-i18n="how3D">蓝V、中文区、粉丝/关注比 0.65–1.55 或简介明示互关，再按信号分、比值贴近度与活跃度排序。</p>
-      </article>
+    <div class="how-layout">
+      <div class="how-head">
+        <h2 class="sec-title" data-i18n="howTitle">它怎么找到这些人</h2>
+        <p class="sec-lead" data-i18n="howLead">三步，全部在你自己的浏览器里完成，不经过任何中间服务器。</p>
+      </div>
+      <ol class="how-list">
+        <li class="how-row">
+          <span class="how-no">01</span>
+          <div class="how-txt">
+            <h3 data-i18n="how1T">读出你的关注关系</h3>
+            <p data-i18n="how1D">先读你的 following 与 followers，排除已关注的人，并标记「已关注我」的账号。</p>
+          </div>
+        </li>
+        <li class="how-row">
+          <span class="how-no">02</span>
+          <div class="how-txt">
+            <h3 data-i18n="how2T">从互关 hub 采样</h3>
+            <p data-i18n="how2D">在你关注的人里找到「蓝V + 中文 + 简介写互关」的 hub，抓取他们的关注列表 —— 那里聚集着同样想互关的账号。</p>
+          </div>
+        </li>
+        <li class="how-row">
+          <span class="how-no">03</span>
+          <div class="how-txt">
+            <h3 data-i18n="how3T">打分排序，取前 N</h3>
+            <p data-i18n="how3D">蓝V、中文区、粉丝/关注比 0.65–1.55 或简介明示互关，再按信号分、比值贴近度与活跃度排序。</p>
+          </div>
+        </li>
+      </ol>
     </div>
   </section>
 
   <section class="trust-band wrap">
     <div class="trust-card">
       <div class="trust-copy">
-        <p class="eyebrow"><span data-i18n="secEyebrow">Security</span></p>
         <h2 class="sec-title" data-i18n="secTitle">对你的 X 账号绝对安全</h2>
         <p class="sec-lead" data-i18n="secLead">不登录、不读取 Cookie、不接触密码，不执行任何关注或发帖 —— 只调用 FxTwitter 的公开只读接口。</p>
         <ul class="trust-list">

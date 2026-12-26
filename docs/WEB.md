@@ -56,6 +56,19 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 8, 160)
 - 右上角语言按钮可手动切换，并写入 `localStorage.fbh_lang`；切换即时刷新全部 `[data-i18n]` 文案、`placeholder`、`<html lang>`、标题与动态状态文本。
 - 导出的 HTML 看板为中文界面（与本地脚本版输出一致）。
 
+## 排版与可读性
+
+- **只有两种字体家族**：`Newsreader`（仅用于大标题 `h1` / 区块标题 / 结果标题）与 `Poppins` + 系统中文字体 `PingFang SC / Microsoft YaHei / Noto Sans SC`（用于所有正文、标签、按钮、数字）。原 `Lora` 与 `Geist Mono` 已移除。
+- 正文字号：说明文 16px、卡片段落 15px、表单标签 12px、按钮 16px、结果指标 30px；最小可见正文不低于 12.5px，取消 9px 微小标签与全大写字母间距。
+- 提升对比度：文字主色 `#2f2b21`、次要 `#646158`（在纸白 `#faf9f5` 上对比度 ≥5:1）；不再使用浅灰 `#9b988c` 承载重要标签。
+- 版面留白：`.how` 使用双栏编辑式布局（左标题 sticky，右三步细线列表，行高 30px padding）；安全区与上文间隔 56px；结果指标改为无边框细线账本式横排。
+
+## Handle 头像预览
+
+- 输入框有效 handle 后 360ms 触发：先加载 `https://unavatar.io/x/{handle}?fallback=false`（公开头像 CDN）；失败则回退到 FxTwitter `profile.avatar_url`（`_normal` 替换为 `_200x200`）；仍失败保持 X 标志。
+- `.field-ico` 在加载时显示旋转环（`.loading`），成功后 `.has-avatar` 淡入头像并做 `avatarIn` 弹入动画；输入为空或无效 handle 恢复 X 标志。
+- 头像请求不读取任何登录态 / Cookie；unavatar 只接收公开 handle。
+
 ## 使用次数计数
 
 - 每次成功生成后调用 `GET https://abacus.jasoncameron.dev/hit/siweimidu/x-followback-hunter`（返回 `{value}`），顶栏显示全球累计次数。
@@ -65,28 +78,33 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 8, 160)
 
 参考 `motion-web` 规范实现的动效层（纯 CSS/rAF，无库）：
 
-- 入场：页面标题 / 表单 / 按钮以 `cubic-bezier(.16,1,.3,1)` 错峰上浮（50–420 ms 延迟）。
-- 交互：按钮 hover 上浮 + `scale(1.02)`、按下 `scale(.965)` 回弹；`+ / − / 预设` 按钮点击 `pop` 关键帧（`cubic-bezier(.34,1.56,.64,1)` 过冲）；输入框 `:focus-within` 抬升并聚焦图标旋转放大。
-- 语言下拉：`translateY(-8px) scale(.95)` → 原位，`cubic-bezier(.34,1.56,.64,1)` 300 ms 弹出。
-- 进度卡片：阶段圆点 `pulseDot` 呼吸、进度条 `scaleX` 以 `cubic-bezier(.16,1,.3,1)` 过渡、阶段完成变 ✓。
-- 结果卡片：`cardIn` 弹出、印章旋转压入、分数数字 `requestAnimationFrame` 计数滚动、前 6 名逐行错峰入场、Canvas 彩屑 64 片（1.7 s）。
-- 背景：三团暖色/薰衣草/橄榄光斑 19–27 s 低速漂移。
-- `prefers-reduced-motion: reduce` 时全部动画/过渡降级为即时状态。
+- **入场**：hero 标题 / 表单 / 按钮以 `cubic-bezier(.16,1,.3,1)` 错峰上浮 + 模糊清除（50–460 ms 延迟）；下方编辑式列表与安全卡由 `IntersectionObserver` 逐项上浮揭示（90 ms 错峰）。
+- **Finder 磁吸感**：桌面细指针 hover 时，径向陶土光晕跟随光标（`--mx/--my`），整体以 `perspective(1100px) rotateX/rotateY` 最多 ±1.8°/±1.4° 轻微倾斜；聚焦时整体抬升 3px；`prefers-reduced-motion` 或触屏不启用。
+- **输入框**：聚焦时 X 图标陶土填充 + 轻弹；输入 handle 后加载环旋转 → 真实头像 `avatarIn` 弹入；`+ / − / 预设` 点击触发 `pop` 过冲与数字 `numPop` 回弹；`#countInput` 改变时高亮弹跳。
+- **CTA**：hover 上浮 + 箭头前移；按下缩放；点击处生成白色涟漪（`ripple`）。
+- **语言下拉**：`translateY(-8px) scale(.95)` → 原位，300 ms `cubic-bezier(.34,1.56,.64,1)`。
+- **进度卡片**：阶段圆点 `pulseDot` 呼吸、完成变 ✓；进度条 `scaleX` 以 `cubic-bezier(.16,1,.3,1)` 过渡，并叠加 2.4 s 流光。
+- **结果卡片**：`cardIn` 弹出；印章旋转压入；六项指标错峰 65 ms 依次数字滚动（1.15 s ease-out-cubic）；前 6 名逐行 55 ms 错峰入场；Canvas 纸屑 64 片（1.7 s）从结果卡位置炸开。
+- **滚动进度线**：顶部 2px 陶土渐变线随滚动以 rAF 实时 `scaleX`。
+- **背景**：两团暖色 / 橄榄色光斑 24–28 s 低速漂移；纸面细点纹理。
+- `prefers-reduced-motion: reduce` 时全部动画、过渡、滚动揭示降级为即时状态。
 
 ## 响应式
 
-断点：`1100 / 900 / 760 / 520 px`。
+断点：`1120 / 900 / 760 / 520 px`。
 
-- 360–520：表单纵向堆叠、按钮满宽、语言菜单、指标 2 列、预览行压缩、顶栏隐藏副标题与计数文字。
-- 760 以下：顶部导航精简、图片/卡片单列、进度阶段 2 列。
-- 900 以下：Finder 换行排列（账号输入整行、数量 + 按钮并排）、步骤卡 1 列。
-- 1440 桌面：居中 1080px 表单 + 3 栏说明卡 + 带印章信任卡。
+- 360–520：表单纵向堆叠、按钮满宽、语言菜单、指标 2 列、预览行压缩、顶栏隐藏副标题与计数文字、说明区切为单栏。
+- 760 以下：顶部导航精简、结果卡片单列、指标 2 列、安全区去掉印章。
+- 900 以下：Finder 换行排列（账号输入整行、数量 + 按钮并排）、说明区左标题取消 sticky 并改为上方标题 + 下方编号行、安全清单 1 列。
+- 1440 桌面：居中 1040px 表单、双栏编辑式说明（左标题 sticky）、安全卡 + 旋转印章、结果卡细线指标条与榜单预览。
 
-已在 390×844 移动端视口实测 `scrollWidth === innerWidth`（无横向溢出）。
+已在 1440 / 1024 / 768 / 390 视口实测 `scrollWidth === innerWidth`（无横向滚动）。
 
 ## 测试记录
 
-- Playwright（Edge headless）实测 `@LogicalMatrix`、默认 100：读取 61 页 following + 42 页 followers → 2 个 hub × 11 页 → 自动下载
-  `followback_LogicalMatrix_100.html` / `.csv`，HTML 100 行、CSV 101 行（含表头），无模板残留。
+- Playwright（Edge headless）实测 `@LogicalMatrix`、默认 100：读取 following + followers → 2 个 hub × 11 页 → 自动下载
+  `followback_LogicalMatrix_100.html` / `.csv`，HTML 100 行、CSV 101 行（含表头），无模板残留；多次运行无报错、无警告。
+- 头像预览：输入 `@LogicalMatrix` 后 `.field-ico` 进入 `.has-avatar`，`img.src = https://unavatar.io/x/LogicalMatrix?fallback=false`，图片加载成功。
+- 小字说明：6 语言 `capacityNote` 全部渲染，首页输入框下方可见。
 - 语言：通过 UI 切换 6 种语言正常；系统 locale `en-US / ja-JP / ko-KR / vi-VN / zh-TW / fr-FR` 分别映射到 `en / ja / ko / vi / zh-TW / zh-CN`。
-- 移动端 390×844：`innerWidth = scrollWidth = 390`。
+- 尺寸：1440/1024/768/390 无横向溢出；390×844 移动端通过。
