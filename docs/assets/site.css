@@ -539,7 +539,7 @@ html[lang="ko"] h1{min-height:clamp(90px,6.1vw,95px);display:flex;align-items:ce
 @media (max-width:360px){
   .topbar-inner{gap:8px;}
   .brand{gap:8px;}
-  .brand-name{font-size:15px;}
+  .brand-name{display:none;}
   .lang-btn{padding:6px 9px;}
 }
 /* mobile: let headlines wrap naturally in every language (no flex single-line lock, no mid-word overflow) */
