@@ -120,7 +120,15 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 
 ## 测试记录
 
-- **Round 15（最新 · 手机端控件区居中/网格重排）**
+- **Round 17（最新 · CTA「开始生成」文字几何居中）**
+  - 原因：`.cta` 把文字与 27px 箭头用 flex 一起居中（还带 11px gap），文字中心比按钮中线偏左约 19px。
+  - 修复：`.cta` 左右 padding 对称 54px、gap 0；`.cta-txt{display:block;text-align:center;line-height:1}` 占满内容区几何居中；`.cta-ico` 改为绝对定位 `right:15px; top:calc(50% - 13.5px)`，hover 仅 `translateX(4px)`（busy spin 也不再破坏位移）。桌面与手机所有语言文字中心与按钮中心偏差 0。
+  - 实测 320/360/390/430 六语言：CTA 文本中心偏差 0、按钮内边距对称；360px 中文/英文/越南语截图目检；缓存升到 `?v=20261227-r20`。
+- **Round 16**
+  - 原因：≤900px 规则把 `.field-count` 设成 `align-items:flex-start;text-align:left;padding-left:18px`、`.stepper` 设成 `justify-content:flex-start`，虽然桌面宽度下被基础规则居中，手机端又被左对齐覆盖。
+  - 修复：≤760px 覆盖为 `.field-count{align-items:center;text-align:center;padding-left:0;padding-right:0}` 与 `.stepper{justify-content:center;width:100%}`；标签与 − / 数字 / + 整组以卡片中线居中，六语言一致。
+  - 实测 320/360/390/430px 六语言：标签中心偏差 0、stepper 中心偏差 0、横向溢出 0；线上 360px 中/英/越截图目检通过；缓存升到 `?v=20261227-r19`。
+- **Round 15**
   - 手机（≤760px）`.under-row` 改为纵向居中：`.presets` 变成居中 3×2 等宽网格（`grid-template-columns:repeat(3,1fr)`，max-width 340），标签“快捷数量/Quick/…”独占一行居中；按钮最小高度 36、等宽对齐。
   - `.trust-line` 居中列布局：`#regionToggle` 胶囊独占一行居中；`.trust-chips` 居中 flex-wrap（gap 7×10），信任标记成组居中换行（320–360px 为 2+1 居中，360px 中文/en/ko 单行，vi 单行或 2+1 居中）；`.capacity-note` 居中。
   - 实测 320/360/390/430 × 六语言：`labelOff=0`、`regionOff=0`、`chipsOff=0`（相对视口中线偏差 0px），快捷按钮每行均严格 3 个（`[100,500,2000] / [10000,100000,200000]`），`docOverflow=0`、`main` 越界元素 0；360 中文与 360 越南语截图目检排版整齐。

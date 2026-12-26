@@ -1,5 +1,15 @@
 # Changelog
 
+## 26.12.26 — Round 17 · center the CTA text geometrically
+
+- `.cta` now uses symmetric 54px horizontal padding with gap 0; `.cta-txt` is block-centered on the button's true centerline, while the arrow circle is absolutely positioned at right:15px (vertically centered via top calc). Hover only translates the arrow; busy spin no longer breaks its position.
+- Verified at 320/360/390/430px × six languages: CTA text center offset = 0px; screenshots inspected; desktop layout intact. Cache-bust bumped to `?v=20261227-r20`.
+
+## 26.12.26 — Round 16 · center the mobile “生成数量” field
+
+- Fixed mobile count field: `.field-count` now centers its label and stepper (`align-items:center; text-align:center; padding-left/right:0`), `.stepper` is full-width centered, so − / number / + sits on the card centerline in all six languages.
+- Verified at 320/360/390/430px × six languages: label center offset 0px, stepper center offset 0px, horizontal overflow 0; live 360px screenshots inspected. Cache-bust bumped to `?v=20261227-r19`.
+
 ## 26.12.26 — Round 15 · mobile control area redesign: centered 3×2 quick grid, centered region pill & trust chips
 
 - On ≤760px screens the under-row controls are now intentionally centered in every language: quick-amount presets become a centered 3×2 equal-width grid (label on its own centered line, 6 buttons in [100,500,2000]/[10000,100000,200000] rows), the region-match pill gets its own centered row, and the three trust chips are grouped in a centered wrapping trust-chips cluster; the capacity note is centered too.
