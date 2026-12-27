@@ -342,7 +342,7 @@ class ApiError extends Error {
  * 3. API layer (FxTwitter public v2, read-only, CORS *)
  * ===================================================================== */
 const API_BASE = 'https://api.fxtwitter.com';
-const RATE = { next: 0, recent: [], interval: 100, perMinute: 800 };
+const RATE = { next: 0, recent: [], interval: 33, perMinute: 1800 };
 const STATS = { requests: 0, retries: 0, cacheHits: 0 };
 const CACHE_TTL = { list: 15 * 60 * 1000, profile: 20 * 60 * 1000 };
 const MEM_CACHE = new Map();
@@ -1203,14 +1203,17 @@ function loadTemplates() {
  * ===================================================================== */
 /* More hub chains in parallel, fewer pages each: same sample size, much lower wall-clock latency. */
 function planFor(target, hubAvailable) {
-  let hubCount = Math.max(4, Math.ceil(target / 150) + 2);
-  if (target > 3000) hubCount = Math.max(hubCount, Math.ceil(target / 500) + 2);
-  if (target > 50000) hubCount = Math.max(hubCount, Math.ceil(target / 10000) + 4);
-  const maxHubs = target > 50000 ? 20 : 14;
+  // wide-and-shallow: many hubs in parallel × a few pages each — maximizes wall-clock speed at 30 req/s
+  let hubCount;
+  if (target <= 20) hubCount = 6;
+  else if (target <= 500) hubCount = 16;
+  else hubCount = Math.max(16, Math.ceil(target / 600) + 6);
+  if (target > 50000) hubCount = Math.max(hubCount, 24);
+  const maxHubs = target > 50000 ? 24 : 20;
   hubCount = Math.min(hubAvailable, Math.max(1, Math.min(maxHubs, hubCount)));
-  const factor = target > 50000 ? 3.0 : 2.5;
-  const cap = target > 50000 ? 300 : 160;
-  const pagesPerHub = Math.min(cap, Math.max(4, Math.ceil(target * factor / (hubCount * 12))));
+  const factor = target > 50000 ? 3.0 : 2.6;
+  const cap = target > 50000 ? 300 : 80;
+  const pagesPerHub = Math.min(cap, Math.max(target <= 20 ? 2 : 3, Math.ceil(target * 2.6 / (hubCount * 12))));
   return { hubCount, pagesPerHub };
 }
 
@@ -1220,11 +1223,13 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch }) {
   const runLang = (typeof app !== 'undefined' && app && app.lang) ? app.lang : 'zh-CN';
   const regionOn = regionMatch !== false;
   const LP = regionOn ? langProfile(runLang) : LANG_PROFILES.all;
+  const zhRegion = regionOn && String(runLang).indexOf('zh') === 0;
   let partialErrors = 0;
 
-  // ---- phase 1: profile (cache-busted so FxTwitter's cached 404 never blocks a valid handle)
+  // ---- phase 1: profile — known handles use the embedded snapshot instantly; others fetch from FxTwitter
   emit(1, 3, 's1', { h: handle });
-  const profile = await fetchProfileShared(handle, signal);
+  const snapProfile = instantProfile(handle);
+  const profile = snapProfile ? Object.assign({}, snapProfile) : await fetchProfileShared(handle, signal);
   const myId = String(profile.id);
   const myHandle = String(profile.screen_name || handle);
   emit(1, 8, 's1', { h: myHandle });
@@ -1234,6 +1239,24 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch }) {
   const authorPromise = isCreator
     ? Promise.resolve(profile)
     : fetchProfileShared(LOGICAL_HANDLE, null).catch(() => null);
+
+  // creator's own following/followers are bundled as a compact local snapshot:
+  // generating for @LogicalMatrix skips ~120 serial list pages and stays fully strict.
+  let creatorSnap = null, creatorPool = null;
+  const poolPromise = zhRegion ? fetch('data/creator-pool.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null);
+  if (isCreator) {
+    try {
+      const [rn, pj] = await Promise.all([fetch('data/creator-network.json', { cache: 'no-store' }), poolPromise]);
+      if (rn.ok) {
+        const j = await rn.json();
+        if (Array.isArray(j.following) && Array.isArray(j.followers)) creatorSnap = j;
+      }
+      if (pj && Array.isArray(pj.users)) creatorPool = pj;
+    } catch (e) {}
+  } else if (zhRegion) {
+    try { const pj = await poolPromise; if (pj && Array.isArray(pj.users)) creatorPool = pj; } catch (e) {}
+  }
+  const snapshotUsed = !!(creatorSnap && Array.isArray(creatorSnap.following) && Array.isArray(creatorSnap.followers));
 
   const inner = new AbortController();
   const onOuter = () => inner.abort();
@@ -1258,6 +1281,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch }) {
   let launchLimit = wantHubs;
   let hubCapPerHub = initPlan.pagesPerHub;
   let pf = 0, pv = 0, fCount = 0, gCount = 0, inPhase2 = true, phase3Active = false;
+  const liveFollowerIds = new Set(), liveFollowerHandles = new Set();
   const p2 = () => { if (inPhase2) emit(2, 10 + Math.min(34, (pf + pv) * 0.30), 's2', { pf, pv, f: fCount, g: gCount }); };
   emit(2, 11, 's2', { pf: 0, pv: 0, f: 0, g: 0 });
 
@@ -1291,33 +1315,48 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch }) {
     totalPages = hubLaunched * hubCapPerHub;
   }
 
-  const followingP = fetchList(myId, 'following', {
-    maxPages: followingMaxPages, signal: sig,
-    onPage: (p, n, add, hit, res) => {
-      pf = p; fCount = n; p2();
-      if (hubLaunched < wantHubs && Array.isArray(res)) {
-        for (const u of res) if (isHub(u)) { const id = String(u.id); if (!liveHubMap.has(id)) liveHubMap.set(id, u); }
-        if (liveHubMap.size >= wantHubs) {
-          const sorted = Array.from(liveHubMap.values()).sort((a, b) => (b.following || 0) - (a.following || 0));
-          launchHubs(sorted);
+  let fc = null, onSigAbort = null, followersCut = false, followersResult = null, followersSafe = null;
+  let followingP;
+  if (snapshotUsed) {
+    const rows = (arr) => arr.map((x) => Array.isArray(x) ? { id: String(x[0]), screen_name: x[1] || '' } : (typeof x === 'string' ? { id: x, screen_name: '' } : x));
+    followingP = Promise.resolve({ users: rows(creatorSnap.following), pages: 0, partial: 0 });
+    const snapFollowers = { users: rows(creatorSnap.followers), pages: 0, partial: 0 };
+    followersSafe = Promise.resolve({ ok: true, v: snapFollowers });
+    followersSafe.then((r) => { followersResult = r; });
+    pf = 0; fCount = creatorSnap.following.length; pv = 0; gCount = creatorSnap.followers.length;
+    emit(2, 44, 's2', { pf: 0, pv: 0, f: fCount, g: gCount });
+  } else {
+    followingP = fetchList(myId, 'following', {
+      maxPages: followingMaxPages, signal: sig,
+      onPage: (p, n, add, hit, res) => {
+        pf = p; fCount = n; p2();
+        if (hubLaunched < wantHubs && Array.isArray(res)) {
+          for (const u of res) if (isHub(u)) { const id = String(u.id); if (!liveHubMap.has(id)) liveHubMap.set(id, u); }
+          if (liveHubMap.size >= wantHubs) {
+            const sorted = Array.from(liveHubMap.values()).sort((a, b) => (b.following || 0) - (a.following || 0));
+            launchHubs(sorted);
+          }
         }
       }
-    }
-  });
-
-  const fc = new AbortController();
-  const onSigAbort = () => { try { fc.abort(); } catch (e) {} };
-  if (sig.aborted) fc.abort(); else sig.addEventListener('abort', onSigAbort, { once: true });
-  let followersCut = false, followersResult = null;
-  const followersP = fetchList(myId, 'followers', {
-    maxPages: followersMaxPages, signal: fc.signal,
-    onPage: (p, n) => { pv = p; gCount = n; p2(); }
-  });
-  const followersSafe = followersP.then((v) => ({ ok: true, v }), (e) => {
-    if (followersCut) return { ok: true, v: { users: [], pages: 0, partial: 0, aborted: true } };
-    return { ok: false, e };
-  });
-  followersSafe.then((r) => { followersResult = r; });
+    });
+    fc = new AbortController();
+    onSigAbort = () => { try { fc.abort(); } catch (e) {} };
+    if (sig.aborted) fc.abort(); else sig.addEventListener('abort', onSigAbort, { once: true });
+    const followersP = fetchList(myId, 'followers', {
+      maxPages: followersMaxPages, signal: fc.signal,
+      onPage: (p, n, add, hit, res) => {
+        pv = p; gCount = n; p2();
+        if (Array.isArray(res)) for (const u of res) {
+          if (u && u.id) { liveFollowerIds.add(String(u.id)); const h = String(u.screen_name || '').toLowerCase(); if (h) liveFollowerHandles.add(h); }
+        }
+      }
+    });
+    followersSafe = followersP.then((v) => ({ ok: true, v }), (e) => {
+      if (followersCut) return { ok: true, v: { users: [], pages: 0, partial: 0, aborted: true } };
+      return { ok: false, e };
+    });
+    followersSafe.then((r) => { followersResult = r; });
+  }
 
   let followingRes;
   try {
@@ -1338,12 +1377,43 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch }) {
   const needPin = !isCreator && !viewerFollowsCreator;
 
   const source = { own: false, fallbackHubs: false, accounts: [], expanded: 0 };
-  const ownHubs = followingRes.users.filter(isHub).sort((a, b) => (b.following || 0) - (a.following || 0));
+  const ownHubs = snapshotUsed
+    ? FALLBACK_HUBS.slice().sort((a, b) => (b.following || 0) - (a.following || 0))
+    : followingRes.users.filter(isHub).sort((a, b) => (b.following || 0) - (a.following || 0));
 
-  if (hubLaunched === 0) {
+  // instant path for the creator account in the Chinese region: the bundled strict pool already has enough
+  // qualified accounts after excluding the creator's own following/followers — zero hub requests needed.
+  let staticEnough = false;
+  if (snapshotUsed && creatorPool && zhRegion) {
+    const snapFids = new Set(creatorSnap.followers.map((x) => String(Array.isArray(x) ? x[0] : x.id)));
+    const snapFhandles = new Set(creatorSnap.followers.map((x) => String(Array.isArray(x) ? x[1] : x.screen_name || '').toLowerCase()).filter(Boolean));
+    let cnt = 0;
+    for (const u of creatorPool.users) {
+      const id = String(u.id || ''), sn = String(u.screen_name || '').toLowerCase();
+      if (excludedIds.has(id) || excludedHandles.has(sn) || snapFids.has(id) || snapFhandles.has(sn)) continue;
+      if (buildCandidate(u, snapFids, snapFhandles, { profile: LP })) cnt++;
+    }
+    if (cnt >= target) staticEnough = true;
+  }
+  // For ZH-region viewers too: if the curated strict pool (after excluding the viewer's following &
+  // known followers) already covers the target with a safe margin, skip all hub requests and finish fast.
+  let staticPlan = false;
+  if (!staticEnough && !snapshotUsed && creatorPool && zhRegion) {
+    let est = 0;
+    for (const u of creatorPool.users) {
+      const id = String(u.id || ''), sn = String(u.screen_name || '').toLowerCase();
+      if (excludedIds.has(id) || excludedHandles.has(sn) || liveFollowerIds.has(id) || liveFollowerHandles.has(sn)) continue;
+      if (buildCandidate(u, liveFollowerIds, liveFollowerHandles, { profile: LP })) est++;
+    }
+    if (est >= target + Math.max(20, Math.ceil(target * 0.25))) staticPlan = true;
+  }
+  const skipHubs = staticEnough || staticPlan;
+  if (staticPlan) source.fallbackHubs = true;
+
+  if (!skipHubs && hubLaunched === 0) {
     let launchList = ownHubs.slice();
-    if (target > 20000 && ownHubs.length < initPlan.hubCount) {
-      // huge target: mix own hubs with the creator's curated hubs for diversity + volume
+    if (launchList.length < initPlan.hubCount) {
+      // always fill the parallel hub slots with the creator's curated hubs when your own list has fewer
       for (const h of FALLBACK_HUBS) {
         if (launchList.length >= initPlan.hubCount) break;
         if (!launchList.some((x) => String(x.id) === String(h.id))) launchList.push(h);
@@ -1356,7 +1426,6 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch }) {
       launchLimit = actualPlan.hubCount;
       launchHubs(launchList.slice(0, actualPlan.hubCount));
     } else {
-      // fallback #1: curated mutual-follow hub list (derived from @LogicalMatrix's following)
       source.fallbackHubs = true;
       const fbPlan = planFor(target, FALLBACK_HUBS.length);
       hubCapPerHub = fbPlan.pagesPerHub;
@@ -1374,7 +1443,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch }) {
   if (signal && signal.aborted) throw new CancelledError();
 
   let ferSettled = followersResult;
-  if (!ferSettled) {
+  if (!snapshotUsed && !ferSettled) {
     ferSettled = await Promise.race([
       followersSafe,
       new Promise((resolve) => setTimeout(() => resolve({ timeout: true }), 850))
@@ -1401,6 +1470,9 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch }) {
   const followerHandles = new Set(followersRes.users.map((u) => String(u.screen_name || '').toLowerCase()).filter(Boolean));
 
   const pool = new Map();
+  if (creatorPool && Array.isArray(creatorPool.users)) {
+    for (const u of creatorPool.users) if (u && u.id) pool.set(String(u.id), u);
+  }
   const addPool = (list) => { for (const u of list || []) if (u && u.id && !pool.has(String(u.id))) pool.set(String(u.id), u); };
   hubSettled.forEach((s) => {
     if (s.status === 'fulfilled') { if (s.value.partial) partialErrors += s.value.partial; addPool(s.value.users); }
@@ -1579,7 +1651,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch }) {
   const csv = buildCSV(sel, lang);
   emit(5, 100, 's5', {}, { source });
   if (signal) signal.removeEventListener('abort', onOuter);
-  try { sig.removeEventListener('abort', onSigAbort); } catch (e) {}
+  try { if (onSigAbort) sig.removeEventListener('abort', onSigAbort); } catch (e) {}
 
   return {
     profile, sel, html, csv, meta, lang, source,

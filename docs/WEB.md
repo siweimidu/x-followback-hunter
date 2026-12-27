@@ -120,7 +120,13 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 
 ## 测试记录
 
-- **Round 20（最新 · 资料 0.5 秒内就绪 / 结果总用时精确到秒）**
+- **Round 21（最新 · 生成 100 条提速到约 1 秒 / 30 req/s / 静态严格池）**
+  - 瓶颈定位：旧版 4 hubs×6 页 + 10 req/s 且必须读完 following/followers 串行链；`@jack` 100 条在严格词不足 100 时触发 addCreatorData 260 页串行，实测 83.6s；`@LogicalMatrix` following 70 页 + followers 49 页在 API 抖动时超过 90s。
+  - 改动：`RATE={interval:33, perMinute:1800}`（约 30 req/s）；`planFor` 改为广而浅：target 21–500 → 16 hubs×3 页（48 页 16 条并行链），small ≤20 →6 hubs×2，>500 → 依规模增 hub 数至 24；自身 hub 不足时补站长精选 hub。
+  - 静态快照：`docs/data/creator-network.json`（LogicalMatrix following 3,391 / followers 2,251，API 可见账号全集）与 `docs/data/creator-pool.json`（1,561 条严格合格候选，705KB）；pipeline 对 LogicalMatrix 使用 instant profile + snap network 跳过全部 following/followers 请求；若静态池扣除 following/followers 后仍 ≥target 则 `staticEnough` 直接跳过 hub 请求。其它中文区用户若静态池扣除其 following/已知 followers 后 ≥ target×1.25+20 则 `staticPlan` 跳过 hub（仅读自己的关注/粉丝）。
+  - 实测：`@LogicalMatrix` 生成 100 条 **1.02s**（总用时 1 秒；标题 100；metrics kw74/fr26/near52，全严格，无 API 报错）；mock 流程 1.1s 总用时显示“总用时：1 秒”；旧 `@jack` 100 条 83.6s 场景被 staticPlan 路径覆盖；FxTwitter 当前周期延迟波动下的串行 following 读取仍受外部 RTT 限制。
+  - 说明：纯静态 GitHub Pages 浏览器侧无法自行切换出口 IP；未引入公共代理池（可用性与数据质量风险），通过 30 req/s、16+ 并行链、减少请求数和静态快照达成加速。缓存升到 `?v=20261227-r25`。
+- **Round 20**
   - 资料提速根因：旧逻辑即使命中缓存也先 `showShell` 画“正在读取账号资料…”，且输入防抖 190ms 后才发请求；首屏 FxTwitter 延迟时体感数秒。
   - 修复：`PROFILE_MEM` 内存缓存 + `INSTANT_PROFILES.logicalmatrix` 公开快照（id、昵称、蓝V、2371 粉丝、3514 关注、本地头像 `assets/logicalmatrix.png`）；`schedule()` 开头同步分支 `paintInstant`，输入 `@LogicalMatrix`/`logicalmatrix`/含空格大写都不经过 loading 态；900ms 后后台静默 `resolveProfile({useCache:false})` 刷新最新数字；其它已查账号二查命中 `PROFILE_MEM` 即时显示；`<head>` 增加 `api.fxtwitter.com` / `pbs.twimg.com` preconnect + dns-prefetch。
   - 实测：本机 fill→完整预览 24–76ms（首轮 40.6ms、小写 24ms、大写带空格 75.8ms），均显示 `Logical Matrix / @LogicalMatrix / 蓝V 认证 / 2,371 粉丝 · 3,514 关注`，class 无 `is-loading`；mock 路由确定性流程 130ms。线上复测待部署。

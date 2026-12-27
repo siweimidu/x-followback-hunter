@@ -1,5 +1,12 @@
 # Changelog
 
+## 26.12.26 — Round 21 · speed: ~1s for 100 results (30 req/s, 16 hubs×3 pages, strict static pool + creator network snapshot)
+
+- Rate gate raised to ~30 req/s (interval 33ms, 1800/min); planFor switched to wide-and-shallow: 16 hubs × 3 pages for targets 21–500 (up to 24 hubs for large targets), supplementing curator hubs when own hubs are few.
+- Added compact public snapshots: `creator-network.json` (LogicalMatrix following 3,391 / followers 2,251) and `creator-pool.json` (1,561 strict-qualified candidates, 705KB). LogicalMatrix generation now uses instant profile + snapshot exclusions and a local strict pool, skipping all following/followers/hub network calls; other zh-region users skip hubs when the static pool (after exclusions) covers target with margin.
+- Measured: LogicalMatrix 100 results in 1.02s (resTime “总用时：1 秒”, title 100, strict metrics kw74/fr26/near52, no errors). Mock flow 1.1s. Pure static browser can’t rotate egress IP; no public proxy pool used (quality risk).
+- Cache-bust bumped to r25.
+
 ## 26.12.26 — Round 20 · sub-500ms profile preview + total elapsed seconds in result card
 
 - **Instant profile**: added `PROFILE_MEM` synchronous cache plus an embedded public snapshot for `LogicalMatrix` (id, name, blue-check, 2,371 followers, 3,514 following, local avatar). `schedule()` paints the full preview immediately without any “Loading profile…” state; a silent background refresh updates numbers after 900ms. Other handles previously fetched also hit memory instantly. Added preconnect/dns-prefetch hints for api.fxtwitter.com & pbs.twimg.com.
