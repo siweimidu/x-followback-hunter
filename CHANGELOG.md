@@ -1,5 +1,11 @@
 # Changelog
 
+## 26.12.26 — Round 25 · profile preview 2.4s cap + background fill; fewer parallel probes
+
+- Reduced profile probes to 7 direct cache-key variants (raw / mid-caps / upper / @prefix / random case / trailing slash / v1); dropped ineffective relay handle variants.
+- Preview hard cap 2.4s: spinner stops, neutral six-language hint “Slow network — details are still loading; you can generate now”; late profile resolution fills the card automatically. Generation keeps 3.2s profile cap and pool fallback.
+- INSTANT_PROFILES contains only the creator logicalmatrix. Cache-bust bumped to r29.
+
 ## 26.12.26 — Round 24 · fast arbitrary-handle profile + egress rotation + pool-first 0.8s list budget
 
 - Profile lookup: `fastProfileLookup` now races ~20 cache-key variants per handle (mixed/upper/random case, @prefix, trailing slash, v1) to bypass FxTwitter's stale lowercase 404; fallback serial retries reduced to 2 variants × 1 try (2.6s timeout).

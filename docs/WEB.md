@@ -120,7 +120,12 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 
 ## 测试记录
 
-- **Round 24（最新 · 任意账号资料多源竞速 + IP 出口轮换 + 0.8s 名单预算）**
+- **Round 25（最新 · 资料预览 2.4s 硬上限 + 后台补全 + 少并发防限流）**
+  - 资料竞速精简为 5 个大小写变体（raw / 中间大写 / 全大写 / @前缀 / 随机大小写）+ 尾斜杠 + v1（共 7 路直接请求），去掉无效的 relay handle 变体，总超时 3.9s。
+  - 预览 `runFetch` 增加 2.4s 硬上限：超时立即停止 loading 动画，显示中性文案“网络较慢，资料仍在后台补全；可直接生成”（6 语言更新，不再是报错样式文案），后台 promise 落地后自动补全卡片；`profile-preview.is-failed` 只降饱和不显红。
+  - 生成端不再被资料卡死：profile 等待 3.2s 后降级空资料，直接走严格池；实测本地代理：elonmusk 预览 2.64s 停止转圈并显示中性提示，生成 100 条 wall 4.20s / title 100 / resTime 4 秒 / source 仅站长数据 / errs=[]；jack 预览同样 2.66s 停止转圈。网络畅通时资料仍约 1–2.8s 正常补全（此前本地 1.87s / 2.77s）。
+  - 未内置任何非站长账号资料：`INSTANT_PROFILES` 仅 `logicalmatrix` 一项。缓存升到 `?v=20261227-r29`。
+- **Round 24**
   - 资料慢/报错根因：FxTwitter 对精确小写 handle 路径（elonmusk / jack）命中陈旧 404 缓存；旧 `fastProfileLookup` 只试 raw/lower，失败后又串行多轮重试造成长时间“正在读取/读取失败”。
   - 修复：`fastProfileLookup` 生成多种大小写（原样、全大写、中间大写、交替大小写、随机大小写、@前缀、尾斜杠、v1）+ CORS 中继变体，共 ~20 路并发竞速，`Promise.any` 首个有效 user 即返回，总超时 4.8s；`resolveProfile` 失败回退仅保留 2 个变体×1 次、2.6s 超时，不再串行长等。
   - IP 轮换：`CORS_RELAYS` 新增 CORS 中继（`cors-get-proxy.sirjosh.workers.dev`，CORS *，不同出口 IP）；`apiGet` 在 403/429/451/5xx/网络错误时自动切换 direct→relay→direct 并缩短退避（120–320ms），列表按 ID 请求可经中继成功；profile 竞速同时带直连与 relay URL。**未内置任何非站长账号资料/ID**，仅站长 `@LogicalMatrix` 快照保留。

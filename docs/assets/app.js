@@ -22,7 +22,7 @@ const I18N = {
     ppFollowers: '{n} 粉丝', ppFollowing: '{n} 关注', ppVerified: '蓝V 认证', ppNotVerified: '未认证',
     proofRuns: '次已完成的生成', proofUsers: '位账号用过', sphereHint: '拖动旋转',
     proofEyebrow: '工具实时使用记录', globeNote: '头像球里的每一个头像，都来自真实使用过本工具的 X 账号；球体会自动旋转，也可以拖动查看。',
-    ppLoading: '正在读取账号资料…', ppUnavailable: '资料暂时读取失败，生成时会自动重试',
+    ppLoading: '正在读取账号资料…', ppUnavailable: '网络较慢，资料仍在后台补全；可直接生成',
     sourcePrefix: '数据来源：', sourceOwn: '你关注列表里的互关 hub', sourceFallbackHubs: '站长 @LogicalMatrix 的数据（互关 hub 列表 + 公开关注/粉丝）', sourceAccountsTpl: '使用过本工具的账号的公开关注/粉丝列表', sourceExpanded: '按公开关注链自动扩展候选池',
     regionMatch: '目标语言地区匹配', regionMatchOn: '仅匹配当前界面语言地区（简体中文）', regionMatchOff: '未勾选：不限地区，全球严格合格的蓝V都纳入', regionBadge: '简中', regionBadgeAll: '全球',
     progressTitle: '正在为你筛选', doneEyebrow: '已完成',
@@ -72,7 +72,7 @@ const I18N = {
     ppFollowers: '{n} 粉絲', ppFollowing: '{n} 追蹤', ppVerified: '藍V 認證', ppNotVerified: '未認證',
     proofRuns: '次已完成的生成', proofUsers: '個帳號用過', sphereHint: '拖曳旋轉',
     proofEyebrow: '工具即時使用紀錄', globeNote: '頭像球裡的每一個頭像，都來自真實使用過本工具的 X 帳號；球體會自動旋轉，也可以拖曳檢視。',
-    ppLoading: '正在讀取帳號資料…', ppUnavailable: '資料暫時讀取失敗，生成時會自動重試',
+    ppLoading: '正在讀取帳號資料…', ppUnavailable: '網路較慢，資料仍在背景補全；可直接生成',
     sourcePrefix: '資料來源：', sourceOwn: '你追蹤清單裡的互關 hub', sourceFallbackHubs: '站長 @LogicalMatrix 的資料（互關 hub 清單 + 公開追蹤/粉絲）', sourceAccountsTpl: '使用過本工具的帳號的公開追蹤/粉絲清單', sourceExpanded: '按公開追蹤鏈自動擴展候選池',
     regionMatch: '目標語言地區匹配', regionMatchOn: '僅匹配目前介面語言地區（繁體中文）', regionMatchOff: '未勾選：不限地區，全球嚴格合格的藍V都納入', regionBadge: '繁中', regionBadgeAll: '全球',
     progressTitle: '正在為你篩選', doneEyebrow: '已完成',
@@ -122,7 +122,7 @@ const I18N = {
     ppFollowers: '{n} followers', ppFollowing: '{n} following', ppVerified: 'Verified', ppNotVerified: 'Not verified',
     proofRuns: 'completed runs', proofUsers: 'accounts used', sphereHint: 'Drag to rotate',
     proofEyebrow: 'Live usage on Follow-back Hunter', globeNote: 'Every avatar in the globe belongs to an X account that actually used this tool. The globe rotates automatically — drag it to explore.',
-    ppLoading: 'Loading profile…', ppUnavailable: 'Profile is slow to respond — generation will retry automatically',
+    ppLoading: 'Loading profile…', ppUnavailable: 'Slow network — details are still loading; you can generate now',
     sourcePrefix: 'Data source: ', sourceOwn: 'mutual-follow hubs in your following list', sourceFallbackHubs: "@LogicalMatrix's data (mutual-follow hub list + public following/followers)", sourceAccountsTpl: 'public following/followers lists of accounts that used this tool', sourceExpanded: 'expanded via public following chains',
     regionMatch: 'Language region', regionMatchOn: 'Checked: only the current UI language region (English)', regionMatchOff: 'Unchecked: no region limit — strict-qualified blue checks worldwide', regionBadge: 'EN', regionBadgeAll: 'Global',
     progressTitle: 'Finding your follow-backs', doneEyebrow: 'Done',
@@ -172,7 +172,7 @@ const I18N = {
     ppFollowers: 'フォロワー {n}', ppFollowing: 'フォロー {n}', ppVerified: '認証済み', ppNotVerified: '未認証',
     proofRuns: '回の生成完了', proofUsers: 'アカウントが利用', sphereHint: 'ドラッグで回転',
     proofEyebrow: 'Follow-back Hunter の利用状況', globeNote: '球体のひとつひとつのアバターは、実際にこのツールを使った X アカウントです。自動で回転し、ドラッグでも回せます。',
-    ppLoading: 'プロフィールを取得中…', ppUnavailable: 'プロフィールを取得できません。生成時に自動で再試行します',
+    ppLoading: 'プロフィールを取得中…', ppUnavailable: 'ネットワークが遅いため詳細をバックグラウンドで取得中。今すぐ生成できます',
     sourcePrefix: 'データ元：', sourceOwn: 'あなたのフォロー一覧にある相互フォロー hub', sourceFallbackHubs: '@LogicalMatrix のデータ（相互フォロー hub リスト + 公開フォロー/フォロワー）', sourceAccountsTpl: 'このツールを使ったアカウントの公開フォロー/フォロワー一覧', sourceExpanded: '公開フォロー連鎖で候補プールを自動拡張',
     regionMatch: '地域一致', regionMatchOn: 'チェック：現在の表示言語の地域のみ（日本語）', regionMatchOff: '未チェック：地域制限なし — 世界の厳格合格アカウントを対象', regionBadge: '日本語', regionBadgeAll: '世界',
     progressTitle: 'フォローバック候補を選別中', doneEyebrow: '完了',
@@ -222,7 +222,7 @@ const I18N = {
     ppFollowers: '팔로워 {n}', ppFollowing: '팔로잉 {n}', ppVerified: '인증됨', ppNotVerified: '미인증',
     proofRuns: '회 완료된 생성', proofUsers: '계정 사용', sphereHint: '드래그하여 회전',
     proofEyebrow: 'Follow-back Hunter 실시간 사용 현황', globeNote: '구체 안의 모든 아바타는 이 도구를 실제로 사용한 X 계정입니다. 자동으로 회전하며 드래그해서 살펴볼 수 있습니다.',
-    ppLoading: '프로필을 불러오는 중…', ppUnavailable: '프로필을 불러오지 못했습니다. 생성 시 자동으로 다시 시도합니다',
+    ppLoading: '프로필을 불러오는 중…', ppUnavailable: '네트워크가 느려 정보를 백그라운드에서 불러오는 중입니다. 바로 생성할 수 있습니다',
     sourcePrefix: '데이터 출처: ', sourceOwn: '내 팔로잉 목록의 맞팔 허브', sourceFallbackHubs: '@LogicalMatrix의 데이터(맞팔 허브 목록 + 공개 팔로잉/팔로워)', sourceAccountsTpl: '이 도구를 사용한 계정의 공개 팔로잉/팔로워 목록', sourceExpanded: '공개 팔로잉 체인으로 후보 풀 자동 확장',
     regionMatch: '지역 일치', regionMatchOn: '체크: 현재 UI 언어 지역만 일치(한국어)', regionMatchOff: '체크 해제: 지역 제한 없음 — 전 세계 엄격 합격 계정 포함', regionBadge: '한국어', regionBadgeAll: '전체',
     progressTitle: '맞팔 후보를 찾는 중', doneEyebrow: '완료',
@@ -272,7 +272,7 @@ const I18N = {
     ppFollowers: '{n} followers', ppFollowing: '{n} following', ppVerified: 'Đã xác minh', ppNotVerified: 'Chưa xác minh',
     proofRuns: 'lượt tạo hoàn tất', proofUsers: 'tài khoản đã dùng', sphereHint: 'Kéo để xoay',
     proofEyebrow: 'Dữ liệu sử dụng trực tiếp trên Follow-back Hunter', globeNote: 'Mỗi ảnh đại diện trong quả cầu đều là một tài khoản X đã thực sự dùng công cụ này. Quả cầu tự xoay — kéo để khám phá.',
-    ppLoading: 'Đang tải hồ sơ…', ppUnavailable: 'Tạm thời chưa tải được hồ sơ — khi tạo danh sách sẽ tự thử lại',
+    ppLoading: 'Đang tải hồ sơ…', ppUnavailable: 'Mạng chậm — thông tin vẫn đang tải ngầm; bạn có thể tạo ngay',
     sourcePrefix: 'Nguồn dữ liệu: ', sourceOwn: 'các hub follow-back trong danh sách following của bạn', sourceFallbackHubs: 'dữ liệu của @LogicalMatrix (danh sách hub follow-back + following/followers công khai)', sourceAccountsTpl: 'danh sách following/followers công khai của các tài khoản đã dùng công cụ', sourceExpanded: 'mở rộng pool qua chuỗi following công khai',
     regionMatch: 'Ngôn ngữ', regionMatchOn: 'Đã chọn: chỉ khu vực ngôn ngữ giao diện hiện tại (Tiếng Việt)', regionMatchOff: 'Bỏ chọn: không giới hạn khu vực — gồm mọi tài khoản đạt chuẩn nghiêm ngặt toàn cầu', regionBadge: 'VI', regionBadgeAll: 'Toàn cầu',
     progressTitle: 'Đang lọc cho bạn', doneEyebrow: 'Hoàn tất',
@@ -522,21 +522,16 @@ async function fastProfileLookup(handle, signal) {
   const alt = raw.split('').map((c, i) => (i % 2 ? c.toUpperCase() : c.toLowerCase())).join('');
   const rnd = raw.split('').map((c) => (Math.random() < 0.5 ? c.toUpperCase() : c.toLowerCase())).join('');
   const upper = raw.toUpperCase();
-  const variants = Array.from(new Set([raw, upper, capMix, cap, rnd, alt, '@' + raw]));
+  const variants = Array.from(new Set([raw, capMix, upper, '@' + raw, rnd]));
   const urls = [];
   for (const h of variants) {
     const e = encodeURIComponent(h);
     urls.push(API_BASE + '/2/profile/' + e + '?cb=' + base + Math.random().toString(36).slice(2, 5));
   }
-  urls.push(API_BASE + '/2/profile/' + encodeURIComponent(cap) + '/?cb=' + base + 's');
-  urls.push(API_BASE + '/' + encodeURIComponent(cap) + '?cb=' + base + 'v1');
-  // egress rotation variants: same fresh cache keys through the CORS relay IP
-  for (const h of Array.from(new Set([rnd, cap, '@' + raw]))) {
-    const t = API_BASE + '/2/profile/' + encodeURIComponent(h) + '?cb=' + base + 'r' + Math.random().toString(36).slice(2, 4);
-    urls.push(egressUrl(t, 1));
-  }
+  urls.push(API_BASE + '/2/profile/' + encodeURIComponent(capMix) + '/?cb=' + base + 's');
+  urls.push(API_BASE + '/' + encodeURIComponent(capMix) + '?cb=' + base + 'v1');
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 4800);
+  const timer = setTimeout(() => ctrl.abort(), 3900);
   const onAbort = () => ctrl.abort();
   if (signal) {
     if (signal.aborted) { clearTimeout(timer); return null; }
@@ -1214,9 +1209,9 @@ let templatesPromise = null;
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetch('assets/dashboard-shell.html?v=20261227-r28').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
-    fetch('assets/dashboard.css?v=20261227-r28').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
-    fetch('assets/dashboard-runtime.js?v=20261227-r28').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
+    fetch('assets/dashboard-shell.html?v=20261227-r29').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
+    fetch('assets/dashboard.css?v=20261227-r29').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
+    fetch('assets/dashboard-runtime.js?v=20261227-r29').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }));
   return templatesPromise;
 }
@@ -2776,21 +2771,33 @@ function initHandlePreview() {
   }
   async function runFetch(my, handle) {
     if (my !== seq) return;
+    const p = fetchProfileShared(handle, null);
     let u = null;
-    try { u = await fetchProfileShared(handle, null); } catch (e) { u = null; }
+    try {
+      u = await Promise.race([
+        p,
+        new Promise((resolve) => setTimeout(() => resolve(null), 2400))
+      ]);
+    } catch (e) { u = null; }
     if (my !== seq) return;
-    if (u && (u.screen_name || u.id)) {
-      PROFILE_MEM.set(String(u.screen_name || handle).toLowerCase(), u);
-      app.ppProfile = u; app.ppPending = null;
+    const paint = (prof) => {
+      PROFILE_MEM.set(String(prof.screen_name || handle).toLowerCase(), prof);
+      app.ppProfile = prof; app.ppPending = null;
       renderProfilePreview();
-      if (u.avatar_url) loadTile(String(u.avatar_url).replace('_normal.', '_200x200.'), my);
+      if (prof.avatar_url) loadTile(String(prof.avatar_url).replace('_normal.', '_200x200.'), my);
       else { ico.classList.remove('loading'); if (!ico.classList.contains('has-avatar')) { img.hidden = true; } }
-    } else {
-      app.ppProfile = null; app.ppPending = { handle, state: 'failed' };
-      renderProfilePreview();
-      ico.classList.remove('loading');
-      if (!ico.classList.contains('has-avatar')) img.hidden = true;
-    }
+    };
+    if (u && (u.screen_name || u.id)) { paint(u); return; }
+    // still pending: stop the spinner now, keep fetching in background, and fill the card when it lands
+    p.then((late) => {
+      if (!late || !(late.screen_name || late.id)) return;
+      PROFILE_MEM.set(String(late.screen_name || handle).toLowerCase(), late);
+      if (my === seq && !app.ppProfile && app.ppPending && app.ppPending.handle === handle) paint(late);
+    }).catch(() => {});
+    app.ppProfile = null; app.ppPending = { handle, state: 'failed' };
+    renderProfilePreview();
+    ico.classList.remove('loading');
+    if (!ico.classList.contains('has-avatar')) img.hidden = true;
   }
   function showShell(handle, my) {
     ico.classList.add('loading'); ico.classList.remove('has-avatar'); img.hidden = true; img.removeAttribute('src');
