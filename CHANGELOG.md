@@ -1,5 +1,11 @@
 # Changelog
 
+## 26.12.26 — Round 35 · Chinese GitHub About/README + all README screenshots refreshed
+
+- GitHub repo description and README title/badges/captions localized to Chinese; About description rewritten in Chinese.
+- Synced live ledger 9 accounts / 40 runs; refreshed all 7 assets screenshots (preview, web-home, web-proof-few, web-proof-many, web-result, web-sections, web-dashboard-en) after avatars loaded.
+- Cache-bust unchanged r38; docs/WEB updated.
+
 ## 26.12.26 — Round 34 · dashboard bulk-open buttons fixed with honest batch queue panel
 
 - Reproduced: Chrome blocks multi-tab window.open loops; open10 opened 0 tabs, openall 6/100, yet toast always claimed 10/100 requested.

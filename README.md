@@ -1,4 +1,4 @@
-﻿# X Follow-back Hunter
+# 回关型蓝V猎手（X Follow-back Hunter）
 
 **版本：`26.12.26`**
 
@@ -7,11 +7,11 @@
 > 有 **网页版（GitHub Pages）** 与 **本地 Python 脚本** 两种用法 —— 全部 **不登录、不读 Cookie、不要 API Key、零 token**。
 
 <p>
-  <img alt="Python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-c96442?style=flat-square&labelColor=3d3929">
-  <img alt="LLM tokens: 0" src="https://img.shields.io/badge/LLM_tokens-0-788c5d?style=flat-square&labelColor=3d3929">
-  <img alt="API: FxTwitter public v2" src="https://img.shields.io/badge/API-FxTwitter_public_v2-b0562f?style=flat-square&labelColor=3d3929">
-  <img alt="Security: no login, no cookie, read-only" src="https://img.shields.io/badge/security-no_login_%C2%B7_no_cookie_%C2%B7_read--only-788c5d?style=flat-square&labelColor=3d3929">
-  <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-6e6d68?style=flat-square&labelColor=3d3929">
+  <img alt="Python 3.9 及以上" src="https://img.shields.io/badge/python-3.9%2B-c96442?style=flat-square&labelColor=3d3929">
+  <img alt="大模型 Token：0" src="https://img.shields.io/badge/LLM_tokens-0-788c5d?style=flat-square&labelColor=3d3929">
+  <img alt="接口：FxTwitter 公开 v2" src="https://img.shields.io/badge/API-FxTwitter_public_v2-b0562f?style=flat-square&labelColor=3d3929">
+  <img alt="安全：不登录 · 不读 Cookie · 只读" src="https://img.shields.io/badge/security-no_login_%C2%B7_no_cookie_%C2%B7_read--only-788c5d?style=flat-square&labelColor=3d3929">
+  <img alt="开源许可：MIT" src="https://img.shields.io/badge/license-MIT-6e6d68?style=flat-square&labelColor=3d3929">
 </p>
 
 ![看板预览](assets/preview.png)
@@ -66,12 +66,12 @@
 - **纯静态站点**：GitHub Pages 只托管 `docs/` 里的 HTML/CSS/JS。所有 API 请求从你的浏览器直接发往 `api.fxtwitter.com`，不经过任何中转服务器。
 - 实现细节、采样公式、限流、i18n、动效与测试记录：[`docs/WEB.md`](docs/WEB.md)
 
-![当前网页版首页（2 位账号 · 重叠头像链 · 圆形头像）](assets/web-home.png)
-![2–23 位 · 你的头像固定在左、其余不重复重叠左右滚动](assets/web-proof-few.png)
+![当前网页版首页（快捷数量 · 候选池开关 · 地区匹配 · 真实使用统计）](assets/web-home.png)
+![2–23 位 · 你的头像与使用过工具的账号组成重叠头像链](assets/web-proof-few.png)
 ![≥24 位 · 左大 3D 头像球 + 右使用记录介绍（可拖拽惯性旋转）](assets/web-proof-many.png)
-![网页版生成结果](assets/web-result.png)
+![网页版生成结果（总用时胶囊 + 排名预览）](assets/web-result.png)
 ![编辑式说明与安全区](assets/web-sections.png)
-![英文导出的看板（标题在左、作者卡在右）](assets/web-dashboard-en.png)
+![英文导出的看板（最新版：移动端卡片列表与批量打开面板）](assets/web-dashboard-en.png)
 
 ---
 

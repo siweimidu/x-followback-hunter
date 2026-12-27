@@ -120,7 +120,11 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 
 ## 测试记录
 
-- **Round 34（最新 · 看板“打开前 10 个 / 打开本页全部”批量打开修复）**
+- **Round 35（最新 · 仓库介绍/GitHub About 中文化 + 全部 README 截图更新为最新）**
+  - GitHub 仓库 About 描述改为中文（网页版+CLI、FxTwitter 公开接口、严格回关型蓝V规则、6 语言看板/CSV、候选池与实时模式说明）；README 标题改为《回关型蓝V猎手（X Follow-back Hunter）》，徽章 alt 与截图说明中文化。
+  - 同步 MantleDB 实时账本为 9 账号/40 runs 并更新静态快照与内联首屏种子；重拍全部 7 张 README 截图：`preview.png`、`web-home.png`、`web-proof-few.png`、`web-proof-many.png`、`web-result.png`、`web-sections.png`、`web-dashboard-en.png`。首页截图含候选池开关/地区匹配/37→40 实时统计与完整头像；3D 球截图含最新双栏布局；结果图含总用时胶囊；英文看板为最新版。
+  - 截图使用带代理的浏览器等待头像全部加载后重拍，并逐张检查；仓库与 `src/assets` 同步更新。
+- **Round 34**
   - 复现：原实现同一次点击循环 `window.open` + 隐藏 `<a target=_blank>` 点击；浏览器弹窗策略只允许部分/全部拦截。实测“打开前 10 个”实际新开 0 页、“打开本页全部”只开 6/100，但 toast 固定写“已尝试打开 10/100 个”，用户看到的就是失败。
   - 修复：`openBatch` 先同步尝试打开，但不再用 toast 假装全部成功；N>1 始终显示批量队列面板 `#batchPanel`（浏览器无法可靠告知实际打开了几个）；面板显示“已请求打开 N 个标签页…”，提供「重试全部剩余」「打开下一个（剩余 N）」「复制剩余 Handle」和每个账号的真实 `<a target=_blank>` 链接；逐个点击/重试完全由用户手势触发，避免再次被拦；关闭/全部点完隐藏；i18n 6 语言补齐。
   - 实测：拦截场景 open10 显示面板 10 行、无虚假成功 toast；点击「打开下一个」队列从 10→9；模拟允许弹窗场景 open10 调用 window.open 10 次、openall 追加 100 次；390 手机面板宽 366、无横向溢出（docW=390）。缓存升到 `?v=20261227-r38`。
