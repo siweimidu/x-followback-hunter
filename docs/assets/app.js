@@ -1209,9 +1209,9 @@ let templatesPromise = null;
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetch('assets/dashboard-shell.html?v=20261227-r30').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
-    fetch('assets/dashboard.css?v=20261227-r30').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
-    fetch('assets/dashboard-runtime.js?v=20261227-r30').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
+    fetch('assets/dashboard-shell.html?v=20261227-r31').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
+    fetch('assets/dashboard.css?v=20261227-r31').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
+    fetch('assets/dashboard-runtime.js?v=20261227-r31').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }));
   return templatesPromise;
 }
@@ -1417,7 +1417,6 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch }) {
       if (raced.timeout) {
         listBudgetHit = true;
         try { if (followCtrl) followCtrl.abort(); } catch (e) {}
-        try { if (fc) fc.abort(); } catch (e) {}
         const rr = await parserDone;
         followingRes = rr.ok ? rr.v : { users: [], pages: pf, partial: 1 };
         if (!rr.ok) partialErrors++;
@@ -1542,7 +1541,8 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch }) {
     followersRes = ferSettled.v;
     if (!followersCut && followersRes.partial) partialErrors += followersRes.partial;
   } else {
-    if (!followersCut && ferSettled && ferSettled.e instanceof CancelledError) throw ferSettled.e;
+    // only a real user-initiated abort propagates as CancelledError; internal budget aborts degrade to partial
+    if (!followersCut && signal && signal.aborted && ferSettled && ferSettled.e instanceof CancelledError) throw ferSettled.e;
     if (!followersCut) partialErrors++;
     followersRes = { users: [], pages: 0, partial: 1 };
   }

@@ -120,7 +120,11 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 
 ## 测试记录
 
-- **Round 25（最新 · 资料预览 2.4s 硬上限 + 后台补全 + 少并发防限流）**
+- **Round 27（最新 · 修复内部超时被误报“已取消本次生成”）**
+  - 根因：Round24 的名单预算在 following 超时分支提前调用 `fc.abort()` 中止 followers；`followersSafe` 立刻以 CancelledError 结算且当时 `followersCut=false`，后续逻辑把内部取消当成用户取消抛出，`startRun` 显示「已取消本次生成。」。
+  - 修复：following 预算超时只 abort `followCtrl`，followers 交给 grace 分支统一先置 `followersCut=true` 再 abort；followersRes 回退分支仅在 `signal.aborted`（真实用户取消）时抛 CancelledError，内部预算中止一律降级为 partial 继续出结果。
+  - 实测（本地代理）：@IRDD12 资料 2.63s 显示 762 粉丝 · 715 关注；关闭地区匹配、目标 500 → wall 1.94s，标题「500 个回关型蓝V，已筛好。」，resTime「总用时：1 秒」，toast 为自动下载提示而非取消，metrics 500/average（动画中 498→500）/ kw496 / fr42 / near485 / median3,665，errs=[]。连续测 elonmusk / jack / sama 100 条均 1.8s 成功、无取消提示。缓存升到 `?v=20261227-r31`。
+- **Round 25**
   - 资料竞速精简为 5 个大小写变体（raw / 中间大写 / 全大写 / @前缀 / 随机大小写）+ 尾斜杠 + v1（共 7 路直接请求），去掉无效的 relay handle 变体，总超时 3.9s。
   - 预览 `runFetch` 增加 2.4s 硬上限：超时立即停止 loading 动画，显示中性文案“网络较慢，资料仍在后台补全；可直接生成”（6 语言更新，不再是报错样式文案），后台 promise 落地后自动补全卡片；`profile-preview.is-failed` 只降饱和不显红。
   - 生成端不再被资料卡死：profile 等待 3.2s 后降级空资料，直接走严格池；实测本地代理：elonmusk 预览 2.64s 停止转圈并显示中性提示，生成 100 条 wall 4.20s / title 100 / resTime 4 秒 / source 仅站长数据 / errs=[]；jack 预览同样 2.66s 停止转圈。网络畅通时资料仍约 1–2.8s 正常补全（此前本地 1.87s / 2.77s）。

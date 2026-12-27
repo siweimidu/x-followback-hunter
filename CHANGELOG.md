@@ -1,4 +1,10 @@
-﻿# Changelog
+# Changelog
+
+## 26.12.26 — Round 27 · fix false “Generation cancelled” from internal follower budget abort
+
+- Following-budget timeout no longer aborts the followers controller early; followers are cancelled only in the grace path after `followersCut=true`.
+- Internal abort/CancelledError from followers degrades to partial results unless the user actually pressed cancel (`signal.aborted`). Fixes the “已取消本次生成。” toast appearing during normal generation.
+- Verified @IRDD12 500 results global: wall 1.94s, title 500, resTime 1s, toast auto-download, strict metrics, no errors; elonmusk/jack/sama 100 all ~1.8s with no cancel toast. Cache-bust r31.
 
 ## 26.12.26 — Round 25 · profile preview 2.4s cap + background fill; fewer parallel probes
 
