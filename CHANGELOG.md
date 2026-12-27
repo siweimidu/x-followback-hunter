@@ -1,5 +1,12 @@
 # Changelog
 
+## 26.12.26 — Round 22 · exact requested count (100/100) across region modes; per-language strict pools; anonymous source
+
+- Rebuilt strict pools using the page's own JS buildCandidate/langProfile on 48,552 hub users: zh-CN 1,560, all 2,633, en 209, ja 303, vi 155, ko 26; added creator-pool-{all,en,ja,ko,vi}.json. Earlier pool/JS mismatch and regionOff skipping caused the 82/100 shortfall.
+- runPipeline now selects pool per region/language and staticEnough/staticPlan work for all region modes (off → all pool). Verified local: zh 100/100 in 2.74s wall with resTime 1s; region-off 100/100 in 1.44s; strict rules unchanged.
+- Privacy: removed used-account handles from all six sourceAccountsTpl strings and stopped interpolating source.accounts in sourceText; source only names creator @LogicalMatrix or anonymous “accounts that used this tool”.
+- Cache-bust bumped to r26.
+
 ## 26.12.26 — Round 21 · speed: ~1s for 100 results (30 req/s, 16 hubs×3 pages, strict static pool + creator network snapshot)
 
 - Rate gate raised to ~30 req/s (interval 33ms, 1800/min); planFor switched to wide-and-shallow: 16 hubs × 3 pages for targets 21–500 (up to 24 hubs for large targets), supplementing curator hubs when own hubs are few.

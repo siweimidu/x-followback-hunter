@@ -41,7 +41,8 @@
   - 线上不提供合成 demo 路由/单独演示站；球体展示效果见 README / `assets/web-proof-many.png` 的截图演示。
 - **更快的并行抓取与结果缓存**：
   - **并行极限抓取**：全局限速提升到 **30 req/s（每分钟 1800）**；默认 100 条时采用 **16 个互关 hub 并行 × 3 页**（广而浅，最多 20~24 链并行），目标越大自动扩展；following 流里凑够 hub 就提前开抓；
-  - **静态严格候选池 + 站长网络快照**：`data/creator-pool.json` 内置 1,561 条通过严格蓝V+双方互不关注+比例+回关词预筛的候选；`data/creator-network.json` 内置 `@LogicalMatrix` 完整公开 following / followers 快照。生成 `@LogicalMatrix` 的 100 条直接本地排除与选取，**0 次 hub 网络请求**，实测总耗时约 **1 秒**；其它中文区账号若候选池扣除其 following/已取 followers 后仍足够，也直接跳过 hub 请求，仅需读账号自己的关注/粉丝；
+  - **静态严格候选池 + 站长网络快照**：`data/creator-pool.json` 内置 1,560 条经页面同款 JS 严格规则预筛的简中候选；另有 `creator-pool-all.json`（2,633）、`-en`（209）、`-ja`（303）、`-vi`（155）、`-ko`（26）；`data/creator-network.json` 内置 `@LogicalMatrix` 完整公开 following / followers 快照。生成 `@LogicalMatrix` 的 100 条直接本地排除与选取，**0 次 hub 网络请求**，实测严格返回 **100/100**（简中与关闭地区匹配均 100），总用时约 1 秒；其它同区账号若候选池扣除其 following/已取 followers 后仍足够，也直接跳过 hub 请求；
+  - **数据来源匿名化**：结果卡 `#resSource` 只说明“使用过本工具的账号的公开关注/粉丝列表”，**不列出任何使用过工具的账号 handle**；仅保留站长 `@LogicalMatrix` 的数据说明；
   - 关注 / 粉丝列表共用 30 req/s 限速并发，hub 抓取与粉丝抓取重叠；
   - IndexedDB 缓存：列表 15 分钟、资料 20 分钟；同账号重复生成实测 **0.1 秒完成**（命中内存缓存），冷启动耗时取决于 FxTwitter 分页延迟（每页约 50 条，cursor 顺序翻页）。
   - 个人资料读取并行赛跑多个公开入口并预热缓存：资料条从弹出到补齐实测 **0.3 秒**（重复输入 0.2 秒）；加载态用**渐变底 + 首字母**替代可能 404 的头像图，真实头像加载成功后才淡入，不会再出现破图图标。

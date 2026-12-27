@@ -23,7 +23,7 @@ const I18N = {
     proofRuns: '次已完成的生成', proofUsers: '位账号用过', sphereHint: '拖动旋转',
     proofEyebrow: '工具实时使用记录', globeNote: '头像球里的每一个头像，都来自真实使用过本工具的 X 账号；球体会自动旋转，也可以拖动查看。',
     ppLoading: '正在读取账号资料…', ppUnavailable: '资料暂时读取失败，生成时会自动重试',
-    sourcePrefix: '数据来源：', sourceOwn: '你关注列表里的互关 hub', sourceFallbackHubs: '站长 @LogicalMatrix 的数据（互关 hub 列表 + 公开关注/粉丝）', sourceAccountsTpl: '使用过本工具的账号（{accounts}）的公开关注/粉丝列表', sourceExpanded: '按公开关注链自动扩展候选池',
+    sourcePrefix: '数据来源：', sourceOwn: '你关注列表里的互关 hub', sourceFallbackHubs: '站长 @LogicalMatrix 的数据（互关 hub 列表 + 公开关注/粉丝）', sourceAccountsTpl: '使用过本工具的账号的公开关注/粉丝列表', sourceExpanded: '按公开关注链自动扩展候选池',
     regionMatch: '目标语言地区匹配', regionMatchOn: '仅匹配当前界面语言地区（简体中文）', regionMatchOff: '未勾选：不限地区，全球严格合格的蓝V都纳入', regionBadge: '简中', regionBadgeAll: '全球',
     progressTitle: '正在为你筛选', doneEyebrow: '已完成',
     p1: '读取账号资料', p2: '读取你的关注 / 粉丝', p3: '从互关 hub 采样候选', p4: '筛选与打分', p5: '生成 HTML 看板与 CSV',
@@ -73,7 +73,7 @@ const I18N = {
     proofRuns: '次已完成的生成', proofUsers: '個帳號用過', sphereHint: '拖曳旋轉',
     proofEyebrow: '工具即時使用紀錄', globeNote: '頭像球裡的每一個頭像，都來自真實使用過本工具的 X 帳號；球體會自動旋轉，也可以拖曳檢視。',
     ppLoading: '正在讀取帳號資料…', ppUnavailable: '資料暫時讀取失敗，生成時會自動重試',
-    sourcePrefix: '資料來源：', sourceOwn: '你追蹤清單裡的互關 hub', sourceFallbackHubs: '站長 @LogicalMatrix 的資料（互關 hub 清單 + 公開追蹤/粉絲）', sourceAccountsTpl: '使用過本工具的帳號（{accounts}）的公開追蹤/粉絲清單', sourceExpanded: '按公開追蹤鏈自動擴展候選池',
+    sourcePrefix: '資料來源：', sourceOwn: '你追蹤清單裡的互關 hub', sourceFallbackHubs: '站長 @LogicalMatrix 的資料（互關 hub 清單 + 公開追蹤/粉絲）', sourceAccountsTpl: '使用過本工具的帳號的公開追蹤/粉絲清單', sourceExpanded: '按公開追蹤鏈自動擴展候選池',
     regionMatch: '目標語言地區匹配', regionMatchOn: '僅匹配目前介面語言地區（繁體中文）', regionMatchOff: '未勾選：不限地區，全球嚴格合格的藍V都納入', regionBadge: '繁中', regionBadgeAll: '全球',
     progressTitle: '正在為你篩選', doneEyebrow: '已完成',
     p1: '讀取帳號資料', p2: '讀取你的追蹤 / 粉絲', p3: '從互關 hub 取樣候選', p4: '篩選與評分', p5: '產生 HTML 看板與 CSV',
@@ -123,7 +123,7 @@ const I18N = {
     proofRuns: 'completed runs', proofUsers: 'accounts used', sphereHint: 'Drag to rotate',
     proofEyebrow: 'Live usage on Follow-back Hunter', globeNote: 'Every avatar in the globe belongs to an X account that actually used this tool. The globe rotates automatically — drag it to explore.',
     ppLoading: 'Loading profile…', ppUnavailable: 'Profile is slow to respond — generation will retry automatically',
-    sourcePrefix: 'Data source: ', sourceOwn: 'mutual-follow hubs in your following list', sourceFallbackHubs: "@LogicalMatrix's data (mutual-follow hub list + public following/followers)", sourceAccountsTpl: 'public following/followers lists of accounts that used this tool ({accounts})', sourceExpanded: 'expanded via public following chains',
+    sourcePrefix: 'Data source: ', sourceOwn: 'mutual-follow hubs in your following list', sourceFallbackHubs: "@LogicalMatrix's data (mutual-follow hub list + public following/followers)", sourceAccountsTpl: 'public following/followers lists of accounts that used this tool', sourceExpanded: 'expanded via public following chains',
     regionMatch: 'Language region', regionMatchOn: 'Checked: only the current UI language region (English)', regionMatchOff: 'Unchecked: no region limit — strict-qualified blue checks worldwide', regionBadge: 'EN', regionBadgeAll: 'Global',
     progressTitle: 'Finding your follow-backs', doneEyebrow: 'Done',
     p1: 'Reading your profile', p2: 'Reading following / followers', p3: 'Sampling mutual-follow hubs', p4: 'Filtering & scoring', p5: 'Building HTML & CSV',
@@ -173,7 +173,7 @@ const I18N = {
     proofRuns: '回の生成完了', proofUsers: 'アカウントが利用', sphereHint: 'ドラッグで回転',
     proofEyebrow: 'Follow-back Hunter の利用状況', globeNote: '球体のひとつひとつのアバターは、実際にこのツールを使った X アカウントです。自動で回転し、ドラッグでも回せます。',
     ppLoading: 'プロフィールを取得中…', ppUnavailable: 'プロフィールを取得できません。生成時に自動で再試行します',
-    sourcePrefix: 'データ元：', sourceOwn: 'あなたのフォロー一覧にある相互フォロー hub', sourceFallbackHubs: '@LogicalMatrix のデータ（相互フォロー hub リスト + 公開フォロー/フォロワー）', sourceAccountsTpl: 'このツールを使ったアカウント（{accounts}）の公開フォロー/フォロワー一覧', sourceExpanded: '公開フォロー連鎖で候補プールを自動拡張',
+    sourcePrefix: 'データ元：', sourceOwn: 'あなたのフォロー一覧にある相互フォロー hub', sourceFallbackHubs: '@LogicalMatrix のデータ（相互フォロー hub リスト + 公開フォロー/フォロワー）', sourceAccountsTpl: 'このツールを使ったアカウントの公開フォロー/フォロワー一覧', sourceExpanded: '公開フォロー連鎖で候補プールを自動拡張',
     regionMatch: '地域一致', regionMatchOn: 'チェック：現在の表示言語の地域のみ（日本語）', regionMatchOff: '未チェック：地域制限なし — 世界の厳格合格アカウントを対象', regionBadge: '日本語', regionBadgeAll: '世界',
     progressTitle: 'フォローバック候補を選別中', doneEyebrow: '完了',
     p1: 'プロフィールを取得', p2: 'フォロー / フォロワーを取得', p3: '相互フォロー hub から候補を抽出', p4: 'フィルタとスコアリング', p5: 'HTML ダッシュボードと CSV を生成',
@@ -223,7 +223,7 @@ const I18N = {
     proofRuns: '회 완료된 생성', proofUsers: '계정 사용', sphereHint: '드래그하여 회전',
     proofEyebrow: 'Follow-back Hunter 실시간 사용 현황', globeNote: '구체 안의 모든 아바타는 이 도구를 실제로 사용한 X 계정입니다. 자동으로 회전하며 드래그해서 살펴볼 수 있습니다.',
     ppLoading: '프로필을 불러오는 중…', ppUnavailable: '프로필을 불러오지 못했습니다. 생성 시 자동으로 다시 시도합니다',
-    sourcePrefix: '데이터 출처: ', sourceOwn: '내 팔로잉 목록의 맞팔 허브', sourceFallbackHubs: '@LogicalMatrix의 데이터(맞팔 허브 목록 + 공개 팔로잉/팔로워)', sourceAccountsTpl: '이 도구를 사용한 계정({accounts})의 공개 팔로잉/팔로워 목록', sourceExpanded: '공개 팔로잉 체인으로 후보 풀 자동 확장',
+    sourcePrefix: '데이터 출처: ', sourceOwn: '내 팔로잉 목록의 맞팔 허브', sourceFallbackHubs: '@LogicalMatrix의 데이터(맞팔 허브 목록 + 공개 팔로잉/팔로워)', sourceAccountsTpl: '이 도구를 사용한 계정의 공개 팔로잉/팔로워 목록', sourceExpanded: '공개 팔로잉 체인으로 후보 풀 자동 확장',
     regionMatch: '지역 일치', regionMatchOn: '체크: 현재 UI 언어 지역만 일치(한국어)', regionMatchOff: '체크 해제: 지역 제한 없음 — 전 세계 엄격 합격 계정 포함', regionBadge: '한국어', regionBadgeAll: '전체',
     progressTitle: '맞팔 후보를 찾는 중', doneEyebrow: '완료',
     p1: '프로필 읽는 중', p2: '팔로잉 / 팔로워 읽는 중', p3: '맞팔 허브에서 후보 샘플링', p4: '필터링 및 점수 계산', p5: 'HTML 대시보드 & CSV 생성',
@@ -273,7 +273,7 @@ const I18N = {
     proofRuns: 'lượt tạo hoàn tất', proofUsers: 'tài khoản đã dùng', sphereHint: 'Kéo để xoay',
     proofEyebrow: 'Dữ liệu sử dụng trực tiếp trên Follow-back Hunter', globeNote: 'Mỗi ảnh đại diện trong quả cầu đều là một tài khoản X đã thực sự dùng công cụ này. Quả cầu tự xoay — kéo để khám phá.',
     ppLoading: 'Đang tải hồ sơ…', ppUnavailable: 'Tạm thời chưa tải được hồ sơ — khi tạo danh sách sẽ tự thử lại',
-    sourcePrefix: 'Nguồn dữ liệu: ', sourceOwn: 'các hub follow-back trong danh sách following của bạn', sourceFallbackHubs: 'dữ liệu của @LogicalMatrix (danh sách hub follow-back + following/followers công khai)', sourceAccountsTpl: 'danh sách following/followers công khai của các tài khoản đã dùng công cụ ({accounts})', sourceExpanded: 'mở rộng pool qua chuỗi following công khai',
+    sourcePrefix: 'Nguồn dữ liệu: ', sourceOwn: 'các hub follow-back trong danh sách following của bạn', sourceFallbackHubs: 'dữ liệu của @LogicalMatrix (danh sách hub follow-back + following/followers công khai)', sourceAccountsTpl: 'danh sách following/followers công khai của các tài khoản đã dùng công cụ', sourceExpanded: 'mở rộng pool qua chuỗi following công khai',
     regionMatch: 'Ngôn ngữ', regionMatchOn: 'Đã chọn: chỉ khu vực ngôn ngữ giao diện hiện tại (Tiếng Việt)', regionMatchOff: 'Bỏ chọn: không giới hạn khu vực — gồm mọi tài khoản đạt chuẩn nghiêm ngặt toàn cầu', regionBadge: 'VI', regionBadgeAll: 'Toàn cầu',
     progressTitle: 'Đang lọc cho bạn', doneEyebrow: 'Hoàn tất',
     p1: 'Đọc hồ sơ', p2: 'Đọc following / followers', p3: 'Lấy mẫu từ các hub follow-back', p4: 'Lọc & chấm điểm', p5: 'Tạo bảng HTML & CSV',
@@ -1223,7 +1223,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch }) {
   const runLang = (typeof app !== 'undefined' && app && app.lang) ? app.lang : 'zh-CN';
   const regionOn = regionMatch !== false;
   const LP = regionOn ? langProfile(runLang) : LANG_PROFILES.all;
-  const zhRegion = regionOn && String(runLang).indexOf('zh') === 0;
+  const poolLang = !regionOn ? 'all' : (/^en/.test(runLang) ? 'en' : /^ja/.test(runLang) ? 'ja' : /^ko/.test(runLang) ? 'ko' : /^vi/.test(runLang) ? 'vi' : 'zh');
   let partialErrors = 0;
 
   // ---- phase 1: profile — known handles use the embedded snapshot instantly; others fetch from FxTwitter
@@ -1243,7 +1243,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch }) {
   // creator's own following/followers are bundled as a compact local snapshot:
   // generating for @LogicalMatrix skips ~120 serial list pages and stays fully strict.
   let creatorSnap = null, creatorPool = null;
-  const poolPromise = zhRegion ? fetch('data/creator-pool.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null);
+  const poolPromise = poolLang ? fetch(poolLang === 'zh' ? 'data/creator-pool.json' : 'data/creator-pool-' + poolLang + '.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null);
   if (isCreator) {
     try {
       const [rn, pj] = await Promise.all([fetch('data/creator-network.json', { cache: 'no-store' }), poolPromise]);
@@ -1253,7 +1253,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch }) {
       }
       if (pj && Array.isArray(pj.users)) creatorPool = pj;
     } catch (e) {}
-  } else if (zhRegion) {
+  } else if (poolLang) {
     try { const pj = await poolPromise; if (pj && Array.isArray(pj.users)) creatorPool = pj; } catch (e) {}
   }
   const snapshotUsed = !!(creatorSnap && Array.isArray(creatorSnap.following) && Array.isArray(creatorSnap.followers));
@@ -1384,7 +1384,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch }) {
   // instant path for the creator account in the Chinese region: the bundled strict pool already has enough
   // qualified accounts after excluding the creator's own following/followers — zero hub requests needed.
   let staticEnough = false;
-  if (snapshotUsed && creatorPool && zhRegion) {
+  if (snapshotUsed && creatorPool) {
     const snapFids = new Set(creatorSnap.followers.map((x) => String(Array.isArray(x) ? x[0] : x.id)));
     const snapFhandles = new Set(creatorSnap.followers.map((x) => String(Array.isArray(x) ? x[1] : x.screen_name || '').toLowerCase()).filter(Boolean));
     let cnt = 0;
@@ -1398,7 +1398,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch }) {
   // For ZH-region viewers too: if the curated strict pool (after excluding the viewer's following &
   // known followers) already covers the target with a safe margin, skip all hub requests and finish fast.
   let staticPlan = false;
-  if (!staticEnough && !snapshotUsed && creatorPool && zhRegion) {
+  if (!staticEnough && !snapshotUsed && creatorPool) {
     let est = 0;
     for (const u of creatorPool.users) {
       const id = String(u.id || ''), sn = String(u.screen_name || '').toLowerCase();
@@ -2335,7 +2335,7 @@ function sourceText(info) {
   const parts = [];
   if (info.own) parts.push(T.sourceOwn);
   if (info.fallbackHubs) parts.push(T.sourceFallbackHubs);
-  if (info.accounts && info.accounts.length) parts.push(T.sourceAccountsTpl.replace('{accounts}', info.accounts.map((h) => '@' + h).join(' / ')));
+  if (info.accounts && info.accounts.length) parts.push(T.sourceAccountsTpl);
   if (info.expanded) parts.push(T.sourceExpanded);
   if (!parts.length) return '';
   return T.sourcePrefix + parts.join(' + ');

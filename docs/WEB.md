@@ -120,7 +120,12 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 
 ## 测试记录
 
-- **Round 21（最新 · 生成 100 条提速到约 1 秒 / 30 req/s / 静态严格池）**
+- **Round 22（最新 · 严格返回目标数量 100/100 / 全语言严格池 / 来源匿名化）**
+  - 根因：旧 `creator-pool.json` 与页面 `buildCandidate` 规则不完全同源；关闭地区匹配时 `zhRegion` 为 false 导致不加载池并走完整回退，最终仅 82 条。现在改用页面自身的 `buildCandidate` + `langProfile` 对 48,552 条 hub 原始用户重算，生成各语言严格池：zh-CN 1,560、all 2,633、en 209、ja 303、vi 155、ko 26（`docs/data/creator-pool*.json`）。
+  - 管线按 `regionOn`/界面语言自动加载对应池（`zh`/`all`/`en`/`ja`/`ko`/`vi`），`staticEnough`/`staticPlan` 不再绑定简中；`@LogicalMatrix` 简中与关闭地区匹配均可本地完成。
+  - 实测本地：简中 100 条 → 标题「100 个回关型蓝V，已筛好。」，metrics 100 / kw75 / fr27 / near54 / median1,402，wall 2.74s、resTime 1 秒；关闭地区匹配 → 100 条，metrics 100 / kw100 / fr5 / near100 / median6,849，wall 1.44s；两模式 errs=[]。严格规则零放宽。
+  - 隐私：6 语言 `sourceAccountsTpl` 去掉 `{accounts}` 与括号账号名，`sourceText` 不再拼接 handle；本轮实测来源均为“你关注列表里的互关 hub”，回退路径只显示匿名“使用过本工具的账号的公开关注/粉丝列表”，仅保留“站长 @LogicalMatrix 的数据”。缓存升到 `?v=20261227-r26`。
+- **Round 21**
   - 瓶颈定位：旧版 4 hubs×6 页 + 10 req/s 且必须读完 following/followers 串行链；`@jack` 100 条在严格词不足 100 时触发 addCreatorData 260 页串行，实测 83.6s；`@LogicalMatrix` following 70 页 + followers 49 页在 API 抖动时超过 90s。
   - 改动：`RATE={interval:33, perMinute:1800}`（约 30 req/s）；`planFor` 改为广而浅：target 21–500 → 16 hubs×3 页（48 页 16 条并行链），small ≤20 →6 hubs×2，>500 → 依规模增 hub 数至 24；自身 hub 不足时补站长精选 hub。
   - 静态快照：`docs/data/creator-network.json`（LogicalMatrix following 3,391 / followers 2,251，API 可见账号全集）与 `docs/data/creator-pool.json`（1,561 条严格合格候选，705KB）；pipeline 对 LogicalMatrix 使用 instant profile + snap network 跳过全部 following/followers 请求；若静态池扣除 following/followers 后仍 ≥target 则 `staticEnough` 直接跳过 hub 请求。其它中文区用户若静态池扣除其 following/已知 followers 后 ≥ target×1.25+20 则 `staticPlan` 跳过 hub（仅读自己的关注/粉丝）。
