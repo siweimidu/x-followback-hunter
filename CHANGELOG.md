@@ -1,5 +1,11 @@
 # Changelog
 
+## 26.12.26 — Round 31 · inline ledger seed for immediate correct stats + sync automation
+
+- Added inline `#ledgerSeed` JSON (7 accounts / 37 runs) to docs/index.html; loadLedger parses it synchronously and paints proof stats immediately (no “—” flash, no 5→7 jump).
+- sync_ledger.py now patches docs/index.html seed after each MantleDB sync; workflow commits docs/index.html too, keeping first paint in lockstep with snapshots.
+- Verified local 350ms/3.5s 37/7; API-abort fallback @dadada141242 100 succeeds in 4.25s with empty formError. Cache-bust r35.
+
 ## 26.12.26 — Round 30 · stable live usage stats (no 5→7 jump) + no “network failed” red error
 
 - Synced MantleDB live ledger (7 accounts, 37 runs) into both data snapshots; first proof paint no longer rolls 0→N; live merge with identical counts produces no visible change. Verified 37/7 at 350ms and 3.5s.

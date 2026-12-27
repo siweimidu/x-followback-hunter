@@ -120,7 +120,11 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 
 ## 测试记录
 
-- **Round 30（最新 · 修复 5→7 统计跳变 + 杜绝“网络请求失败”红条）**
+- **Round 31（最新 · 首屏内联账本种子，打开即显示正确 37/7；同步脚本自动维护）**
+  - 首屏仍可能先看到 `—`（等 `data/used-accounts.json` 网络返回 0.3–1s）。新增 `#ledgerSeed` 内联 JSON 到 `docs/index.html`（与快照同源 7 账号/37 runs）；`loadLedger()` 同步解析 seed 并立即 `updateProofWidget()`，无需等任何网络请求；后续快照与 MantleDB live 合并相同数值时无可见变化。
+  - `scripts/sync_ledger.py` 新增 `patch_inline_seed(doc)`：每次 Actions 同步后同步改写 `docs/index.html` 的 `#ledgerSeed`；`.github/workflows/sync-ledger.yml` 的 git add 也加入 `docs/index.html`，长期保持首屏与账本一致。
+  - 监测：本地 350ms/3.5s 均 `37 / 7`；全 API abort 断网场景 @dadada141242 100 条依然成功（wait_for_selector 4.25s，title 100，formError 空，toast 自动下载，errs=[]）。
+- **Round 30**
   - 统计跳变根因：`docs/data/used-accounts.json` 快照为旧值 5 账号/25 runs（MantleDB 实时为 7 账号/37 runs）；`loadLedger()` 先渲染快照再 2–3s 后合并 live chunk 并刷新 `#proofUsers`，于是 5→7。修复：同步 MantleDB 实时账本写入 `data/used-accounts.json` 与 `docs/data/used-accounts.json`（7 账号/37 runs，LogicalMatrix25、IRDD12 5、CuiMao3、jack1、WadeHuang01、ClashbyClash1、elonmusk1）；首次计数不再做 0→N 滚动（animateProofCount from===0 直接写终值），live 合并结果相同不再触发可见变化。实测 350ms 与 3.5s 均为 `37 / 7`。
   - 网络错误根因与修复：live 模式（未勾选候选池）下 profile/following 任一网络异常会直接抛 `errorNetwork` 红条。现在 profile 失败/超时（live 1.8s、pool 1.2s）降级为 handle 身份继续；following 失败降级为空列表继续；live 模式检测到网络/服务/限流级失败时 `liveApiDown` 跳过 hub 直取严格池；结尾若候选不足或 pool 为空自动加载本地严格池补齐；`startRun` 再兜底：任何 live 网络类错误自动重跑 `usePool:true`，绝不显示红条。作者卡 live 获取超过 900ms 回退站长快照元数据（候选仍 live）。
   - 实测：全 API 请求 abort 模拟断网，默认未勾选 @dadada141242 100 条仍成功：title 100、formError 为空、toast 自动下载、4.38s；统计 350ms/3.5s 均 37/7。缓存升到 `?v=20261227-r34`。

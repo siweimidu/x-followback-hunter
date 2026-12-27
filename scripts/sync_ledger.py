@@ -9,6 +9,7 @@ merged, sorted snapshot to data/used-accounts.json + docs/data/used-accounts.jso
 """
 import json
 import os
+import re
 import sys
 import time
 import urllib.request
@@ -21,6 +22,27 @@ def fetch_json(url):
     req = urllib.request.Request(url, headers={"User-Agent": "fbh-ledger-sync/1.0", "Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.loads(r.read().decode("utf-8"))
+
+
+def patch_inline_seed(doc):
+    """Keep the inline first-paint seed in docs/index.html in lockstep with the snapshot."""
+    path = os.path.join("docs", "index.html")
+    if not os.path.exists(path):
+        return
+    with open(path, "r", encoding="utf-8") as f:
+        html = f.read()
+    seed = json.dumps(doc, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    tag = '<script id="ledgerSeed" type="application/json">' + seed + "</script>"
+    if '<script id="ledgerSeed"' in html:
+        html2 = re.sub(r'<script id="ledgerSeed" type="application/json">.*?</script>', lambda m: tag, html, count=1, flags=re.S)
+    else:
+        marker = '<script src="assets/dash-i18n.js'
+        if marker not in html:
+            return
+        html2 = html.replace(marker, tag + "\n" + marker, 1)
+    if html2 != html:
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            f.write(html2)
 
 
 def main():
@@ -69,6 +91,7 @@ def main():
     for path in (os.path.join("data", "used-accounts.json"), os.path.join("docs", "data", "used-accounts.json")):
         with open(path, "w", encoding="utf-8", newline="\n") as f:
             f.write(text)
+    patch_inline_seed(doc)
     print(f"synced {len(ordered)} accounts, {total} runs from {len(entries)} chunks")
     return 0
 

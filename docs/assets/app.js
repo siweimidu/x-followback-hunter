@@ -1221,9 +1221,9 @@ let templatesPromise = null;
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetch('assets/dashboard-shell.html?v=20261227-r34').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
-    fetch('assets/dashboard.css?v=20261227-r34').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
-    fetch('assets/dashboard-runtime.js?v=20261227-r34').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
+    fetch('assets/dashboard-shell.html?v=20261227-r35').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
+    fetch('assets/dashboard.css?v=20261227-r35').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
+    fetch('assets/dashboard-runtime.js?v=20261227-r35').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }));
   return templatesPromise;
 }
@@ -1825,7 +1825,19 @@ async function loadLedger() {
   if (LEDGER.loading) return LEDGER.loading;
   LEDGER.loading = (async () => {
     const users = new Map();
-    // 1) repo snapshot (synced by GitHub Actions) — render immediately from the local file, never flash a 1-avatar state
+    // 0) inline deploy-time seed — synchronous first paint so the real count shows immediately (no — / stale flash)
+    try {
+      const seedEl = document.getElementById('ledgerSeed');
+      if (seedEl) {
+        const sj = JSON.parse(seedEl.textContent || '{}');
+        (sj.users || []).forEach((u) => mergeLedgerUser(users, u));
+        if (users.size) {
+          LEDGER.users = users; LEDGER.loaded = true; LEDGER.live = false; LEDGER.chunks = [];
+          if (typeof updateProofWidget === 'function') updateProofWidget();
+        }
+      }
+    } catch (e) {}
+    // 1) repo snapshot (synced by GitHub Actions) — merge local file; same values are a no-op visually
     try {
       const r = await fetch('data/used-accounts.json', { cache: 'no-store' });
       if (r.ok) { const j = await r.json(); (j.users || []).forEach((u) => mergeLedgerUser(users, u)); }
