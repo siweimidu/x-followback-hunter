@@ -53,7 +53,15 @@
     pageRows = cur.slice(start, start + st.size);
     all.forEach(function (r) { r.style.display = 'none'; });
     tb.innerHTML = '';
-    pageRows.forEach(function (r) { r.style.display = ''; tb.appendChild(r); });
+    var headCells = document.querySelectorAll('#tbl thead th');
+    pageRows.forEach(function (r) {
+      Array.prototype.forEach.call(r.children, function (td, idx) {
+        var th = headCells[idx]; if (!th) return;
+        var lab = th.querySelector('.th-zh') || th;
+        td.setAttribute('data-label', (lab.textContent || '').trim());
+      });
+      r.style.display = ''; tb.appendChild(r);
+    });
     elCount.textContent = total
       ? fill(tx('pageInfo', '第 {a}–{b} 条 · 共 {t} 条 · 第 {p} / {pg} 页'), {
           a: start + 1, b: start + pageRows.length, t: total.toLocaleString(), p: st.page, pg: pages

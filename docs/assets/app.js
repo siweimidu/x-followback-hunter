@@ -1056,7 +1056,9 @@ function buildDashboardHTML(sel, meta, tpl, lang) {
   const author = meta.authorHandle || LOGICAL_HANDLE;
   const authorName = meta.authorName || 'Logical Matrix';
   const authorUrl = 'https://x.com/' + author;
-  const av = meta.authorAvatar || AUTHOR_AVATAR_DATA_URI;
+  let av = meta.authorAvatar || AUTHOR_AVATAR_DATA_URI;
+  // exported HTML must be self-contained: relative asset paths would break once downloaded
+  if (!/^(data:|https?:)/i.test(String(av))) av = AUTHOR_AVATAR_DATA_URI;
   const brandMark = '<span class="mark logo">' + X_LOGO_SVG + '</span>';
   const avatarBig = av ? '<img src="' + esc(av) + '" alt="">' : esc(initialOf(authorName, author));
   const avatarSmall = avatarBig;
@@ -1191,9 +1193,9 @@ let templatesPromise = null;
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetch('assets/dashboard-shell.html').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
-    fetch('assets/dashboard.css').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
-    fetch('assets/dashboard-runtime.js').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
+    fetch('assets/dashboard-shell.html?v=20261227-r27').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
+    fetch('assets/dashboard.css?v=20261227-r27').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
+    fetch('assets/dashboard-runtime.js?v=20261227-r27').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }));
   return templatesPromise;
 }

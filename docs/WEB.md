@@ -120,7 +120,12 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 
 ## 测试记录
 
-- **Round 22（最新 · 严格返回目标数量 100/100 / 全语言严格池 / 来源匿名化）**
+- **Round 23（最新 · 看板桌面右侧留白修复 / 手机端全量重排）**
+  - 桌面右侧空白根因：`colgroup` 多出 1 个 `<col>`（18 列 vs 表头 17 列）且像素列宽总和小于表格宽度，fixed 布局在末列后留下 62–69px 空带。修复：`dashboard-shell.html` 与 `scripts/step5_html.py` 的 colgroup 统一为 17 个无内联宽度的 `<col>`；`dashboard.css` 为各断点输出归一化百分比列宽（100% 填满），实测 1440：table `[29,1411]`，last th/td `[1339,1411]`（0px 空白）。
+  - 手机端：≤680px `#tbl` 改 block + `tr.row` Grid 卡片（areas：no/name/score；handle/blue/open；fans/following/ratio；tags；desc），隐藏第 4/9–13 列；`dashboard-runtime.js` 与 Python 导出版运行时用表头 `.th-zh` 写入 `data-label`，粉丝/关注/比例前自动显示本地化小标签；`.tablewrap` overflow visible / max-height none；openbtn 缩小；`.toolbar` 手机端改 static、搜索/标签/复制 Handle 全宽化，不再吸顶遮挡内容；`.follow-card` ≤760px 隐藏；`stats .stat:first-child` 占满两列（其余 2×2）；`.stat-d` balance。
+  - 头像与单文件：`buildDashboardHTML` 对相对路径 `assets/logicalmatrix.png` 回退到内嵌 `AUTHOR_AVATAR_DATA_URI`，顶部作者卡与悬浮卡不再裂图。
+  - 实测截图与数据：中文看板 1440 桌面无空白；390/360/320/768 `scrollWidth===innerWidth`、table clientWidth===scrollWidth（356/326/286/734）；390 手机逐屏检查 top/stats/panels/卡片列表/pager/footer；英文看板 390 行卡片无溢出、无 console error；320 行卡片单元格无越界（bad=[]）。模板请求加 `?v=20261227-r27` 防旧 CSS 缓存；index 升 r27。
+- **Round 22**
   - 根因：旧 `creator-pool.json` 与页面 `buildCandidate` 规则不完全同源；关闭地区匹配时 `zhRegion` 为 false 导致不加载池并走完整回退，最终仅 82 条。现在改用页面自身的 `buildCandidate` + `langProfile` 对 48,552 条 hub 原始用户重算，生成各语言严格池：zh-CN 1,560、all 2,633、en 209、ja 303、vi 155、ko 26（`docs/data/creator-pool*.json`）。
   - 管线按 `regionOn`/界面语言自动加载对应池（`zh`/`all`/`en`/`ja`/`ko`/`vi`），`staticEnough`/`staticPlan` 不再绑定简中；`@LogicalMatrix` 简中与关闭地区匹配均可本地完成。
   - 实测本地：简中 100 条 → 标题「100 个回关型蓝V，已筛好。」，metrics 100 / kw75 / fr27 / near54 / median1,402，wall 2.74s、resTime 1 秒；关闭地区匹配 → 100 条，metrics 100 / kw100 / fr5 / near100 / median6,849，wall 1.44s；两模式 errs=[]。严格规则零放宽。

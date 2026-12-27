@@ -1,5 +1,11 @@
 # Changelog
 
+## 26.12.26 — Round 23 · dashboard: fill table width (no right blank); full mobile card-list redesign
+
+- Fixed desktop “完整名单” right blank: removed mismatched extra `<col>` (18→17) in dashboard shell + Python exporter; replaced pixel col widths with breakpoint-normalized percentage widths so cells fill 100% at every width (1440: last th/td right = table right 1411).
+- Mobile ≤680px: table converts to vertical card list (grid areas for rank/name/score, handle/verify/open, fans/following/ratio, tags, 2-line bio); runtime sets data-label from localized headers for stats; no horizontal scroll; toolbar static (no sticky overlay), full-width copy button; floating follow card hidden ≤760px; first stat spans full row + remaining 2×2; embedded author avatar data URI fixes broken export images.
+- Verified zh/en dashboards at 390/360/320/768 and desktop 1440; cache-bust r27 on index and dashboard template fetches.
+
 ## 26.12.26 — Round 22 · exact requested count (100/100) across region modes; per-language strict pools; anonymous source
 
 - Rebuilt strict pools using the page's own JS buildCandidate/langProfile on 48,552 hub users: zh-CN 1,560, all 2,633, en 209, ja 303, vi 155, ko 26; added creator-pool-{all,en,ja,ko,vi}.json. Earlier pool/JS mismatch and regionOff skipping caused the 82/100 shortfall.
