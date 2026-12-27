@@ -1,5 +1,11 @@
 # Changelog
 
+## 26.12.26 — Round 32 · faster MantleDB live ledger fetch (parallel list + direct ledger-0)
+
+- Added mantledb.sh preconnect/dns-prefetch; loadLedger starts list + ledger-0 fetches immediately in parallel with the static snapshot, removing one sequential RTT.
+- Inline first-paint seed remains authoritative for instant initial stats; live merge updates only on differences.
+- Cache-bust r36.
+
 ## 26.12.26 — Round 31 · inline ledger seed for immediate correct stats + sync automation
 
 - Added inline `#ledgerSeed` JSON (7 accounts / 37 runs) to docs/index.html; loadLedger parses it synchronously and paints proof stats immediately (no “—” flash, no 5→7 jump).

@@ -120,7 +120,10 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 
 ## 测试记录
 
-- **Round 31（最新 · 首屏内联账本种子，打开即显示正确 37/7；同步脚本自动维护）**
+- **Round 32（最新 · 实时账本更早并行拉取；首屏内联种子保持）**
+  - 为 MantleDB 增加 `preconnect` / `dns-prefetch`；`loadLedger()` 在解析完内联 seed 后立即并发启动 `/v2/list/{ns}` 与已知 `/v2/{ns}/ledger-0`（不再先串行等 list 再拿 chunk），并与静态快照并行；实测本地代理下两个 Mantle 请求都在 420ms 启动、2.6–2.7s 返回（受线路 RTT 限制，但比此前 list→chunk 串行少一个 RTT）。
+  - 静态站点无法在请求 HTML 时就查询第三方 DB；首屏正确数依赖与实时账本同步的内联 `#ledgerSeed`（当前 7 账号/37 runs，120ms 即可见），实时合并只在数值不同时更新。缓存升到 `?v=20261227-r36`。
+- **Round 31**
   - 首屏仍可能先看到 `—`（等 `data/used-accounts.json` 网络返回 0.3–1s）。新增 `#ledgerSeed` 内联 JSON 到 `docs/index.html`（与快照同源 7 账号/37 runs）；`loadLedger()` 同步解析 seed 并立即 `updateProofWidget()`，无需等任何网络请求；后续快照与 MantleDB live 合并相同数值时无可见变化。
   - `scripts/sync_ledger.py` 新增 `patch_inline_seed(doc)`：每次 Actions 同步后同步改写 `docs/index.html` 的 `#ledgerSeed`；`.github/workflows/sync-ledger.yml` 的 git add 也加入 `docs/index.html`，长期保持首屏与账本一致。
   - 监测：本地 350ms/3.5s 均 `37 / 7`；全 API abort 断网场景 @dadada141242 100 条依然成功（wait_for_selector 4.25s，title 100，formError 空，toast 自动下载，errs=[]）。

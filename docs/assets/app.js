@@ -1221,9 +1221,9 @@ let templatesPromise = null;
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetch('assets/dashboard-shell.html?v=20261227-r35').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
-    fetch('assets/dashboard.css?v=20261227-r35').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
-    fetch('assets/dashboard-runtime.js?v=20261227-r35').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
+    fetch('assets/dashboard-shell.html?v=20261227-r36').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
+    fetch('assets/dashboard.css?v=20261227-r36').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
+    fetch('assets/dashboard-runtime.js?v=20261227-r36').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }));
   return templatesPromise;
 }
@@ -1837,7 +1837,10 @@ async function loadLedger() {
         }
       }
     } catch (e) {}
-    // 1) repo snapshot (synced by GitHub Actions) — merge local file; same values are a no-op visually
+    // 1) repo snapshot + live MantleDB start immediately in parallel (list + known ledger-0 direct)
+    const mantleHeaders = { 'X-Mantle-Key': MANTLE.key, 'Accept': 'application/json' };
+    const listPromise = fetch(MANTLE.base + '/v2/list/' + MANTLE.ns, { headers: mantleHeaders, cache: 'no-store' }).catch(() => null);
+    const zeroPromise = fetch(MANTLE.base + '/v2/' + MANTLE.ns + '/ledger-0', { headers: mantleHeaders, cache: 'no-store' }).catch(() => null);
     try {
       const r = await fetch('data/used-accounts.json', { cache: 'no-store' });
       if (r.ok) { const j = await r.json(); (j.users || []).forEach((u) => mergeLedgerUser(users, u)); }
@@ -1848,31 +1851,40 @@ async function loadLedger() {
     LEDGER.chunks = [];
     if (typeof updateProofWidget === 'function') updateProofWidget();
 
-    // 2) live chunks from MantleDB — merged in afterwards with a soft crossfade
+    // 2) live chunks from MantleDB — list and ledger-0 were already in flight since entry
     const chunks = [];
     let live = false;
     try {
-      const headers = { 'X-Mantle-Key': MANTLE.key, 'Accept': 'application/json' };
-      const lr = await fetch(MANTLE.base + '/v2/list/' + MANTLE.ns, { headers, cache: 'no-store' });
-      if (lr.ok) {
+      const [lr, zr] = await Promise.all([listPromise, zeroPromise]);
+      let entries = [];
+      if (lr && lr.ok) {
         live = true;
         const lj = await lr.json();
-        const entries = (lj.entries || []).filter((e) => String(e.path || '').startsWith('ledger-'))
+        entries = (lj.entries || []).filter((e) => String(e.path || '').startsWith('ledger-'))
           .sort((a, b) => parseInt(a.path.split('-')[1] || '0', 10) - parseInt(b.path.split('-')[1] || '0', 10));
-        const payloads = await Promise.all(entries.map((e) =>
-          fetch(MANTLE.base + '/v2/' + MANTLE.ns + '/' + e.path, { headers, cache: 'no-store' })
-            .then((r) => r.ok ? r.json() : null).catch(() => null)
-        ));
-        entries.forEach((e, i) => {
-          const chunk = { path: e.path, users: new Map(), isNew: false, publicRead: !!e.public_read };
-          const arr = payloads[i] && Array.isArray(payloads[i].users) ? payloads[i].users : [];
-          arr.forEach((raw) => {
-            const tmp = new Map(); mergeLedgerUser(tmp, raw);
-            for (const [k, u] of tmp) { chunk.users.set(k, u); mergeLedgerUser(users, u); }
-          });
-          chunks.push(chunk);
-        });
       }
+      const zeroPayload = (zr && zr.ok) ? await zr.json().catch(() => null) : null;
+      if (zeroPayload && Array.isArray(zeroPayload.users)) {
+        live = true;
+        if (!entries.some((e) => e.path === 'ledger-0')) entries.unshift({ path: 'ledger-0', public_read: 1 });
+      }
+      const payloadMap = { 'ledger-0': zeroPayload };
+      const rest = entries.filter((e) => e.path !== 'ledger-0');
+      const restPayloads = await Promise.all(rest.map((e) =>
+        fetch(MANTLE.base + '/v2/' + MANTLE.ns + '/' + e.path, { headers: mantleHeaders, cache: 'no-store' })
+          .then((r) => r.ok ? r.json() : null).catch(() => null)
+      ));
+      rest.forEach((e, i) => { payloadMap[e.path] = restPayloads[i]; });
+      entries.forEach((e) => {
+        const chunk = { path: e.path, users: new Map(), isNew: false, publicRead: !!e.public_read };
+        const payload = payloadMap[e.path];
+        const arr = payload && Array.isArray(payload.users) ? payload.users : [];
+        arr.forEach((raw) => {
+          const tmp = new Map(); mergeLedgerUser(tmp, raw);
+          for (const [k, u] of tmp) { chunk.users.set(k, u); mergeLedgerUser(users, u); }
+        });
+        chunks.push(chunk);
+      });
     } catch (e) { /* fall back to snapshot */ }
     if (!chunks.length) chunks.push({ path: 'ledger-0', users: new Map(), isNew: true, publicRead: false });
     LEDGER.chunks = chunks;
