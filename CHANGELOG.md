@@ -1,5 +1,12 @@
 # Changelog
 
+## 26.12.26 — Round 30 · stable live usage stats (no 5→7 jump) + no “network failed” red error
+
+- Synced MantleDB live ledger (7 accounts, 37 runs) into both data snapshots; first proof paint no longer rolls 0→N; live merge with identical counts produces no visible change. Verified 37/7 at 350ms and 3.5s.
+- Hardened live mode: profile failure/timeout (1.8s live, 1.2s pool) degrades to handle identity; following failure degrades to empty partial; live API down skips hubs into strict pool fill; end-of-pipeline local strict pool top-up if candidates < target; startRun auto-retries any network-class failure with usePool=true; author metadata falls back to creator snapshot after 900ms.
+- Verified with all FxTwitter/relay requests aborted: default live mode @dadada141242 100 results succeeds with title 100, empty formError, auto-download toast, 4.38s.
+- Cache-bust r34.
+
 ## 26.12.26 — Round 29 · optional candidate-pool fast mode toggle (default: live API search)
 
 - Added `#poolToggle` in the red-box position (between quick presets and region toggle on desktop; inline with region on mobile), with six-language labels/tooltips and persisted `fbh_use_pool` state.

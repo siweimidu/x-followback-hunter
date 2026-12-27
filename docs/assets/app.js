@@ -1221,9 +1221,9 @@ let templatesPromise = null;
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetch('assets/dashboard-shell.html?v=20261227-r33').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
-    fetch('assets/dashboard.css?v=20261227-r33').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
-    fetch('assets/dashboard-runtime.js?v=20261227-r33').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
+    fetch('assets/dashboard-shell.html?v=20261227-r34').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
+    fetch('assets/dashboard.css?v=20261227-r34').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
+    fetch('assets/dashboard-runtime.js?v=20261227-r34').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }));
   return templatesPromise;
 }
@@ -1264,22 +1264,22 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
   emit(1, 3, 's1', { h: handle });
   const snapProfile = poolEnabled ? instantProfile(handle) : null;
   let profileUnavailable = false;
+  let liveApiDown = false;
   let profile;
   if (snapProfile) profile = Object.assign({}, snapProfile);
   else {
     try {
       const pendingProfile = fetchProfileShared(handle, signal);
-      profile = poolEnabled
-        ? await Promise.race([
-            pendingProfile,
-            new Promise((_, reject) => setTimeout(() => reject(new Error('profile-timeout')), 1200))
-          ])
-        : await pendingProfile;
+      profile = await Promise.race([
+        pendingProfile,
+        new Promise((_, reject) => setTimeout(() => reject(new Error('profile-timeout')), poolEnabled ? 1200 : 1800))
+      ]);
       if (!profile || !profile.id) throw new Error('no profile');
     } catch (e) {
       if (signal && signal.aborted) throw new CancelledError();
-      if (!poolEnabled) throw e;
+      // never hard-fail on a flaky profile endpoint: continue with handle-only identity; pool fallback still fills the list
       profileUnavailable = true;
+      if (!poolEnabled && e && (e.kind === 'network' || e.kind === 'server' || e.kind === 'ratelimit')) liveApiDown = true;
       profile = { id: '', screen_name: handle, name: handle, followers: 0, following: 0, avatar_url: '' };
     }
   }
@@ -1289,10 +1289,15 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
   if (!profileUnavailable) { try { recordAccount(profile, 1).catch(() => {}); } catch (e) {} }
 
   const isCreator = myHandle.toLowerCase() === LOGICAL_HANDLE.toLowerCase();
-  const creatorAnchor = poolEnabled ? instantProfile(LOGICAL_HANDLE) : null;
+  const creatorAnchor = instantProfile(LOGICAL_HANDLE);
+  const authorLive = isCreator ? null : fetchProfileShared(LOGICAL_HANDLE, null).catch(() => null);
+  // author-card metadata may fall back to the creator's own snapshot after 900ms; candidate search stays live
   const authorPromise = isCreator
     ? Promise.resolve(profile)
-    : (creatorAnchor ? Promise.resolve(creatorAnchor) : fetchProfileShared(LOGICAL_HANDLE, null).catch(() => null));
+    : Promise.race([
+        authorLive,
+        new Promise((resolve) => setTimeout(() => resolve(creatorAnchor || null), 900))
+      ]);
   let creatorSnap = null, creatorPool = null;
   if (poolEnabled && isCreator) {
     try {
@@ -1445,8 +1450,12 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
       }
     } else {
       const rr = await parserDone;
-      if (!rr.ok) { inner.abort(); throw rr.e; }
-      followingRes = rr.v;
+      if (rr.ok) followingRes = rr.v;
+      else {
+        // live API failure: degrade to partial (hubs/pool fallback continue), never abort the whole generation
+        partialErrors++;
+        followingRes = { users: [], pages: pf, partial: 1 };
+      }
     }
   }
   if (signal && signal.aborted) throw new CancelledError();
@@ -1491,8 +1500,9 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
     }
     if (est >= target + Math.max(20, Math.ceil(target * 0.25))) staticPlan = true;
   }
-  const skipHubs = staticEnough || staticPlan;
+  const skipHubs = staticEnough || staticPlan || liveApiDown;
   if (staticPlan) source.fallbackHubs = true;
+  if (liveApiDown) source.fallbackHubs = true;
 
   if (!skipHubs && hubLaunched === 0) {
     let launchList = ownHubs.slice();
@@ -1710,6 +1720,22 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
     }
   }
   await sleep(20);
+
+  // ---- last-resort strict pool fill: if live network calls failed or returned too few, top up from the local strict pool
+  if (lists.n < target || !pool.size) {
+    try {
+      const r = await fetch(poolLang === 'zh' ? 'data/creator-pool.json' : 'data/creator-pool-' + poolLang + '.json', { cache: 'no-store' });
+      if (r.ok) {
+        const pj = await r.json();
+        if (pj && Array.isArray(pj.users)) {
+          for (const u of pj.users) if (u && u.id && !pool.has(String(u.id))) pool.set(String(u.id), u);
+          source.fallbackHubs = true;
+          lists = eligibleCount();
+          emit(4, 94, 's4', { pool: pool.size, ok: lists.q.length, n: Math.min(target, lists.n) }, { source });
+        }
+      }
+    } catch (e) {}
+  }
 
   // ---- selection: STRICT follow-back candidates only; never pad with unrelated accounts
   const allEligible = lists.q;
@@ -2209,7 +2235,8 @@ function animateProofCount(to) {
   const el = $('#proofCount'); if (!el) return;
   const from = LEDGER.shownTotal || 0;
   LEDGER.shownTotal = to;
-  if (reducedMotion() || from === to) { el.textContent = fmt(to); return; }
+  // first paint shows the exact real count immediately (no 0→N roll-up); only later live deltas animate
+  if (from === 0 || reducedMotion() || from === to) { el.textContent = fmt(to); return; }
   const t0 = performance.now(), dur = 950;
   if (animateProofCount._raf) cancelAnimationFrame(animateProofCount._raf);
   const tick = (now) => {
@@ -2645,9 +2672,29 @@ async function startRun() {
       hideProgress();
       showToast(T.cancelled);
     } else {
-      hideProgress();
-      showFormError(errorText(err, handle));
-      scrollIntoViewSoft($('#formError'));
+      let finalErr = err;
+      const kind = err && err.kind;
+      const canFallback = app.usePool !== true && !(app.controller && app.controller.signal.aborted) &&
+        (kind === 'network' || kind === 'server' || kind === 'ratelimit' || kind === 'http' || kind === 'nohubs');
+      if (canFallback) {
+        // live API unexpectedly failed after all retries/relays — transparently fall back to the strict local pool
+        try {
+          const res2 = await runPipeline({
+            handle, target, signal: app.controller.signal, regionMatch: app.regionMatch !== false, usePool: true,
+            onUpdate: (u) => { applyProgress(u); }
+          });
+          res2.elapsedSec = Math.max(1, Math.ceil((performance.now() - runStart) / 1000));
+          applyProgress({ phase: 6, pct: 100, statusKey: 's5', vars: {} });
+          renderResult(res2);
+          finalErr = null;
+        } catch (e2) { finalErr = e2; }
+      }
+      if (finalErr) {
+        if (finalErr instanceof CancelledError) { hideProgress(); showToast(T.cancelled); return; }
+        hideProgress();
+        showFormError(errorText(finalErr, handle));
+        scrollIntoViewSoft($('#formError'));
+      }
     }
   } finally {
     app.running = false;

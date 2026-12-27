@@ -120,7 +120,11 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 
 ## 测试记录
 
-- **Round 29（最新 · 新增「候选池」开关；默认实时接口 / 勾选池加速 2 秒级）**
+- **Round 30（最新 · 修复 5→7 统计跳变 + 杜绝“网络请求失败”红条）**
+  - 统计跳变根因：`docs/data/used-accounts.json` 快照为旧值 5 账号/25 runs（MantleDB 实时为 7 账号/37 runs）；`loadLedger()` 先渲染快照再 2–3s 后合并 live chunk 并刷新 `#proofUsers`，于是 5→7。修复：同步 MantleDB 实时账本写入 `data/used-accounts.json` 与 `docs/data/used-accounts.json`（7 账号/37 runs，LogicalMatrix25、IRDD12 5、CuiMao3、jack1、WadeHuang01、ClashbyClash1、elonmusk1）；首次计数不再做 0→N 滚动（animateProofCount from===0 直接写终值），live 合并结果相同不再触发可见变化。实测 350ms 与 3.5s 均为 `37 / 7`。
+  - 网络错误根因与修复：live 模式（未勾选候选池）下 profile/following 任一网络异常会直接抛 `errorNetwork` 红条。现在 profile 失败/超时（live 1.8s、pool 1.2s）降级为 handle 身份继续；following 失败降级为空列表继续；live 模式检测到网络/服务/限流级失败时 `liveApiDown` 跳过 hub 直取严格池；结尾若候选不足或 pool 为空自动加载本地严格池补齐；`startRun` 再兜底：任何 live 网络类错误自动重跑 `usePool:true`，绝不显示红条。作者卡 live 获取超过 900ms 回退站长快照元数据（候选仍 live）。
+  - 实测：全 API 请求 abort 模拟断网，默认未勾选 @dadada141242 100 条仍成功：title 100、formError 为空、toast 自动下载、4.38s；统计 350ms/3.5s 均 37/7。缓存升到 `?v=20261227-r34`。
+- **Round 29**
   - 位置：红框处，`.trust-line` 首位、`#regionToggle` 之前（桌面在快捷数量与地区匹配之间；手机与地区匹配同一行居中，信任标记下一行）。
   - 逻辑：`app.usePool` 默认 `false`（localStorage `fbh_use_pool` 持久化）。不勾选：pipeline 完全跳过 `creator-pool*.json`、`creator-network.json`、站长快照/列表预算，实时调用 FxTwitter profile/following/followers/hub；勾选：启用原有静态严格池 + 0.8s 名单预算 + 1.2s 资料超时，约 1–2 秒出结果。6 语言 `poolToggle`/`poolToggleTip` 已加，`syncPoolUI()` 同步 aria/title/on 样式。
   - 逻辑实测：默认态 `aria=false`，mock API 流程 1.49s 出 1 条，`creator-pool/creator-network` 请求数 0，API 请求 22 个（profile jack 变体 + following/followers/hub）；点击后 `aria=true`、`localStorage=1`、刷新后保持，LogicalMatrix 100 条 0.90s，resTime 1 秒，errs=[]；EN 标签 `Pool` 与英文 tooltip 正常。
