@@ -121,27 +121,104 @@
 
   function openOne(url) {
     if (!url) return false;
-    try { var w = window.open(url, '_blank'); if (w) { try { w.opener = null; } catch (e) {} return true; } } catch (e) {}
-    // popup blocked: synchronous target=_blank anchor (still counts as the same click gesture)
     try {
-      var a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
-      a.style.display = 'none'; document.body.appendChild(a); a.click();
-      setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 0);
+      var w = window.open(url, '_blank');
+      if (w) { try { w.opener = null; } catch (e) {} return true; }
     } catch (e) {}
     return false;
   }
-  function openBatch(rows) {
-    if (!rows || !rows.length) { toast(fill(tx('opened', '已请求打开 {n} 个标签页；若只开了 1 个，请允许本页弹出窗口'), { n: 0 })); return; }
-    var n = 0;
-    // must stay synchronous inside the click handler: setTimeout breaks the user gesture and browsers block all later popups
-    rows.forEach(function (r) {
-      var url = r.dataset.url || (r.querySelector('a.openbtn') ? r.querySelector('a.openbtn').href : '');
-      if (url) { openOne(url); n++; }
-    });
-    toast(fill(tx('opened', '已请求打开 {n} 个标签页；若只开了 1 个，请允许本页弹出窗口'), { n: n }));
+  var batchUrls = [], batchOpened = 0, batchTotal = 0;
+  function rowUrl(r) {
+    return r.dataset.url || (r.querySelector('a.openbtn') ? r.querySelector('a.openbtn').href : '');
   }
-  document.getElementById('open10').addEventListener('click', function () { openBatch(cur.slice(0, 10)); });
-  document.getElementById('openall').addEventListener('click', function () { openBatch(pageRows); });
+  function ensureBatchPanel() {
+    var el = document.getElementById('batchPanel');
+    if (el) return el;
+    el = document.createElement('div');
+    el.id = 'batchPanel'; el.className = 'batch-panel'; el.hidden = true;
+    el.innerHTML = '<div class="batch-card" role="dialog" aria-modal="true">' +
+      '<div class="batch-head"><b id="batchTitle"></b><button type="button" class="batch-x" id="batchClose">×</button></div>' +
+      '<p class="batch-msg" id="batchMsg"></p>' +
+      '<div class="batch-actions">' +
+        '<button type="button" class="batch-btn primary" id="batchRetry"></button>' +
+        '<a class="batch-btn" id="batchNext" target="_blank" rel="noopener noreferrer"></a>' +
+        '<button type="button" class="batch-btn" id="batchCopy"></button>' +
+      '</div>' +
+      '<div class="batch-list" id="batchList"></div>' +
+    '</div>';
+    document.body.appendChild(el);
+    el.addEventListener('click', function (e) { if (e.target === el) { el.hidden = true; } });
+    el.querySelector('#batchClose').addEventListener('click', function () { el.hidden = true; });
+    el.querySelector('#batchRetry').addEventListener('click', function () {
+      var before = batchUrls.length, opened = 0, i = 0;
+      for (; i < batchUrls.length; i++) { if (openOne(batchUrls[i])) opened++; else break; }
+      batchOpened += opened; batchUrls = batchUrls.slice(i);
+      if (!batchUrls.length) { el.hidden = true; toast(fill(tx('openedAll', '已在新标签页打开 {n} 个账号'), { n: batchTotal })); }
+      else { renderBatchPanel(); toast(fill(tx('batchStill', '仍被浏览器拦截：再允许本页弹出窗口，或逐个点击下方账号'), {})); }
+    });
+    el.querySelector('#batchNext').addEventListener('click', function () {
+      if (!batchUrls.length) return;
+      batchUrls.shift(); batchOpened++;
+      var el2 = document.getElementById('batchPanel');
+      if (!batchUrls.length) { if (el2) el2.hidden = true; toast(fill(tx('openedAll', '已在新标签页打开 {n} 个账号'), { n: batchTotal })); }
+      else setTimeout(function () { renderBatchPanel(); }, 30);
+    });
+    el.querySelector('#batchCopy').addEventListener('click', function () {
+      var txt = batchUrls.map(function (u) { var m = u.match(/x\.com\/([^\/?#]+)/i); return m ? '@' + m[1] : u; }).join('\n');
+      var done = function () { toast(fill(tx('batchCopied', '已复制剩余 {n} 个 Handle'), { n: batchUrls.length })); };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function () { fallbackCopy(txt, done); });
+        else fallbackCopy(txt, done);
+      } catch (e) { fallbackCopy(txt, done); }
+    });
+    return el;
+  }
+  function fallbackCopy(txt, done) {
+    try {
+      var ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); if (done) done();
+    } catch (e) {}
+  }
+  function renderBatchPanel() {
+    var el = ensureBatchPanel();
+    el.querySelector('#batchTitle').textContent = tx('batchTitle', '批量打开账号');
+    el.querySelector('#batchMsg').textContent = fill(tx('batchBlocked', '已请求打开 {n} 个标签页；若只弹出部分，请允许本页弹出窗口后点「重试全部」，或逐个点击下方账号。'), { n: batchTotal });
+    var retry = el.querySelector('#batchRetry'); retry.textContent = fill(tx('batchRetry', '重试全部剩余（{n}）'), { n: batchUrls.length });
+    var next = el.querySelector('#batchNext'); next.textContent = fill(tx('batchOpenNext', '打开下一个（剩余 {n}）'), { n: batchUrls.length });
+    next.href = batchUrls[0] || '#';
+    el.querySelector('#batchCopy').textContent = tx('batchCopy', '复制剩余 Handle');
+    el.querySelector('#batchClose').setAttribute('aria-label', tx('batchClose', '关闭'));
+    var list = el.querySelector('#batchList'); list.innerHTML = '';
+    batchUrls.forEach(function (u, idx) {
+      var handle = u.replace(/^https?:\/\/(?:www\.)?(?:x|twitter)\.com\//i, '').split(/[\/?#]/)[0];
+      var row = document.createElement('div'); row.className = 'batch-row';
+      var a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.textContent = '@' + handle;
+      a.addEventListener('click', function () {
+        batchUrls.splice(batchUrls.indexOf(u), 1); batchOpened++;
+        setTimeout(function () {
+          if (!batchUrls.length) { el.hidden = true; toast(fill(tx('openedAll', '已在新标签页打开 {n} 个账号'), { n: batchTotal })); }
+          else renderBatchPanel();
+        }, 40);
+      });
+      var meta = document.createElement('span'); meta.className = 'batch-idx'; meta.textContent = '#' + (batchOpened + idx + 1);
+      row.appendChild(meta); row.appendChild(a); list.appendChild(row);
+    });
+    el.hidden = false;
+  }
+  function openBatch(rows) {
+    var urls = (rows || []).map(rowUrl).filter(Boolean);
+    if (!urls.length) { toast(fill(tx('openedAll', '已在新标签页打开 {n} 个账号'), { n: 0 })); return; }
+    var opened = 0;
+    // Try synchronously (works when pop-ups are allowed). Browsers may silently limit it to one/partial;
+    // we therefore always show the queue panel for N>1 instead of claiming success.
+    for (var i = 0; i < urls.length; i++) { if (openOne(urls[i])) opened++; else break; }
+    if (urls.length === 1 && opened === 1) { toast(fill(tx('openedAll', '已在新标签页打开 {n} 个账号'), { n: 1 })); return; }
+    batchUrls = urls.slice(); batchOpened = 0; batchTotal = urls.length;
+    renderBatchPanel();
+  }
+  document.getElementById('open10').addEventListener('click', function () { openBatch(pageRows.slice(0, 10)); });
+  document.getElementById('openall').addEventListener('click', function () { openBatch(pageRows.slice()); });
   var rangeFrom = document.getElementById('rangeFrom'), rangeTo = document.getElementById('rangeTo'), openRangeBtn = document.getElementById('openRange');
   if (openRangeBtn && rangeFrom && rangeTo) {
     openRangeBtn.addEventListener('click', function () {

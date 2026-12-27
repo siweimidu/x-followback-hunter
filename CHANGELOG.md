@@ -1,5 +1,11 @@
 # Changelog
 
+## 26.12.26 — Round 34 · dashboard bulk-open buttons fixed with honest batch queue panel
+
+- Reproduced: Chrome blocks multi-tab window.open loops; open10 opened 0 tabs, openall 6/100, yet toast always claimed 10/100 requested.
+- openBatch now always shows a batch queue panel for N>1 with accurate “requested N tabs” message, Retry remaining, Open next, Copy remaining handles and individual real links; no false success toast; 6-language i18n; responsive mobile sheet.
+- Verified blocked/allowed simulation + 390 mobile: panel 10 rows, queue 10→9, open10 triggers 10 window.open attempts when allowed, openall +100, docW 390 no overflow. Cache-bust r38.
+
 ## 26.12.26 — Round 33 · live mode progress/source wording (no “候选池” confusion)
 
 - Added six-language `s4Live` + `sourceLive`; all phase-4 emits use `s4Key = poolEnabled ? 's4' : 's4Live'`; source adds “实时 FxTwitter 接口” when pool is unchecked.

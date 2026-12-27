@@ -469,6 +469,29 @@ td.ctr{text-align:center;}
   #copyh:hover{background:var(--bg-200);color:var(--text-800);}
   .stats .stat-d{text-wrap:balance;}
 }
+/* batch-open popup fallback panel */
+.batch-panel{position:fixed;inset:0;z-index:120;background:rgba(45,40,30,.42);display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px);}
+.batch-panel[hidden]{display:none;}
+.batch-card{width:min(560px,100%);max-height:min(82vh,660px);background:#fffdf9;border:1px solid #e5ddce;border-radius:20px;box-shadow:0 22px 60px rgba(40,32,18,.22);padding:18px 18px 14px;display:flex;flex-direction:column;gap:10px;color:#3d3929;}
+.batch-head{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.batch-head b{font-family:var(--font-display,Georgia,serif);font-size:20px;font-weight:600;}
+.batch-x{width:30px;height:30px;border-radius:50%;border:1px solid #e5ddce;background:#faf7f0;color:#6a6353;font-size:18px;line-height:1;cursor:pointer;}
+.batch-msg{margin:0;font-size:12.5px;line-height:1.65;color:#6a6353;}
+.batch-actions{display:flex;flex-wrap:wrap;gap:7px;}
+.batch-btn{display:inline-flex;align-items:center;justify-content:center;padding:7px 12px;border-radius:10px;border:1px solid #e0d8c8;background:#faf7f0;color:#3d3929;font-size:12px;font-weight:600;text-decoration:none;cursor:pointer;}
+.batch-btn.primary{background:#c96442;border-color:#c96442;color:#fff;}
+.batch-list{overflow:auto;border-top:1px solid #eee6d8;padding-top:8px;display:flex;flex-direction:column;gap:2px;}
+.batch-row{display:flex;align-items:center;gap:10px;padding:7px 4px;border-bottom:1px dashed #eee6d8;}
+.batch-row:last-child{border-bottom:0;}
+.batch-idx{font-family:var(--font-mono,monospace);font-size:10.5px;color:#a19884;width:34px;flex:none;}
+.batch-row a{font-size:13px;font-weight:600;color:#c96442;text-decoration:none;word-break:break-all;}
+.batch-row a:hover{text-decoration:underline;}
+@media(max-width:680px){
+  .batch-panel{padding:12px;align-items:flex-end;}
+  .batch-card{width:100%;border-radius:18px 18px 14px 14px;max-height:86vh;padding:16px 14px 12px;}
+  .batch-actions{gap:6px;}
+  .batch-btn{padding:8px 10px;font-size:11.5px;}
+}
 @media print{
   .toolbar,.pager,.hero::before,.hero::after,.follow-card{display:none;}
   .tablewrap{max-height:none;overflow:visible;}
