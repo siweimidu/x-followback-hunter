@@ -337,6 +337,8 @@ html[lang="ko"] h1{min-height:clamp(90px,6.1vw,95px);display:flex;align-items:ce
 .res-title{margin:0;font-family:var(--font-display);font-weight:500;font-size:clamp(32px,3.6vw,46px);line-height:1.12;letter-spacing:-.015em;color:var(--text-900);}
 .res-title b{color:var(--brand-600);font-weight:500;font-style:italic;}
 .res-sub{margin:14px 0 0;max-width:660px;font-family:var(--font-sans);font-size:15px;line-height:1.7;color:var(--text-600);}
+.res-time{display:inline-flex;align-items:center;gap:7px;margin:12px 0 0;padding:6px 12px;border-radius:999px;background:var(--brand-50);border:1px solid rgba(201,100,66,.24);font-family:var(--font-sans);font-size:12.5px;font-weight:600;color:var(--brand-700);line-height:1.4;font-variant-numeric:tabular-nums;}
+.res-time::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brand-500);box-shadow:0 0 0 3px rgba(201,100,66,.14);}
 .res-stamp{flex:none;width:92px;height:92px;border-radius:25px;background:var(--brand-500);color:#fff;display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:1px;transform:rotate(3deg);box-shadow:0 18px 34px -12px rgba(201,100,66,.55);
   animation:stamp .75s var(--ease-spring) both;}

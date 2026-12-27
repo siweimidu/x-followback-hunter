@@ -34,6 +34,7 @@ const I18N = {
     s5: '正在写入 HTML 与 CSV …',
     resultTitle: '<b>{n}</b> 个回关型蓝V，已筛好。',
     resultSub: 'HTML 看板 + CSV 已自动下载到浏览器下载目录；如果被浏览器拦截，点下面的按钮即可。打开下载的看板，点击任意 @Handle 可直达 X 主页。',
+    timeTakenTpl: '总用时：{s} 秒',
     dlHtml: '下载 HTML 看板', dlCsv: '下载 CSV 表格', openPreview: '在新标签页预览',
     previewTitle: '排名预览', previewNote: '按回关信号分排序 · 前 {n} 名',
     statTotal: '入选账号', statKw: '明示互关词', statFriend: '交友 / 扩列', statMyf: '已关注我', statNear: '粉丝≈关注', statMed: '粉丝中位数',
@@ -83,6 +84,7 @@ const I18N = {
     s5: '正在寫入 HTML 與 CSV …',
     resultTitle: '<b>{n}</b> 個回關型藍V，已篩好。',
     resultSub: 'HTML 看板 + CSV 已自動下載到瀏覽器下載目錄；若被瀏覽器攔截，點下方按鈕即可。開啟下載的看板，點擊任意 @Handle 可直達 X 主頁。',
+    timeTakenTpl: '總用時：{s} 秒',
     dlHtml: '下載 HTML 看板', dlCsv: '下載 CSV 表格', openPreview: '在新分頁預覽',
     previewTitle: '排名預覽', previewNote: '依回關訊號分排序 · 前 {n} 名',
     statTotal: '入選帳號', statKw: '明示互關詞', statFriend: '交友 / 擴列', statMyf: '已追蹤我', statNear: '粉絲≈追蹤', statMed: '粉絲中位數',
@@ -132,6 +134,7 @@ const I18N = {
     s5: 'Writing the HTML dashboard & CSV …',
     resultTitle: '<b>{n}</b> follow-back blue-checks, ready.',
     resultSub: 'The HTML dashboard and CSV were auto-downloaded to your Downloads folder. If your browser blocked them, use the buttons below. Tap any @Handle in the dashboard to open that X profile.',
+    timeTakenTpl: 'Total time: {s}s',
     dlHtml: 'Download HTML dashboard', dlCsv: 'Download CSV', openPreview: 'Preview in new tab',
     previewTitle: 'Top of the list', previewNote: 'Sorted by follow-back score · top {n}',
     statTotal: 'Accounts', statKw: 'Mutual keywords', statFriend: 'Friend-seeking', statMyf: 'Follows me', statNear: 'Fans ≈ following', statMed: 'Median followers',
@@ -181,6 +184,7 @@ const I18N = {
     s5: 'HTML と CSV を書き出し中 …',
     resultTitle: '<b>{n}</b> 件のフォローバック候補、できました。',
     resultSub: 'HTML ダッシュボードと CSV を自動ダウンロードしました。ブロックされた場合は下のボタンから保存してください。ダウンロードしたダッシュボードの @Handle をクリックすると X のプロフィールが開きます。',
+    timeTakenTpl: '合計時間：{s} 秒',
     dlHtml: 'HTML ダッシュボードをダウンロード', dlCsv: 'CSV をダウンロード', openPreview: '新しいタブでプレビュー',
     previewTitle: '上位プレビュー', previewNote: 'フォローバックシグナル順 · 上位 {n} 件',
     statTotal: '採用アカウント', statKw: '相互フォロー明記', statFriend: '友達募集', statMyf: '自分をフォロー済み', statNear: 'フォロワー≈フォロー', statMed: 'フォロワー中央値',
@@ -230,6 +234,7 @@ const I18N = {
     s5: 'HTML과 CSV를 작성하는 중 …',
     resultTitle: '<b>{n}</b>개의 맞팔 후보가 준비됐어요.',
     resultSub: 'HTML 대시보드와 CSV가 자동으로 다운로드되었습니다. 브라우저가 차단했다면 아래 버튼을 눌러 주세요. 대시보드에서 @Handle을 누르면 X 프로필로 이동합니다.',
+    timeTakenTpl: '총 소요 시간: {s}초',
     dlHtml: 'HTML 대시보드 다운로드', dlCsv: 'CSV 다운로드', openPreview: '새 탭에서 미리보기',
     previewTitle: '상위 미리보기', previewNote: '맞팔 신호 점수순 · 상위 {n}개',
     statTotal: '선정 계정', statKw: '맞팔 키워드', statFriend: '친구 찾기', statMyf: '나를 팔로우', statNear: '팔로워≈팔로잉', statMed: '팔로워 중앙값',
@@ -279,6 +284,7 @@ const I18N = {
     s5: 'Đang ghi bảng HTML & CSV …',
     resultTitle: '<b>{n}</b> tài khoản tích xanh sẽ follow lại — đã sẵn sàng.',
     resultSub: 'Bảng HTML và CSV đã tự động tải xuống thư mục Downloads. Nếu trình duyệt chặn, hãy bấm nút bên dưới. Trong bảng, bấm @Handle để mở thẳng trang X.',
+    timeTakenTpl: 'Tổng thời gian: {s} giây',
     dlHtml: 'Tải bảng HTML', dlCsv: 'Tải CSV', openPreview: 'Xem trước trong tab mới',
     previewTitle: 'Xem trước xếp hạng', previewNote: 'Theo điểm tín hiệu follow-back · top {n}',
     statTotal: 'Tài khoản', statKw: 'Từ khóa follow lại', statFriend: 'Tìm bạn', statMyf: 'Đã follow tôi', statNear: 'Follow ≈ follower', statMed: 'Trung vị followers',
@@ -570,6 +576,23 @@ async function resolveProfile(handle, signal, { useCache = true } = {}) {
 }
 
 /* share one in-flight profile request between the live preview and the pipeline */
+const PROFILE_MEM = new Map();
+/* public snapshot for the creator handle so the preview is fully populated on the very first keystroke (0 network wait) */
+const INSTANT_PROFILES = {
+  logicalmatrix: {
+    id: '1616716694390730752', screen_name: 'LogicalMatrix', name: 'Logical Matrix',
+    followers: 2371, following: 3514,
+    avatar_url: 'assets/logicalmatrix.png',
+    verification: { verified: true, type: 'individual' }
+  }
+};
+function instantProfile(handle) {
+  const k = String(handle || '').replace(/^@+/, '').toLowerCase();
+  if (!k) return null;
+  if (PROFILE_MEM.has(k)) return PROFILE_MEM.get(k);
+  if (INSTANT_PROFILES[k]) return INSTANT_PROFILES[k];
+  return null;
+}
 const PROFILE_INFLIGHT = new Map();
 function raceWithSignal(p, signal) {
   if (!signal) return p;
@@ -2298,6 +2321,11 @@ function refreshResultTexts() {
   const subEl = $('#resSub'); if (subEl) subEl.textContent = T.resultSub;
   const srcEl = $('#resSource');
   if (srcEl) { const stxt = sourceText(res.source); srcEl.textContent = stxt; srcEl.hidden = !stxt; }
+  const timeEl = $('#resTime');
+  if (timeEl) {
+    if (res.elapsedSec > 0) { timeEl.hidden = false; timeEl.textContent = T.timeTakenTpl.replace('{s}', String(res.elapsedSec)); }
+    else { timeEl.hidden = true; timeEl.textContent = ''; }
+  }
   const pvNote = $('#pvNote'); if (pvNote) pvNote.textContent = T.previewNote.replace('{n}', String(Math.min(6, n)));
   const warnEl = $('#resWarn');
   if (warnEl) {
@@ -2348,6 +2376,7 @@ function clearResultUI() {
   const pv = $('#pvList'); if (pv) pv.innerHTML = '';
   const warn = $('#resWarn'); if (warn) { warn.hidden = true; warn.textContent = ''; }
   const src = $('#resSource'); if (src) { src.hidden = true; src.textContent = ''; }
+  const time = $('#resTime'); if (time) { time.hidden = true; time.textContent = ''; }
 }
 
 function autoDownload(a) {
@@ -2413,6 +2442,7 @@ async function startRun() {
   $$('#phases .phase').forEach((el) => { el.classList.remove('done', 'active'); const d = el.querySelector('.ph-dot'); if (d) d.textContent = d.dataset.num || el.dataset.phase; });
   applyProgress({ phase: 1, pct: 2, statusKey: 's1', vars: { h: handle } });
   scrollIntoViewSoft(pc);
+  const runStart = performance.now();
 
   try {
     const res = await runPipeline({
@@ -2421,6 +2451,7 @@ async function startRun() {
         applyProgress(u);
       }
     });
+    res.elapsedSec = Math.max(1, Math.ceil((performance.now() - runStart) / 1000));
     applyProgress({ phase: 6, pct: 100, statusKey: 's5', vars: {} });
     renderResult(res);
   } catch (err) {
@@ -2586,6 +2617,7 @@ function initHandlePreview() {
     try { u = await fetchProfileShared(handle, null); } catch (e) { u = null; }
     if (my !== seq) return;
     if (u && (u.screen_name || u.id)) {
+      PROFILE_MEM.set(String(u.screen_name || handle).toLowerCase(), u);
       app.ppProfile = u; app.ppPending = null;
       renderProfilePreview();
       if (u.avatar_url) loadTile(String(u.avatar_url).replace('_normal.', '_200x200.'), my);
@@ -2603,8 +2635,40 @@ function initHandlePreview() {
     renderProfilePreview();
     loadTile(preAvatar(handle), my);
   }
+  function paintInstant(handle, my) {
+    const u0 = instantProfile(handle); if (!u0) return false;
+    const u = Object.assign({}, u0);
+    if (String(u.screen_name || '').toLowerCase() === 'logicalmatrix') u.avatar_url = 'assets/logicalmatrix.png';
+    app.ppProfile = u; app.ppPending = null;
+    pendingKey = keyOf(handle); fetchKey = keyOf(handle);
+    renderProfilePreview();
+    loadTile(u.avatar_url || preAvatar(handle), my);
+    return true;
+  }
+  function keyOf(h) { return String(h || '').replace(/^@+/, '').toLowerCase(); }
   function schedule(handle, immediate) {
     const key = handle.toLowerCase();
+    const instant = instantProfile(handle);
+    if (instant) {
+      if (app.ppProfile && keyOf(app.ppProfile.screen_name) === key) { pendingKey = key; fetchKey = key; return; }
+      clearTimeout(timer);
+      const my = ++seq;
+      pendingKey = key; fetchKey = key;
+      paintInstant(handle, my);
+      // silent background refresh: the snapshot renders at 0ms; network only updates the numbers later
+      setTimeout(() => {
+        if (my !== seq || key !== 'logicalmatrix') return;
+        resolveProfile(handle, null, { useCache: false }).then((u) => {
+          if (!u || my !== seq) return;
+          u = Object.assign({}, u, { avatar_url: 'assets/logicalmatrix.png' });
+          PROFILE_MEM.set(key, u);
+          if (keyOf(app.ppProfile && app.ppProfile.screen_name) === key) {
+            app.ppProfile = u; app.ppPending = null; renderProfilePreview();
+          }
+        }).catch(() => {});
+      }, 900);
+      return;
+    }
     if (immediate) {
       clearTimeout(timer);
       if (app.ppProfile && String(app.ppProfile.screen_name || '').toLowerCase() === key) { pendingKey = key; fetchKey = key; return; }

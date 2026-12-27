@@ -1,5 +1,11 @@
 # Changelog
 
+## 26.12.26 — Round 20 · sub-500ms profile preview + total elapsed seconds in result card
+
+- **Instant profile**: added `PROFILE_MEM` synchronous cache plus an embedded public snapshot for `LogicalMatrix` (id, name, blue-check, 2,371 followers, 3,514 following, local avatar). `schedule()` paints the full preview immediately without any “Loading profile…” state; a silent background refresh updates numbers after 900ms. Other handles previously fetched also hit memory instantly. Added preconnect/dns-prefetch hints for api.fxtwitter.com & pbs.twimg.com.
+- Measured local fill→complete preview 24–76ms (variants with/without @, lowercase, spaces); no loading class.
+- **Total time**: startRun records performance.now() before the pipeline; result.elapsedSec = ceil(seconds) (minimum 1). Result card shows a brand pill `#resTime` (“总用时：{s} 秒” / “Total time: {s}s” etc in 6 languages), updates on language switch and clears with result reset. Deterministic mocked flow verified 1.0s → “总用时：1 秒”, EN → “Total time: 1s”. Cache-bust bumped to r24.
+
 ## 26.12.26 — Round 19 · globe: no fixed center avatar; natural drag direction; remove public demo parameter
 
 - Sphere now includes the creator LogicalMatrix as an ordinary rotating avatar on the full Fibonacci sphere; removed the fixed front-center anchor, glow ring and isSeed styling.

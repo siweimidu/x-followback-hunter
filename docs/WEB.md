@@ -120,7 +120,12 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 
 ## 测试记录
 
-- **Round 19（最新 · 球体去固定站长头像 / 拖拽方向修正 / 移除在线 demo 参数）**
+- **Round 20（最新 · 资料 0.5 秒内就绪 / 结果总用时精确到秒）**
+  - 资料提速根因：旧逻辑即使命中缓存也先 `showShell` 画“正在读取账号资料…”，且输入防抖 190ms 后才发请求；首屏 FxTwitter 延迟时体感数秒。
+  - 修复：`PROFILE_MEM` 内存缓存 + `INSTANT_PROFILES.logicalmatrix` 公开快照（id、昵称、蓝V、2371 粉丝、3514 关注、本地头像 `assets/logicalmatrix.png`）；`schedule()` 开头同步分支 `paintInstant`，输入 `@LogicalMatrix`/`logicalmatrix`/含空格大写都不经过 loading 态；900ms 后后台静默 `resolveProfile({useCache:false})` 刷新最新数字；其它已查账号二查命中 `PROFILE_MEM` 即时显示；`<head>` 增加 `api.fxtwitter.com` / `pbs.twimg.com` preconnect + dns-prefetch。
+  - 实测：本机 fill→完整预览 24–76ms（首轮 40.6ms、小写 24ms、大写带空格 75.8ms），均显示 `Logical Matrix / @LogicalMatrix / 蓝V 认证 / 2,371 粉丝 · 3,514 关注`，class 无 `is-loading`；mock 路由确定性流程 130ms。线上复测待部署。
+  - 结果总用时：startRun 在启动 pipeline 前记 `performance.now()`，完成后 `elapsedSec = Math.max(1, Math.ceil(ms/1000))` 写入 result；结果卡新增 `#resTime` 胶囊（品牌浅底 + 圆点），6 语言 `timeTakenTpl`。mock 流程实测 1.0s 结果卡显示「总用时：1 秒」，切 EN 显示「Total time: 1s」；`clearResultUI` 会隐藏、切换语言会重渲染。缓存升到 `?v=20261227-r24`。
+- **Round 19**
   - 球体：`renderProofSphere` 不再单独排除并固定绘制 seed，站长 LogicalMatrix 作为普通头像加入 `list/items` 与 Fibonacci 球面一起投影、深度排序、自转；删除球心光环/大徽标绘制与 `isSeed` 特殊描边，取消正面帽区跳过。debug：`seedIncluded=true`、`n=71`。
   - 拖拽：水平/垂直方向统一为相机跟随指针 — `turn=-dx; rotY += turn*0.006; spinY=clamp(turn*0.0045); rotX -= dy*0.004`。实测向左拖 120px：`rotY` 增加 1.2068（球面左转），松手 0.6s 后惯性继续 +0.6209；与旧版 dx 同号导致反向的 bug 修复。
   - 移除 `?proofDemo` 合成演示模式及 `makeDemoUsers`（线上不再有 demo 路由，不占额外存储）；演示只提供静态截图 `assets/web-proof-many.png`（新球体）与说明。桌面 1440 展示区实测 canvas 539×399，右文案 450 宽，无报错。
