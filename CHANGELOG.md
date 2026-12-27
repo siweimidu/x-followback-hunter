@@ -1,5 +1,12 @@
 # Changelog
 
+## 26.12.26 — Round 18 · proof showcase redesign: large globe left, editorial usage copy right
+
+- Restructured the proof area: `#proofStrip` now contains `.proof-avatars` + `.proof-copy`; the copy holds a localized kicker, two stats (big completed-runs number + accounts-used count), a divider, a globe description and the capacity/data-source note.
+- Desktop (>860px) sphere mode uses a balanced two-column grid: left globe up to 540px wide (539×399 at 1440, soft radial halo, pill “Drag to rotate” hint); right copy max 450px vertically centered with 46–64px display numerals, 30px secondary count, editorial body and muted small-print source note.
+- ≤860px stacks into one column centered (380×281 globe); ≤760px uses min(100%,360px) globe (~354×262) with centered copy, stats, notes; no horizontal overflow. Single/few modes now show avatars above centered stats + capacity note cleanly.
+- Added localized `proofEyebrow` + `globeNote` (6 languages); retook `web-proof-many.png` and `web-home.png`; demo at `?proofDemo=many`; cache-bust bumped to r21.
+
 ## 26.12.26 — Round 17 · center the CTA text geometrically
 
 - `.cta` now uses symmetric 54px horizontal padding with gap 0; `.cta-txt` is block-centered on the button's true centerline, while the arrow circle is absolutely positioned at right:15px (vertically centered via top calc). Hover only translates the arrow; busy spin no longer breaks its position.

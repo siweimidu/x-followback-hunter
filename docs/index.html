@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261227-r20">
+<link rel="stylesheet" href="assets/site.css?v=20261227-r21">
 </head>
 <body>
 
@@ -127,13 +127,18 @@
       </div>
       <div class="proof-strip reveal r6" id="proofStrip" aria-live="polite">
         <div class="proof-avatars" id="proofAvatars" aria-hidden="true"></div>
-        <p class="proof-text">
-          <b id="proofCount">—</b> <span data-i18n="proofRuns">次已完成的生成</span>
-          <span class="proof-dot">·</span>
-          <span><b id="proofUsers">—</b> <span data-i18n="proofUsers">位账号用过</span></span>
-        </p>
+        <div class="proof-copy">
+          <p class="proof-kicker" data-i18n="proofEyebrow">工具实时使用记录</p>
+          <p class="proof-text">
+            <span class="proof-stat"><b id="proofCount">—</b><span class="proof-unit" data-i18n="proofRuns">次已完成的生成</span></span>
+            <span class="proof-sep" aria-hidden="true"></span>
+            <span class="proof-stat proof-stat-users"><b id="proofUsers">—</b><span class="proof-unit" data-i18n="proofUsers">位账号用过</span></span>
+          </p>
+          <div class="proof-rule" aria-hidden="true"></div>
+          <p class="globe-note" data-i18n="globeNote">头像球里的每一个头像，都来自真实使用过本工具的 X 账号；球体会自动旋转，也可以拖动查看。</p>
+          <p class="capacity-note" data-i18n="capacityNote">小字说明：单次最多可填 200000。先读你的关注/粉丝与互关 hub；不足时依次回退到 @LogicalMatrix 的数据、以及使用过本工具的账号的公开关注/粉丝列表，并在进度与结果里标明数据来源。</p>
+        </div>
       </div>
-      <p class="capacity-note" data-i18n="capacityNote">小字说明：单次可筛出的数量，取决于你关注列表里的互关 hub 规模（通常是几千到一万个左右）。填写的数量超过实际符合条件的账号数时，会把找到的全部给你，并在结果里提示。</p>
       <p class="form-error" id="formError" role="alert" hidden></p>
     </div>
   </section>
@@ -277,7 +282,7 @@
 <div id="toast" role="status"></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
-<script src="assets/dash-i18n.js?v=20261227-r20" defer></script>
-<script src="assets/app.js?v=20261227-r20" defer></script>
+<script src="assets/dash-i18n.js?v=20261227-r21" defer></script>
+<script src="assets/app.js?v=20261227-r21" defer></script>
 </body>
 </html>

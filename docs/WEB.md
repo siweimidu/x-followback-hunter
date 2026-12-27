@@ -120,7 +120,13 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 
 ## 测试记录
 
-- **Round 17（最新 · CTA「开始生成」文字几何居中）**
+- **Round 18（最新 · 球体展示区重构：左大球 + 右文字介绍）**
+  - 结构：`#proofStrip` 改为 `proof-avatars + proof-copy`；`proof-copy` 包含 kicker（工具实时使用记录）、两枚统计（#proofCount 大字 + #proofUsers）、分隔线、globe-note（头像来自真实用过工具的 X 账号…）、capacity-note（数据回退来源小字）。
+  - 桌面（>860px）球体模式 `display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr); column-gap:42px`，左列 `.proof-avatars` 宽 539px / 高 399px（aspect-ratio 1.35，max-width 540），带柔和 radial 光晕与胶囊「拖动旋转」提示；右列 `.proof-copy` 450px 垂直居中，64px 主数字、30px 账号数、14px 说明、12.5px 来源小字，顶部对齐节奏与中文 hero 一致。
+  - 响应式：≤860px 切换单列堆叠、球体 380×281、右文案居中（justify-self:center）；≤760px 球体 min(100%,360px) 约 354×262、文案 360px 居中，手机端无溢出。
+  - 实测：1440 en/zh 球体 539×399、strip 407 高、文案块 450×284~352 垂直居中；940 仍双栏 450/384；768 堆叠居中；390 球体 354×262、copy 309、横向溢出 0；默认 few/single 模式统计与说明在下方居中，无重复 capacity-note。
+  - 文案 6 语言新增 proofEyebrow、globeNote；截图 `assets/web-proof-many.png`、`web-home.png` 重拍；demo 链接 `?proofDemo=many`。
+- **Round 17**
   - 原因：`.cta` 把文字与 27px 箭头用 flex 一起居中（还带 11px gap），文字中心比按钮中线偏左约 19px。
   - 修复：`.cta` 左右 padding 对称 54px、gap 0；`.cta-txt{display:block;text-align:center;line-height:1}` 占满内容区几何居中；`.cta-ico` 改为绝对定位 `right:15px; top:calc(50% - 13.5px)`，hover 仅 `translateX(4px)`（busy spin 也不再破坏位移）。桌面与手机所有语言文字中心与按钮中心偏差 0。
   - 实测 320/360/390/430 六语言：CTA 文本中心偏差 0、按钮内边距对称；360px 中文/英文/越南语截图目检；缓存升到 `?v=20261227-r20`。
