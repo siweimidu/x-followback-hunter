@@ -120,7 +120,13 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 
 ## 测试记录
 
-- **Round 23（最新 · 看板桌面右侧留白修复 / 手机端全量重排）**
+- **Round 24（最新 · 任意账号资料多源竞速 + IP 出口轮换 + 0.8s 名单预算）**
+  - 资料慢/报错根因：FxTwitter 对精确小写 handle 路径（elonmusk / jack）命中陈旧 404 缓存；旧 `fastProfileLookup` 只试 raw/lower，失败后又串行多轮重试造成长时间“正在读取/读取失败”。
+  - 修复：`fastProfileLookup` 生成多种大小写（原样、全大写、中间大写、交替大小写、随机大小写、@前缀、尾斜杠、v1）+ CORS 中继变体，共 ~20 路并发竞速，`Promise.any` 首个有效 user 即返回，总超时 4.8s；`resolveProfile` 失败回退仅保留 2 个变体×1 次、2.6s 超时，不再串行长等。
+  - IP 轮换：`CORS_RELAYS` 新增 CORS 中继（`cors-get-proxy.sirjosh.workers.dev`，CORS *，不同出口 IP）；`apiGet` 在 403/429/451/5xx/网络错误时自动切换 direct→relay→direct 并缩短退避（120–320ms），列表按 ID 请求可经中继成功；profile 竞速同时带直连与 relay URL。**未内置任何非站长账号资料/ID**，仅站长 `@LogicalMatrix` 快照保留。
+  - 生成 speed-first：pool 预取与资料查询并行；有严格池时账号自己的 following/followers 仅给 800ms 预算，超时中止并由 `liveFollowerIds` 保全已取页，staticPlan 直接跳过 hub 请求；followers 等待增加 160ms 安全上限，防止挂起；profile 等待 3.2s 超时后降级为空资料，仍可用严格池出满目标（不再报错）。
+  - 实测（Playwright 带本地代理）：`@elonmusk` 资料预览 1.87–2.77s 成功显示 239,322,xxx 粉丝 · 1,439 关注；关闭地区匹配生成 100 条 wall **2.28s**，resTime 总用时 1 秒，title 100，metrics 100 / kw99 / fr8 / near99 / median6,701，source 仅“站长 @LogicalMatrix 的数据…”，errs=[]；`@LogicalMatrix` 100 条仍 1.03s（zh 与 global 均 100/100）。
+- **Round 23**
   - 桌面右侧空白根因：`colgroup` 多出 1 个 `<col>`（18 列 vs 表头 17 列）且像素列宽总和小于表格宽度，fixed 布局在末列后留下 62–69px 空带。修复：`dashboard-shell.html` 与 `scripts/step5_html.py` 的 colgroup 统一为 17 个无内联宽度的 `<col>`；`dashboard.css` 为各断点输出归一化百分比列宽（100% 填满），实测 1440：table `[29,1411]`，last th/td `[1339,1411]`（0px 空白）。
   - 手机端：≤680px `#tbl` 改 block + `tr.row` Grid 卡片（areas：no/name/score；handle/blue/open；fans/following/ratio；tags；desc），隐藏第 4/9–13 列；`dashboard-runtime.js` 与 Python 导出版运行时用表头 `.th-zh` 写入 `data-label`，粉丝/关注/比例前自动显示本地化小标签；`.tablewrap` overflow visible / max-height none；openbtn 缩小；`.toolbar` 手机端改 static、搜索/标签/复制 Handle 全宽化，不再吸顶遮挡内容；`.follow-card` ≤760px 隐藏；`stats .stat:first-child` 占满两列（其余 2×2）；`.stat-d` balance。
   - 头像与单文件：`buildDashboardHTML` 对相对路径 `assets/logicalmatrix.png` 回退到内嵌 `AUTHOR_AVATAR_DATA_URI`，顶部作者卡与悬浮卡不再裂图。

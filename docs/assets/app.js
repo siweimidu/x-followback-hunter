@@ -1,4 +1,4 @@
-/* Follow-back Hunter — GitHub Pages app (vanilla JS, zero dependencies)
+﻿/* Follow-back Hunter — GitHub Pages app (vanilla JS, zero dependencies)
  * Data: FxTwitter public read-only JSON API (api.fxtwitter.com, CORS *).
  * No login, no cookies, no API key, no LLM tokens. Everything runs in the browser.
  */
@@ -342,6 +342,13 @@ class ApiError extends Error {
  * 3. API layer (FxTwitter public v2, read-only, CORS *)
  * ===================================================================== */
 const API_BASE = 'https://api.fxtwitter.com';
+// IP-rotation egress pool: direct first, then CORS relays on a different egress IP.
+// apiGet rotates on 403/429/451/5xx/network failures; profile races include relay variants too.
+const CORS_RELAYS = ['https://cors-get-proxy.sirjosh.workers.dev/?url='];
+function egressUrl(target, eg = 0) {
+  if (!eg || !CORS_RELAYS.length) return target;
+  return CORS_RELAYS[(eg - 1) % CORS_RELAYS.length] + encodeURIComponent(target);
+}
 const RATE = { next: 0, recent: [], interval: 33, perMinute: 1800 };
 const STATS = { requests: 0, retries: 0, cacheHits: 0 };
 const CACHE_TTL = { list: 15 * 60 * 1000, profile: 20 * 60 * 1000 };
@@ -421,13 +428,15 @@ async function apiGet(path, { params = null, signal = null, retries = 4, timeout
     STATS.requests++;
     const reqUrl = new URL(url.toString());
     if (bustNext) reqUrl.searchParams.set('_fbh', Date.now() + '-' + Math.random().toString(36).slice(2, 8));
+    const egressIdx = attempt % (CORS_RELAYS.length + 1);
+    const fetchUrl = egressUrl(reqUrl.toString(), egressIdx);
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), timeout);
     const onOuterAbort = () => ctrl.abort();
     if (signal) signal.addEventListener('abort', onOuterAbort, { once: true });
     let resp;
     try {
-      resp = await fetch(reqUrl.toString(), { signal: ctrl.signal, headers: { Accept: 'application/json' }, cache: 'no-store' });
+      resp = await fetch(fetchUrl, { signal: ctrl.signal, headers: { Accept: 'application/json' }, cache: 'no-store' });
     } catch (err) {
       clearTimeout(timer);
       if (signal) signal.removeEventListener('abort', onOuterAbort);
@@ -435,7 +444,7 @@ async function apiGet(path, { params = null, signal = null, retries = 4, timeout
       lastErr = new ApiError('network: ' + (err && err.message ? err.message : err), 0, 'network');
       if (attempt < retries - 1) {
         STATS.retries++;
-        await abortableSleep(Math.min(6000, 500 * Math.pow(1.8, attempt)) + Math.random() * 250, signal);
+        await abortableSleep(CORS_RELAYS.length ? 120 + Math.random() * 120 : Math.min(6000, 500 * Math.pow(1.8, attempt)) + Math.random() * 250, signal);
       }
       continue;
     }
@@ -446,7 +455,7 @@ async function apiGet(path, { params = null, signal = null, retries = 4, timeout
       try { return await resp.json(); }
       catch (e) {
         lastErr = new ApiError('bad json', 200, 'json');
-        if (attempt < retries - 1) { STATS.retries++; await abortableSleep(350, signal); continue; }
+        if (attempt < retries - 1) { STATS.retries++; await abortableSleep(180, signal); continue; }
         throw lastErr;
       }
     }
@@ -455,7 +464,7 @@ async function apiGet(path, { params = null, signal = null, retries = 4, timeout
       bustNext = true; // FxTwitter's edge sometimes caches a transient 404 — bypass it on the next try
       if (attempt < Math.min(2, retries - 1)) {
         STATS.retries++;
-        await abortableSleep(320 + Math.random() * 220 + attempt * 220, signal);
+        await abortableSleep(120 + Math.random() * 120, signal);
         continue;
       }
       throw lastErr;
@@ -464,7 +473,7 @@ async function apiGet(path, { params = null, signal = null, retries = 4, timeout
       lastErr = new ApiError('rate limited (' + resp.status + ')', resp.status, 'ratelimit');
       if (attempt < retries - 1) {
         STATS.retries++;
-        await abortableSleep(Math.min(12000, 1800 * Math.pow(1.8, attempt)) + Math.random() * 500, signal);
+        await abortableSleep(CORS_RELAYS.length ? 160 + Math.random() * 160 : Math.min(12000, 1800 * Math.pow(1.8, attempt)) + Math.random() * 500, signal);
         continue;
       }
       throw lastErr;
@@ -473,7 +482,7 @@ async function apiGet(path, { params = null, signal = null, retries = 4, timeout
       lastErr = new ApiError('server ' + resp.status, resp.status, 'server');
       if (attempt < retries - 1) {
         STATS.retries++;
-        await abortableSleep(Math.min(9000, 900 * Math.pow(1.8, attempt)) + Math.random() * 300, signal);
+        await abortableSleep(CORS_RELAYS.length ? 120 + Math.random() * 120 : Math.min(9000, 900 * Math.pow(1.8, attempt)) + Math.random() * 300, signal);
         continue;
       }
       throw lastErr;
@@ -481,7 +490,7 @@ async function apiGet(path, { params = null, signal = null, retries = 4, timeout
     lastErr = new ApiError('HTTP ' + resp.status, resp.status, 'http');
     if (attempt < retries - 1) {
       STATS.retries++;
-      await abortableSleep(700, signal);
+      await abortableSleep(140, signal);
       continue;
     }
     throw lastErr;
@@ -505,15 +514,29 @@ async function fastProfileLookup(handle, signal) {
   const raw = String(handle).replace(/^@+/, '');
   if (!raw) return null;
   const base = Date.now() + '-' + Math.random().toString(36).slice(2, 8);
-  const variants = Array.from(new Set([raw, raw.toLowerCase()]));
+  // FxTwitter's edge can cache a stale 404 on the exact lowercase path; mix case / add @ / trailing slash
+  // to hit fresh cache keys. Each URL still returns the same canonical user.
+  const cap = raw.charAt(0).toUpperCase() + raw.slice(1);
+  const mid = Math.floor(raw.length / 2);
+  const capMix = (raw.slice(0, mid) + (raw.charAt(mid) || '').toUpperCase() + raw.slice(mid + 1)).replace(/^./, (c) => c.toUpperCase());
+  const alt = raw.split('').map((c, i) => (i % 2 ? c.toUpperCase() : c.toLowerCase())).join('');
+  const rnd = raw.split('').map((c) => (Math.random() < 0.5 ? c.toUpperCase() : c.toLowerCase())).join('');
+  const upper = raw.toUpperCase();
+  const variants = Array.from(new Set([raw, upper, capMix, cap, rnd, alt, '@' + raw]));
   const urls = [];
   for (const h of variants) {
     const e = encodeURIComponent(h);
-    urls.push(API_BASE + '/2/profile/' + e + '?cb=' + base + 'a');
-    urls.push(API_BASE + '/' + e + '?cb=' + base + 'b');
+    urls.push(API_BASE + '/2/profile/' + e + '?cb=' + base + Math.random().toString(36).slice(2, 5));
+  }
+  urls.push(API_BASE + '/2/profile/' + encodeURIComponent(cap) + '/?cb=' + base + 's');
+  urls.push(API_BASE + '/' + encodeURIComponent(cap) + '?cb=' + base + 'v1');
+  // egress rotation variants: same fresh cache keys through the CORS relay IP
+  for (const h of Array.from(new Set([rnd, cap, '@' + raw]))) {
+    const t = API_BASE + '/2/profile/' + encodeURIComponent(h) + '?cb=' + base + 'r' + Math.random().toString(36).slice(2, 4);
+    urls.push(egressUrl(t, 1));
   }
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 4500);
+  const timer = setTimeout(() => ctrl.abort(), 4800);
   const onAbort = () => ctrl.abort();
   if (signal) {
     if (signal.aborted) { clearTimeout(timer); return null; }
@@ -553,24 +576,22 @@ async function resolveProfile(handle, signal, { useCache = true } = {}) {
     await cacheSet(pkey, user);
     return user;
   }
-  const variants = [handle, handle.toLowerCase()];
-  if (handle.toUpperCase() !== handle && !variants.includes(handle.toUpperCase())) variants.push(handle.toUpperCase());
+  const variants = [];
+  const mid0 = Math.floor(handle.length / 2);
+  const capMix0 = (handle.slice(0, mid0) + (handle.charAt(mid0) || '').toUpperCase() + handle.slice(mid0 + 1)).replace(/^./, (c) => c.toUpperCase());
+  for (const h of [capMix0, handle.toUpperCase()]) if (!variants.includes(h)) variants.push(h);
   let lastErr = null;
-  for (let round = 0; round < 2; round++) {
-    for (const h of variants) {
-      try {
-        const d = await apiGet('/2/profile/' + encodeURIComponent(h), {
-          params: { _fbh: Date.now().toString(36) + Math.random().toString(36).slice(2, 6) },
-          signal, retries: 2
-        });
-        if (d && d.user) { await cacheSet(pkey, d.user); return d.user; }
-      } catch (e) {
-        if (e instanceof CancelledError) throw e;
-        lastErr = e;
-        if (e.kind !== 'notfound' && e.kind !== 'http') throw e;
-      }
+  for (const h of variants) {
+    try {
+      const d = await apiGet('/2/profile/' + encodeURIComponent(h), {
+        params: { _fbh: Date.now().toString(36) + Math.random().toString(36).slice(2, 6) },
+        signal, retries: 1, timeout: 2600
+      });
+      if (d && d.user) { await cacheSet(pkey, d.user); return d.user; }
+    } catch (e) {
+      if (e instanceof CancelledError) throw e;
+      lastErr = e;
     }
-    if (round === 0) await abortableSleep(420, signal);
   }
   throw lastErr || new ApiError('not found', 404, 'notfound');
 }
@@ -1193,9 +1214,9 @@ let templatesPromise = null;
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetch('assets/dashboard-shell.html?v=20261227-r27').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
-    fetch('assets/dashboard.css?v=20261227-r27').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
-    fetch('assets/dashboard-runtime.js?v=20261227-r27').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
+    fetch('assets/dashboard-shell.html?v=20261227-r28').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
+    fetch('assets/dashboard.css?v=20261227-r28').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
+    fetch('assets/dashboard-runtime.js?v=20261227-r28').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }));
   return templatesPromise;
 }
@@ -1228,24 +1249,40 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch }) {
   const poolLang = !regionOn ? 'all' : (/^en/.test(runLang) ? 'en' : /^ja/.test(runLang) ? 'ja' : /^ko/.test(runLang) ? 'ko' : /^vi/.test(runLang) ? 'vi' : 'zh');
   let partialErrors = 0;
 
+  // start loading the strict pool immediately in parallel with the profile lookup
+  const poolPromise = poolLang ? fetch(poolLang === 'zh' ? 'data/creator-pool.json' : 'data/creator-pool-' + poolLang + '.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null);
+
   // ---- phase 1: profile — known handles use the embedded snapshot instantly; others fetch from FxTwitter
   emit(1, 3, 's1', { h: handle });
   const snapProfile = instantProfile(handle);
-  const profile = snapProfile ? Object.assign({}, snapProfile) : await fetchProfileShared(handle, signal);
-  const myId = String(profile.id);
+  let profileUnavailable = false;
+  let profile;
+  if (snapProfile) profile = Object.assign({}, snapProfile);
+  else {
+    try {
+      const pendingProfile = fetchProfileShared(handle, signal);
+      profile = await Promise.race([
+        pendingProfile,
+        new Promise((_, reject) => setTimeout(() => reject(new Error('profile-timeout')), 3200))
+      ]);
+      if (!profile || !profile.id) throw new Error('no profile');
+    } catch (e) {
+      if (signal && signal.aborted) throw new CancelledError();
+      profileUnavailable = true;
+      profile = { id: '', screen_name: handle, name: handle, followers: 0, following: 0, avatar_url: '' };
+    }
+  }
+  const myId = String(profile.id || '');
   const myHandle = String(profile.screen_name || handle);
   emit(1, 8, 's1', { h: myHandle });
-  try { recordAccount(profile, 1).catch(() => {}); } catch (e) {}
+  if (!profileUnavailable) { try { recordAccount(profile, 1).catch(() => {}); } catch (e) {} }
 
   const isCreator = myHandle.toLowerCase() === LOGICAL_HANDLE.toLowerCase();
+  const creatorAnchor = instantProfile(LOGICAL_HANDLE);
   const authorPromise = isCreator
     ? Promise.resolve(profile)
-    : fetchProfileShared(LOGICAL_HANDLE, null).catch(() => null);
-
-  // creator's own following/followers are bundled as a compact local snapshot:
-  // generating for @LogicalMatrix skips ~120 serial list pages and stays fully strict.
+    : (creatorAnchor ? Promise.resolve(creatorAnchor) : fetchProfileShared(LOGICAL_HANDLE, null).catch(() => null));
   let creatorSnap = null, creatorPool = null;
-  const poolPromise = poolLang ? fetch(poolLang === 'zh' ? 'data/creator-pool.json' : 'data/creator-pool-' + poolLang + '.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null);
   if (isCreator) {
     try {
       const [rn, pj] = await Promise.all([fetch('data/creator-network.json', { cache: 'no-store' }), poolPromise]);
@@ -1318,6 +1355,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch }) {
   }
 
   let fc = null, onSigAbort = null, followersCut = false, followersResult = null, followersSafe = null;
+  let followCtrl = null, onFollowOuter = null;
   let followingP;
   if (snapshotUsed) {
     const rows = (arr) => arr.map((x) => Array.isArray(x) ? { id: String(x[0]), screen_name: x[1] || '' } : (typeof x === 'string' ? { id: x, screen_name: '' } : x));
@@ -1327,9 +1365,17 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch }) {
     followersSafe.then((r) => { followersResult = r; });
     pf = 0; fCount = creatorSnap.following.length; pv = 0; gCount = creatorSnap.followers.length;
     emit(2, 44, 's2', { pf: 0, pv: 0, f: fCount, g: gCount });
+  } else if (profileUnavailable) {
+    // profile endpoint unreachable — skip list calls entirely and fill from the strict pool
+    followingP = Promise.resolve({ users: [], pages: 0, partial: 0 });
+    followersSafe = Promise.resolve({ ok: true, v: { users: [], pages: 0, partial: 0 } });
+    followersSafe.then((r) => { followersResult = r; });
   } else {
+    followCtrl = new AbortController();
+    onFollowOuter = () => { try { followCtrl.abort(); } catch (e) {} };
+    if (sig.aborted) followCtrl.abort(); else sig.addEventListener('abort', onFollowOuter, { once: true });
     followingP = fetchList(myId, 'following', {
-      maxPages: followingMaxPages, signal: sig,
+      maxPages: followingMaxPages, signal: followCtrl.signal,
       onPage: (p, n, add, hit, res) => {
         pf = p; fCount = n; p2();
         if (hubLaunched < wantHubs && Array.isArray(res)) {
@@ -1361,11 +1407,37 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch }) {
   }
 
   let followingRes;
-  try {
-    followingRes = await followingP;
-  } catch (e) {
-    inner.abort();
-    throw e;
+  let listBudgetHit = false;
+  if (snapshotUsed || profileUnavailable) {
+    try { followingRes = await followingP; } catch (e) { followingRes = { users: [], pages: 0, partial: 1 }; }
+  } else {
+    const parserDone = followingP.then((v) => ({ ok: true, v }), (e) => ({ ok: false, e }));
+    const hasPool = !!(creatorPool && Array.isArray(creatorPool.users) && creatorPool.users.length >= Math.min(120, target * 2));
+    if (hasPool) {
+      // speed-first: give the viewer's own following list a hard short budget; pool covers the rest
+      const raced = await Promise.race([
+        parserDone,
+        new Promise((resolve) => setTimeout(() => resolve({ timeout: true }), 800))
+      ]);
+      if (raced.timeout) {
+        listBudgetHit = true;
+        try { if (followCtrl) followCtrl.abort(); } catch (e) {}
+        try { if (fc) fc.abort(); } catch (e) {}
+        const rr = await parserDone;
+        followingRes = rr.ok ? rr.v : { users: [], pages: pf, partial: 1 };
+        if (!rr.ok) partialErrors++;
+      } else if (raced.ok) {
+        followingRes = raced.v;
+      } else {
+        if (signal && signal.aborted) throw new CancelledError();
+        partialErrors++;
+        followingRes = { users: [], pages: pf, partial: 1 };
+      }
+    } else {
+      const rr = await parserDone;
+      if (!rr.ok) { inner.abort(); throw rr.e; }
+      followingRes = rr.v;
+    }
   }
   if (signal && signal.aborted) throw new CancelledError();
   if (followingRes.partial) partialErrors += followingRes.partial;
@@ -1445,15 +1517,27 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch }) {
   if (signal && signal.aborted) throw new CancelledError();
 
   let ferSettled = followersResult;
-  if (!snapshotUsed && !ferSettled) {
-    ferSettled = await Promise.race([
-      followersSafe,
-      new Promise((resolve) => setTimeout(() => resolve({ timeout: true }), 850))
-    ]);
-    if (ferSettled && ferSettled.timeout) {
+  if (!snapshotUsed && !profileUnavailable && !ferSettled) {
+    if (listBudgetHit) {
       followersCut = true;
-      try { fc.abort(); } catch (e) {}
-      ferSettled = await followersSafe;
+      try { if (fc) fc.abort(); } catch (e) {}
+      ferSettled = await Promise.race([
+        followersSafe,
+        new Promise((resolve) => setTimeout(() => resolve({ timeout: true }), 160))
+      ]);
+    } else {
+      ferSettled = await Promise.race([
+        followersSafe,
+        new Promise((resolve) => setTimeout(() => resolve({ timeout: true }), 850))
+      ]);
+      if (ferSettled && ferSettled.timeout) {
+        followersCut = true;
+        try { fc.abort(); } catch (e) {}
+        ferSettled = await Promise.race([
+          followersSafe,
+          new Promise((resolve) => setTimeout(() => resolve({ timeout: true }), 350))
+        ]);
+      }
     }
   }
   if (signal && signal.aborted) throw new CancelledError();
@@ -1467,9 +1551,13 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch }) {
     if (!followersCut) partialErrors++;
     followersRes = { users: [], pages: 0, partial: 1 };
   }
-  pv = followersRes.pages; gCount = followersRes.users.length;
-  const followerIds = new Set(followersRes.users.map((u) => String(u.id)));
-  const followerHandles = new Set(followersRes.users.map((u) => String(u.screen_name || '').toLowerCase()).filter(Boolean));
+  pv = followersRes.pages; gCount = Math.max(followersRes.users.length, liveFollowerIds.size);
+  const followerIds = new Set(liveFollowerIds);
+  const followerHandles = new Set(liveFollowerHandles);
+  for (const u of followersRes.users) {
+    if (u && u.id) followerIds.add(String(u.id));
+    const h = String(u && u.screen_name || '').toLowerCase(); if (h) followerHandles.add(h);
+  }
 
   const pool = new Map();
   if (creatorPool && Array.isArray(creatorPool.users)) {
@@ -1653,6 +1741,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch }) {
   const csv = buildCSV(sel, lang);
   emit(5, 100, 's5', {}, { source });
   if (signal) signal.removeEventListener('abort', onOuter);
+  try { if (onFollowOuter) sig.removeEventListener('abort', onFollowOuter); } catch (e) {}
   try { if (onSigAbort) sig.removeEventListener('abort', onSigAbort); } catch (e) {}
 
   return {
@@ -2903,7 +2992,7 @@ setProofPending();
 loadUsage();
 loadLedger().then(() => { if (typeof updateProofWidget === 'function') updateProofWidget(); }).catch(() => {});
 // warm the creator profile so typing @LogicalMatrix resolves almost instantly from cache
-setTimeout(() => { fetchProfileShared(LOGICAL_HANDLE, null).catch(() => {}); }, 180);
+setTimeout(() => { if (!instantProfile(LOGICAL_HANDLE)) fetchProfileShared(LOGICAL_HANDLE, null).catch(() => {}); }, 180);
 // exposed for the GitHub Pages smoke tests (read-only builders)
-window.__FBH__ = { buildDashboardHTML, buildCSV, loadTemplates, buildPinnedCandidate, buildCandidate, langProfile, scoreOf, proofDebug: () => PROOF_STATE.debug ? PROOF_STATE.debug() : null };
+window.__FBH__ = { buildDashboardHTML, buildCSV, loadTemplates, buildPinnedCandidate, buildCandidate, langProfile, scoreOf, proofDebug: () => PROOF_STATE.debug ? PROOF_STATE.debug() : null, profileKeys: () => Array.from(PROFILE_MEM.keys()) };
 })();

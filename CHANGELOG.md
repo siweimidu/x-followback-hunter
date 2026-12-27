@@ -1,5 +1,13 @@
 # Changelog
 
+## 26.12.26 — Round 24 · fast arbitrary-handle profile + egress rotation + pool-first 0.8s list budget
+
+- Profile lookup: `fastProfileLookup` now races ~20 cache-key variants per handle (mixed/upper/random case, @prefix, trailing slash, v1) to bypass FxTwitter's stale lowercase 404; fallback serial retries reduced to 2 variants × 1 try (2.6s timeout).
+- Egress rotation: added CORS relay pool; `apiGet` rotates direct→relay on 403/429/451/5xx/network errors with short backoff; profile race includes relay variants. No non-creator accounts/IDs embedded.
+- Generation speed: pool fetch starts in parallel with profile; when a strict pool exists, viewer's own following/followers get an 800ms budget then partial live follower sets are used for staticPlan (skip hubs), followers wait safety cap 160ms, profile wait capped 3.2s with graceful empty-profile fallback (no hard error).
+- Measured with proxy: elonmusk preview 1.87–2.77s; elonmusk 100 results global wall 2.28s / resTime 1s / 100 strict; LogicalMatrix 100 still 1.03s.
+- Cache-bust bumped to r28.
+
 ## 26.12.26 — Round 23 · dashboard: fill table width (no right blank); full mobile card-list redesign
 
 - Fixed desktop “完整名单” right blank: removed mismatched extra `<col>` (18→17) in dashboard shell + Python exporter; replaced pixel col widths with breakpoint-normalized percentage widths so cells fill 100% at every width (1440: last th/td right = table right 1411).
