@@ -1,5 +1,12 @@
 # Changelog
 
+## 26.12.26 — Round 28 · optimistic profile first paint (no slow notice) + centered trust line (no red-box gap)
+
+- `.under-row` changed from `space-between` to `center` with 20px gap: removes the 106px hole between quick presets and region/trust controls; wraps centered below 980px.
+- Profile preview now paints optimistic avatar+handle immediately via `showShell`; no loading box, no “网络较慢” failed state, stats/badge hidden until real profile lands; late arrival fills real nickname/verified/followers/following and avatar.
+- Verified @dadada141242: optimistic card at 250ms without slow text; real profile “哒哒哒 · 蓝V · 3,313 粉丝 · 944 关注” by 3.7s with loaded avatar; trust-line 20px gap at 1440/1100/1024 and no overflow at 390.
+- Cache-bust r32.
+
 ## 26.12.26 — Round 27 · fix false “Generation cancelled” from internal follower budget abort
 
 - Following-budget timeout no longer aborts the followers controller early; followers are cancelled only in the grace path after `followersCut=true`.

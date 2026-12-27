@@ -1209,9 +1209,9 @@ let templatesPromise = null;
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetch('assets/dashboard-shell.html?v=20261227-r31').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
-    fetch('assets/dashboard.css?v=20261227-r31').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
-    fetch('assets/dashboard-runtime.js?v=20261227-r31').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
+    fetch('assets/dashboard-shell.html?v=20261227-r32').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
+    fetch('assets/dashboard.css?v=20261227-r32').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
+    fetch('assets/dashboard-runtime.js?v=20261227-r32').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }));
   return templatesPromise;
 }
@@ -2725,18 +2725,27 @@ function renderProfilePreview() {
   if (!u && !pending) { pp.hidden = true; pp.classList.remove('is-loading', 'is-failed'); return; }
   const L = I18N[app.lang] || I18N['zh-CN'];
   pp.hidden = false;
+  const optimistic = !!(u && u.optimistic);
   const loading = !u && pending && pending.state === 'loading';
   const failed = !u && pending && pending.state === 'failed';
   pp.classList.toggle('is-loading', !!loading);
   pp.classList.toggle('is-failed', !!failed);
   const nameEl = $('#ppName'), badge = $('#ppBadge'), handleEl = $('#ppHandle'), metaEl = $('#ppMeta');
-  if (u) {
+  if (u && optimistic) {
+    // optimistic card: show avatar + handle immediately while real profile is still resolving in background
+    nameEl.textContent = u.name || u.screen_name || '';
+    handleEl.textContent = '@' + (u.screen_name || '');
+    badge.hidden = true; badge.textContent = ''; badge.classList.remove('is-verified');
+    metaEl.hidden = true; metaEl.textContent = '';
+    setPreviewAvatar(u.avatar_url ? String(u.avatar_url) : '', u.name || u.screen_name);
+  } else if (u) {
     const verified = !!(u.verification && u.verification.verified);
     nameEl.textContent = u.name || u.screen_name || '';
     handleEl.textContent = '@' + (u.screen_name || '');
     badge.hidden = false;
     badge.textContent = verified ? L.ppVerified : L.ppNotVerified;
     badge.classList.toggle('is-verified', verified);
+    metaEl.hidden = false;
     metaEl.textContent = L.ppFollowers.replace('{n}', fmt(u.followers || 0)) + ' · ' + L.ppFollowing.replace('{n}', fmt(u.following || 0));
     setPreviewAvatar(u.avatar_url ? String(u.avatar_url).replace('_normal.', '_200x200.') : '', u.name || u.screen_name);
   } else {
@@ -2745,6 +2754,7 @@ function renderProfilePreview() {
     nameEl.textContent = (known && known.name) || h;
     handleEl.textContent = '@' + h;
     badge.hidden = true; badge.textContent = ''; badge.classList.remove('is-verified');
+    metaEl.hidden = false;
     metaEl.textContent = loading ? L.ppLoading : L.ppUnavailable;
     // a tidy gradient + initial placeholder while loading; known ledger accounts also show their cached name/avatar (img only fades in after onload)
     setPreviewAvatar((known && known.avatar && known.avatar.indexOf('unavatar.io') === -1) ? known.avatar : '', (known && known.name) || h);
@@ -2788,20 +2798,27 @@ function initHandlePreview() {
       else { ico.classList.remove('loading'); if (!ico.classList.contains('has-avatar')) { img.hidden = true; } }
     };
     if (u && (u.screen_name || u.id)) { paint(u); return; }
-    // still pending: stop the spinner now, keep fetching in background, and fill the card when it lands
+    // still pending: keep the optimistic avatar+handle card visible, stop any spinner, and fill real data when it lands
     p.then((late) => {
       if (!late || !(late.screen_name || late.id)) return;
       PROFILE_MEM.set(String(late.screen_name || handle).toLowerCase(), late);
-      if (my === seq && !app.ppProfile && app.ppPending && app.ppPending.handle === handle) paint(late);
+      const cur = app.ppProfile;
+      if (my === seq && (!cur || cur.optimistic) && app.ppPending && app.ppPending.handle === handle) paint(late);
     }).catch(() => {});
-    app.ppProfile = null; app.ppPending = { handle, state: 'failed' };
-    renderProfilePreview();
     ico.classList.remove('loading');
     if (!ico.classList.contains('has-avatar')) img.hidden = true;
   }
   function showShell(handle, my) {
     ico.classList.add('loading'); ico.classList.remove('has-avatar'); img.hidden = true; img.removeAttribute('src');
-    app.ppProfile = null; app.ppPending = { handle, state: 'loading' };
+    const known = (typeof LEDGER !== 'undefined' && LEDGER.users) ? LEDGER.users.get(String(handle).toLowerCase()) : null;
+    // optimistic first paint: real avatar from unavatar / local asset + handle, never a bare “loading” box
+    app.ppProfile = {
+      optimistic: true,
+      screen_name: handle,
+      name: (known && known.name) || handle,
+      avatar_url: preAvatar(handle)
+    };
+    app.ppPending = { handle, state: 'loading', optimistic: true };
     renderProfilePreview();
     loadTile(preAvatar(handle), my);
   }

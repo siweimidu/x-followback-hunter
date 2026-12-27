@@ -177,7 +177,7 @@ html[lang="ko"] h1{min-height:clamp(90px,6.1vw,95px);display:flex;align-items:ce
 .cta.busy .cta-ico{animation:spin 1.1s linear infinite;}
 .cta .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.34);transform:scale(0);animation:ripple .62s ease-out forwards;pointer-events:none;}
 
-.under-row{max-width:1040px;margin:18px auto 0;display:flex;justify-content:space-between;align-items:center;gap:10px 14px;flex-wrap:wrap;}
+.under-row{max-width:1040px;margin:18px auto 0;display:flex;justify-content:center;align-items:center;gap:10px 20px;flex-wrap:wrap;}
 .presets{display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
 .preset-lbl{font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--text-500);margin-right:2px;}
 .preset{border:1px solid var(--border-300);background:rgba(255,255,255,.68);border-radius:999px;padding:5px 10px;

@@ -120,7 +120,12 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 
 ## 测试记录
 
-- **Round 27（最新 · 修复内部超时被误报“已取消本次生成”）**
+- **Round 28（最新 · 资料预览乐观首帧 + 消除 trust-line 红框空白）**
+  - 红框空白根因：`.under-row` 使用 `justify-content:space-between`，快捷数量组(417px)与 region+chips 组(517px)在 1040px 容器内被强行拉开 106px 空洞。改为 `justify-content:center; gap:10px 20px`；1440 实测两组间距 20px 并整体居中，1100/1024 同排 20px，≤980 自动换行居中，390 仍单列居中无溢出。
+  - 资料预览：新增乐观首帧 `showShell` 直接渲染真实头像（unavatar/站长本地图）+ Handle，不再先画 loading 框或“网络较慢”提示；`renderProfilePreview` 支持 `optimistic` 分支隐藏未到的蓝V/统计，真正资料到达后原 `paint` 覆盖为昵称+认证+粉丝/关注。`runFetch` 超时不再切 failed 状态；后台 promise 落地后若当前仍是 optimistic 则补全。
+  - 实测 @dadada141242（本地代理）：250ms 乐观卡已显示 `@dadada141242` 且无“正在读取/网络较慢”文案；3.7s 真实资料补全为「哒哒哒 / 蓝V 认证 / 3,313 粉丝 · 944 关注」，头像 naturalWidth=200，errs=[]。视觉截图见 `.tmp/dadada_preview_3700.png`。
+  - 缓存升到 `?v=20261227-r32`。
+- **Round 27**
   - 根因：Round24 的名单预算在 following 超时分支提前调用 `fc.abort()` 中止 followers；`followersSafe` 立刻以 CancelledError 结算且当时 `followersCut=false`，后续逻辑把内部取消当成用户取消抛出，`startRun` 显示「已取消本次生成。」。
   - 修复：following 预算超时只 abort `followCtrl`，followers 交给 grace 分支统一先置 `followersCut=true` 再 abort；followersRes 回退分支仅在 `signal.aborted`（真实用户取消）时抛 CancelledError，内部预算中止一律降级为 partial 继续出结果。
   - 实测（本地代理）：@IRDD12 资料 2.63s 显示 762 粉丝 · 715 关注；关闭地区匹配、目标 500 → wall 1.94s，标题「500 个回关型蓝V，已筛好。」，resTime「总用时：1 秒」，toast 为自动下载提示而非取消，metrics 500/average（动画中 498→500）/ kw496 / fr42 / near485 / median3,665，errs=[]。连续测 elonmusk / jack / sama 100 条均 1.8s 成功、无取消提示。缓存升到 `?v=20261227-r31`。
