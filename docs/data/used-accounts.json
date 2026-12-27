@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-27T13:51:22Z",
-  "totalRuns": 41,
-  "userCount": 10,
+  "updatedAt": "2026-12-27T18:46:15Z",
+  "totalRuns": 49,
+  "userCount": 16,
   "users": [
     {
       "handle": "LogicalMatrix",
@@ -18,11 +18,53 @@
       "lastUsed": 1798363504945
     },
     {
+      "handle": "Sentrixaitrade",
+      "name": "Sentrix｜美股・币圈看盘工具",
+      "avatar": "https://pbs.twimg.com/profile_images/2108100778095521792/VuAubVB3_200x200.jpg",
+      "uses": 3,
+      "lastUsed": 1798388310152
+    },
+    {
       "handle": "CuiMao",
       "name": "CuiMao",
       "avatar": "https://pbs.twimg.com/profile_images/2122423345274892288/1AN5IW5O_200x200.jpg",
       "uses": 3,
       "lastUsed": 1798302807081
+    },
+    {
+      "handle": "shinyruoXotto",
+      "name": "律队Ritsu",
+      "avatar": "https://pbs.twimg.com/profile_images/1938996930169995264/OV0sQtdH_200x200.jpg",
+      "uses": 1,
+      "lastUsed": 1798394432535
+    },
+    {
+      "handle": "HeZhi59010",
+      "name": "重案之虎曹达华",
+      "avatar": "https://pbs.twimg.com/profile_images/2120866171474120705/Qrfi-z30_200x200.jpg",
+      "uses": 1,
+      "lastUsed": 1798388440164
+    },
+    {
+      "handle": "dbnnvvsh",
+      "name": "粉龙",
+      "avatar": "https://pbs.twimg.com/profile_images/2137170395652661248/B3ISMgVk_200x200.jpg",
+      "uses": 1,
+      "lastUsed": 1798386700029
+    },
+    {
+      "handle": "sylvenPR",
+      "name": "Zwlop Sylven",
+      "avatar": "https://pbs.twimg.com/profile_images/2108113948931420161/Jrhq7Rlu_200x200.jpg",
+      "uses": 1,
+      "lastUsed": 1798382822843
+    },
+    {
+      "handle": "xiangzihan",
+      "name": "子涵",
+      "avatar": "https://pbs.twimg.com/profile_images/1701141893868859393/MyyeReY8_200x200.jpg",
+      "uses": 1,
+      "lastUsed": 1798379739800
     },
     {
       "handle": "yoryon_",
