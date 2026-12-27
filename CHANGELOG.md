@@ -1,10 +1,10 @@
-# Changelog
+﻿# Changelog
 
 ## 26.12.26 — Round 25 · profile preview 2.4s cap + background fill; fewer parallel probes
 
 - Reduced profile probes to 7 direct cache-key variants (raw / mid-caps / upper / @prefix / random case / trailing slash / v1); dropped ineffective relay handle variants.
-- Preview hard cap 2.4s: spinner stops, neutral six-language hint “Slow network — details are still loading; you can generate now”; late profile resolution fills the card automatically. Generation keeps 3.2s profile cap and pool fallback.
-- INSTANT_PROFILES contains only the creator logicalmatrix. Cache-bust bumped to r29.
+- Preview hard cap 2.4s: spinner stops, neutral six-language hint “Slow network — details are still loading; you can generate now”; late profile resolution fills the card automatically. Generation profile cap reduced to 1.2s so pool results still land fast.
+- INSTANT_PROFILES contains only the creator logicalmatrix. Cache-bust bumped to r30 (generation profile cap 1.2s).
 
 ## 26.12.26 — Round 24 · fast arbitrary-handle profile + egress rotation + pool-first 0.8s list budget
 

@@ -1209,9 +1209,9 @@ let templatesPromise = null;
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetch('assets/dashboard-shell.html?v=20261227-r29').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
-    fetch('assets/dashboard.css?v=20261227-r29').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
-    fetch('assets/dashboard-runtime.js?v=20261227-r29').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
+    fetch('assets/dashboard-shell.html?v=20261227-r30').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
+    fetch('assets/dashboard.css?v=20261227-r30').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
+    fetch('assets/dashboard-runtime.js?v=20261227-r30').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }));
   return templatesPromise;
 }
@@ -1258,7 +1258,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch }) {
       const pendingProfile = fetchProfileShared(handle, signal);
       profile = await Promise.race([
         pendingProfile,
-        new Promise((_, reject) => setTimeout(() => reject(new Error('profile-timeout')), 3200))
+        new Promise((_, reject) => setTimeout(() => reject(new Error('profile-timeout')), 1200))
       ]);
       if (!profile || !profile.id) throw new Error('no profile');
     } catch (e) {
