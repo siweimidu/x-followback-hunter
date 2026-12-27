@@ -1,5 +1,12 @@
 # Changelog
 
+## 26.12.26 — Round 29 · optional candidate-pool fast mode toggle (default: live API search)
+
+- Added `#poolToggle` in the red-box position (between quick presets and region toggle on desktop; inline with region on mobile), with six-language labels/tooltips and persisted `fbh_use_pool` state.
+- Default unchecked = original live path: no static pool/creator-network reads, no 0.8s list budget; real FxTwitter profile/following/followers/hub calls. Checked = pool fast path (~1–2s) with clear tooltip that pool may be non-live.
+- Verified: unchecked mock flow 1.49s, 0 static-pool requests, real API calls present; checked persisted state + LogicalMatrix 100 in 0.90s; EN label Pool.
+- Layout: under-row 1104px centered; 1440 six languages single line 20px gaps; 390 mobile pool+region same row, trust chips next row; screenshots reviewed. Cache-bust r33.
+
 ## 26.12.26 — Round 28 · optimistic profile first paint (no slow notice) + centered trust line (no red-box gap)
 
 - `.under-row` changed from `space-between` to `center` with 20px gap: removes the 106px hole between quick presets and region/trust controls; wraps centered below 980px.

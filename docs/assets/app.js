@@ -25,6 +25,8 @@ const I18N = {
     ppLoading: '正在读取账号资料…', ppUnavailable: '网络较慢，资料仍在后台补全；可直接生成',
     sourcePrefix: '数据来源：', sourceOwn: '你关注列表里的互关 hub', sourceFallbackHubs: '站长 @LogicalMatrix 的数据（互关 hub 列表 + 公开关注/粉丝）', sourceAccountsTpl: '使用过本工具的账号的公开关注/粉丝列表', sourceExpanded: '按公开关注链自动扩展候选池',
     regionMatch: '目标语言地区匹配', regionMatchOn: '仅匹配当前界面语言地区（简体中文）', regionMatchOff: '未勾选：不限地区，全球严格合格的蓝V都纳入', regionBadge: '简中', regionBadgeAll: '全球',
+    poolToggle: '候选池',
+    poolToggleTip: '勾选：使用预筛候选池，约 2 秒出结果（可能非实时）；不勾选：实时调用 FxTwitter 接口搜索',
     progressTitle: '正在为你筛选', doneEyebrow: '已完成',
     p1: '读取账号资料', p2: '读取你的关注 / 粉丝', p3: '从互关 hub 采样候选', p4: '筛选与打分', p5: '生成 HTML 看板与 CSV',
     s1: '正在确认 @{h} 的资料 …',
@@ -75,6 +77,8 @@ const I18N = {
     ppLoading: '正在讀取帳號資料…', ppUnavailable: '網路較慢，資料仍在背景補全；可直接生成',
     sourcePrefix: '資料來源：', sourceOwn: '你追蹤清單裡的互關 hub', sourceFallbackHubs: '站長 @LogicalMatrix 的資料（互關 hub 清單 + 公開追蹤/粉絲）', sourceAccountsTpl: '使用過本工具的帳號的公開追蹤/粉絲清單', sourceExpanded: '按公開追蹤鏈自動擴展候選池',
     regionMatch: '目標語言地區匹配', regionMatchOn: '僅匹配目前介面語言地區（繁體中文）', regionMatchOff: '未勾選：不限地區，全球嚴格合格的藍V都納入', regionBadge: '繁中', regionBadgeAll: '全球',
+    poolToggle: '候選池',
+    poolToggleTip: '勾選：使用預篩候選池，約 2 秒出結果（可能非即時）；不勾選：即時呼叫 FxTwitter 介面搜尋',
     progressTitle: '正在為你篩選', doneEyebrow: '已完成',
     p1: '讀取帳號資料', p2: '讀取你的追蹤 / 粉絲', p3: '從互關 hub 取樣候選', p4: '篩選與評分', p5: '產生 HTML 看板與 CSV',
     s1: '正在確認 @{h} 的資料 …',
@@ -125,6 +129,8 @@ const I18N = {
     ppLoading: 'Loading profile…', ppUnavailable: 'Slow network — details are still loading; you can generate now',
     sourcePrefix: 'Data source: ', sourceOwn: 'mutual-follow hubs in your following list', sourceFallbackHubs: "@LogicalMatrix's data (mutual-follow hub list + public following/followers)", sourceAccountsTpl: 'public following/followers lists of accounts that used this tool', sourceExpanded: 'expanded via public following chains',
     regionMatch: 'Language region', regionMatchOn: 'Checked: only the current UI language region (English)', regionMatchOff: 'Unchecked: no region limit — strict-qualified blue checks worldwide', regionBadge: 'EN', regionBadgeAll: 'Global',
+    poolToggle: 'Pool',
+    poolToggleTip: 'Checked: use the pre-screened candidate pool (~2s, may not be live); Unchecked: live search through FxTwitter API',
     progressTitle: 'Finding your follow-backs', doneEyebrow: 'Done',
     p1: 'Reading your profile', p2: 'Reading following / followers', p3: 'Sampling mutual-follow hubs', p4: 'Filtering & scoring', p5: 'Building HTML & CSV',
     s1: 'Checking @{h} …',
@@ -175,6 +181,8 @@ const I18N = {
     ppLoading: 'プロフィールを取得中…', ppUnavailable: 'ネットワークが遅いため詳細をバックグラウンドで取得中。今すぐ生成できます',
     sourcePrefix: 'データ元：', sourceOwn: 'あなたのフォロー一覧にある相互フォロー hub', sourceFallbackHubs: '@LogicalMatrix のデータ（相互フォロー hub リスト + 公開フォロー/フォロワー）', sourceAccountsTpl: 'このツールを使ったアカウントの公開フォロー/フォロワー一覧', sourceExpanded: '公開フォロー連鎖で候補プールを自動拡張',
     regionMatch: '地域一致', regionMatchOn: 'チェック：現在の表示言語の地域のみ（日本語）', regionMatchOff: '未チェック：地域制限なし — 世界の厳格合格アカウントを対象', regionBadge: '日本語', regionBadgeAll: '世界',
+    poolToggle: '候補プール',
+    poolToggleTip: 'チェック：事前選別した候補プールを使用（約2秒・最新でない場合あり）。未チェック：FxTwitter API をリアルタイム検索',
     progressTitle: 'フォローバック候補を選別中', doneEyebrow: '完了',
     p1: 'プロフィールを取得', p2: 'フォロー / フォロワーを取得', p3: '相互フォロー hub から候補を抽出', p4: 'フィルタとスコアリング', p5: 'HTML ダッシュボードと CSV を生成',
     s1: '@{h} のプロフィールを確認中 …',
@@ -225,6 +233,8 @@ const I18N = {
     ppLoading: '프로필을 불러오는 중…', ppUnavailable: '네트워크가 느려 정보를 백그라운드에서 불러오는 중입니다. 바로 생성할 수 있습니다',
     sourcePrefix: '데이터 출처: ', sourceOwn: '내 팔로잉 목록의 맞팔 허브', sourceFallbackHubs: '@LogicalMatrix의 데이터(맞팔 허브 목록 + 공개 팔로잉/팔로워)', sourceAccountsTpl: '이 도구를 사용한 계정의 공개 팔로잉/팔로워 목록', sourceExpanded: '공개 팔로잉 체인으로 후보 풀 자동 확장',
     regionMatch: '지역 일치', regionMatchOn: '체크: 현재 UI 언어 지역만 일치(한국어)', regionMatchOff: '체크 해제: 지역 제한 없음 — 전 세계 엄격 합격 계정 포함', regionBadge: '한국어', regionBadgeAll: '전체',
+    poolToggle: '후보 풀',
+    poolToggleTip: '체크: 사전 선별 후보 풀 사용(약 2초, 실시간과 다를 수 있음). 미체크: FxTwitter API 실시간 검색',
     progressTitle: '맞팔 후보를 찾는 중', doneEyebrow: '완료',
     p1: '프로필 읽는 중', p2: '팔로잉 / 팔로워 읽는 중', p3: '맞팔 허브에서 후보 샘플링', p4: '필터링 및 점수 계산', p5: 'HTML 대시보드 & CSV 생성',
     s1: '@{h} 프로필을 확인하는 중 …',
@@ -275,6 +285,8 @@ const I18N = {
     ppLoading: 'Đang tải hồ sơ…', ppUnavailable: 'Mạng chậm — thông tin vẫn đang tải ngầm; bạn có thể tạo ngay',
     sourcePrefix: 'Nguồn dữ liệu: ', sourceOwn: 'các hub follow-back trong danh sách following của bạn', sourceFallbackHubs: 'dữ liệu của @LogicalMatrix (danh sách hub follow-back + following/followers công khai)', sourceAccountsTpl: 'danh sách following/followers công khai của các tài khoản đã dùng công cụ', sourceExpanded: 'mở rộng pool qua chuỗi following công khai',
     regionMatch: 'Ngôn ngữ', regionMatchOn: 'Đã chọn: chỉ khu vực ngôn ngữ giao diện hiện tại (Tiếng Việt)', regionMatchOff: 'Bỏ chọn: không giới hạn khu vực — gồm mọi tài khoản đạt chuẩn nghiêm ngặt toàn cầu', regionBadge: 'VI', regionBadgeAll: 'Toàn cầu',
+    poolToggle: 'Pool',
+    poolToggleTip: 'Chọn: dùng pool ứng viên lọc sẵn (~2 giây, có thể không mới nhất). Bỏ chọn: tìm kiếm trực tiếp qua API FxTwitter',
     progressTitle: 'Đang lọc cho bạn', doneEyebrow: 'Hoàn tất',
     p1: 'Đọc hồ sơ', p2: 'Đọc following / followers', p3: 'Lấy mẫu từ các hub follow-back', p4: 'Lọc & chấm điểm', p5: 'Tạo bảng HTML & CSV',
     s1: 'Đang kiểm tra hồ sơ @{h} …',
@@ -1209,9 +1221,9 @@ let templatesPromise = null;
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetch('assets/dashboard-shell.html?v=20261227-r32').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
-    fetch('assets/dashboard.css?v=20261227-r32').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
-    fetch('assets/dashboard-runtime.js?v=20261227-r32').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
+    fetch('assets/dashboard-shell.html?v=20261227-r33').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
+    fetch('assets/dashboard.css?v=20261227-r33').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
+    fetch('assets/dashboard-runtime.js?v=20261227-r33').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }));
   return templatesPromise;
 }
@@ -1235,7 +1247,8 @@ function planFor(target, hubAvailable) {
   return { hubCount, pagesPerHub };
 }
 
-async function runPipeline({ handle, target, signal, onUpdate, regionMatch }) {
+async function runPipeline({ handle, target, signal, onUpdate, regionMatch, usePool }) {
+  const poolEnabled = usePool === true;
   STATS.requests = 0; STATS.retries = 0; STATS.cacheHits = 0;
   const emit = (phase, pct, statusKey, vars, extra) => { if (onUpdate) onUpdate(Object.assign({ phase, pct, statusKey, vars: vars || {} }, extra || {})); };
   const runLang = (typeof app !== 'undefined' && app && app.lang) ? app.lang : 'zh-CN';
@@ -1245,24 +1258,27 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch }) {
   let partialErrors = 0;
 
   // start loading the strict pool immediately in parallel with the profile lookup
-  const poolPromise = poolLang ? fetch(poolLang === 'zh' ? 'data/creator-pool.json' : 'data/creator-pool-' + poolLang + '.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null);
+  const poolPromise = (poolEnabled && poolLang) ? fetch(poolLang === 'zh' ? 'data/creator-pool.json' : 'data/creator-pool-' + poolLang + '.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null);
 
-  // ---- phase 1: profile — known handles use the embedded snapshot instantly; others fetch from FxTwitter
+  // ---- phase 1: profile — pool mode may use the embedded creator snapshot; live mode always calls the API
   emit(1, 3, 's1', { h: handle });
-  const snapProfile = instantProfile(handle);
+  const snapProfile = poolEnabled ? instantProfile(handle) : null;
   let profileUnavailable = false;
   let profile;
   if (snapProfile) profile = Object.assign({}, snapProfile);
   else {
     try {
       const pendingProfile = fetchProfileShared(handle, signal);
-      profile = await Promise.race([
-        pendingProfile,
-        new Promise((_, reject) => setTimeout(() => reject(new Error('profile-timeout')), 1200))
-      ]);
+      profile = poolEnabled
+        ? await Promise.race([
+            pendingProfile,
+            new Promise((_, reject) => setTimeout(() => reject(new Error('profile-timeout')), 1200))
+          ])
+        : await pendingProfile;
       if (!profile || !profile.id) throw new Error('no profile');
     } catch (e) {
       if (signal && signal.aborted) throw new CancelledError();
+      if (!poolEnabled) throw e;
       profileUnavailable = true;
       profile = { id: '', screen_name: handle, name: handle, followers: 0, following: 0, avatar_url: '' };
     }
@@ -1273,12 +1289,12 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch }) {
   if (!profileUnavailable) { try { recordAccount(profile, 1).catch(() => {}); } catch (e) {} }
 
   const isCreator = myHandle.toLowerCase() === LOGICAL_HANDLE.toLowerCase();
-  const creatorAnchor = instantProfile(LOGICAL_HANDLE);
+  const creatorAnchor = poolEnabled ? instantProfile(LOGICAL_HANDLE) : null;
   const authorPromise = isCreator
     ? Promise.resolve(profile)
     : (creatorAnchor ? Promise.resolve(creatorAnchor) : fetchProfileShared(LOGICAL_HANDLE, null).catch(() => null));
   let creatorSnap = null, creatorPool = null;
-  if (isCreator) {
+  if (poolEnabled && isCreator) {
     try {
       const [rn, pj] = await Promise.all([fetch('data/creator-network.json', { cache: 'no-store' }), poolPromise]);
       if (rn.ok) {
@@ -1287,10 +1303,10 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch }) {
       }
       if (pj && Array.isArray(pj.users)) creatorPool = pj;
     } catch (e) {}
-  } else if (poolLang) {
+  } else if (poolEnabled && poolLang) {
     try { const pj = await poolPromise; if (pj && Array.isArray(pj.users)) creatorPool = pj; } catch (e) {}
   }
-  const snapshotUsed = !!(creatorSnap && Array.isArray(creatorSnap.following) && Array.isArray(creatorSnap.followers));
+  const snapshotUsed = !!(poolEnabled && creatorSnap && Array.isArray(creatorSnap.following) && Array.isArray(creatorSnap.followers));
 
   const inner = new AbortController();
   const onOuter = () => inner.abort();
@@ -1407,7 +1423,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch }) {
     try { followingRes = await followingP; } catch (e) { followingRes = { users: [], pages: 0, partial: 1 }; }
   } else {
     const parserDone = followingP.then((v) => ({ ok: true, v }), (e) => ({ ok: false, e }));
-    const hasPool = !!(creatorPool && Array.isArray(creatorPool.users) && creatorPool.users.length >= Math.min(120, target * 2));
+    const hasPool = !!(poolEnabled && creatorPool && Array.isArray(creatorPool.users) && creatorPool.users.length >= Math.min(120, target * 2));
     if (hasPool) {
       // speed-first: give the viewer's own following list a hard short budget; pool covers the rest
       const raced = await Promise.race([
@@ -2260,6 +2276,7 @@ const app = {
   lastStatus: null,
   lastSource: null,
   regionMatch: true,
+  usePool: false,
   urls: [],
   usage: 0,
   localUsage: 0,
@@ -2300,6 +2317,16 @@ function syncRegionUI() {
   const badge = $('#regionBadge'); if (badge) badge.textContent = (on ? T.regionBadge : T.regionBadgeAll) || '';
 }
 
+function syncPoolUI() {
+  const btn = $('#poolToggle'); if (!btn) return;
+  const on = app.usePool === true;
+  btn.classList.toggle('on', on);
+  btn.setAttribute('aria-checked', on ? 'true' : 'false');
+  const tip = T.poolToggleTip || '';
+  btn.title = tip;
+  btn.setAttribute('aria-label', (T.poolToggle || '') + ' — ' + tip);
+}
+
 function applyLang(lang, persist) {
   if (!I18N[lang]) lang = 'zh-CN';
   app.lang = lang;
@@ -2328,6 +2355,7 @@ function applyLang(lang, persist) {
   if (app.ppProfile || app.ppPending) renderProfilePreview();
   renderProgressSource();
   syncRegionUI();
+  syncPoolUI();
   if (app.result) { refreshResultTexts(); renderPreview(app.result.sel); }
 }
 
@@ -2604,7 +2632,7 @@ async function startRun() {
 
   try {
     const res = await runPipeline({
-      handle, target, signal: app.controller.signal, regionMatch: app.regionMatch !== false,
+      handle, target, signal: app.controller.signal, regionMatch: app.regionMatch !== false, usePool: app.usePool === true,
       onUpdate: (u) => {
         applyProgress(u);
       }
@@ -2651,6 +2679,16 @@ function bindUI() {
   }
   syncPresets();
   countInput.addEventListener('input', syncPresets);
+  const poolBtn = $('#poolToggle');
+  if (poolBtn) {
+    try { if (localStorage.getItem('fbh_use_pool') === '1') app.usePool = true; } catch (e) {}
+    poolBtn.addEventListener('click', () => {
+      app.usePool = app.usePool !== true;
+      syncPoolUI();
+      try { localStorage.setItem('fbh_use_pool', app.usePool ? '1' : '0'); } catch (e) {}
+    });
+    syncPoolUI();
+  }
   const regionBtn = $('#regionToggle');
   if (regionBtn) {
     try { if (localStorage.getItem('fbh_region_match') === '0') app.regionMatch = false; } catch (e) {}

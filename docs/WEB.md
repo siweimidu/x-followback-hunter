@@ -120,7 +120,12 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 
 ## 测试记录
 
-- **Round 28（最新 · 资料预览乐观首帧 + 消除 trust-line 红框空白）**
+- **Round 29（最新 · 新增「候选池」开关；默认实时接口 / 勾选池加速 2 秒级）**
+  - 位置：红框处，`.trust-line` 首位、`#regionToggle` 之前（桌面在快捷数量与地区匹配之间；手机与地区匹配同一行居中，信任标记下一行）。
+  - 逻辑：`app.usePool` 默认 `false`（localStorage `fbh_use_pool` 持久化）。不勾选：pipeline 完全跳过 `creator-pool*.json`、`creator-network.json`、站长快照/列表预算，实时调用 FxTwitter profile/following/followers/hub；勾选：启用原有静态严格池 + 0.8s 名单预算 + 1.2s 资料超时，约 1–2 秒出结果。6 语言 `poolToggle`/`poolToggleTip` 已加，`syncPoolUI()` 同步 aria/title/on 样式。
+  - 逻辑实测：默认态 `aria=false`，mock API 流程 1.49s 出 1 条，`creator-pool/creator-network` 请求数 0，API 请求 22 个（profile jack 变体 + following/followers/hub）；点击后 `aria=true`、`localStorage=1`、刷新后保持，LogicalMatrix 100 条 0.90s，resTime 1 秒，errs=[]；EN 标签 `Pool` 与英文 tooltip 正常。
+  - UI 实测：`.under-row max-width:1104px; justify-content:center; gap:10px 20px`；1440 六语言全在一行，组间距 20px，无横向溢出；1100 时中文/日文/越文换为两行居中生智（快捷数量+候选池 / 地区+信任标记）；390/360 手机：快捷数量 3×2，候选池+地区匹配并排居中，信任标记下一行；已截 6 语言 1440 与 zh/en/ja/vi 390 图片人工检查。缓存升到 `?v=20261227-r33`。
+- **Round 28**
   - 红框空白根因：`.under-row` 使用 `justify-content:space-between`，快捷数量组(417px)与 region+chips 组(517px)在 1040px 容器内被强行拉开 106px 空洞。改为 `justify-content:center; gap:10px 20px`；1440 实测两组间距 20px 并整体居中，1100/1024 同排 20px，≤980 自动换行居中，390 仍单列居中无溢出。
   - 资料预览：新增乐观首帧 `showShell` 直接渲染真实头像（unavatar/站长本地图）+ Handle，不再先画 loading 框或“网络较慢”提示；`renderProfilePreview` 支持 `optimistic` 分支隐藏未到的蓝V/统计，真正资料到达后原 `paint` 覆盖为昵称+认证+粉丝/关注。`runFetch` 超时不再切 failed 状态；后台 promise 落地后若当前仍是 optimistic 则补全。
   - 实测 @dadada141242（本地代理）：250ms 乐观卡已显示 `@dadada141242` 且无“正在读取/网络较慢”文案；3.7s 真实资料补全为「哒哒哒 / 蓝V 认证 / 3,313 粉丝 · 944 关注」，头像 naturalWidth=200，errs=[]。视觉截图见 `.tmp/dadada_preview_3700.png`。
