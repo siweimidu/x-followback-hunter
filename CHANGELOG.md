@@ -1,5 +1,10 @@
 # Changelog
 
+## 26.12.26 — Round 33 · live mode progress/source wording (no “候选池” confusion)
+
+- Added six-language `s4Live` + `sourceLive`; all phase-4 emits use `s4Key = poolEnabled ? 's4' : 's4Live'`; source adds “实时 FxTwitter 接口” when pool is unchecked.
+- Verified with mock live mode: static-pool requests 0, API calls 21, source includes live tag; only checked mode says “候选池”. Cache-bust r37.
+
 ## 26.12.26 — Round 32 · faster MantleDB live ledger fetch (parallel list + direct ledger-0)
 
 - Added mantledb.sh preconnect/dns-prefetch; loadLedger starts list + ledger-0 fetches immediately in parallel with the static snapshot, removing one sequential RTT.

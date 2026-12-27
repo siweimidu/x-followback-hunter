@@ -120,7 +120,10 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 
 ## 测试记录
 
-- **Round 32（最新 · 实时账本更早并行拉取；首屏内联种子保持）**
+- **Round 33（最新 · 未勾选候选池时进度/来源明确标注实时接口）**
+  - 截图“未勾选却显示候选池 3121 → 符合 77”原因：内部把本轮实时抓取聚合的临时用户 Map 也叫 pool，阶段 4 固定用 `s4:'候选池 {pool}…'` 文案；实际该轮未请求任何 `creator-pool*.json` / `creator-network.json`（mock 验证静态池请求 0，API 请求 21 个）。
+  - 修复：新增 6 语言 `s4Live`（“实时接口抓取 {pool} 条 → 严格符合 {ok} 条 → 取前 {n} 条”）与 `sourceLive`（“实时 FxTwitter 接口”）；`s4Key = poolEnabled ? 's4' : 's4Live'` 替换全部 7 处 `emit(4, …)`；`source.live=!poolEnabled`，来源显示为“你关注列表里的互关 hub + 实时 FxTwitter 接口 + …”。只有勾选候选池时仍显示“候选池”。本地 mock 实测来源已带“实时 FxTwitter 接口”，静态池请求仍为 0。缓存升到 `?v=20261227-r37`。
+- **Round 32**
   - 为 MantleDB 增加 `preconnect` / `dns-prefetch`；`loadLedger()` 在解析完内联 seed 后立即并发启动 `/v2/list/{ns}` 与已知 `/v2/{ns}/ledger-0`（不再先串行等 list 再拿 chunk），并与静态快照并行；实测本地代理下两个 Mantle 请求都在 420ms 启动、2.6–2.7s 返回（受线路 RTT 限制，但比此前 list→chunk 串行少一个 RTT）。
   - 静态站点无法在请求 HTML 时就查询第三方 DB；首屏正确数依赖与实时账本同步的内联 `#ledgerSeed`（当前 7 账号/37 runs，120ms 即可见），实时合并只在数值不同时更新。缓存升到 `?v=20261227-r36`。
 - **Round 31**

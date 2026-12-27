@@ -24,6 +24,7 @@ const I18N = {
     proofEyebrow: '工具实时使用记录', globeNote: '头像球里的每一个头像，都来自真实使用过本工具的 X 账号；球体会自动旋转，也可以拖动查看。',
     ppLoading: '正在读取账号资料…', ppUnavailable: '网络较慢，资料仍在后台补全；可直接生成',
     sourcePrefix: '数据来源：', sourceOwn: '你关注列表里的互关 hub', sourceFallbackHubs: '站长 @LogicalMatrix 的数据（互关 hub 列表 + 公开关注/粉丝）', sourceAccountsTpl: '使用过本工具的账号的公开关注/粉丝列表', sourceExpanded: '按公开关注链自动扩展候选池',
+    sourceLive: '实时 FxTwitter 接口',
     regionMatch: '目标语言地区匹配', regionMatchOn: '仅匹配当前界面语言地区（简体中文）', regionMatchOff: '未勾选：不限地区，全球严格合格的蓝V都纳入', regionBadge: '简中', regionBadgeAll: '全球',
     poolToggle: '候选池',
     poolToggleTip: '勾选：使用预筛候选池，约 2 秒出结果（可能非实时）；不勾选：实时调用 FxTwitter 接口搜索',
@@ -33,6 +34,7 @@ const I18N = {
     s2: '已读关注 {pf} 页 · 粉丝 {pv} 页 · 关注 {f} 人 · 粉丝 {g} 人',
     s3: '{hubs} 个互关 hub · 已读 {pages}/{total} 页 · 已收 {raw} 行',
     s4: '候选池 {pool} → 符合 {ok} 条 → 取前 {n} 条',
+    s4Live: '实时接口抓取 {pool} 条 → 严格符合 {ok} 条 → 取前 {n} 条',
     s5: '正在写入 HTML 与 CSV …',
     resultTitle: '<b>{n}</b> 个回关型蓝V，已筛好。',
     resultSub: 'HTML 看板 + CSV 已自动下载到浏览器下载目录；如果被浏览器拦截，点下面的按钮即可。打开下载的看板，点击任意 @Handle 可直达 X 主页。',
@@ -76,6 +78,7 @@ const I18N = {
     proofEyebrow: '工具即時使用紀錄', globeNote: '頭像球裡的每一個頭像，都來自真實使用過本工具的 X 帳號；球體會自動旋轉，也可以拖曳檢視。',
     ppLoading: '正在讀取帳號資料…', ppUnavailable: '網路較慢，資料仍在背景補全；可直接生成',
     sourcePrefix: '資料來源：', sourceOwn: '你追蹤清單裡的互關 hub', sourceFallbackHubs: '站長 @LogicalMatrix 的資料（互關 hub 清單 + 公開追蹤/粉絲）', sourceAccountsTpl: '使用過本工具的帳號的公開追蹤/粉絲清單', sourceExpanded: '按公開追蹤鏈自動擴展候選池',
+    sourceLive: '即時 FxTwitter 介面',
     regionMatch: '目標語言地區匹配', regionMatchOn: '僅匹配目前介面語言地區（繁體中文）', regionMatchOff: '未勾選：不限地區，全球嚴格合格的藍V都納入', regionBadge: '繁中', regionBadgeAll: '全球',
     poolToggle: '候選池',
     poolToggleTip: '勾選：使用預篩候選池，約 2 秒出結果（可能非即時）；不勾選：即時呼叫 FxTwitter 介面搜尋',
@@ -85,6 +88,7 @@ const I18N = {
     s2: '已讀追蹤 {pf} 頁 · 粉絲 {pv} 頁 · 追蹤 {f} 人 · 粉絲 {g} 人',
     s3: '{hubs} 個互關 hub · 已讀 {pages}/{total} 頁 · 已收 {raw} 行',
     s4: '候選池 {pool} → 符合 {ok} 條 → 取前 {n} 條',
+    s4Live: '即時介面抓取 {pool} 條 → 嚴格符合 {ok} 條 → 取前 {n} 條',
     s5: '正在寫入 HTML 與 CSV …',
     resultTitle: '<b>{n}</b> 個回關型藍V，已篩好。',
     resultSub: 'HTML 看板 + CSV 已自動下載到瀏覽器下載目錄；若被瀏覽器攔截，點下方按鈕即可。開啟下載的看板，點擊任意 @Handle 可直達 X 主頁。',
@@ -128,6 +132,7 @@ const I18N = {
     proofEyebrow: 'Live usage on Follow-back Hunter', globeNote: 'Every avatar in the globe belongs to an X account that actually used this tool. The globe rotates automatically — drag it to explore.',
     ppLoading: 'Loading profile…', ppUnavailable: 'Slow network — details are still loading; you can generate now',
     sourcePrefix: 'Data source: ', sourceOwn: 'mutual-follow hubs in your following list', sourceFallbackHubs: "@LogicalMatrix's data (mutual-follow hub list + public following/followers)", sourceAccountsTpl: 'public following/followers lists of accounts that used this tool', sourceExpanded: 'expanded via public following chains',
+    sourceLive: 'live FxTwitter API',
     regionMatch: 'Language region', regionMatchOn: 'Checked: only the current UI language region (English)', regionMatchOff: 'Unchecked: no region limit — strict-qualified blue checks worldwide', regionBadge: 'EN', regionBadgeAll: 'Global',
     poolToggle: 'Pool',
     poolToggleTip: 'Checked: use the pre-screened candidate pool (~2s, may not be live); Unchecked: live search through FxTwitter API',
@@ -137,6 +142,7 @@ const I18N = {
     s2: 'Following pages {pf} · Followers pages {pv} · {f} following · {g} followers',
     s3: '{hubs} mutual-follow hubs · {pages}/{total} pages · {raw} rows collected',
     s4: 'Pool {pool} → qualified {ok} → top {n}',
+    s4Live: 'Live API fetched {pool} → strict qualified {ok} → top {n}',
     s5: 'Writing the HTML dashboard & CSV …',
     resultTitle: '<b>{n}</b> follow-back blue-checks, ready.',
     resultSub: 'The HTML dashboard and CSV were auto-downloaded to your Downloads folder. If your browser blocked them, use the buttons below. Tap any @Handle in the dashboard to open that X profile.',
@@ -180,6 +186,7 @@ const I18N = {
     proofEyebrow: 'Follow-back Hunter の利用状況', globeNote: '球体のひとつひとつのアバターは、実際にこのツールを使った X アカウントです。自動で回転し、ドラッグでも回せます。',
     ppLoading: 'プロフィールを取得中…', ppUnavailable: 'ネットワークが遅いため詳細をバックグラウンドで取得中。今すぐ生成できます',
     sourcePrefix: 'データ元：', sourceOwn: 'あなたのフォロー一覧にある相互フォロー hub', sourceFallbackHubs: '@LogicalMatrix のデータ（相互フォロー hub リスト + 公開フォロー/フォロワー）', sourceAccountsTpl: 'このツールを使ったアカウントの公開フォロー/フォロワー一覧', sourceExpanded: '公開フォロー連鎖で候補プールを自動拡張',
+    sourceLive: 'リアルタイム FxTwitter API',
     regionMatch: '地域一致', regionMatchOn: 'チェック：現在の表示言語の地域のみ（日本語）', regionMatchOff: '未チェック：地域制限なし — 世界の厳格合格アカウントを対象', regionBadge: '日本語', regionBadgeAll: '世界',
     poolToggle: '候補プール',
     poolToggleTip: 'チェック：事前選別した候補プールを使用（約2秒・最新でない場合あり）。未チェック：FxTwitter API をリアルタイム検索',
@@ -189,6 +196,7 @@ const I18N = {
     s2: 'フォロー {pf} ページ · フォロワー {pv} ページ · フォロー {f} 人 · フォロワー {g} 人',
     s3: '{hubs} 個の相互フォロー hub · {pages}/{total} ページ · {raw} 行取得',
     s4: '候補 {pool} → 条件一致 {ok} → 上位 {n}',
+    s4Live: 'リアルタイム取得 {pool} 件 → 厳格一致 {ok} 件 → 上位 {n} 件',
     s5: 'HTML と CSV を書き出し中 …',
     resultTitle: '<b>{n}</b> 件のフォローバック候補、できました。',
     resultSub: 'HTML ダッシュボードと CSV を自動ダウンロードしました。ブロックされた場合は下のボタンから保存してください。ダウンロードしたダッシュボードの @Handle をクリックすると X のプロフィールが開きます。',
@@ -232,6 +240,7 @@ const I18N = {
     proofEyebrow: 'Follow-back Hunter 실시간 사용 현황', globeNote: '구체 안의 모든 아바타는 이 도구를 실제로 사용한 X 계정입니다. 자동으로 회전하며 드래그해서 살펴볼 수 있습니다.',
     ppLoading: '프로필을 불러오는 중…', ppUnavailable: '네트워크가 느려 정보를 백그라운드에서 불러오는 중입니다. 바로 생성할 수 있습니다',
     sourcePrefix: '데이터 출처: ', sourceOwn: '내 팔로잉 목록의 맞팔 허브', sourceFallbackHubs: '@LogicalMatrix의 데이터(맞팔 허브 목록 + 공개 팔로잉/팔로워)', sourceAccountsTpl: '이 도구를 사용한 계정의 공개 팔로잉/팔로워 목록', sourceExpanded: '공개 팔로잉 체인으로 후보 풀 자동 확장',
+    sourceLive: '실시간 FxTwitter API',
     regionMatch: '지역 일치', regionMatchOn: '체크: 현재 UI 언어 지역만 일치(한국어)', regionMatchOff: '체크 해제: 지역 제한 없음 — 전 세계 엄격 합격 계정 포함', regionBadge: '한국어', regionBadgeAll: '전체',
     poolToggle: '후보 풀',
     poolToggleTip: '체크: 사전 선별 후보 풀 사용(약 2초, 실시간과 다를 수 있음). 미체크: FxTwitter API 실시간 검색',
@@ -241,6 +250,7 @@ const I18N = {
     s2: '팔로잉 {pf}페이지 · 팔로워 {pv}페이지 · 팔로잉 {f}명 · 팔로워 {g}명',
     s3: '맞팔 허브 {hubs}개 · {pages}/{total}페이지 · 수집 {raw}행',
     s4: '후보 {pool} → 조건 충족 {ok} → 상위 {n}',
+    s4Live: '실시간 수집 {pool}건 → 엄격 일치 {ok}건 → 상위 {n}건',
     s5: 'HTML과 CSV를 작성하는 중 …',
     resultTitle: '<b>{n}</b>개의 맞팔 후보가 준비됐어요.',
     resultSub: 'HTML 대시보드와 CSV가 자동으로 다운로드되었습니다. 브라우저가 차단했다면 아래 버튼을 눌러 주세요. 대시보드에서 @Handle을 누르면 X 프로필로 이동합니다.',
@@ -284,6 +294,7 @@ const I18N = {
     proofEyebrow: 'Dữ liệu sử dụng trực tiếp trên Follow-back Hunter', globeNote: 'Mỗi ảnh đại diện trong quả cầu đều là một tài khoản X đã thực sự dùng công cụ này. Quả cầu tự xoay — kéo để khám phá.',
     ppLoading: 'Đang tải hồ sơ…', ppUnavailable: 'Mạng chậm — thông tin vẫn đang tải ngầm; bạn có thể tạo ngay',
     sourcePrefix: 'Nguồn dữ liệu: ', sourceOwn: 'các hub follow-back trong danh sách following của bạn', sourceFallbackHubs: 'dữ liệu của @LogicalMatrix (danh sách hub follow-back + following/followers công khai)', sourceAccountsTpl: 'danh sách following/followers công khai của các tài khoản đã dùng công cụ', sourceExpanded: 'mở rộng pool qua chuỗi following công khai',
+    sourceLive: 'API FxTwitter trực tiếp',
     regionMatch: 'Ngôn ngữ', regionMatchOn: 'Đã chọn: chỉ khu vực ngôn ngữ giao diện hiện tại (Tiếng Việt)', regionMatchOff: 'Bỏ chọn: không giới hạn khu vực — gồm mọi tài khoản đạt chuẩn nghiêm ngặt toàn cầu', regionBadge: 'VI', regionBadgeAll: 'Toàn cầu',
     poolToggle: 'Pool',
     poolToggleTip: 'Chọn: dùng pool ứng viên lọc sẵn (~2 giây, có thể không mới nhất). Bỏ chọn: tìm kiếm trực tiếp qua API FxTwitter',
@@ -293,6 +304,7 @@ const I18N = {
     s2: 'Following {pf} trang · Followers {pv} trang · {f} following · {g} followers',
     s3: '{hubs} hub follow-back · {pages}/{total} trang · đã thu {raw} dòng',
     s4: 'Kho {pool} → đạt điều kiện {ok} → lấy top {n}',
+    s4Live: 'Lấy trực tiếp {pool} → khớp nghiêm {ok} → lấy đầu {n}',
     s5: 'Đang ghi bảng HTML & CSV …',
     resultTitle: '<b>{n}</b> tài khoản tích xanh sẽ follow lại — đã sẵn sàng.',
     resultSub: 'Bảng HTML và CSV đã tự động tải xuống thư mục Downloads. Nếu trình duyệt chặn, hãy bấm nút bên dưới. Trong bảng, bấm @Handle để mở thẳng trang X.',
@@ -1221,9 +1233,9 @@ let templatesPromise = null;
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetch('assets/dashboard-shell.html?v=20261227-r36').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
-    fetch('assets/dashboard.css?v=20261227-r36').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
-    fetch('assets/dashboard-runtime.js?v=20261227-r36').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
+    fetch('assets/dashboard-shell.html?v=20261227-r37').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
+    fetch('assets/dashboard.css?v=20261227-r37').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
+    fetch('assets/dashboard-runtime.js?v=20261227-r37').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }));
   return templatesPromise;
 }
@@ -1249,6 +1261,7 @@ function planFor(target, hubAvailable) {
 
 async function runPipeline({ handle, target, signal, onUpdate, regionMatch, usePool }) {
   const poolEnabled = usePool === true;
+  const s4Key = poolEnabled ? 's4' : 's4Live';
   STATS.requests = 0; STATS.retries = 0; STATS.cacheHits = 0;
   const emit = (phase, pct, statusKey, vars, extra) => { if (onUpdate) onUpdate(Object.assign({ phase, pct, statusKey, vars: vars || {} }, extra || {})); };
   const runLang = (typeof app !== 'undefined' && app && app.lang) ? app.lang : 'zh-CN';
@@ -1469,7 +1482,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
   const viewerFollowsCreator = excludedIds.has(LOGICAL_ID) || excludedHandles.has(LOGICAL_HANDLE.toLowerCase());
   const needPin = !isCreator && !viewerFollowsCreator;
 
-  const source = { own: false, fallbackHubs: false, accounts: [], expanded: 0 };
+  const source = { own: false, fallbackHubs: false, accounts: [], expanded: 0, live: !poolEnabled };
   const ownHubs = snapshotUsed
     ? FALLBACK_HUBS.slice().sort((a, b) => (b.following || 0) - (a.following || 0))
     : followingRes.users.filter(isHub).sort((a, b) => (b.following || 0) - (a.following || 0));
@@ -1608,7 +1621,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
   };
 
   let lists = eligibleCount();
-  emit(4, 84, 's4', { pool: pool.size, ok: lists.q.length, n: Math.min(target, lists.n) }, { source });
+  emit(4, 84, s4Key, { pool: pool.size, ok: lists.q.length, n: Math.min(target, lists.n) }, { source });
   await sleep(20);
 
   // ---- mega fallback: creator @LogicalMatrix + FALLBACK_HUBS + used accounts + graph expansion
@@ -1694,7 +1707,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
         await fetchInto(id, 'followers', huge ? 10 : 6);
       }));
       cur = eligibleCount();
-      emit(4, 84 + Math.min(8, rounds), 's4', { pool: pool.size, ok: cur.q.length, n: Math.min(target, cur.n) }, { source });
+      emit(4, 84 + Math.min(8, rounds), s4Key, { pool: pool.size, ok: cur.q.length, n: Math.min(target, cur.n) }, { source });
     }
     source.expanded = rounds;
   }
@@ -1704,19 +1717,19 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
     await addCreatorData();
     if (signal && signal.aborted) throw new CancelledError();
     lists = eligibleCount();
-    emit(4, 87, 's4', { pool: pool.size, ok: lists.q.length, n: Math.min(target, lists.n) }, { source });
+    emit(4, 87, s4Key, { pool: pool.size, ok: lists.q.length, n: Math.min(target, lists.n) }, { source });
     if (lists.n < target) {
       await addUsedAccountsLists();
       if (signal && signal.aborted) throw new CancelledError();
       lists = eligibleCount();
-      emit(4, 89, 's4', { pool: pool.size, ok: lists.q.length, n: Math.min(target, lists.n) }, { source });
+      emit(4, 89, s4Key, { pool: pool.size, ok: lists.q.length, n: Math.min(target, lists.n) }, { source });
     }
     if (lists.n < target) {
       const maxRounds = huge ? 24 : 8;
       await expandNetwork(maxRounds);
       if (signal && signal.aborted) throw new CancelledError();
       lists = eligibleCount();
-      emit(4, 93, 's4', { pool: pool.size, ok: lists.q.length, n: Math.min(target, lists.n) }, { source });
+      emit(4, 93, s4Key, { pool: pool.size, ok: lists.q.length, n: Math.min(target, lists.n) }, { source });
     }
   }
   await sleep(20);
@@ -1731,7 +1744,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
           for (const u of pj.users) if (u && u.id && !pool.has(String(u.id))) pool.set(String(u.id), u);
           source.fallbackHubs = true;
           lists = eligibleCount();
-          emit(4, 94, 's4', { pool: pool.size, ok: lists.q.length, n: Math.min(target, lists.n) }, { source });
+          emit(4, 94, s4Key, { pool: pool.size, ok: lists.q.length, n: Math.min(target, lists.n) }, { source });
         }
       }
     } catch (e) {}
@@ -1759,7 +1772,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
     }
   };
   addSorted(lists.q);
-  emit(4, 94, 's4', { pool: pool.size, ok: allEligible.length, n: sel.length }, { source });
+  emit(4, 94, s4Key, { pool: pool.size, ok: allEligible.length, n: sel.length }, { source });
   await sleep(20);
 
   // ---- phase 5: HTML + CSV in the site's language
@@ -2499,6 +2512,7 @@ function sourceText(info) {
   if (!info) return '';
   const parts = [];
   if (info.own) parts.push(T.sourceOwn);
+  if (info.live && T.sourceLive) parts.push(T.sourceLive);
   if (info.fallbackHubs) parts.push(T.sourceFallbackHubs);
   if (info.accounts && info.accounts.length) parts.push(T.sourceAccountsTpl);
   if (info.expanded) parts.push(T.sourceExpanded);
