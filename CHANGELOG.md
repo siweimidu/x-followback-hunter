@@ -1,5 +1,11 @@
 # Changelog
 
+## 26.12.26 — Round 19 · globe: no fixed center avatar; natural drag direction; remove public demo parameter
+
+- Sphere now includes the creator LogicalMatrix as an ordinary rotating avatar on the full Fibonacci sphere; removed the fixed front-center anchor, glow ring and isSeed styling.
+- Fixed drag direction: dragging left now rotates the sphere left (rotY increases with -dx), vertical drag follows pointer too (rotX -= dy*0.004); inertia continues in the same direction. Measured left drag 120px → rotY +1.2068 and +0.6209 further in 0.6s.
+- Removed `?proofDemo` synthetic demo mode and `makeDemoUsers` from production JS; no demo route or separate demo site; showcase previews are static screenshots only. Cache-bust bumped to r22.
+
 ## 26.12.26 — Round 18 · proof showcase redesign: large globe left, editorial usage copy right
 
 - Restructured the proof area: `#proofStrip` now contains `.proof-avatars` + `.proof-copy`; the copy holds a localized kicker, two stats (big completed-runs number + accounts-used count), a divider, a globe description and the capacity/data-source note.

@@ -120,7 +120,11 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 
 ## 测试记录
 
-- **Round 18（最新 · 球体展示区重构：左大球 + 右文字介绍）**
+- **Round 19（最新 · 球体去固定站长头像 / 拖拽方向修正 / 移除在线 demo 参数）**
+  - 球体：`renderProofSphere` 不再单独排除并固定绘制 seed，站长 LogicalMatrix 作为普通头像加入 `list/items` 与 Fibonacci 球面一起投影、深度排序、自转；删除球心光环/大徽标绘制与 `isSeed` 特殊描边，取消正面帽区跳过。debug：`seedIncluded=true`、`n=71`。
+  - 拖拽：水平/垂直方向统一为相机跟随指针 — `turn=-dx; rotY += turn*0.006; spinY=clamp(turn*0.0045); rotX -= dy*0.004`。实测向左拖 120px：`rotY` 增加 1.2068（球面左转），松手 0.6s 后惯性继续 +0.6209；与旧版 dx 同号导致反向的 bug 修复。
+  - 移除 `?proofDemo` 合成演示模式及 `makeDemoUsers`（线上不再有 demo 路由，不占额外存储）；演示只提供静态截图 `assets/web-proof-many.png`（新球体）与说明。桌面 1440 展示区实测 canvas 539×399，右文案 450 宽，无报错。
+- **Round 18**
   - 结构：`#proofStrip` 改为 `proof-avatars + proof-copy`；`proof-copy` 包含 kicker（工具实时使用记录）、两枚统计（#proofCount 大字 + #proofUsers）、分隔线、globe-note（头像来自真实用过工具的 X 账号…）、capacity-note（数据回退来源小字）。
   - 桌面（>860px）球体模式 `display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr); column-gap:42px`，左列 `.proof-avatars` 宽 539px / 高 399px（aspect-ratio 1.35，max-width 540），带柔和 radial 光晕与胶囊「拖动旋转」提示；右列 `.proof-copy` 450px 垂直居中，64px 主数字、30px 账号数、14px 说明、12.5px 来源小字，顶部对齐节奏与中文 hero 一致。
   - 响应式：≤860px 切换单列堆叠、球体 380×281、右文案居中（justify-self:center）；≤760px 球体 min(100%,360px) 约 354×262、文案 360px 居中，手机端无溢出。

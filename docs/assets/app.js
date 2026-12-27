@@ -1601,15 +1601,6 @@ function mergeLedgerUser(map, raw) {
 async function loadLedger() {
   if (LEDGER.loading) return LEDGER.loading;
   LEDGER.loading = (async () => {
-    // visual preview mode: ?proofDemo=few|mid|many|single (never writes to the ledger)
-    const demoKind = new URLSearchParams(location.search).get('proofDemo');
-    if (demoKind) {
-      LEDGER.demo = true; LEDGER.loaded = true; LEDGER.live = false;
-      const demoUsers = makeDemoUsers(String(demoKind).toLowerCase());
-      LEDGER.users = new Map(demoUsers.map((u) => [u.handle.toLowerCase(), u]));
-      if (typeof updateProofWidget === 'function') updateProofWidget();
-      return LEDGER;
-    }
     const users = new Map();
     // 1) repo snapshot (synced by GitHub Actions) — render immediately from the local file, never flash a 1-avatar state
     try {
@@ -1659,7 +1650,7 @@ async function loadLedger() {
 }
 
 async function persistLedgerUser(key) {
-  if (!LEDGER.live || LEDGER.demo || !LEDGER_WRITE_ENABLED) return;
+  if (!LEDGER.live || !LEDGER_WRITE_ENABLED) return;
   const user = LEDGER.users.get(key); if (!user) return;
   let chunk = LEDGER.chunks.find((c) => c.users.has(key));
   if (!chunk) {
@@ -1696,7 +1687,6 @@ async function recordAccount(profile, inc = 1) {
   const handle = String(profile.screen_name || '').replace(/^@+/, '');
   if (!handle) return;
   try { await loadLedger(); } catch (e) { /* still update locally */ }
-  if (LEDGER.demo) return;
   const key = handle.toLowerCase();
   const now = Date.now();
   const avatar = String(profile.avatar_url || ('https://unavatar.io/x/' + encodeURIComponent(handle) + '?fallback=false')).replace('_normal.', '_200x200.');
@@ -1803,14 +1793,15 @@ function renderProofSphere(users, host, strip) {
   cleanupProof(); PROOF_STATE.mode = 'sphere';
   const reduce = reducedMotion();
   const seed = proofSeedUser(users);
-  const seen = new Set([seed.handle.toLowerCase()]);
-  const orbit = [];
-  const others = shuffleArr(users.filter((u) => !seen.has((u.handle || '').toLowerCase())));
-  for (const u of others) {
+  const seen = new Set();
+  const list = [];
+  const candidates = [seed].concat(shuffleArr(users.filter((u) => (u.handle || '').toLowerCase() !== (seed.handle || '').toLowerCase())));
+  for (const u of candidates) {
+    if (!u) continue;
     const k = (u.handle || '').toLowerCase();
-    if (seen.has(k)) continue;
-    seen.add(k); orbit.push(u);
-    if (orbit.length >= PROOF_SPHERE_MAX - 1) break;
+    if (!k || seen.has(k)) continue;
+    seen.add(k); list.push(u);
+    if (list.length >= PROOF_SPHERE_MAX) break;
   }
 
   host.innerHTML = '<div class="proof-stage"><canvas aria-label="3D avatar sphere"></canvas></div>';
@@ -1823,7 +1814,7 @@ function renderProofSphere(users, host, strip) {
     const g = c.getContext('2d'); const cx = S / 2, cy = S / 2, r = S / 2 - 8;
     g.save();
     g.beginPath(); g.arc(cx, cy, r + 4.8, 0, Math.PI * 2);
-    g.fillStyle = it.isSeed ? '#f8eadf' : '#f7f5ef'; g.fill();
+    g.fillStyle = '#f7f5ef'; g.fill();
     g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.clip();
     const img = it.img;
     const ok = img && img.complete && img.naturalWidth > 0 && !it.failed;
@@ -1843,15 +1834,11 @@ function renderProofSphere(users, host, strip) {
       g.fillText((it.user.name || it.user.handle || '?').trim().charAt(0).toUpperCase(), cx, cy + 2);
     }
     g.restore();
-    if (it.isSeed) {
-      g.save(); g.beginPath(); g.arc(cx, cy, r + 4.9, 0, Math.PI * 2);
-      g.strokeStyle = 'rgba(201,100,66,.86)'; g.lineWidth = 2.6; g.stroke(); g.restore();
-    }
     it.sprite = c;
   }
-  function makeItem(u, isSeed) {
+  function makeItem(u) {
     const img = new Image(); img.decoding = 'async';
-    const it = { user: u, img, failed: false, tried: false, isSeed, sprite: null, colors: hashColors(u.handle) };
+    const it = { user: u, img, failed: false, tried: false, sprite: null, colors: hashColors(u.handle) };
     bake(it);
     img.onload = () => { bake(it); if (reduce) draw(performance.now()); };
     img.onerror = () => {
@@ -1862,19 +1849,18 @@ function renderProofSphere(users, host, strip) {
     img.src = proofAvatarUrl(u);
     return it;
   }
-  const seedItem = makeItem(seed, true); seedItem.tried = true;
-  const items = orbit.map((u) => makeItem(u, false));
+  const items = list.map((u) => makeItem(u));
   const M = items.length;
 
-  // Fibonacci sphere shell, skipping the front cap where the seed anchor sits
+  // Fibonacci sphere shell — every avatar (including @LogicalMatrix) orbits the full sphere uniformly
   const all = [];
-  const K = M + Math.ceil(M * 0.36) + 12;
+  const K = M + Math.ceil(M * 0.42) + 12;
   for (let k = 0; k < K; k++) {
     const y = 1 - 2 * (k + 0.5) / K;
     const r = Math.sqrt(Math.max(0, 1 - y * y));
     const th = k * 2.399963229728653;
     const x = Math.cos(th) * r, z = Math.sin(th) * r;
-    if (z <= 0.5) all.push({ x, y, z });
+    all.push({ x, y, z });
   }
   shuffleArr(all);
   const pts = [];
@@ -1971,28 +1957,6 @@ function renderProofSphere(users, host, strip) {
       ctx.drawImage(o.item.sprite, o.x - o.size / 2, o.y - o.size / 2, o.size, o.size);
       ctx.restore();
     }
-
-    // LogicalMatrix anchored at the glowing front-center
-    const pulse = reduce ? 0 : Math.sin(t * 0.0018) * 1.4;
-    const ax = cx, ay = cy + pulse * 0.7;
-    const ar = Math.min(88, Math.max(54, R * 0.56));
-    if (seedItem.sprite) {
-      const ag = ctx.createRadialGradient(ax, ay, ar * 0.45, ax, ay, ar * 1.95);
-      ag.addColorStop(0, 'rgba(255,192,152,.42)');
-      ag.addColorStop(0.48, 'rgba(201,100,66,.18)');
-      ag.addColorStop(1, 'rgba(201,100,66,0)');
-      ctx.fillStyle = ag; ctx.beginPath(); ctx.arc(ax, ay, ar * 1.95, 0, Math.PI * 2); ctx.fill();
-      ctx.save();
-      ctx.strokeStyle = 'rgba(201,100,66,' + (0.62 + 0.16 * Math.sin(t * 0.002)).toFixed(3) + ')';
-      ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(ax, ay, ar * 0.5 + ar * 0.12, 0, Math.PI * 2); ctx.stroke();
-      ctx.strokeStyle = 'rgba(201,100,66,.22)'; ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.arc(ax, ay, ar * 0.5 + ar * 0.21, 0, Math.PI * 2); ctx.stroke();
-      ctx.restore();
-      ctx.save();
-      ctx.shadowColor = 'rgba(47,43,33,.35)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 7;
-      ctx.drawImage(seedItem.sprite, ax - ar / 2, ay - ar / 2, ar, ar);
-      ctx.restore();
-    }
   }
 
   function resize() {
@@ -2021,11 +1985,14 @@ function renderProofSphere(users, host, strip) {
     if (!down) return;
     const dx = e.clientX - lastX, dy = e.clientY - lastY;
     lastX = e.clientX; lastY = e.clientY;
-    spinY = Math.max(-0.06, Math.min(0.06, dx * 0.0045));
-    rotY += dx * 0.006;
-    rotX = Math.max(-0.68, Math.min(0.55, rotX + dy * 0.004));
+    // natural drag: surface follows the pointer — dragging left turns the sphere left
+    const turn = -dx;
+    spinY = Math.max(-0.06, Math.min(0.06, turn * 0.0045));
+    rotY += turn * 0.006;
+    rotX = Math.max(-0.68, Math.min(0.55, rotX - dy * 0.004));
     if (reduce) draw(performance.now());
   });
+  PROOF_STATE.debug = () => ({ rotY, rotX, spinY, down, n: items.length, seedIncluded: items.some((it) => (it.user.handle || '').toLowerCase() === (seed.handle || '').toLowerCase()) });
   const endDrag = () => { down = false; };
   canvas.addEventListener('pointerup', endDrag);
   canvas.addEventListener('pointercancel', endDrag);
@@ -2072,7 +2039,7 @@ function setProofPending() {
 function updateProofWidget() {
   const host = $('#proofAvatars'), strip = $('#proofStrip');
   if (!host || !strip) return;
-  if (!LEDGER.loaded && !LEDGER.demo) { setProofPending(); return; }
+  if (!LEDGER.loaded) { setProofPending(); return; }
   const users = Array.from(LEDGER.users.values());
   const total = users.reduce((a, u) => a + (u.uses || 0), 0) || (typeof app !== 'undefined' ? app.usage : 0) || 0;
   const effectiveCount = users.length || 1; // LogicalMatrix seed is always present
@@ -2100,29 +2067,6 @@ function updateProofWidget() {
     paint(); host.style.transition = 'none'; host.style.opacity = '1'; host.style.transform = 'none';
   }
 }
-
-/* preview/demo data for the rolling wall — activated only by ?proofDemo=few|mid|many|single */
-function makeDemoUsers(kind) {
-  const total = kind === 'single' ? 1 : kind === 'few' ? 8 : kind === 'mid' ? 24 : 71;
-  const names = ['Elon Musk', 'OpenAI', 'GitHub', 'Figma', 'Notion', 'Stripe', 'Discord', 'Anthropic', 'Vercel', 'Google',
-    'Apple', 'Netflix', 'Spotify', 'Airbnb', 'Shopify', 'Slack', 'Zoom', 'Reddit', 'Instagram', 'LinkedIn', 'Duolingo',
-    'Canva', 'Framer', 'Linear', 'Raycast', 'Perplexity', 'Cursor', 'Claude', 'Hugging Face', 'NVIDIA', 'Tesla', 'YouTube',
-    'Twitch', 'Dropbox', 'Pinterest', 'Snapchat', 'Tumblr', 'SoundCloud', 'Medium', 'Substack'];
-  const handles = ['elonmusk', 'openai', 'github', 'figma', 'notionhq', 'stripe', 'discord', 'anthropicai', 'vercel', 'google',
-    'apple', 'netflix', 'spotify', 'airbnb', 'shopify', 'slack', 'zoom', 'reddit', 'instagram', 'linkedin', 'duolingo',
-    'canva', 'framer', 'linear', 'raycast', 'perplexity_ai', 'cursor_ai', 'claudeai', 'huggingface', 'nvidia', 'tesla',
-    'youtube', 'twitch', 'dropbox', 'pinterest', 'snapchat', 'tumblr', 'soundcloud', 'medium', 'substack'];
-  const users = [{ handle: 'LogicalMatrix', name: 'Logical Matrix', avatar: 'assets/logicalmatrix.png', uses: 14, lastUsed: Date.now() }];
-  for (let i = 0; i < total - 1; i++) {
-    users.push({
-      handle: handles[i] || ('demo_creator_' + (i + 1)), name: names[i] || ('Creator ' + (i + 1)),
-      avatar: 'https://i.pravatar.cc/160?img=' + (((i * 29) % 70) + 1),
-      uses: 1 + (i % 5), lastUsed: Date.now() - i * 60000
-    });
-  }
-  return users;
-}
-
 
 /* =====================================================================
  * 7. site UI
@@ -2823,5 +2767,5 @@ loadLedger().then(() => { if (typeof updateProofWidget === 'function') updatePro
 // warm the creator profile so typing @LogicalMatrix resolves almost instantly from cache
 setTimeout(() => { fetchProfileShared(LOGICAL_HANDLE, null).catch(() => {}); }, 180);
 // exposed for the GitHub Pages smoke tests (read-only builders)
-window.__FBH__ = { buildDashboardHTML, buildCSV, loadTemplates, buildPinnedCandidate, buildCandidate, langProfile, scoreOf };
+window.__FBH__ = { buildDashboardHTML, buildCSV, loadTemplates, buildPinnedCandidate, buildCandidate, langProfile, scoreOf, proofDebug: () => PROOF_STATE.debug ? PROOF_STATE.debug() : null };
 })();
