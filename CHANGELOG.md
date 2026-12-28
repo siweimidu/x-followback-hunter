@@ -1,5 +1,11 @@
 # Changelog
 
+## 26.12.28 — Round 36 · global strict pool shards (14,875 unique accounts) published & wired into the web app
+
+- Exported `docs/data/global-pool/part-000.json` (10,000) + `part-001.json` (4,875) + `manifest.json` (count 14,875, strict buildCandidate rule, unique by X user id).
+- `app.js`: when the pool toggle is on, load `global-pool/manifest.json` → all `part-*.json` shards in parallel, dedupe by id and merge into the candidate pool map.
+- Verified: 14,875 loaded / deduped, both shards requested on pool-mode run, 100 results in ~1s, 0 page errors; cache-bust r39.
+
 ## 26.12.26 — Round 35 · Chinese GitHub About/README + all README screenshots refreshed
 
 - GitHub repo description and README title/badges/captions localized to Chinese; About description rewritten in Chinese.

@@ -1233,9 +1233,9 @@ let templatesPromise = null;
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetch('assets/dashboard-shell.html?v=20261227-r38').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
-    fetch('assets/dashboard.css?v=20261227-r38').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
-    fetch('assets/dashboard-runtime.js?v=20261227-r38').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
+    fetch('assets/dashboard-shell.html?v=20261227-r39').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
+    fetch('assets/dashboard.css?v=20261227-r39').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
+    fetch('assets/dashboard-runtime.js?v=20261227-r39').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }));
   return templatesPromise;
 }
@@ -1272,6 +1272,22 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
 
   // start loading the strict pool immediately in parallel with the profile lookup
   const poolPromise = (poolEnabled && poolLang) ? fetch(poolLang === 'zh' ? 'data/creator-pool.json' : 'data/creator-pool-' + poolLang + '.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null);
+  // ---- global strict pool shards (docs/data/global-pool/manifest.json -> part-*.json), loaded in parallel with the language pool
+  const globalPoolPromise = poolEnabled ? (async () => {
+    try {
+      const mr = await fetch('data/global-pool/manifest.json', { cache: 'no-store' });
+      if (!mr.ok) return null;
+      const mj = await mr.json();
+      const files = (Array.isArray(mj.shards) ? mj.shards : []).map((s) => (typeof s === 'string' ? s : s && s.file)).filter(Boolean);
+      if (!files.length) return null;
+      const parts = await Promise.all(files.map((f) => fetch('data/global-pool/' + f, { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).catch(() => null)));
+      const seen = new Set(); const users = [];
+      for (const p of parts) for (const u of ((p && Array.isArray(p.users)) ? p.users : [])) {
+        if (u && u.id && !seen.has(String(u.id))) { seen.add(String(u.id)); users.push(u); }
+      }
+      return users;
+    } catch (e) { return null; }
+  })() : Promise.resolve(null);
 
   // ---- phase 1: profile — pool mode may use the embedded creator snapshot; live mode always calls the API
   emit(1, 3, 's1', { h: handle });
@@ -1597,6 +1613,8 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
   if (creatorPool && Array.isArray(creatorPool.users)) {
     for (const u of creatorPool.users) if (u && u.id) pool.set(String(u.id), u);
   }
+  const globalPoolUsers = poolEnabled ? await globalPoolPromise : null;
+  if (Array.isArray(globalPoolUsers)) for (const u of globalPoolUsers) if (u && u.id && !pool.has(String(u.id))) pool.set(String(u.id), u);
   const addPool = (list) => { for (const u of list || []) if (u && u.id && !pool.has(String(u.id))) pool.set(String(u.id), u); };
   hubSettled.forEach((s) => {
     if (s.status === 'fulfilled') { if (s.value.partial) partialErrors += s.value.partial; addPool(s.value.users); }

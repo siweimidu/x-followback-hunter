@@ -120,7 +120,12 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 
 ## 测试记录
 
-- **Round 35（最新 · 仓库介绍/GitHub About 中文化 + 全部 README 截图更新为最新）**
+- **Round 36（最新 · 全球严格候选池分片上线：14,875 条 / 2 分片 + manifest，网页按清单加载）**
+  - 导出 `docs/data/global-pool/part-000.json`（10,000 条）、`part-001.json`（4,875 条）、`manifest.json`（count 14,875，shardSize 10,000）；严格池按 X 账号 ID 主键去重，distinct = 14,875。
+  - `app.js` 新增候选池分片加载：读 `data/global-pool/manifest.json` → 拉取 `part-*.json` → 按 `id` 去重合并进候选池 map，与语言池并行加载；仅勾选候选池时启用。
+  - 本地实测：manifest=14,875，加载去重=14,875，两个分片都被请求；勾选候选池跑 @LogicalMatrix 100 条，1 秒出 100 个结果、0 报错；未勾选时候选池分片请求数为 0。
+  - 缓存版本升到 `?v=20261227-r39`。
+- **Round 35**
   - GitHub 仓库 About 描述改为中文（网页版+CLI、FxTwitter 公开接口、严格回关型蓝V规则、6 语言看板/CSV、候选池与实时模式说明）；README 标题改为《回关型蓝V猎手（X Follow-back Hunter）》，徽章 alt 与截图说明中文化。
   - 同步 MantleDB 实时账本为 9 账号/40 runs 并更新静态快照与内联首屏种子；重拍全部 7 张 README 截图：`preview.png`、`web-home.png`、`web-proof-few.png`、`web-proof-many.png`、`web-result.png`、`web-sections.png`、`web-dashboard-en.png`。首页截图含候选池开关/地区匹配/37→40 实时统计与完整头像；3D 球截图含最新双栏布局；结果图含总用时胶囊；英文看板为最新版。
   - 截图使用带代理的浏览器等待头像全部加载后重拍，并逐张检查；仓库与 `src/assets` 同步更新。
