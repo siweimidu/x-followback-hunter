@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-28T10:27:51Z",
-  "totalRuns": 50,
-  "userCount": 17,
+  "updatedAt": "2026-12-28T21:04:38Z",
+  "totalRuns": 54,
+  "userCount": 18,
   "users": [
     {
       "handle": "LogicalMatrix",
       "name": "Logical Matrix",
-      "avatar": "https://pbs.twimg.com/profile_images/1900832563683618819/4VPAJ8AP_200x200.jpg",
-      "uses": 26,
-      "lastUsed": 1798370456703
+      "avatar": "assets/logicalmatrix.png",
+      "uses": 28,
+      "lastUsed": 1798478778213
     },
     {
       "handle": "IRDD12",
@@ -30,6 +30,20 @@
       "avatar": "https://pbs.twimg.com/profile_images/2122423345274892288/1AN5IW5O_200x200.jpg",
       "uses": 3,
       "lastUsed": 1798302807081
+    },
+    {
+      "handle": "wumingfupan",
+      "name": "无名",
+      "avatar": "https://pbs.twimg.com/profile_images/2134150543102844928/zV194FXZ_200x200.jpg",
+      "uses": 2,
+      "lastUsed": 1798464747260
+    },
+    {
+      "handle": "OVO8sS",
+      "name": "OVO",
+      "avatar": "https://pbs.twimg.com/profile_images/2119592470392832000/B_zqAyOc_200x200.jpg",
+      "uses": 1,
+      "lastUsed": 1798473809217
     },
     {
       "handle": "QiMianYe819",
@@ -86,13 +100,6 @@
       "avatar": "https://pbs.twimg.com/profile_images/1803457722144399366/PQBgKZwF_200x200.jpg",
       "uses": 1,
       "lastUsed": 1798372323703
-    },
-    {
-      "handle": "wumingfupan",
-      "name": "无名",
-      "avatar": "https://pbs.twimg.com/profile_images/2134150543102844928/zV194FXZ_200x200.jpg",
-      "uses": 1,
-      "lastUsed": 1798368282601
     },
     {
       "handle": "jack",
