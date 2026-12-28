@@ -1,5 +1,10 @@
 # Changelog
 
+## 26.12.28 — Round 37 · global strict pool refreshed to 15,329 unique accounts
+
+- Paused crawl and re-exported `docs/data/global-pool/part-000.json` (10,000) + `part-001.json` (5,329) + `manifest.json` (count 15,329, unique by X user id).
+- Same Round-36 shard loader picks up the new manifest automatically.
+
 ## 26.12.28 — Round 36 · global strict pool shards (14,875 unique accounts) published & wired into the web app
 
 - Exported `docs/data/global-pool/part-000.json` (10,000) + `part-001.json` (4,875) + `manifest.json` (count 14,875, strict buildCandidate rule, unique by X user id).

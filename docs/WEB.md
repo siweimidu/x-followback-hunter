@@ -120,7 +120,10 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 
 ## 测试记录
 
-- **Round 36（最新 · 全球严格候选池分片上线：14,875 条 / 2 分片 + manifest，网页按清单加载）**
+- **Round 37（最新 · 全球严格候选池更新到 15,329 条，重新导出分片与清单）**
+  - 暂停抓取后导出 `docs/data/global-pool/part-000.json`（10,000 条）、`part-001.json`（5,329 条）、`manifest.json`（count 15,329，shardSize 10,000）；严格池按 X 账号 ID 主键去重，distinct = 15,329。
+  - 页面加载逻辑不变：勾选候选池时读 manifest → 拉取全部分片 → 按 id 去重合并（Round 36 已接入）。
+- **Round 36**
   - 导出 `docs/data/global-pool/part-000.json`（10,000 条）、`part-001.json`（4,875 条）、`manifest.json`（count 14,875，shardSize 10,000）；严格池按 X 账号 ID 主键去重，distinct = 14,875。
   - `app.js` 新增候选池分片加载：读 `data/global-pool/manifest.json` → 拉取 `part-*.json` → 按 `id` 去重合并进候选池 map，与语言池并行加载；仅勾选候选池时启用。
   - 本地实测：manifest=14,875，加载去重=14,875，两个分片都被请求；勾选候选池跑 @LogicalMatrix 100 条，1 秒出 100 个结果、0 报错；未勾选时候选池分片请求数为 0。
