@@ -1,1 +1,1 @@
-{"updatedAt":"2026-12-28T14:21:03Z","target":200000,"strictCount":15326,"hubCount":57799,"pendingJobs":1342273,"pagesDone":17605,"rawRows":91652,"errors":913,"pagePerSec":2.56,"state":"building","region":"all","shardSize":10000}
+{"updatedAt":"2026-12-28T14:22:56Z","target":200000,"strictCount":15329,"hubCount":57803,"pendingJobs":1342448,"pagesDone":17605,"rawRows":91652,"errors":913,"pagePerSec":2.56,"state":"paused","region":"all","shardSize":10000}
