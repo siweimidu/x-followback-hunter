@@ -120,7 +120,13 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 
 ## 测试记录
 
-- **Round 37（最新 · 全球严格候选池更新到 15,329 条，重新导出分片与清单）**
+- **Round 38（最新 · 修复 LogicalMatrix 结果里混入已关注账号：快照过期 + 实时核对）**
+  - 复现：用户 CSV `followback_LogicalMatrix_450 (2).csv` 450 条中有 133 条其实已关注。原因：`docs/data/creator-network.json` 快照停留在 2026-12-27（following 3,391 / followers 2,251），而 LogicalMatrix 当前实际关注 4,186、粉丝 2,867，缺了 811 个新关注；候选池模式直接拿旧快照当排除集，漏掉的 811 个就出现在结果里（CSV 里 133 条全部落在“实时关注 − 旧快照”差集内，旧快照内 0 条）。
+  - 修复 1：刷新 `creator-network.json` 为实时 4,186 / 2,867。
+  - 修复 2：`app.js` 在 snapshotUsed（LogicalMatrix + 候选池）时，再从实时 following 顶部逐页补拉直到进入已知区域，把新关注的 id 并入 excludedIds，确保已关注账号被真正排除。
+  - 修复 3：新增 `scripts/sync_creator_network.py` + `.github/workflows/sync-creator-network.yml`，每 30 分钟刷新一次快照。
+  - 验证：修复后跑「候选池 + @LogicalMatrix + 450」得 450 条、unique 450、已关注 0、已是粉丝 0（对比实时 following 4,186 / followers 2,867），耗时约 20 秒；修正版 CSV/HTML 已放到 Downloads（`followback_LogicalMatrix_450_fixed.*`）。缓存版本 r40。
+- **Round 37**
   - 暂停抓取后导出 `docs/data/global-pool/part-000.json`（10,000 条）、`part-001.json`（5,329 条）、`manifest.json`（count 15,329，shardSize 10,000）；严格池按 X 账号 ID 主键去重，distinct = 15,329。
   - 页面加载逻辑不变：勾选候选池时读 manifest → 拉取全部分片 → 按 id 去重合并（Round 36 已接入）。
 - **Round 36**

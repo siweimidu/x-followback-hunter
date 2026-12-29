@@ -1233,9 +1233,9 @@ let templatesPromise = null;
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetch('assets/dashboard-shell.html?v=20261227-r39').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
-    fetch('assets/dashboard.css?v=20261227-r39').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
-    fetch('assets/dashboard-runtime.js?v=20261227-r39').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
+    fetch('assets/dashboard-shell.html?v=20261230-r40').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
+    fetch('assets/dashboard.css?v=20261230-r40').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
+    fetch('assets/dashboard-runtime.js?v=20261230-r40').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }));
   return templatesPromise;
 }
@@ -1489,6 +1489,30 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
   }
   if (signal && signal.aborted) throw new CancelledError();
   if (followingRes.partial) partialErrors += followingRes.partial;
+  // ---- live top-up for the creator snapshot: the snapshot can be minutes old and following list is newest-first.
+  // Walk from the top of the LIVE following list until we reach the already-known region, and union every new follow,
+  // so every account the viewer follows is truly excluded (no stale-snapshot leaks).
+  if (snapshotUsed) {
+    try {
+      const known = new Set(followingRes.users.map((u) => String(u.id)));
+      let topCur = null, topPages = 0, knownRun = 0;
+      while (topPages < 12 && knownRun < 40) {
+        const q = { count: 50 }; if (topCur) q.cursor = topCur;
+        let d = null;
+        try { d = await apiGet('/2/profile/id:' + myId + '/following', { params: q, signal: sig, retries: 2 }); } catch (e) { break; }
+        const res = Array.isArray(d && d.results) ? d.results : [];
+        for (const u of res) {
+          if (!u || !u.id) continue;
+          const id = String(u.id);
+          if (known.has(id)) { knownRun++; }
+          else { knownRun = 0; known.add(id); followingRes.users.push(u); }
+        }
+        topPages++;
+        topCur = d && d.cursor ? d.cursor.bottom : null;
+        if (!res.length || !topCur) break;
+      }
+    } catch (e) {}
+  }
   pf = followingRes.pages; fCount = followingRes.users.length;
 
   const excludedIds = new Set(followingRes.users.map((u) => String(u.id)));

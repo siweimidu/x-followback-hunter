@@ -1,5 +1,13 @@
 # Changelog
 
+## 26.12.30 — Round 38 · fix already-followed accounts leaking into LogicalMatrix results
+
+- Root cause: `creator-network.json` snapshot (3,391 following / 2,251 followers, Dec 27) was stale; live LogicalMatrix follows 4,186 / 2,867 followers. In pool mode the app used only the stale snapshot as the exclusion set → 133 of the 450 returned accounts were already followed.
+- Refreshed `creator-network.json` to live 4,186 / 2,867.
+- `app.js`: when the snapshot path is used, top-up from the live following list (newest-first) until the known region and union new ids into excludedIds.
+- Added `scripts/sync_creator_network.py` + 30-min GitHub Action `sync-creator-network.yml` to keep the snapshot fresh.
+- Verified: 450 results, 450 unique, 0 already followed, 0 followers, ~20 s; cache r40.
+
 ## 26.12.28 — Round 37 · global strict pool refreshed to 15,329 unique accounts
 
 - Paused crawl and re-exported `docs/data/global-pool/part-000.json` (10,000) + `part-001.json` (5,329) + `manifest.json` (count 15,329, unique by X user id).

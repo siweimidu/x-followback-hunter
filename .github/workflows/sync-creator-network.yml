@@ -1,0 +1,40 @@
+name: Sync creator network snapshot
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: creator-network-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install requests
+        run: pip install requests
+      - name: Refresh @LogicalMatrix following/followers snapshot
+        run: python scripts/sync_creator_network.py
+      - name: Commit updated snapshot if changed
+        run: |
+          git config user.name "fbh-snapshot-bot"
+          git config user.email "fbh-snapshot-bot@users.noreply.github.com"
+          git add docs/data/creator-network.json
+          if git diff --cached --quiet; then
+            echo "no snapshot changes"
+          else
+            git commit -m "chore(network): refresh @LogicalMatrix following/followers snapshot"
+            git pull --rebase --autostash origin main
+            git push
+          fi
