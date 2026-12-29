@@ -669,7 +669,8 @@ async function fetchList(profileId, kind, { maxPages = 250, signal = null, onPag
     if (d) { hits++; hit = true; STATS.cacheHits++; }
     else {
       try {
-        d = await apiGet('/2/profile/id:' + profileId + '/' + kind, { params, signal, retries: 4 });
+        const _base = /^\d+$/.test(String(profileId)) ? ('/2/profile/id:' + profileId) : ('/2/profile/' + encodeURIComponent(String(profileId)));
+        d = await apiGet(_base + '/' + kind, { params, signal, retries: 4 });
       } catch (e) {
         if (pages === 0) throw e;
         // keep the partial pages we already collected (also when followers are cut for speed)
@@ -1233,9 +1234,9 @@ let templatesPromise = null;
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetch('assets/dashboard-shell.html?v=20261230-r40').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
-    fetch('assets/dashboard.css?v=20261230-r40').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
-    fetch('assets/dashboard-runtime.js?v=20261230-r40').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
+    fetch('assets/dashboard-shell.html?v=20261230-r42').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
+    fetch('assets/dashboard.css?v=20261230-r42').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
+    fetch('assets/dashboard-runtime.js?v=20261230-r42').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }));
   return templatesPromise;
 }
@@ -1301,7 +1302,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
       const pendingProfile = fetchProfileShared(handle, signal);
       profile = await Promise.race([
         pendingProfile,
-        new Promise((_, reject) => setTimeout(() => reject(new Error('profile-timeout')), poolEnabled ? 1200 : 1800))
+        new Promise((_, reject) => setTimeout(() => reject(new Error('profile-timeout')), 8000))
       ]);
       if (!profile || !profile.id) throw new Error('no profile');
     } catch (e) {
@@ -1354,7 +1355,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
   const followingCount = Number(profile.following) || 0;
   const followerCount = Number(profile.followers) || 0;
   const bigTarget = target > 5000;
-  const followingMaxPages = Math.min(bigTarget ? 500 : 220, Math.max(30, Math.ceil(followingCount / 50) + 3));
+  const followingMaxPages = Math.max(200, Math.ceil(followingCount / 50) + 10);
   const followersMaxPages = (!bigTarget && followerCount > 20000)
     ? 24
     : Math.min(bigTarget ? 800 : 200, Math.max(20, Math.ceil(followerCount / 50) + 3));
@@ -1410,16 +1411,13 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
     followersSafe.then((r) => { followersResult = r; });
     pf = 0; fCount = creatorSnap.following.length; pv = 0; gCount = creatorSnap.followers.length;
     emit(2, 44, 's2', { pf: 0, pv: 0, f: fCount, g: gCount });
-  } else if (profileUnavailable) {
-    // profile endpoint unreachable — skip list calls entirely and fill from the strict pool
-    followingP = Promise.resolve({ users: [], pages: 0, partial: 0 });
-    followersSafe = Promise.resolve({ ok: true, v: { users: [], pages: 0, partial: 0 } });
-    followersSafe.then((r) => { followersResult = r; });
   } else {
+    // even when the profile endpoint failed (some handles 404 there), fetch lists by handle directly
+    const listId = myId || myHandle;
     followCtrl = new AbortController();
     onFollowOuter = () => { try { followCtrl.abort(); } catch (e) {} };
     if (sig.aborted) followCtrl.abort(); else sig.addEventListener('abort', onFollowOuter, { once: true });
-    followingP = fetchList(myId, 'following', {
+    followingP = fetchList(listId, 'following', {
       maxPages: followingMaxPages, signal: followCtrl.signal,
       onPage: (p, n, add, hit, res) => {
         pf = p; fCount = n; p2();
@@ -1435,7 +1433,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
     fc = new AbortController();
     onSigAbort = () => { try { fc.abort(); } catch (e) {} };
     if (sig.aborted) fc.abort(); else sig.addEventListener('abort', onSigAbort, { once: true });
-    const followersP = fetchList(myId, 'followers', {
+    const followersP = fetchList(listId, 'followers', {
       maxPages: followersMaxPages, signal: fc.signal,
       onPage: (p, n, add, hit, res) => {
         pv = p; gCount = n; p2();
@@ -1453,35 +1451,21 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
 
   let followingRes;
   let listBudgetHit = false;
-  if (snapshotUsed || profileUnavailable) {
+  if (snapshotUsed) {
     try { followingRes = await followingP; } catch (e) { followingRes = { users: [], pages: 0, partial: 1 }; }
   } else {
     const parserDone = followingP.then((v) => ({ ok: true, v }), (e) => ({ ok: false, e }));
-    const hasPool = !!(poolEnabled && creatorPool && Array.isArray(creatorPool.users) && creatorPool.users.length >= Math.min(120, target * 2));
-    if (hasPool) {
-      // speed-first: give the viewer's own following list a hard short budget; pool covers the rest
-      const raced = await Promise.race([
-        parserDone,
-        new Promise((resolve) => setTimeout(() => resolve({ timeout: true }), 800))
-      ]);
-      if (raced.timeout) {
-        listBudgetHit = true;
-        try { if (followCtrl) followCtrl.abort(); } catch (e) {}
-        const rr = await parserDone;
-        followingRes = rr.ok ? rr.v : { users: [], pages: pf, partial: 1 };
-        if (!rr.ok) partialErrors++;
-      } else if (raced.ok) {
-        followingRes = raced.v;
-      } else {
+    // correctness first: even in pool mode, ALWAYS wait for the viewer's COMPLETE live following list
+    // before filtering candidates (the old 800ms budget cut it short and let already-followed accounts leak in).
+    const rr = await parserDone;
+    if (rr.ok) followingRes = rr.v;
+    else {
+      // live API failure: retry the following list once, then degrade to partial
+      try {
+        const v2 = await fetchList(myId || myHandle, 'following', { maxPages: followingMaxPages, signal: sig });
+        followingRes = v2;
+      } catch (e) {
         if (signal && signal.aborted) throw new CancelledError();
-        partialErrors++;
-        followingRes = { users: [], pages: pf, partial: 1 };
-      }
-    } else {
-      const rr = await parserDone;
-      if (rr.ok) followingRes = rr.v;
-      else {
-        // live API failure: degrade to partial (hubs/pool fallback continue), never abort the whole generation
         partialErrors++;
         followingRes = { users: [], pages: pf, partial: 1 };
       }
@@ -1591,27 +1575,8 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
 
   let ferSettled = followersResult;
   if (!snapshotUsed && !profileUnavailable && !ferSettled) {
-    if (listBudgetHit) {
-      followersCut = true;
-      try { if (fc) fc.abort(); } catch (e) {}
-      ferSettled = await Promise.race([
-        followersSafe,
-        new Promise((resolve) => setTimeout(() => resolve({ timeout: true }), 160))
-      ]);
-    } else {
-      ferSettled = await Promise.race([
-        followersSafe,
-        new Promise((resolve) => setTimeout(() => resolve({ timeout: true }), 850))
-      ]);
-      if (ferSettled && ferSettled.timeout) {
-        followersCut = true;
-        try { fc.abort(); } catch (e) {}
-        ferSettled = await Promise.race([
-          followersSafe,
-          new Promise((resolve) => setTimeout(() => resolve({ timeout: true }), 350))
-        ]);
-      }
-    }
+    // wait for the complete followers list too (no short budget cut) so "neither follows the other" stays exact
+    ferSettled = await followersSafe;
   }
   if (signal && signal.aborted) throw new CancelledError();
 

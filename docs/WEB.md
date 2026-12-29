@@ -120,7 +120,11 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 
 ## 测试记录
 
-- **Round 38（最新 · 修复 LogicalMatrix 结果里混入已关注账号：快照过期 + 实时核对）**
+- **Round 39（最新 · 候选池模式下所有账号都先完整拉取实时关注/粉丝，再排除已关注）**
+  - 问题：候选池模式对非站长账号有两处截断：① 资料接口只等 1.2 秒，超时后直接跳过关注/粉丝列表抓取；② 关注列表只给 800ms（`listBudgetHit`）会被截断。结果已关注账号漏进候选（如 @IRDD12 100 条中 3 条）。
+  - 修复：资料超时 1.2s → 8s；删除 800ms 截断，候选池模式也等 `followingP` 完整返回；关注列表分页上限改为 `max(200, ceil(following/50)+10)`；粉丝列表同样等完整返回；资料接口 404 的账号（如 IRDD12）改用 handle 直打 `/2/profile/{handle}/following`（`fetchList` 支持 handle 形式 id）。
+  - 验证（本地 8766）：@IRDD12（关注 737，资料接口 404）→ 100 条、unique 100、已关注 0；@Wumingfupan（关注 1993）→ 100 条、已关注 0；@LogicalMatrix → 450 条、已关注 0。缓存版本 r42。
+- **Round 38**
   - 复现：用户 CSV `followback_LogicalMatrix_450 (2).csv` 450 条中有 133 条其实已关注。原因：`docs/data/creator-network.json` 快照停留在 2026-12-27（following 3,391 / followers 2,251），而 LogicalMatrix 当前实际关注 4,186、粉丝 2,867，缺了 811 个新关注；候选池模式直接拿旧快照当排除集，漏掉的 811 个就出现在结果里（CSV 里 133 条全部落在“实时关注 − 旧快照”差集内，旧快照内 0 条）。
   - 修复 1：刷新 `creator-network.json` 为实时 4,186 / 2,867。
   - 修复 2：`app.js` 在 snapshotUsed（LogicalMatrix + 候选池）时，再从实时 following 顶部逐页补拉直到进入已知区域，把新关注的 id 并入 excludedIds，确保已关注账号被真正排除。

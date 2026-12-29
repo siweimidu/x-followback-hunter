@@ -1,5 +1,11 @@
 # Changelog
 
+## 26.12.30 — Round 39 · pool mode always fetches the viewer's complete live following/followers first
+
+- Removed the 800ms following-list budget cut in pool mode; profile timeout raised 1.2s → 8s; page cap now max(200, ceil(following/50)+10); followers list awaited fully.
+- Fetch lists by handle when the profile endpoint 404s (e.g. @IRDD12): `fetchList` supports handle ids, `/2/profile/{handle}/following`.
+- Verified: @IRDD12 (737 following) 100 rows / 0 already followed; @Wumingfupan (1993) 100 / 0; @LogicalMatrix 450 / 0. Cache r42.
+
 ## 26.12.30 — Round 38 · fix already-followed accounts leaking into LogicalMatrix results
 
 - Root cause: `creator-network.json` snapshot (3,391 following / 2,251 followers, Dec 27) was stale; live LogicalMatrix follows 4,186 / 2,867 followers. In pool mode the app used only the stale snapshot as the exclusion set → 133 of the 450 returned accounts were already followed.
