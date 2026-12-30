@@ -1279,9 +1279,9 @@ let templatesPromise = null;
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetch('assets/dashboard-shell.html?v=20261230-r48').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
-    fetch('assets/dashboard.css?v=20261230-r48').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
-    fetch('assets/dashboard-runtime.js?v=20261230-r48').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
+    fetch('assets/dashboard-shell.html?v=20261230-r49').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
+    fetch('assets/dashboard.css?v=20261230-r49').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
+    fetch('assets/dashboard-runtime.js?v=20261230-r49').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }));
   return templatesPromise;
 }
@@ -1587,19 +1587,23 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
     }
     followingRes.users = uniq;
   }
-  // completeness pass: a short list means already-followed accounts can slip through, so when the
-  // collected count is below the profile's own following count, re-walk from the top and merge.
+  // completeness pass: a short list means already-followed accounts can slip through. A page can be
+  // lost at random (rate limits / relay cache), so re-walk a few times and merge until the unique
+  // count reaches the profile's own following count.
   {
     const expect = Number((profile && profile.following) || 0);
-    if (expect > 0 && followingRes.users.length < expect - 2) {
+    for (let pass = 0; pass < 3; pass++) {
+      if (!(expect > 0)) break;
+      const have0 = new Set(followingRes.users.map((u) => String(u.id)));
+      if (have0.size >= expect - 2) break;
       try {
         const again = await fetchList(myId || myHandle, 'following', { maxPages: followingMaxPages, signal: sig, ttl: 0 });
-        const have = new Set(followingRes.users.map((u) => String(u.id)));
         for (const u of (again.users || [])) {
           const id = String(u.id);
-          if (!have.has(id)) { have.add(id); followingRes.users.push(u); }
+          if (!have0.has(id)) { have0.add(id); followingRes.users.push(u); }
         }
-      } catch (e) {}
+        if (have0.size >= expect - 2) break;
+      } catch (e) { break; }
     }
   }
   pf = followingRes.pages; fCount = followingRes.users.length;
