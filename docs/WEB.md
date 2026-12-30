@@ -120,7 +120,12 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 
 ## 测试记录
 
-- **Round 41（最新 · 手机版页头重叠 + 进度卡片压标题修好）**
+- **Round 42（最新 · 结果页内嵌看板查看器 + 手机端弹窗优化）**
+  - 结果卡片新增「在页面内查看看板」按钮（`#viewHtml`），点击后在页内 `#htmlViewer` 弹层 iframe 加载刚生成的 HTML 看板（blob URL），带顶栏「下载 HTML / 新标签页打开 / ✕ 关闭」，Esc 或点遮罩关闭；6 语言文案补齐（viewInline / viewerTitle / hvDownload / hvOpen / hvClose），新增 `data-i18n-aria` 支持。
+  - 桌面（1440）：居中大弹窗 1320×940 圆角；手机（390）：全屏 iframe 查看器，顶栏安全区 padding，标题隐藏避免截断。
+  - 手机端看板内批量打开弹窗（`.batch-panel`）重做：底部抽屉带拖动把手、主按钮整行 + 两枚次级按钮两列网格、按钮 min-height 44px、账号行 11px 上下内边距、`env(safe-area-inset-bottom)`；实测 390：面板卡 390×696 贴底、10 行账号、docW=390 无溢出。
+  - 实测：手机 390 池模式跑 @LogicalMatrix 100 条 → 点「在页面内查看看板」iframe 内看板正常渲染（标题 Follow-back Hunter），关闭后 body overflow 恢复；桌面同样验证通过，0 报错。缓存版本 r45。
+- **Round 41**
   - 复现（390 宽）：页头板块被挤成 66px，`.brand-name` 实际宽 0 → 显示成「Follow-bac…」并被星标按钮盖住；`.how` 的 padding-top 被 `@media 760` 的 `.wrap{padding:0 18px}` 覆盖成 0 → 进度卡片底边与「它怎么找到这些人」标题顶边相距 0px。
   - 修复：`≤760px` 星标按钮改纯图标圆钮（38×38，文字隐藏，aria-label 保留）、`.top-actions` gap 8、`.how{padding-top:56px}`；`≤520px` 品牌名 `clamp(12.5px,3.5vw,15px)`、xmark 30、gap 8；`.brand-copy{display:block;min-width:0;overflow:hidden}` 允许优雅省略；`.phases` 在 ≤520 改单列（原来 2 列每行文字被折断成「读取你的关注 / 粉丝」）。
   - 验证：390/375/430 宽品牌名完整（scroll=client），`#starGithub` 38px 不压品牌；进度卡与标题间距 56px；docW=390 无横向溢出。缓存版本 r44。

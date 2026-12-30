@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://mantledb.sh" crossorigin>
 <link rel="dns-prefetch" href="https://mantledb.sh">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261230-r44">
+<link rel="stylesheet" href="assets/site.css?v=20261230-r45">
 </head>
 <body>
 
@@ -213,6 +213,10 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.2-4.2M12 14l-4.2-4.2M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span data-i18n="dlCsv">下载 CSV 表格</span>
         </a>
+        <button class="btn" id="viewHtml" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.6 12 5.6 21.5 12 21.5 12 18 18.4 12 18.4 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+          <span data-i18n="viewInline">在页面内查看看板</span>
+        </button>
         <a class="btn ghost" id="openHtml" target="_blank" rel="noopener">
           <span data-i18n="openPreview">在新标签页预览</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M10 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -296,8 +300,23 @@
 <div id="toast" role="status"></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
-<script id="ledgerSeed" type="application/json">{"updatedAt":"2026-12-30T07:47:59Z","totalRuns":63,"userCount":20,"users":[{"handle":"LogicalMatrix","name":"Logical Matrix","avatar":"assets/logicalmatrix.png","uses":34,"lastUsed":1798565921851},{"handle":"IRDD12","name":"IRDD12.eth（互关）","avatar":"https://pbs.twimg.com/profile_images/2113735533062938624/UjPTEkDe_200x200.jpg","uses":5,"lastUsed":1798363504945},{"handle":"Sentrixaitrade","name":"Sentrix｜美股・币圈看盘工具","avatar":"https://pbs.twimg.com/profile_images/2108100778095521792/VuAubVB3_200x200.jpg","uses":3,"lastUsed":1798388310152},{"handle":"CuiMao","name":"CuiMao","avatar":"https://pbs.twimg.com/profile_images/2122423345274892288/1AN5IW5O_200x200.jpg","uses":3,"lastUsed":1798302807081},{"handle":"QiMianYe819","name":"眠耶耶耶耶","avatar":"https://pbs.twimg.com/profile_images/2130215481600782336/VfaLSoSl_200x200.jpg","uses":2,"lastUsed":1798525446851},{"handle":"wumingfupan","name":"无名","avatar":"https://pbs.twimg.com/profile_images/2134150543102844928/zV194FXZ_200x200.jpg","uses":2,"lastUsed":1798464747260},{"handle":"maruoopsoops","name":"丸了｜浇友版","avatar":"https://pbs.twimg.com/profile_images/2136300709796843520/qO4ciAIF_200x200.jpg","uses":1,"lastUsed":1798607477136},{"handle":"Astar17972665","name":"Zen","avatar":"https://pbs.twimg.com/profile_images/1181844996594393093/hfjJTht6_200x200.jpg","uses":1,"lastUsed":1798533462615},{"handle":"OVO8sS","name":"OVO","avatar":"https://pbs.twimg.com/profile_images/2119592470392832000/B_zqAyOc_200x200.jpg","uses":1,"lastUsed":1798473809217},{"handle":"shinyruoXotto","name":"律队Ritsu","avatar":"https://pbs.twimg.com/profile_images/1938996930169995264/OV0sQtdH_200x200.jpg","uses":1,"lastUsed":1798394432535},{"handle":"HeZhi59010","name":"重案之虎曹达华","avatar":"https://pbs.twimg.com/profile_images/2120866171474120705/Qrfi-z30_200x200.jpg","uses":1,"lastUsed":1798388440164},{"handle":"dbnnvvsh","name":"粉龙","avatar":"https://pbs.twimg.com/profile_images/2137170395652661248/B3ISMgVk_200x200.jpg","uses":1,"lastUsed":1798386700029},{"handle":"sylvenPR","name":"Zwlop Sylven","avatar":"https://pbs.twimg.com/profile_images/2108113948931420161/Jrhq7Rlu_200x200.jpg","uses":1,"lastUsed":1798382822843},{"handle":"xiangzihan","name":"子涵","avatar":"https://pbs.twimg.com/profile_images/1701141893868859393/MyyeReY8_200x200.jpg","uses":1,"lastUsed":1798379739800},{"handle":"yoryon_","name":"yoryon","avatar":"https://pbs.twimg.com/profile_images/2108966837342068736/OVhymLOk_200x200.jpg","uses":1,"lastUsed":1798372928634},{"handle":"dadada141242","name":"哒哒哒","avatar":"https://pbs.twimg.com/profile_images/1803457722144399366/PQBgKZwF_200x200.jpg","uses":1,"lastUsed":1798372323703},{"handle":"jack","name":"jack","avatar":"https://unavatar.io/x/jack?fallback=false","uses":1,"lastUsed":1798354999705},{"handle":"WadeHuang0","name":"阿盛","avatar":"https://pbs.twimg.com/profile_images/2134195158468194304/Hza6sppw_200x200.jpg","uses":1,"lastUsed":1798307158956},{"handle":"ClashbyClash","name":"Clash","avatar":"https://pbs.twimg.com/profile_images/2083061585002827776/TMtTIsnH_200x200.jpg","uses":1,"lastUsed":1798299100052},{"handle":"elonmusk","name":"Elon Musk","avatar":"https://pbs.twimg.com/profile_images/2122506092437504001/NSS4RHyZ_200x200.jpg","uses":1,"lastUsed":1798296380208}]}</script>
-<script src="assets/dash-i18n.js?v=20261230-r44" defer></script>
-<script src="assets/app.js?v=20261230-r44" defer></script>
+<div class="viewer" id="htmlViewer" hidden role="dialog" aria-modal="true" aria-labelledby="hvTitle">
+  <div class="viewer-shell">
+    <div class="viewer-bar">
+      <span class="viewer-dot" aria-hidden="true"></span>
+      <span class="viewer-title" id="hvTitle" data-i18n="viewerTitle">HTML 看板 · 页面内查看</span>
+      <div class="viewer-actions">
+        <a class="viewer-btn" id="hvDownload" download data-i18n="hvDownload">下载 HTML</a>
+        <a class="viewer-btn" id="hvOpen" target="_blank" rel="noopener" data-i18n="hvOpen">新标签页打开</a>
+        <button class="viewer-btn viewer-x" id="hvClose" type="button" aria-label="关闭预览" data-i18n-aria="hvClose">✕</button>
+      </div>
+    </div>
+    <iframe class="viewer-frame" id="hvFrame" title="HTML 看板"></iframe>
+  </div>
+</div>
+
+<script id="ledgerSeed" type="application/json">{"updatedAt":"2026-12-27T11:59:23Z","totalRuns":40,"userCount":9,"users":[{"handle":"LogicalMatrix","name":"Logical Matrix","avatar":"https://pbs.twimg.com/profile_images/1900832563683618819/4VPAJ8AP_200x200.jpg","uses":26,"lastUsed":1798370456703},{"handle":"IRDD12","name":"IRDD12.eth（互关）","avatar":"https://pbs.twimg.com/profile_images/2113735533062938624/UjPTEkDe_200x200.jpg","uses":5,"lastUsed":1798363504945},{"handle":"CuiMao","name":"CuiMao","avatar":"https://pbs.twimg.com/profile_images/2122423345274892288/1AN5IW5O_200x200.jpg","uses":3,"lastUsed":1798302807081},{"handle":"dadada141242","name":"哒哒哒","avatar":"https://pbs.twimg.com/profile_images/1803457722144399366/PQBgKZwF_200x200.jpg","uses":1,"lastUsed":1798372323703},{"handle":"wumingfupan","name":"无名","avatar":"https://pbs.twimg.com/profile_images/2134150543102844928/zV194FXZ_200x200.jpg","uses":1,"lastUsed":1798368282601},{"handle":"jack","name":"jack","avatar":"https://unavatar.io/x/jack?fallback=false","uses":1,"lastUsed":1798354999705},{"handle":"WadeHuang0","name":"阿盛","avatar":"https://pbs.twimg.com/profile_images/2134195158468194304/Hza6sppw_200x200.jpg","uses":1,"lastUsed":1798307158956},{"handle":"ClashbyClash","name":"Clash","avatar":"https://pbs.twimg.com/profile_images/2083061585002827776/TMtTIsnH_200x200.jpg","uses":1,"lastUsed":1798299100052},{"handle":"elonmusk","name":"Elon Musk","avatar":"https://pbs.twimg.com/profile_images/2122506092437504001/NSS4RHyZ_200x200.jpg","uses":1,"lastUsed":1798296380208}]}</script>
+<script src="assets/dash-i18n.js?v=20261230-r45" defer></script>
+<script src="assets/app.js?v=20261230-r45" defer></script>
 </body>
 </html>

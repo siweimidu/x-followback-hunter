@@ -1,5 +1,12 @@
 # Changelog
 
+## 26.12.30 — Round 42 · in-page dashboard viewer + mobile popup refinements
+
+- Result card gained “在页面内查看看板” (#viewHtml): opens #htmlViewer overlay iframe with the generated dashboard (blob URL), bar with Download HTML / Open in new tab / close; Esc + backdrop close; 6-locale strings; data-i18n-aria support.
+- Desktop: centred 1320×940 modal; mobile: full-screen iframe viewer with safe-area bar (title hidden to avoid truncation).
+- Mobile dashboard batch panel restyled: bottom sheet with grab handle, full-width primary + 2-col secondary buttons (min-height 44px), roomier rows, safe-area bottom padding.
+- Verified 390 & 1440 with pool-mode run: iframe shows dashboard, close restores scroll, batch sheet 390×696 with 10 rows, docW=390. Cache r45.
+
 ## 26.12.30 — Round 41 · mobile header overlap & progress card/heading spacing fixed
 
 - Mobile (≤760px): GitHub star button becomes a 38px icon-only round button, top-actions gap 8, `.how` padding-top restored to 56px (was overridden to 0 by `.wrap` shorthand).

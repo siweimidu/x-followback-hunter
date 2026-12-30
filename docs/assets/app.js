@@ -29,6 +29,11 @@ const I18N = {
     poolToggle: '候选池',
     poolToggleTip: '勾选：使用预筛候选池，约 2 秒出结果（可能非实时）；不勾选：实时调用 FxTwitter 接口搜索',
     starGithub: '给 GitHub 点星标',
+    viewInline: '在页面内查看看板',
+    viewerTitle: 'HTML 看板 · 页面内查看',
+    hvDownload: '下载 HTML',
+    hvOpen: '新标签页打开',
+    hvClose: '关闭预览',
     progressTitle: '正在为你筛选', doneEyebrow: '已完成',
     p1: '读取账号资料', p2: '读取你的关注 / 粉丝', p3: '从互关 hub 采样候选', p4: '筛选与打分', p5: '生成 HTML 看板与 CSV',
     s1: '正在确认 @{h} 的资料 …',
@@ -84,6 +89,11 @@ const I18N = {
     poolToggle: '候選池',
     poolToggleTip: '勾選：使用預篩候選池，約 2 秒出結果（可能非即時）；不勾選：即時呼叫 FxTwitter 介面搜尋',
     starGithub: '給 GitHub 點星標',
+    viewInline: '在頁面內查看看板',
+    viewerTitle: 'HTML 看板 · 頁面內查看',
+    hvDownload: '下載 HTML',
+    hvOpen: '新分頁開啟',
+    hvClose: '關閉預覽',
     progressTitle: '正在為你篩選', doneEyebrow: '已完成',
     p1: '讀取帳號資料', p2: '讀取你的追蹤 / 粉絲', p3: '從互關 hub 取樣候選', p4: '篩選與評分', p5: '產生 HTML 看板與 CSV',
     s1: '正在確認 @{h} 的資料 …',
@@ -139,6 +149,11 @@ const I18N = {
     poolToggle: 'Pool',
     poolToggleTip: 'Checked: use the pre-screened candidate pool (~2s, may not be live); Unchecked: live search through FxTwitter API',
     starGithub: 'Star on GitHub',
+    viewInline: 'View dashboard in page',
+    viewerTitle: 'HTML dashboard · in-page view',
+    hvDownload: 'Download HTML',
+    hvOpen: 'Open in new tab',
+    hvClose: 'Close preview',
     progressTitle: 'Finding your follow-backs', doneEyebrow: 'Done',
     p1: 'Reading your profile', p2: 'Reading following / followers', p3: 'Sampling mutual-follow hubs', p4: 'Filtering & scoring', p5: 'Building HTML & CSV',
     s1: 'Checking @{h} …',
@@ -194,6 +209,11 @@ const I18N = {
     poolToggle: '候補プール',
     poolToggleTip: 'チェック：事前選別した候補プールを使用（約2秒・最新でない場合あり）。未チェック：FxTwitter API をリアルタイム検索',
     starGithub: 'GitHub でスターする',
+    viewInline: 'ページ内で看板を見る',
+    viewerTitle: 'HTML 看板 · ページ内表示',
+    hvDownload: 'HTML をダウンロード',
+    hvOpen: '新しいタブで開く',
+    hvClose: 'プレビューを閉じる',
     progressTitle: 'フォローバック候補を選別中', doneEyebrow: '完了',
     p1: 'プロフィールを取得', p2: 'フォロー / フォロワーを取得', p3: '相互フォロー hub から候補を抽出', p4: 'フィルタとスコアリング', p5: 'HTML ダッシュボードと CSV を生成',
     s1: '@{h} のプロフィールを確認中 …',
@@ -249,6 +269,11 @@ const I18N = {
     poolToggle: '후보 풀',
     poolToggleTip: '체크: 사전 선별 후보 풀 사용(약 2초, 실시간과 다를 수 있음). 미체크: FxTwitter API 실시간 검색',
     starGithub: 'GitHub에 별 주기',
+    viewInline: '페이지 내에서 대시보드 보기',
+    viewerTitle: 'HTML 대시보드 · 페이지 내 보기',
+    hvDownload: 'HTML 다운로드',
+    hvOpen: '새 탭에서 열기',
+    hvClose: '미리보기 닫기',
     progressTitle: '맞팔 후보를 찾는 중', doneEyebrow: '완료',
     p1: '프로필 읽는 중', p2: '팔로잉 / 팔로워 읽는 중', p3: '맞팔 허브에서 후보 샘플링', p4: '필터링 및 점수 계산', p5: 'HTML 대시보드 & CSV 생성',
     s1: '@{h} 프로필을 확인하는 중 …',
@@ -304,6 +329,11 @@ const I18N = {
     poolToggle: 'Pool',
     poolToggleTip: 'Chọn: dùng pool ứng viên lọc sẵn (~2 giây, có thể không mới nhất). Bỏ chọn: tìm kiếm trực tiếp qua API FxTwitter',
     starGithub: 'Star trên GitHub',
+    viewInline: 'Xem bảng ngay trong trang',
+    viewerTitle: 'Bảng HTML · xem trong trang',
+    hvDownload: 'Tải HTML',
+    hvOpen: 'Mở tab mới',
+    hvClose: 'Đóng xem trước',
     progressTitle: 'Đang lọc cho bạn', doneEyebrow: 'Hoàn tất',
     p1: 'Đọc hồ sơ', p2: 'Đọc following / followers', p3: 'Lấy mẫu từ các hub follow-back', p4: 'Lọc & chấm điểm', p5: 'Tạo bảng HTML & CSV',
     s1: 'Đang kiểm tra hồ sơ @{h} …',
@@ -1240,9 +1270,9 @@ let templatesPromise = null;
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetch('assets/dashboard-shell.html?v=20261230-r44').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
-    fetch('assets/dashboard.css?v=20261230-r44').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
-    fetch('assets/dashboard-runtime.js?v=20261230-r44').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
+    fetch('assets/dashboard-shell.html?v=20261230-r45').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
+    fetch('assets/dashboard.css?v=20261230-r45').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
+    fetch('assets/dashboard-runtime.js?v=20261230-r45').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }));
   return templatesPromise;
 }
@@ -2414,6 +2444,7 @@ function applyLang(lang, persist) {
   if (meta) meta.setAttribute('content', T.metaDesc);
   $$('[data-i18n]').forEach((el) => { const k = el.dataset.i18n; if (T[k] != null) el.textContent = T[k]; });
   $$('[data-i18n-html]').forEach((el) => { const k = el.dataset.i18nHtml; if (T[k] != null) el.innerHTML = T[k]; });
+  $$('[data-i18n-aria]').forEach((el) => { const k = el.dataset.i18nAria; if (T[k] != null) el.setAttribute('aria-label', T[k]); });
   const h1El = $('h1'); if (h1El) animateHeadline(h1El);
   const langLabel = $('#langLabel'); if (langLabel) langLabel.textContent = T.langName;
   const langBtn = $('#langBtn'); if (langBtn) langBtn.setAttribute('aria-label', T.langAria);
@@ -2635,6 +2666,7 @@ function fireConfetti() {
 
 function clearResultUI() {
   revokeUrls();
+  closeViewer();
   app.result = null;
   const rc = $('#resultCard'); if (rc) rc.hidden = true;
   const pv = $('#pvList'); if (pv) pv.innerHTML = '';
@@ -2665,6 +2697,12 @@ function renderResult(res) {
   dlHtml.href = htmlUrl; dlHtml.download = base + '.html';
   dlCsv.href = csvUrl; dlCsv.download = base + '.csv';
   openHtml.href = htmlUrl;
+  // in-page viewer links
+  const hvOpen = $('#hvOpen'), hvDownload = $('#hvDownload');
+  if (hvOpen) hvOpen.href = htmlUrl;
+  if (hvDownload) { hvDownload.href = htmlUrl; hvDownload.download = base + '.html'; }
+  const vEl = $('#htmlViewer');
+  if (vEl && !vEl.hidden) { const f = $('#hvFrame'); if (f) f.setAttribute('src', htmlUrl); }
 
   $('#resStampNum').textContent = fmt(sel.length);
   renderMetricNumbers(res);
@@ -2681,6 +2719,39 @@ function renderResult(res) {
   setTimeout(() => { fireConfetti(); }, reducedMotion() ? 0 : 420);
   bumpUsage();
   showToast(T.toastDownloaded);
+}
+
+/* ---- in-page dashboard viewer (iframe overlay) ---- */
+function openViewer() {
+  const res = app.result;
+  const v = $('#htmlViewer'), f = $('#hvFrame');
+  if (!res || !res.htmlUrl || !v || !f) return;
+  const hvOpen = $('#hvOpen'), hvDownload = $('#hvDownload');
+  if (hvOpen) hvOpen.href = res.htmlUrl;
+  if (hvDownload) { hvDownload.href = res.htmlUrl; hvDownload.download = (res.base || 'followback') + '.html'; }
+  if (f.getAttribute('src') !== res.htmlUrl) f.setAttribute('src', res.htmlUrl);
+  v.hidden = false;
+  app.viewerOpen = true;
+  try { document.documentElement.style.overflow = 'hidden'; document.body.style.overflow = 'hidden'; } catch (e) {}
+  setTimeout(() => { const b = $('#hvClose'); if (b) try { b.focus(); } catch (e) {} }, 40);
+}
+
+function closeViewer() {
+  const v = $('#htmlViewer');
+  if (!v || v.hidden) return;
+  v.hidden = true;
+  app.viewerOpen = false;
+  try { document.documentElement.style.overflow = ''; document.body.style.overflow = ''; } catch (e) {}
+  const f = $('#hvFrame'); if (f) f.setAttribute('src', 'about:blank');
+}
+
+function initViewer() {
+  const v = $('#htmlViewer'), btn = $('#viewHtml'), close = $('#hvClose');
+  if (!v) return;
+  if (btn) btn.addEventListener('click', openViewer);
+  if (close) close.addEventListener('click', closeViewer);
+  v.addEventListener('click', (e) => { if (e.target === v) closeViewer(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && app.viewerOpen) closeViewer(); });
 }
 
 async function startRun() {
@@ -3143,6 +3214,7 @@ function initScrollBar() {
 const initialLang = detectLang();
 applyLang(initialLang, false);
 bindUI();
+initViewer();
 initHandlePreview();
 initPointerFeel();
 initCursorGlow();
