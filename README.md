@@ -39,7 +39,7 @@
   - **≥24 位**：切换成**大幅 3D 头像球展示区**——桌面双栏：左侧大球最大 540px 宽（1440 实测 539×399，柔和暖色光晕 + 胶囊「拖动旋转」提示），右侧文字介绍含“工具实时使用记录”、大字已完成生成次数、账号使用数、头像球说明与数据回退小字；≤860px 自动堆叠居中，手机球体约 354×262、文字居中。Canvas 2D 自绘最多 86 个不重复账号（完整 Fibonacci 球面、按深度缩放/透明度/排序），带玻璃球体、经纬线框、轨道环、暖色星尘、烘焙圆形头像精灵；**站长头像也作为普通球面头像一起旋转，不再固定在球心**；支持**自然方向拖拽**（左拖球面向左转、下拖球面向下转）并带惯性。
   - 展示文案为「N 次已完成的生成 · M 位账号用过」；**每个账号各自用过多少次记录在 `data/used-accounts.json` 的 `uses` 字段里供仓库查询，不在首页显示**。
   - **每个用过的账号都会写入公开账本**（MantleDB 分块存储），并由 GitHub Actions 每 15 分钟同步进仓库的 `data/used-accounts.json` 与 `docs/data/used-accounts.json`，可在 GitHub 直接统计有多少账号用过。
-  - 线上不提供合成 demo 路由/单独演示站；球体展示效果见 README / `assets/web-proof-many.png` 的截图演示。
+  - 线上不提供合成 demo 路由/单独演示站；球体展示效果见 README / `assets/web-home.png` 的截图演示。
 - **更快的并行抓取与结果缓存**：
   - **并行极限抓取**：全局限速提升到 **30 req/s（每分钟 1800）**；默认 100 条时采用 **16 个互关 hub 并行 × 3 页**（广而浅，最多 20~24 链并行），目标越大自动扩展；following 流里凑够 hub 就提前开抓；
   - **静态严格候选池 + 站长网络快照**：`data/creator-pool.json` 内置 1,560 条经页面同款 JS 严格规则预筛的简中候选；另有 `creator-pool-all.json`（2,633）、`-en`（209）、`-ja`（303）、`-vi`（155）、`-ko`（26）；`data/creator-network.json` 内置 `@LogicalMatrix` 完整公开 following / followers 快照。生成 `@LogicalMatrix` 的 100 条直接本地排除与选取，**0 次 hub 网络请求**，实测严格返回 **100/100**（简中与关闭地区匹配均 100），总用时约 1 秒；其它同区账号若候选池扣除其 following/已取 followers 后仍足够，也直接跳过 hub 请求；
@@ -66,12 +66,9 @@
 - **纯静态站点**：GitHub Pages 只托管 `docs/` 里的 HTML/CSS/JS。所有 API 请求从你的浏览器直接发往 `api.fxtwitter.com`，不经过任何中转服务器。
 - 实现细节、采样公式、限流、i18n、动效与测试记录：[`docs/WEB.md`](docs/WEB.md)
 
-![当前网页版首页（快捷数量 · 候选池开关 · 地区匹配 · 真实使用统计）](assets/web-home.png)
-![2–23 位 · 你的头像与使用过工具的账号组成重叠头像链](assets/web-proof-few.png)
-![≥24 位 · 左大 3D 头像球 + 右使用记录介绍（可拖拽惯性旋转）](assets/web-proof-many.png)
+![当前网页版首页（快捷数量 · 候选池开关 · 地区匹配 · 真实使用统计 · 头像墙）](assets/web-home.png)
 ![网页版生成结果（总用时胶囊 + 排名预览）](assets/web-result.png)
 ![编辑式说明与安全区](assets/web-sections.png)
-![英文导出的看板（最新版：移动端卡片列表与批量打开面板）](assets/web-dashboard-en.png)
 
 ---
 

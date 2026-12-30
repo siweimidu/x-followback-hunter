@@ -65,6 +65,12 @@ main,.topbar,.site-footer{position:relative;z-index:1;}
 .usage-pill svg{width:14px;height:14px;fill:var(--brand-500);flex:none;}
 .usage-pill b{font-size:13px;color:var(--text-800);font-weight:600;font-variant-numeric:tabular-nums;}
 .lang{position:relative;}
+.star-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid var(--border-300);border-radius:999px;
+  background:var(--brand-500);color:#fff;font-size:12.5px;font-weight:600;text-decoration:none;white-space:nowrap;cursor:pointer;
+  transition:border-color .18s ease,background .18s ease,transform .25s var(--ease-spring),box-shadow .18s ease;box-shadow:0 1px 0 rgba(0,0,0,.06);}
+.star-btn:hover{background:var(--brand-600, #b24e2f);color:#fff;transform:translateY(-1px);}
+.star-btn:focus-visible{outline:2px solid var(--brand-300);outline-offset:2px;}
+.star-btn svg{width:14px;height:14px;fill:currentColor;flex:none;}
 .lang-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid var(--border-300);border-radius:999px;
   background:rgba(255,255,255,.72);font-size:12.5px;font-weight:500;color:var(--text-700);cursor:pointer;
   transition:border-color .18s ease,background .18s ease,transform .25s var(--ease-spring);}

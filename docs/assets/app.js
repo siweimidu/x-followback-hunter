@@ -28,6 +28,7 @@ const I18N = {
     regionMatch: '目标语言地区匹配', regionMatchOn: '仅匹配当前界面语言地区（简体中文）', regionMatchOff: '未勾选：不限地区，全球严格合格的蓝V都纳入', regionBadge: '简中', regionBadgeAll: '全球',
     poolToggle: '候选池',
     poolToggleTip: '勾选：使用预筛候选池，约 2 秒出结果（可能非实时）；不勾选：实时调用 FxTwitter 接口搜索',
+    starGithub: '给 GitHub 点星标',
     progressTitle: '正在为你筛选', doneEyebrow: '已完成',
     p1: '读取账号资料', p2: '读取你的关注 / 粉丝', p3: '从互关 hub 采样候选', p4: '筛选与打分', p5: '生成 HTML 看板与 CSV',
     s1: '正在确认 @{h} 的资料 …',
@@ -82,6 +83,7 @@ const I18N = {
     regionMatch: '目標語言地區匹配', regionMatchOn: '僅匹配目前介面語言地區（繁體中文）', regionMatchOff: '未勾選：不限地區，全球嚴格合格的藍V都納入', regionBadge: '繁中', regionBadgeAll: '全球',
     poolToggle: '候選池',
     poolToggleTip: '勾選：使用預篩候選池，約 2 秒出結果（可能非即時）；不勾選：即時呼叫 FxTwitter 介面搜尋',
+    starGithub: '給 GitHub 點星標',
     progressTitle: '正在為你篩選', doneEyebrow: '已完成',
     p1: '讀取帳號資料', p2: '讀取你的追蹤 / 粉絲', p3: '從互關 hub 取樣候選', p4: '篩選與評分', p5: '產生 HTML 看板與 CSV',
     s1: '正在確認 @{h} 的資料 …',
@@ -136,6 +138,7 @@ const I18N = {
     regionMatch: 'Language region', regionMatchOn: 'Checked: only the current UI language region (English)', regionMatchOff: 'Unchecked: no region limit — strict-qualified blue checks worldwide', regionBadge: 'EN', regionBadgeAll: 'Global',
     poolToggle: 'Pool',
     poolToggleTip: 'Checked: use the pre-screened candidate pool (~2s, may not be live); Unchecked: live search through FxTwitter API',
+    starGithub: 'Star on GitHub',
     progressTitle: 'Finding your follow-backs', doneEyebrow: 'Done',
     p1: 'Reading your profile', p2: 'Reading following / followers', p3: 'Sampling mutual-follow hubs', p4: 'Filtering & scoring', p5: 'Building HTML & CSV',
     s1: 'Checking @{h} …',
@@ -190,6 +193,7 @@ const I18N = {
     regionMatch: '地域一致', regionMatchOn: 'チェック：現在の表示言語の地域のみ（日本語）', regionMatchOff: '未チェック：地域制限なし — 世界の厳格合格アカウントを対象', regionBadge: '日本語', regionBadgeAll: '世界',
     poolToggle: '候補プール',
     poolToggleTip: 'チェック：事前選別した候補プールを使用（約2秒・最新でない場合あり）。未チェック：FxTwitter API をリアルタイム検索',
+    starGithub: 'GitHub でスターする',
     progressTitle: 'フォローバック候補を選別中', doneEyebrow: '完了',
     p1: 'プロフィールを取得', p2: 'フォロー / フォロワーを取得', p3: '相互フォロー hub から候補を抽出', p4: 'フィルタとスコアリング', p5: 'HTML ダッシュボードと CSV を生成',
     s1: '@{h} のプロフィールを確認中 …',
@@ -244,6 +248,7 @@ const I18N = {
     regionMatch: '지역 일치', regionMatchOn: '체크: 현재 UI 언어 지역만 일치(한국어)', regionMatchOff: '체크 해제: 지역 제한 없음 — 전 세계 엄격 합격 계정 포함', regionBadge: '한국어', regionBadgeAll: '전체',
     poolToggle: '후보 풀',
     poolToggleTip: '체크: 사전 선별 후보 풀 사용(약 2초, 실시간과 다를 수 있음). 미체크: FxTwitter API 실시간 검색',
+    starGithub: 'GitHub에 별 주기',
     progressTitle: '맞팔 후보를 찾는 중', doneEyebrow: '완료',
     p1: '프로필 읽는 중', p2: '팔로잉 / 팔로워 읽는 중', p3: '맞팔 허브에서 후보 샘플링', p4: '필터링 및 점수 계산', p5: 'HTML 대시보드 & CSV 생성',
     s1: '@{h} 프로필을 확인하는 중 …',
@@ -298,6 +303,7 @@ const I18N = {
     regionMatch: 'Ngôn ngữ', regionMatchOn: 'Đã chọn: chỉ khu vực ngôn ngữ giao diện hiện tại (Tiếng Việt)', regionMatchOff: 'Bỏ chọn: không giới hạn khu vực — gồm mọi tài khoản đạt chuẩn nghiêm ngặt toàn cầu', regionBadge: 'VI', regionBadgeAll: 'Toàn cầu',
     poolToggle: 'Pool',
     poolToggleTip: 'Chọn: dùng pool ứng viên lọc sẵn (~2 giây, có thể không mới nhất). Bỏ chọn: tìm kiếm trực tiếp qua API FxTwitter',
+    starGithub: 'Star trên GitHub',
     progressTitle: 'Đang lọc cho bạn', doneEyebrow: 'Hoàn tất',
     p1: 'Đọc hồ sơ', p2: 'Đọc following / followers', p3: 'Lấy mẫu từ các hub follow-back', p4: 'Lọc & chấm điểm', p5: 'Tạo bảng HTML & CSV',
     s1: 'Đang kiểm tra hồ sơ @{h} …',
@@ -1234,9 +1240,9 @@ let templatesPromise = null;
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetch('assets/dashboard-shell.html?v=20261230-r42').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
-    fetch('assets/dashboard.css?v=20261230-r42').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
-    fetch('assets/dashboard-runtime.js?v=20261230-r42').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
+    fetch('assets/dashboard-shell.html?v=20261230-r43').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
+    fetch('assets/dashboard.css?v=20261230-r43').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
+    fetch('assets/dashboard-runtime.js?v=20261230-r43').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }));
   return templatesPromise;
 }

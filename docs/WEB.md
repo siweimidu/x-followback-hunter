@@ -120,7 +120,11 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 
 ## 测试记录
 
-- **Round 39（最新 · 候选池模式下所有账号都先完整拉取实时关注/粉丝，再排除已关注）**
+- **Round 40（最新 · 右上角 GitHub 星标按钮 + README 截图去重）**
+  - 首页顶栏 `.top-actions` 新增 `#starGithub` 按钮（橙色胶囊 + 星形图标，`<a target="_blank">` → `https://github.com/siweimidu/x-followback-hunter`），位于语言切换按钮左侧；6 语言文案 `starGithub`（给 GitHub 点星标 / 給 GitHub 點星標 / Star on GitHub / GitHub でスターする / GitHub에 별 주기 / Star trên GitHub）。
+  - 实测桌面 1440：按钮 x=1133、148×38.6px 可见，链接正确；手机 390：无横向溢出（docW=390），按钮 x=100 w=152，语言按钮 x=262 w=110。
+  - README 截图去重：删除 `web-proof-few.png`、`web-proof-many.png`、`web-dashboard-en.png` 3 张重复/同版式截图，仅保留 4 张不重复的 `preview.png`、`web-home.png`、`web-result.png`、`web-sections.png`；README 引用同步更新。缓存版本 r43。
+- **Round 39**
   - 问题：候选池模式对非站长账号有两处截断：① 资料接口只等 1.2 秒，超时后直接跳过关注/粉丝列表抓取；② 关注列表只给 800ms（`listBudgetHit`）会被截断。结果已关注账号漏进候选（如 @IRDD12 100 条中 3 条）。
   - 修复：资料超时 1.2s → 8s；删除 800ms 截断，候选池模式也等 `followingP` 完整返回；关注列表分页上限改为 `max(200, ceil(following/50)+10)`；粉丝列表同样等完整返回；资料接口 404 的账号（如 IRDD12）改用 handle 直打 `/2/profile/{handle}/following`（`fetchList` 支持 handle 形式 id）。
   - 验证（本地 8766）：@IRDD12（关注 737，资料接口 404）→ 100 条、unique 100、已关注 0；@Wumingfupan（关注 1993）→ 100 条、已关注 0；@LogicalMatrix → 450 条、已关注 0。缓存版本 r42。

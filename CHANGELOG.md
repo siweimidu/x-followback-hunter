@@ -1,5 +1,10 @@
 # Changelog
 
+## 26.12.30 — Round 40 · GitHub star button in page header + README image dedupe
+
+- Added `#starGithub` pill button in the top-right of the site header (links to https://github.com/siweimidu/x-followback-hunter in a new tab), localized in 6 languages.
+- Deduplicated README screenshots: removed web-proof-few.png, web-proof-many.png, web-dashboard-en.png; kept preview.png, web-home.png, web-result.png, web-sections.png. Cache r43.
+
 ## 26.12.30 — Round 39 · pool mode always fetches the viewer's complete live following/followers first
 
 - Removed the 800ms following-list budget cut in pool mode; profile timeout raised 1.2s → 8s; page cap now max(200, ceil(following/50)+10); followers list awaited fully.
