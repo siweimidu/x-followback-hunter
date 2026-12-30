@@ -1,21 +1,21 @@
 {
-  "updatedAt": "2026-12-30T15:55:55Z",
-  "totalRuns": 67,
+  "updatedAt": "2026-12-30T21:57:27Z",
+  "totalRuns": 78,
   "userCount": 24,
   "users": [
     {
       "handle": "LogicalMatrix",
       "name": "Logical Matrix",
       "avatar": "assets/logicalmatrix.png",
-      "uses": 34,
-      "lastUsed": 1798565921851
+      "uses": 43,
+      "lastUsed": 1798660957478
     },
     {
       "handle": "IRDD12",
       "name": "IRDD12.eth（互关）",
       "avatar": "https://pbs.twimg.com/profile_images/2113735533062938624/UjPTEkDe_200x200.jpg",
-      "uses": 5,
-      "lastUsed": 1798363504945
+      "uses": 6,
+      "lastUsed": 1798659794103
     },
     {
       "handle": "Sentrixaitrade",
@@ -30,6 +30,13 @@
       "avatar": "https://pbs.twimg.com/profile_images/2122423345274892288/1AN5IW5O_200x200.jpg",
       "uses": 3,
       "lastUsed": 1798302807081
+    },
+    {
+      "handle": "shinyruoXotto",
+      "name": "律队Ritsu",
+      "avatar": "https://pbs.twimg.com/profile_images/1938996930169995264/OV0sQtdH_200x200.jpg",
+      "uses": 2,
+      "lastUsed": 1798648492456
     },
     {
       "handle": "QiMianYe819",
@@ -93,13 +100,6 @@
       "avatar": "https://pbs.twimg.com/profile_images/2119592470392832000/B_zqAyOc_200x200.jpg",
       "uses": 1,
       "lastUsed": 1798473809217
-    },
-    {
-      "handle": "shinyruoXotto",
-      "name": "律队Ritsu",
-      "avatar": "https://pbs.twimg.com/profile_images/1938996930169995264/OV0sQtdH_200x200.jpg",
-      "uses": 1,
-      "lastUsed": 1798394432535
     },
     {
       "handle": "HeZhi59010",
