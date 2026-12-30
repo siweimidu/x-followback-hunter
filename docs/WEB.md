@@ -1,4 +1,4 @@
-# GitHub Pages 网页版 · 技术说明
+﻿# GitHub Pages 网页版 · 技术说明
 
 在线地址：https://siweimidu.github.io/x-followback-hunter/
 
@@ -120,6 +120,12 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 
 ## 测试记录
 
+- **Round 47（最新 · 实时模式 + 候选池模式：一律排除「我关注的」和「关注我的」账号，彻底去重）**
+  - 根因 1：`fetchList` 单页失败会直接 break 导致 following/followers 列表被截断；已改为同一 cursor 重试 4 次，失败才降级。
+  - 根因 2：followers 列表没有像 following 那样做去重 + 完整性补齐，导致“已回关”账号漏入；已补上 id 去重 + 最多 3 轮重抓直到接近 profile.followers。
+  - 根因 3：最终 gate 用的是不完整的 liveFollowerIds；已改为使用完整的 followerIds/followerHandles。
+  - 线上 r50 验证：LogicalMatrix 只勾地区匹配（不勾候选池）100 条 / unique 100 / 与测试前 4,652 及测试后 4,655 关注列表重合 0；候选池模式 450 条 / unique 450 / 已关注 0；IRDD12 候选池模式 100 条 / unique 100 / 已关注 0。
+  - 注：测试中用于对照的旧关注快照（12-30 的 4,186）已过期（12-31 实际 4,655），因此以测试前后实时抓取的列表为准。
 - **Round 42（最新 · 结果页内嵌看板查看器 + 手机端弹窗优化）**
   - 结果卡片新增「在页面内查看看板」按钮（`#viewHtml`），点击后在页内 `#htmlViewer` 弹层 iframe 加载刚生成的 HTML 看板（blob URL），带顶栏「下载 HTML / 新标签页打开 / ✕ 关闭」，Esc 或点遮罩关闭；6 语言文案补齐（viewInline / viewerTitle / hvDownload / hvOpen / hvClose），新增 `data-i18n-aria` 支持。
   - 桌面（1440）：居中大弹窗 1320×940 圆角；手机（390）：全屏 iframe 查看器，顶栏安全区 padding，标题隐藏避免截断。

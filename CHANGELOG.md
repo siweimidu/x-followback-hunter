@@ -1,5 +1,11 @@
 # Changelog
 
+## 26.12.31 — Round 47 · live mode (region-only) and pool mode never emit followed / following-relationship accounts
+
+- Live mode: followers list is now id-deduped and re-walked up to 3 passes until it matches the profile's follower count; following list already had the same treatment; fetchList retries failed pages on the same cursor instead of truncating.
+- Final output gate: removes any selected candidate in following / followers (by id and handle) using the complete sets, then tops up to the target count; internal duplicates removed by id/handle.
+- Verified on production (r50): LogicalMatrix region-only 100 rows / unique 100 / already-followed 0 vs before(4,652) and after(4,655); LogicalMatrix pool mode 450 rows / unique 450 / already-followed 0; IRDD12 pool mode 100 rows / unique 100 / already-followed 0. Cache r50.
+
 ## 26.12.30 — Round 42 · in-page dashboard viewer + mobile popup refinements
 
 - Result card gained “在页面内查看看板” (#viewHtml): opens #htmlViewer overlay iframe with the generated dashboard (blob URL), bar with Download HTML / Open in new tab / close; Esc + backdrop close; 6-locale strings; data-i18n-aria support.
