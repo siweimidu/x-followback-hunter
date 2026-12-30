@@ -120,6 +120,10 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 
 ## 测试记录
 
+- **Round 48（最新 · 候选池模式漏 await + 手机端黑屏/溢出修复）**
+  - 候选池模式（snapshotUsed）`followersRes` 未 await `followersSafe` → followers 可能为空导致已关注/已回关账号漏入；已改为总是 await；线上 r51 验证：@LogicalMatrix 候选池 450 → 450 unique / 0 already-followed（ref 4,655）。
+  - 手机端：去掉 dashboard.css 阻塞渲染的 Google Fonts `@import`；首页字体链接改非阻塞；页内查看器改用 iframe `srcdoc`（不再用 blob URL）并加 loading 指示（9s 兜底）；移动端隐藏 blob 新标签页预览/打开按钮；预览行/结果区加 `overflow-wrap:anywhere`；缓存 r51。
+  - 线上 r51 手机 390 实测：首页/进度/结果/页内查看器/批量弹窗截图通过，iframe 文本正常渲染、无横向溢出、0 页面报错。
 - **Round 47（最新 · 实时模式 + 候选池模式：一律排除「我关注的」和「关注我的」账号，彻底去重）**
   - 根因 1：`fetchList` 单页失败会直接 break 导致 following/followers 列表被截断；已改为同一 cursor 重试 4 次，失败才降级。
   - 根因 2：followers 列表没有像 following 那样做去重 + 完整性补齐，导致“已回关”账号漏入；已补上 id 去重 + 最多 3 轮重抓直到接近 profile.followers。

@@ -1,5 +1,10 @@
 # Changelog
 
+## 26.12.31 — Round 48 · pool-mode leak root cause (missing followers await) + mobile black-screen/overflow fixes
+
+- Dedupe fix: in the snapshotUsed (pool mode) branch `ferSettled` was NOT awaited (`if (!snapshotUsed && ...)`), so followersRes could be empty/incomplete and followed/“follows me” accounts leaked. Now ALWAYS awaits `followersSafe` (unless profileUnavailable). Verified production pool-mode @LogicalMatrix 450 → 450 unique / 0 already-followed (ref 4,655).
+- Mobile fixes: removed blocking Google Fonts @import from dashboard.css; main page font link is non-blocking (`media=print onload`); in-page viewer uses iframe `srcdoc` (no blob URL → no black screen), adds loading spinner + 9s fallback; hides blob-based “新标签页预览/新标签页打开” on mobile; overflow guards for preview rows/results; cache r51.
+
 ## 26.12.31 — Round 47 · live mode (region-only) and pool mode never emit followed / following-relationship accounts
 
 - Live mode: followers list is now id-deduped and re-walked up to 3 passes until it matches the profile's follower count; following list already had the same treatment; fetchList retries failed pages on the same cursor instead of truncating.
