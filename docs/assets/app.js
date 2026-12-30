@@ -1279,9 +1279,9 @@ let templatesPromise = null;
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetch('assets/dashboard-shell.html?v=20261230-r49').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
-    fetch('assets/dashboard.css?v=20261230-r49').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
-    fetch('assets/dashboard-runtime.js?v=20261230-r49').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
+    fetch('assets/dashboard-shell.html?v=20261230-r50').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
+    fetch('assets/dashboard.css?v=20261230-r50').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
+    fetch('assets/dashboard-runtime.js?v=20261230-r50').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }));
   return templatesPromise;
 }
@@ -1699,6 +1699,30 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
     if (!followersCut) partialErrors++;
     followersRes = { users: [], pages: 0, partial: 1 };
   }
+  // followers must be complete too: "neither follows the other" depends on it. Dedupe by id, then
+  // re-walk a few times and merge until the unique count reaches the profile's own followers count.
+  {
+    const uniqF = []; const seenF = new Set();
+    for (const u of (followersRes.users || [])) {
+      const id = String((u && u.id) || '');
+      if (!id || seenF.has(id)) continue;
+      seenF.add(id); uniqF.push(u);
+    }
+    followersRes.users = uniqF;
+    const expectF = Number((profile && profile.followers) || 0);
+    for (let pass = 0; pass < 3; pass++) {
+      if (!(expectF > 0)) break;
+      if (seenF.size >= expectF - 2) break;
+      try {
+        const againF = await fetchList(myId || myHandle, 'followers', { maxPages: followersMaxPages, signal: sig, ttl: 0 });
+        for (const u of (againF.users || [])) {
+          const id = String(u.id);
+          if (!seenF.has(id)) { seenF.add(id); followersRes.users.push(u); }
+        }
+        if (seenF.size >= expectF - 2) break;
+      } catch (e) { break; }
+    }
+  }
   pv = followersRes.pages; gCount = Math.max(followersRes.users.length, liveFollowerIds.size);
   const followerIds = new Set(liveFollowerIds);
   const followerHandles = new Set(liveFollowerHandles);
@@ -1895,7 +1919,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
       if (!c) return true;
       const id = String(c.id || '');
       const h = String(c.screen_name || '').toLowerCase();
-      return (excludedIds.has(id) || excludedHandles.has(h) || liveFollowerIds.has(id) || liveFollowerHandles.has(h));
+      return (excludedIds.has(id) || excludedHandles.has(h) || followerIds.has(id) || followerHandles.has(h));
     };
     for (let i = sel.length - 1; i >= 0; i--) if (isBlocked(sel[i])) sel.splice(i, 1);
     if (sel.length < target) {
