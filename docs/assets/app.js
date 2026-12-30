@@ -704,12 +704,21 @@ async function fetchList(profileId, kind, { maxPages = 250, signal = null, onPag
     let hit = false;
     if (d) { hits++; hit = true; STATS.cacheHits++; }
     else {
-      try {
-        const _base = /^\d+$/.test(String(profileId)) ? ('/2/profile/id:' + profileId) : ('/2/profile/' + encodeURIComponent(String(profileId)));
-        d = await apiGet(_base + '/' + kind, { params, signal, retries: 4 });
-      } catch (e) {
-        if (pages === 0) throw e;
-        // keep the partial pages we already collected (also when followers are cut for speed)
+      // A single failed page must not truncate the list: an incomplete following list means
+      // already-followed accounts leak into the result. Retry the SAME cursor a few times first.
+      const _base = /^\d+$/.test(String(profileId)) ? ('/2/profile/id:' + profileId) : ('/2/profile/' + encodeURIComponent(String(profileId)));
+      let lastErr = null;
+      for (let attempt = 0; attempt < 4 && !d; attempt++) {
+        try {
+          d = await apiGet(_base + '/' + kind, { params, signal, retries: attempt === 0 ? 4 : 6 });
+        } catch (e) {
+          lastErr = e;
+          if (signal && signal.aborted) throw e;
+          await new Promise((r) => setTimeout(r, 300 * (attempt + 1)));
+        }
+      }
+      if (!d) {
+        if (pages === 0) throw (lastErr || new Error('list-page-failed'));
         partial++;
         break;
       }
@@ -1270,9 +1279,9 @@ let templatesPromise = null;
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetch('assets/dashboard-shell.html?v=20261230-r46').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
-    fetch('assets/dashboard.css?v=20261230-r46').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
-    fetch('assets/dashboard-runtime.js?v=20261230-r46').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
+    fetch('assets/dashboard-shell.html?v=20261230-r47').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
+    fetch('assets/dashboard.css?v=20261230-r47').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
+    fetch('assets/dashboard-runtime.js?v=20261230-r47').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }));
   return templatesPromise;
 }
@@ -1566,6 +1575,21 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
         if (!res.length || !topCur) break;
       }
     } catch (e) {}
+  }
+  // completeness pass: a short list means already-followed accounts can slip through, so when the
+  // collected count is below the profile's own following count, re-walk from the top and merge.
+  {
+    const expect = Number((profile && profile.following) || 0);
+    if (expect > 0 && followingRes.users.length < expect - 2) {
+      try {
+        const again = await fetchList(myId || myHandle, 'following', { maxPages: followingMaxPages, signal: sig, ttl: 0 });
+        const have = new Set(followingRes.users.map((u) => String(u.id)));
+        for (const u of (again.users || [])) {
+          const id = String(u.id);
+          if (!have.has(id)) { have.add(id); followingRes.users.push(u); }
+        }
+      } catch (e) {}
+    }
   }
   pf = followingRes.pages; fCount = followingRes.users.length;
 
