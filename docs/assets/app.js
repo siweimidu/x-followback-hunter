@@ -1270,9 +1270,9 @@ let templatesPromise = null;
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetch('assets/dashboard-shell.html?v=20261230-r45').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
-    fetch('assets/dashboard.css?v=20261230-r45').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
-    fetch('assets/dashboard-runtime.js?v=20261230-r45').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
+    fetch('assets/dashboard-shell.html?v=20261230-r46').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
+    fetch('assets/dashboard.css?v=20261230-r46').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
+    fetch('assets/dashboard-runtime.js?v=20261230-r46').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }));
   return templatesPromise;
 }
@@ -1441,12 +1441,46 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
   let followingP;
   if (snapshotUsed) {
     const rows = (arr) => arr.map((x) => Array.isArray(x) ? { id: String(x[0]), screen_name: x[1] || '' } : (typeof x === 'string' ? { id: x, screen_name: '' } : x));
-    followingP = Promise.resolve({ users: rows(creatorSnap.following), pages: 0, partial: 0 });
-    const snapFollowers = { users: rows(creatorSnap.followers), pages: 0, partial: 0 };
-    followersSafe = Promise.resolve({ ok: true, v: snapFollowers });
+    // The bundled snapshot may be stale. Exclusion must come from the viewer's REAL current following list,
+    // so always fetch live first; the snapshot is only a fallback when the live API is unreachable.
+    const listId0 = myId || myHandle;
+    followCtrl = new AbortController();
+    onFollowOuter = () => { try { followCtrl.abort(); } catch (e) {} };
+    if (sig.aborted) followCtrl.abort(); else sig.addEventListener('abort', onFollowOuter, { once: true });
+    // Live fetch can lose a page to a transient error; the snapshot may be a few minutes stale.
+    // Exclusion must be the UNION of both, otherwise the gap leaks already-followed accounts.
+    const unionRows = (liveUsers, snapArr) => {
+      const seen = new Set();
+      const out = [];
+      for (const u of liveUsers || []) {
+        if (!u || !u.id) continue;
+        const id = String(u.id);
+        if (seen.has(id)) continue;
+        seen.add(id); out.push(u);
+      }
+      for (const r of rows(snapArr || [])) {
+        const id = String(r.id);
+        if (!id || seen.has(id)) continue;
+        seen.add(id); out.push(r);
+      }
+      return out;
+    };
+    followingP = fetchList(listId0, 'following', {
+      maxPages: followingMaxPages, signal: followCtrl.signal,
+      onPage: (p, n) => { pf = p; fCount = n; p2(); }
+    }).then((v) => ({ users: unionRows(v && v.users, creatorSnap.following), pages: v ? v.pages : 0, partial: v ? (v.partial || 0) : 1 }),
+            (e) => ({ users: unionRows([], creatorSnap.following), pages: 0, partial: 1 }));
+    fc = new AbortController();
+    onSigAbort = () => { try { fc.abort(); } catch (e) {} };
+    if (sig.aborted) fc.abort(); else sig.addEventListener('abort', onSigAbort, { once: true });
+    const followSnapP = fetchList(listId0, 'followers', {
+      maxPages: followersMaxPages, signal: fc.signal,
+      onPage: (p, n) => { pv = p; gCount = n; p2(); }
+    }).then((v) => ({ ok: true, v: { users: unionRows(v && v.users, creatorSnap.followers), pages: v ? v.pages : 0, partial: v ? (v.partial || 0) : 1 } }),
+            (e) => ({ ok: true, v: { users: unionRows([], creatorSnap.followers), pages: 0, partial: 1 } }));
+    followersSafe = followSnapP;
     followersSafe.then((r) => { followersResult = r; });
-    pf = 0; fCount = creatorSnap.following.length; pv = 0; gCount = creatorSnap.followers.length;
-    emit(2, 44, 's2', { pf: 0, pv: 0, f: fCount, g: gCount });
+    emit(2, 44, 's2', { pf: 0, pv: 0, f: 0, g: 0 });
   } else {
     // even when the profile endpoint failed (some handles 404 there), fetch lists by handle directly
     const listId = myId || myHandle;
@@ -1815,6 +1849,26 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
     }
   };
   addSorted(lists.q);
+  // ---- final gate: never emit an account the viewer already follows / is already followed by.
+  // Runs on the finished list with the union exclusion set, then tops up to the requested count.
+  {
+    const isBlocked = (c) => {
+      if (!c) return true;
+      const id = String(c.id || '');
+      const h = String(c.screen_name || '').toLowerCase();
+      return (excludedIds.has(id) || excludedHandles.has(h) || liveFollowerIds.has(id) || liveFollowerHandles.has(h));
+    };
+    for (let i = sel.length - 1; i >= 0; i--) if (isBlocked(sel[i])) sel.splice(i, 1);
+    if (sel.length < target) {
+      for (const c of allEligible) {
+        if (sel.length >= target) break;
+        if (isBlocked(c)) continue;
+        const k = String(c.screen_name || '').toLowerCase();
+        if (seen.has(k)) continue;
+        seen.add(k); sel.push(c);
+      }
+    }
+  }
   emit(4, 94, s4Key, { pool: pool.size, ok: allEligible.length, n: sel.length }, { source });
   await sleep(20);
 
