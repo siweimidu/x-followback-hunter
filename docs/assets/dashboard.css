@@ -1,5 +1,6 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Lora:ital,wght@0,400;0,500;1,400&family=Poppins:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap');
+/* Google Fonts import removed: it blocked first paint on mobile networks (blank/black screen).
+   The font stacks below fall back to system serif/sans fonts when Newsreader/Lora/Poppins are unavailable. */
 
 :root{
   /* Claude light tokens */

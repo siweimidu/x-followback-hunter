@@ -652,3 +652,20 @@ html[lang="ko"] h1{min-height:clamp(90px,6.1vw,95px);display:flex;align-items:ce
   .viewer-btn{height:36px;padding:0 11px;font-size:12px;}
   .viewer-x{width:36px;padding:0;}
 }
+
+/* viewer loading state (prevents blank/black iframe while big dashboard HTML paints) */
+.viewer-body{position:relative;flex:1 1 auto;display:flex;min-height:0;background:#fff;}
+.viewer-frame{flex:1 1 auto;width:100%;height:100%;border:0;background:#fff;}
+.viewer-loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  background:#fffdf9;color:var(--text-500,#6e6d68);font-size:13px;z-index:2;}
+.viewer-loading[hidden]{display:none !important;}
+.viewer-spin{width:26px;height:26px;border-radius:50%;border:2.5px solid #efd9cd;border-top-color:#c96442;animation:viewerSpin .8s linear infinite;}
+@keyframes viewerSpin{to{transform:rotate(360deg);}}
+
+/* mobile text overflow guards */
+@media (max-width:760px){
+  .pv-name,.pv-handle,.pv-handle a,.res-title,.res-sub,.prog-status,.prog-source,.res-source,.pp-name,.pp-handle{overflow-wrap:anywhere;word-break:break-word;}
+  .pv-row > *{min-width:0;}
+  #openHtml{display:none;} /* mobile: inline viewer is the reliable preview (blob new-tab preview can be blank) */
+  #hvOpen{display:none;}
+}

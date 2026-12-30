@@ -31,6 +31,7 @@ const I18N = {
     starGithub: '给 GitHub 点星标',
     viewInline: '在页面内查看看板',
     viewerTitle: 'HTML 看板 · 页面内查看',
+    viewerLoading: '正在打开看板…',
     hvDownload: '下载 HTML',
     hvOpen: '新标签页打开',
     hvClose: '关闭预览',
@@ -91,6 +92,7 @@ const I18N = {
     starGithub: '給 GitHub 點星標',
     viewInline: '在頁面內查看看板',
     viewerTitle: 'HTML 看板 · 頁面內查看',
+    viewerLoading: '正在開啟看板…',
     hvDownload: '下載 HTML',
     hvOpen: '新分頁開啟',
     hvClose: '關閉預覽',
@@ -151,6 +153,7 @@ const I18N = {
     starGithub: 'Star on GitHub',
     viewInline: 'View dashboard in page',
     viewerTitle: 'HTML dashboard · in-page view',
+    viewerLoading: 'Opening dashboard…',
     hvDownload: 'Download HTML',
     hvOpen: 'Open in new tab',
     hvClose: 'Close preview',
@@ -211,6 +214,7 @@ const I18N = {
     starGithub: 'GitHub でスターする',
     viewInline: 'ページ内で看板を見る',
     viewerTitle: 'HTML 看板 · ページ内表示',
+    viewerLoading: '看板を開いています…',
     hvDownload: 'HTML をダウンロード',
     hvOpen: '新しいタブで開く',
     hvClose: 'プレビューを閉じる',
@@ -271,6 +275,7 @@ const I18N = {
     starGithub: 'GitHub에 별 주기',
     viewInline: '페이지 내에서 대시보드 보기',
     viewerTitle: 'HTML 대시보드 · 페이지 내 보기',
+    viewerLoading: '대시보드를 여는 중…',
     hvDownload: 'HTML 다운로드',
     hvOpen: '새 탭에서 열기',
     hvClose: '미리보기 닫기',
@@ -331,6 +336,7 @@ const I18N = {
     starGithub: 'Star trên GitHub',
     viewInline: 'Xem bảng ngay trong trang',
     viewerTitle: 'Bảng HTML · xem trong trang',
+    viewerLoading: 'Đang mở bảng…',
     hvDownload: 'Tải HTML',
     hvOpen: 'Mở tab mới',
     hvClose: 'Đóng xem trước',
@@ -1279,9 +1285,9 @@ let templatesPromise = null;
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetch('assets/dashboard-shell.html?v=20261230-r50').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
-    fetch('assets/dashboard.css?v=20261230-r50').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
-    fetch('assets/dashboard-runtime.js?v=20261230-r50').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
+    fetch('assets/dashboard-shell.html?v=20261230-r51').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
+    fetch('assets/dashboard.css?v=20261230-r51').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
+    fetch('assets/dashboard-runtime.js?v=20261230-r51').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }));
   return templatesPromise;
 }
@@ -1683,8 +1689,10 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
   if (signal && signal.aborted) throw new CancelledError();
 
   let ferSettled = followersResult;
-  if (!snapshotUsed && !profileUnavailable && !ferSettled) {
-    // wait for the complete followers list too (no short budget cut) so "neither follows the other" stays exact
+  if (!profileUnavailable && !ferSettled) {
+    // ALWAYS await the complete followers list (also in pool mode / snapshotUsed!). Previously the
+    // snapshotUsed branch skipped this await, so followersRes could be empty while liveFollowerIds
+    // were only half-filled -> "already follows me" accounts leaked into pool-mode results.
     ferSettled = await followersSafe;
   }
   if (signal && signal.aborted) throw new CancelledError();
@@ -2819,7 +2827,7 @@ function renderResult(res) {
   if (hvOpen) hvOpen.href = htmlUrl;
   if (hvDownload) { hvDownload.href = htmlUrl; hvDownload.download = base + '.html'; }
   const vEl = $('#htmlViewer');
-  if (vEl && !vEl.hidden) { const f = $('#hvFrame'); if (f) f.setAttribute('src', htmlUrl); }
+  if (vEl && !vEl.hidden) { const f = $('#hvFrame'); if (f && res && res.html) { const ld = document.querySelector('#hvLoading'); if (ld) ld.hidden = false; f.removeAttribute('src'); f.setAttribute('data-srcdoc', res.html); f.srcdoc = res.html; } }
 
   $('#resStampNum').textContent = fmt(sel.length);
   renderMetricNumbers(res);
@@ -2842,11 +2850,15 @@ function renderResult(res) {
 function openViewer() {
   const res = app.result;
   const v = $('#htmlViewer'), f = $('#hvFrame');
-  if (!res || !res.htmlUrl || !v || !f) return;
+  if (!res || !res.html || !v || !f) return;
   const hvOpen = $('#hvOpen'), hvDownload = $('#hvDownload');
   if (hvOpen) hvOpen.href = res.htmlUrl;
   if (hvDownload) { hvDownload.href = res.htmlUrl; hvDownload.download = (res.base || 'followback') + '.html'; }
-  if (f.getAttribute('src') !== res.htmlUrl) f.setAttribute('src', res.htmlUrl);
+  // srcdoc works on mobile Safari/Chrome where blob: iframes can show a black screen or be blocked
+  f.removeAttribute('src');
+  const ld = document.getElementById('hvLoading'); if (ld) ld.hidden = false;
+  try { clearTimeout(app._hvTimer); app._hvTimer = setTimeout(function () { const l = document.getElementById('hvLoading'); if (l) l.hidden = true; }, 9000); } catch (e) {}
+  if (f.getAttribute('data-srcdoc') !== res.html) { f.setAttribute('data-srcdoc', res.html); f.srcdoc = res.html; }
   v.hidden = false;
   app.viewerOpen = true;
   try { document.documentElement.style.overflow = 'hidden'; document.body.style.overflow = 'hidden'; } catch (e) {}
@@ -2859,7 +2871,8 @@ function closeViewer() {
   v.hidden = true;
   app.viewerOpen = false;
   try { document.documentElement.style.overflow = ''; document.body.style.overflow = ''; } catch (e) {}
-  const f = $('#hvFrame'); if (f) f.setAttribute('src', 'about:blank');
+  const ld = document.querySelector('#hvLoading'); if (ld) ld.hidden = true;
+  const f = $('#hvFrame'); if (f) { f.removeAttribute('srcdoc'); f.removeAttribute('data-srcdoc'); try { f.setAttribute('src', 'about:blank'); } catch (e) {} }
 }
 
 function initViewer() {
@@ -2867,6 +2880,8 @@ function initViewer() {
   if (!v) return;
   if (btn) btn.addEventListener('click', openViewer);
   if (close) close.addEventListener('click', closeViewer);
+  const hvF = document.querySelector('#hvFrame');
+  if (hvF) hvF.addEventListener('load', () => { const l = document.querySelector('#hvLoading'); if (l) l.hidden = true; try { clearTimeout(app._hvTimer); } catch (e) {} });
   v.addEventListener('click', (e) => { if (e.target === v) closeViewer(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && app.viewerOpen) closeViewer(); });
 }
