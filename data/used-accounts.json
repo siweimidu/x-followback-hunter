@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-30T00:56:17Z",
-  "totalRuns": 62,
-  "userCount": 19,
+  "updatedAt": "2026-12-30T07:47:59Z",
+  "totalRuns": 63,
+  "userCount": 20,
   "users": [
     {
       "handle": "LogicalMatrix",
@@ -44,6 +44,13 @@
       "avatar": "https://pbs.twimg.com/profile_images/2134150543102844928/zV194FXZ_200x200.jpg",
       "uses": 2,
       "lastUsed": 1798464747260
+    },
+    {
+      "handle": "maruoopsoops",
+      "name": "丸了｜浇友版",
+      "avatar": "https://pbs.twimg.com/profile_images/2136300709796843520/qO4ciAIF_200x200.jpg",
+      "uses": 1,
+      "lastUsed": 1798607477136
     },
     {
       "handle": "Astar17972665",
