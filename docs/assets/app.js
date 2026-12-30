@@ -1279,9 +1279,9 @@ let templatesPromise = null;
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetch('assets/dashboard-shell.html?v=20261230-r47').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
-    fetch('assets/dashboard.css?v=20261230-r47').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
-    fetch('assets/dashboard-runtime.js?v=20261230-r47').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
+    fetch('assets/dashboard-shell.html?v=20261230-r48').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
+    fetch('assets/dashboard.css?v=20261230-r48').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
+    fetch('assets/dashboard-runtime.js?v=20261230-r48').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }));
   return templatesPromise;
 }
@@ -1575,6 +1575,17 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
         if (!res.length || !topCur) break;
       }
     } catch (e) {}
+  }
+  // dedupe by id first: a repeated page keeps users.length high while unique ids stay short,
+  // which would fool the completeness check below and leak already-followed accounts.
+  {
+    const uniq = []; const seenId = new Set();
+    for (const u of followingRes.users) {
+      const id = String((u && u.id) || '');
+      if (!id || seenId.has(id)) continue;
+      seenId.add(id); uniq.push(u);
+    }
+    followingRes.users = uniq;
   }
   // completeness pass: a short list means already-followed accounts can slip through, so when the
   // collected count is below the profile's own following count, re-walk from the top and merge.
