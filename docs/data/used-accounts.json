@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-30T07:47:59Z",
-  "totalRuns": 63,
-  "userCount": 20,
+  "updatedAt": "2026-12-30T15:55:55Z",
+  "totalRuns": 67,
+  "userCount": 24,
   "users": [
     {
       "handle": "LogicalMatrix",
@@ -44,6 +44,34 @@
       "avatar": "https://pbs.twimg.com/profile_images/2134150543102844928/zV194FXZ_200x200.jpg",
       "uses": 2,
       "lastUsed": 1798464747260
+    },
+    {
+      "handle": "yongchuangai",
+      "name": "勇闯AI",
+      "avatar": "https://pbs.twimg.com/profile_images/2136732477733687296/xiHmL4V9_200x200.jpg",
+      "uses": 1,
+      "lastUsed": 1798639762745
+    },
+    {
+      "handle": "kun_a8097",
+      "name": "摩尔莫尔",
+      "avatar": "https://pbs.twimg.com/profile_images/2138076383293407232/riaZypLX_200x200.jpg",
+      "uses": 1,
+      "lastUsed": 1798633500501
+    },
+    {
+      "handle": "CharmerChenmeng",
+      "name": "Charmer",
+      "avatar": "https://pbs.twimg.com/profile_images/2133048945677053952/XmgKB5Q2_200x200.jpg",
+      "uses": 1,
+      "lastUsed": 1798624941243
+    },
+    {
+      "handle": "bray8den",
+      "name": "Brayden",
+      "avatar": "https://pbs.twimg.com/profile_images/2108592187843985408/ZZ5o5S3h_200x200.jpg",
+      "uses": 1,
+      "lastUsed": 1798620633934
     },
     {
       "handle": "maruoopsoops",
