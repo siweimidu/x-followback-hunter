@@ -120,7 +120,11 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 
 ## 测试记录
 
-- **Round 40（最新 · 右上角 GitHub 星标按钮 + README 截图去重）**
+- **Round 41（最新 · 手机版页头重叠 + 进度卡片压标题修好）**
+  - 复现（390 宽）：页头板块被挤成 66px，`.brand-name` 实际宽 0 → 显示成「Follow-bac…」并被星标按钮盖住；`.how` 的 padding-top 被 `@media 760` 的 `.wrap{padding:0 18px}` 覆盖成 0 → 进度卡片底边与「它怎么找到这些人」标题顶边相距 0px。
+  - 修复：`≤760px` 星标按钮改纯图标圆钮（38×38，文字隐藏，aria-label 保留）、`.top-actions` gap 8、`.how{padding-top:56px}`；`≤520px` 品牌名 `clamp(12.5px,3.5vw,15px)`、xmark 30、gap 8；`.brand-copy{display:block;min-width:0;overflow:hidden}` 允许优雅省略；`.phases` 在 ≤520 改单列（原来 2 列每行文字被折断成「读取你的关注 / 粉丝」）。
+  - 验证：390/375/430 宽品牌名完整（scroll=client），`#starGithub` 38px 不压品牌；进度卡与标题间距 56px；docW=390 无横向溢出。缓存版本 r44。
+- **Round 40**
   - 首页顶栏 `.top-actions` 新增 `#starGithub` 按钮（橙色胶囊 + 星形图标，`<a target="_blank">` → `https://github.com/siweimidu/x-followback-hunter`），位于语言切换按钮左侧；6 语言文案 `starGithub`（给 GitHub 点星标 / 給 GitHub 點星標 / Star on GitHub / GitHub でスターする / GitHub에 별 주기 / Star trên GitHub）。
   - 实测桌面 1440：按钮 x=1133、148×38.6px 可见，链接正确；手机 390：无横向溢出（docW=390），按钮 x=100 w=152，语言按钮 x=262 w=110。
   - README 截图去重：删除 `web-proof-few.png`、`web-proof-many.png`、`web-dashboard-en.png` 3 张重复/同版式截图，仅保留 4 张不重复的 `preview.png`、`web-home.png`、`web-result.png`、`web-sections.png`；README 引用同步更新。缓存版本 r43。

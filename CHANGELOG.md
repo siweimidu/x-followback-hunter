@@ -1,5 +1,11 @@
 # Changelog
 
+## 26.12.30 — Round 41 · mobile header overlap & progress card/heading spacing fixed
+
+- Mobile (≤760px): GitHub star button becomes a 38px icon-only round button, top-actions gap 8, `.how` padding-top restored to 56px (was overridden to 0 by `.wrap` shorthand).
+- ≤520px: brand name clamp(12.5px,3.5vw,15px), smaller xmark, `.brand-copy` min-width:0 overflow hidden; `.phases` single column.
+- Verified at 390/375/430: brand fits fully, 56px gap between progress card and "它怎么找到这些人", docW=390 no overflow. Cache r44.
+
 ## 26.12.30 — Round 40 · GitHub star button in page header + README image dedupe
 
 - Added `#starGithub` pill button in the top-right of the site header (links to https://github.com/siweimidu/x-followback-hunter in a new tab), localized in 6 languages.
