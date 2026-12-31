@@ -421,7 +421,7 @@ function egressUrl(target, eg = 0) {
   if (!eg || !CORS_RELAYS.length) return target;
   return CORS_RELAYS[(eg - 1) % CORS_RELAYS.length] + encodeURIComponent(target);
 }
-const RATE = { next: 0, recent: [], interval: 33, perMinute: 1800 };
+const RATE = { next: 0, recent: [], interval: 12, perMinute: 6000 };
 const STATS = { requests: 0, retries: 0, cacheHits: 0 };
 const CACHE_TTL = { list: 15 * 60 * 1000, profile: 20 * 60 * 1000 };
 const MEM_CACHE = new Map();
@@ -1291,9 +1291,9 @@ let templatesPromise = null;
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetch('assets/dashboard-shell.html?v=20261231-r53').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
-    fetch('assets/dashboard.css?v=20261231-r53').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
-    fetch('assets/dashboard-runtime.js?v=20261231-r53').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
+    fetch('assets/dashboard-shell.html?v=20261231-r54').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
+    fetch('assets/dashboard.css?v=20261231-r54').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
+    fetch('assets/dashboard-runtime.js?v=20261231-r54').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }));
   return templatesPromise;
 }
@@ -2215,10 +2215,11 @@ function renderProofFew(users, host, strip) {
 }
 
 function hashColors(handle) {
+  // Neutral, warm placeholders in the site palette. A per-handle rainbow made the sphere look broken.
   let h = 0; const s = String(handle || '?');
   for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
-  const hue = h % 360;
-  return { c1: 'hsl(' + hue + ' 58% 64%)', c2: 'hsl(' + ((hue + 38) % 360) + ' 60% 46%)' };
+  const shift = (h % 5) * 6; // tiny variation so adjacent placeholders are distinguishable
+  return { c1: 'hsl(22 ' + (32 + shift) + '% 88%)', c2: 'hsl(18 ' + (40 + shift) + '% 72%)' };
 }
 
 /* many accounts (≥10): a draggable, auto-rotating 3D sphere of unique avatars,
@@ -2271,14 +2272,20 @@ function renderProofSphere(users, host, strip) {
     it.sprite = c;
   }
   function makeItem(u) {
-    const img = new Image(); img.decoding = 'async';
-    const it = { user: u, img, failed: false, tried: false, sprite: null, colors: hashColors(u.handle) };
+    const img = new Image();
+    img.decoding = 'async';
+    // pbs.twimg.com sends Access-Control-Allow-Origin:* — without crossOrigin the sprite canvas is tainted
+    // and some mobile browsers refuse to composite it, which is why avatars fell back to coloured circles.
+    img.crossOrigin = 'anonymous';
+    img.referrerPolicy = 'no-referrer';
+    const it = { user: u, img, failed: false, tried: 0, sprite: null, colors: hashColors(u.handle) };
     bake(it);
-    img.onload = () => { bake(it); if (reduce) draw(performance.now()); };
+    img.onload = () => { it.failed = false; bake(it); if (reduce) draw(performance.now()); };
     img.onerror = () => {
-      const fb = 'https://unavatar.io/x/' + encodeURIComponent(u.handle) + '?fallback=false';
-      if (!it.tried && u.handle.toLowerCase() !== 'logicalmatrix') { it.tried = true; img.src = fb; }
-      else { it.failed = true; bake(it); if (reduce) draw(performance.now()); }
+      // 1st retry: no-CORS load (still displayable), 2nd: unavatar, then neutral placeholder
+      if (it.tried === 0) { it.tried = 1; img.removeAttribute('crossorigin'); img.src = proofAvatarUrl(u) + (proofAvatarUrl(u).includes('?') ? '&' : '?') + 'r=1'; return; }
+      if (it.tried === 1 && u.handle && u.handle.toLowerCase() !== 'logicalmatrix') { it.tried = 2; img.removeAttribute('crossorigin'); img.src = 'https://unavatar.io/x/' + encodeURIComponent(u.handle) + '?fallback=false'; return; }
+      it.failed = true; bake(it); if (reduce) draw(performance.now());
     };
     img.src = proofAvatarUrl(u);
     return it;
@@ -2287,18 +2294,16 @@ function renderProofSphere(users, host, strip) {
   const M = items.length;
 
   // Fibonacci sphere shell — every avatar (including @LogicalMatrix) orbits the full sphere uniformly
-  const all = [];
-  const K = M + Math.ceil(M * 0.42) + 12;
-  for (let k = 0; k < K; k++) {
-    const y = 1 - 2 * (k + 0.5) / K;
+  // Exactly one Fibonacci point per avatar => even spacing on the whole sphere (no shuffled subset,
+  // which used to leave dense clusters and empty caps).
+  const pts = [];
+  for (let k = 0; k < M; k++) {
+    const y = 1 - 2 * (k + 0.5) / M;
     const r = Math.sqrt(Math.max(0, 1 - y * y));
     const th = k * 2.399963229728653;
-    const x = Math.cos(th) * r, z = Math.sin(th) * r;
-    all.push({ x, y, z });
+    pts.push({ x: Math.cos(th) * r, y, z: Math.sin(th) * r });
   }
-  shuffleArr(all);
-  const pts = [];
-  for (let i = 0; i < M; i++) pts.push(all[i % all.length] || { x: 0, y: 0, z: -0.42 });
+  if (M > 1) { for (let i = pts.length - 1; i > 0; i--) { const j = (i * 7919) % (i + 1); const t = pts[i]; pts[i] = pts[j]; pts[j] = t; } }
 
   // drifting dust / stars
   const dust = [];
@@ -2411,12 +2416,17 @@ function renderProofSphere(users, host, strip) {
     PROOF_STATE.raf = requestAnimationFrame(frame);
   }
 
+  let dragId = null;
   canvas.addEventListener('pointerdown', (e) => {
+    if (dragId !== null) return;              // ignore a second finger
+    dragId = e.pointerId;
     down = true; spinY = 0; lastX = e.clientX; lastY = e.clientY;
     try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
-  });
+    e.preventDefault();
+  }, { passive: false });
   canvas.addEventListener('pointermove', (e) => {
-    if (!down) return;
+    if (!down || (dragId !== null && e.pointerId !== dragId)) return;
+    e.preventDefault();
     const dx = e.clientX - lastX, dy = e.clientY - lastY;
     lastX = e.clientX; lastY = e.clientY;
     // natural drag: surface follows the pointer — dragging left turns the sphere left
@@ -2425,9 +2435,12 @@ function renderProofSphere(users, host, strip) {
     rotY += turn * 0.006;
     rotX = Math.max(-0.68, Math.min(0.55, rotX - dy * 0.004));
     if (reduce) draw(performance.now());
-  });
+  }, { passive: false });
   PROOF_STATE.debug = () => ({ rotY, rotX, spinY, down, n: items.length, seedIncluded: items.some((it) => (it.user.handle || '').toLowerCase() === (seed.handle || '').toLowerCase()) });
-  const endDrag = () => { down = false; };
+  const endDrag = (e) => {
+    down = false; dragId = null;
+    if (e && e.pointerId !== undefined) { try { canvas.releasePointerCapture(e.pointerId); } catch (err) {} }
+  };
   canvas.addEventListener('pointerup', endDrag);
   canvas.addEventListener('pointercancel', endDrag);
 
