@@ -1417,9 +1417,9 @@ let templatesPromise = null;
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetch('assets/dashboard-shell.html?v=20261231-r72').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
-    fetch('assets/dashboard.css?v=20261231-r72').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
-    fetch('assets/dashboard-runtime.js?v=20261231-r72').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
+    fetch('assets/dashboard-shell.html?v=20261231-r73').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
+    fetch('assets/dashboard.css?v=20261231-r73').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
+    fetch('assets/dashboard-runtime.js?v=20261231-r73').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }));
   return templatesPromise;
 }
@@ -3148,6 +3148,13 @@ function refreshResultTexts() {
   const titleEl = $('#resTitle'); if (titleEl) { titleEl.innerHTML = T.resultTitle.replace('{n}', '<b>' + fmt(n) + '</b>'); animateHeadline(titleEl); }
   const subEl = $('#resSub'); if (subEl) subEl.textContent = T.resultSub;
   const lv = app.liveness || null;
+  const reBtn = $('#recheckBtn');
+  if (reBtn && !reBtn.dataset.bound) {
+    reBtn.dataset.bound = '1';
+    reBtn.hidden = false;
+    reBtn.textContent = T.recheckBtn || '重新校验这份名单';
+    reBtn.addEventListener('click', () => { recheckDeliveredList(); });
+  }
   const resetEl = $('#resetDelivered');
   if (resetEl) {
     if (deliveredCount() > 0) { resetEl.hidden = false; resetEl.textContent = (T.deliveredReset || '清空已发放记录') + '（' + deliveredCount() + '）'; }
