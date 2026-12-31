@@ -635,7 +635,17 @@ async function gate(signal) {
   if (at > now) await abortableSleep(at - now, signal);
 }
 
-async function apiGet(path, { params = null, signal = null, retries = 4, timeout = 25000 } = {}) {
+// circuit breaker: when the whole egress pool is challenged (Cloudflare 403/429/5xx on everything),
+// hammering it for an hour only burns time. After 3 consecutive blocked responses we fail fast for 45s.
+const BREAKER = { fails: 0, until: 0 };
+function breakerTripped() { return Date.now() < BREAKER.until; }
+function breakerNote(status) {
+  if (status === 403 || status === 429 || status === 451 || status >= 500) {
+    BREAKER.fails++;
+    if (BREAKER.fails >= 3) { BREAKER.until = Date.now() + 45000; BREAKER.fails = 0; }
+  } else { BREAKER.fails = 0; }
+}
+async function apiGet(path, { params = null, signal = null, retries = 4, timeout = 15000 } = {}) {
   const url = new URL(API_BASE + path);
   if (params) for (const k of Object.keys(params)) {
     if (params[k] !== undefined && params[k] !== null && params[k] !== '') url.searchParams.set(k, params[k]);
@@ -644,6 +654,7 @@ async function apiGet(path, { params = null, signal = null, retries = 4, timeout
   let bustNext = false;
   for (let attempt = 0; attempt < retries; attempt++) {
     if (signal && signal.aborted) throw new CancelledError();
+    if (breakerTripped()) throw new ApiError('egress pool blocked (circuit open)', 429, 'ratelimit');
     await gate(signal);
     STATS.requests++;
     const reqUrl = new URL(url.toString());
@@ -670,6 +681,7 @@ async function apiGet(path, { params = null, signal = null, retries = 4, timeout
     }
     clearTimeout(timer);
     if (signal) signal.removeEventListener('abort', onOuterAbort);
+    breakerNote(resp.status);
 
     if (resp.status === 200) {
       try { return await resp.json(); }
@@ -876,6 +888,7 @@ async function fetchList(profileId, kind, { maxPages = 250, signal = null, onPag
       if (!bases.length) bases.push('/2/profile/' + encodeURIComponent(pid));
       let lastErr = null;
       for (let attempt = 0; attempt < Math.max(4, bases.length * 2) && !d; attempt++) {
+        if (breakerTripped()) break;
         const base = bases[attempt % bases.length];
         try {
           d = await apiGet(base + '/' + kind, { params, signal, retries: attempt === 0 ? 4 : 6 });
@@ -1447,9 +1460,9 @@ let templatesPromise = null;
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetch('assets/dashboard-shell.html?v=20261231-r76').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
-    fetch('assets/dashboard.css?v=20261231-r76').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
-    fetch('assets/dashboard-runtime.js?v=20261231-r76').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
+    fetch('assets/dashboard-shell.html?v=20270101-r77').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
+    fetch('assets/dashboard.css?v=20270101-r77').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
+    fetch('assets/dashboard-runtime.js?v=20270101-r77').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }));
   return templatesPromise;
 }
