@@ -47,6 +47,14 @@ const I18N = {
     auditBlocked: '近期发放记录',
     auditUnit: '个',
     deliveredReset: '清空已发放记录',
+    recheckBtn: '重新校验这份名单',
+    recheckRunning: '正在重新读取你的列表…',
+    recheckPass: '校验通过：这份名单里没有你关注的、也没有关注你的账号，且无重复。',
+    recheckFail: '校验发现问题：',
+    recheckFollowing: '我已关注',
+    recheckFollowsMe: '关注我的',
+    recheckDups: '名单内重复',
+    recheckError: '读取失败（接口可能被限流），请稍后重试。',
     s3: '{hubs} 个互关 hub · 已读 {pages}/{total} 页 · 已收 {raw} 行',
     s4: '候选池 {pool} → 符合 {ok} 条 → 取前 {n} 条',
     s4Live: '实时接口抓取 {pool} 条 → 严格符合 {ok} 条 → 取前 {n} 条',
@@ -116,6 +124,14 @@ const I18N = {
     auditBlocked: '近期發放記錄',
     auditUnit: '個',
     deliveredReset: '清空已發放記錄',
+    recheckBtn: '重新校驗這份名單',
+    recheckRunning: '正在重新讀取你的名單…',
+    recheckPass: '校驗通過：名單裡沒有你追蹤的、也沒有追蹤你的帳號，且無重複。',
+    recheckFail: '校驗發現問題：',
+    recheckFollowing: '我已追蹤',
+    recheckFollowsMe: '追蹤我的',
+    recheckDups: '名單內重複',
+    recheckError: '讀取失敗（介面可能被限流），請稍後重試。',
     s3: '{hubs} 個互關 hub · 已讀 {pages}/{total} 頁 · 已收 {raw} 行',
     s4: '候選池 {pool} → 符合 {ok} 條 → 取前 {n} 條',
     s4Live: '即時介面抓取 {pool} 條 → 嚴格符合 {ok} 條 → 取前 {n} 條',
@@ -185,6 +201,14 @@ const I18N = {
     auditBlocked: 'recently delivered',
     auditUnit: '',
     deliveredReset: 'Reset delivered history',
+    recheckBtn: 'Re-verify this list',
+    recheckRunning: 'Re-reading your lists…',
+    recheckPass: 'Passed: nobody you follow, nobody following you, no duplicates.',
+    recheckFail: 'Problems found:',
+    recheckFollowing: 'I follow',
+    recheckFollowsMe: 'follows me',
+    recheckDups: 'duplicates',
+    recheckError: 'Read failed (rate limited), try again later.',
     s3: '{hubs} mutual-follow hubs · {pages}/{total} pages · {raw} rows collected',
     s4: 'Pool {pool} → qualified {ok} → top {n}',
     s4Live: 'Live API fetched {pool} → strict qualified {ok} → top {n}',
@@ -254,6 +278,14 @@ const I18N = {
     auditBlocked: '最近の配布済み',
     auditUnit: '件',
     deliveredReset: '配布履歴をクリア',
+    recheckBtn: 'このリストを再検証',
+    recheckRunning: 'リストを再読み込み中…',
+    recheckPass: '合格：フォロー中・フォロワー・重複はありません。',
+    recheckFail: '問題を検出：',
+    recheckFollowing: 'フォロー中',
+    recheckFollowsMe: 'フォロワー',
+    recheckDups: '重複',
+    recheckError: '読み込み失敗（制限の可能性）。後で再試行してください。',
     s3: '{hubs} 個の相互フォロー hub · {pages}/{total} ページ · {raw} 行取得',
     s4: '候補 {pool} → 条件一致 {ok} → 上位 {n}',
     s4Live: 'リアルタイム取得 {pool} 件 → 厳格一致 {ok} 件 → 上位 {n} 件',
@@ -323,6 +355,14 @@ const I18N = {
     auditBlocked: '최근 배포됨',
     auditUnit: '개',
     deliveredReset: '배포 기록 지우기',
+    recheckBtn: '이 목록 재검증',
+    recheckRunning: '목록을 다시 읽는 중…',
+    recheckPass: '통과: 팔로잉/팔로워/중복 없음.',
+    recheckFail: '문제 발견:',
+    recheckFollowing: '팔로잉',
+    recheckFollowsMe: '팔로워',
+    recheckDups: '중복',
+    recheckError: '읽기 실패(제한). 나중에 다시 시도하세요.',
     s3: '맞팔 허브 {hubs}개 · {pages}/{total}페이지 · 수집 {raw}행',
     s4: '후보 {pool} → 조건 충족 {ok} → 상위 {n}',
     s4Live: '실시간 수집 {pool}건 → 엄격 일치 {ok}건 → 상위 {n}건',
@@ -392,6 +432,14 @@ const I18N = {
     auditBlocked: 'đã phát gần đây',
     auditUnit: 'mục',
     deliveredReset: 'Xóa lịch sử đã phát',
+    recheckBtn: 'Kiểm tra lại danh sách',
+    recheckRunning: 'Đang đọc lại danh sách…',
+    recheckPass: 'Đạt: không có ai bạn theo dõi, không ai theo dõi bạn, không trùng.',
+    recheckFail: 'Phát hiện vấn đề:',
+    recheckFollowing: 'đang theo dõi',
+    recheckFollowsMe: 'theo dõi tôi',
+    recheckDups: 'trùng lặp',
+    recheckError: 'Đọc thất bại (bị giới hạn), thử lại sau.',
     s3: '{hubs} hub follow-back · {pages}/{total} trang · đã thu {raw} dòng',
     s4: 'Kho {pool} → đạt điều kiện {ok} → lấy top {n}',
     s4Live: 'Lấy trực tiếp {pool} → khớp nghiêm {ok} → lấy đầu {n}',
@@ -1369,9 +1417,9 @@ let templatesPromise = null;
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetch('assets/dashboard-shell.html?v=20261231-r71').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
-    fetch('assets/dashboard.css?v=20261231-r71').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
-    fetch('assets/dashboard-runtime.js?v=20261231-r71').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
+    fetch('assets/dashboard-shell.html?v=20261231-r72').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
+    fetch('assets/dashboard.css?v=20261231-r72').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
+    fetch('assets/dashboard-runtime.js?v=20261231-r72').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }));
   return templatesPromise;
 }
@@ -3059,6 +3107,40 @@ function renderPreview(sel) {
       '<span class="pv-tags">' + tags + '</span></li>';
   }).join('');
 }
+
+
+async function recheckDeliveredList() {
+  const res = app.result;
+  if (!res || !res.sel || !res.sel.length) return;
+  const out = $('#recheckOut');
+  const btn = $('#recheckBtn');
+  const set = (t) => { if (out) { out.hidden = false; out.textContent = t; } };
+  if (btn) { btn.disabled = true; btn.textContent = (T.recheckRunning || '正在重新读取你的列表…'); }
+  set((T.recheckRunning || '正在重新读取你的列表…'));
+  try {
+    const fol = await fetchList(myIdValue() || handleValue(), 'following', { maxPages: 400, ttl: 0, signal: null });
+    const fg  = await fetchList(myIdValue() || handleValue(), 'followers', { maxPages: 400, ttl: 0, signal: null });
+    const F = new Set((fol.users || []).map((u) => String(u.screen_name || '').toLowerCase()));
+    const G = new Set((fg.users || []).map((u) => String(u.screen_name || '').toLowerCase()));
+    const badF = res.sel.filter((c) => F.has(String(c.screen_name || '').toLowerCase()));
+    const badG = res.sel.filter((c) => G.has(String(c.screen_name || '').toLowerCase()));
+    const dupMap = new Map(); const dups = [];
+    for (const c of res.sel) { const h = String(c.screen_name || '').toLowerCase(); if (dupMap.has(h)) dups.push(h); else dupMap.set(h, 1); }
+    const parts = [];
+    parts.push((T.recheckFollowing || '我已关注') + ' ' + badF.length);
+    parts.push((T.recheckFollowsMe || '关注我的') + ' ' + badG.length);
+    parts.push((T.recheckDups || '名单内重复') + ' ' + dups.length);
+    const clean = !badF.length && !badG.length && !dups.length;
+    set((clean ? (T.recheckPass || '校验通过：这份名单里没有你关注的、也没有关注你的账号，且无重复。') : (T.recheckFail || '校验发现问题：')) + '  ' + parts.join(' · ')
+        + (clean ? '' : '  →  ' + badF.concat(badG).slice(0, 10).map((c) => '@' + c.screen_name).join(' ')));
+  } catch (e) {
+    set((T.recheckError || '读取失败（接口可能被限流），请稍后重试。'));
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = (T.recheckBtn || '重新校验这份名单'); }
+  }
+}
+function myIdValue() { try { return app.myId || null; } catch (e) { return null; } }
+function handleValue() { try { return app.myHandle || ($('#handleInput') || {}).value || ''; } catch (e) { return ''; } }
 
 function refreshResultTexts() {
   const res = app.result; if (!res) return;

@@ -709,3 +709,8 @@ html[lang="ko"] h1{min-height:clamp(90px,6.1vw,95px);display:flex;align-items:ce
 .res-audit{margin:6px 0 0;font-size:12.5px;line-height:1.5;color:#5c7a5c;background:rgba(70,140,90,.08);
   border:1px solid rgba(70,140,90,.22);border-radius:10px;padding:7px 11px;display:inline-block;max-width:100%;}
 .res-audit[hidden]{display:none;}
+
+.recheck-row{margin:10px 0 0;display:flex;flex-direction:column;gap:8px;}
+.recheck-out{margin:0;font-size:12.5px;line-height:1.55;color:var(--text-700,#4a473f);background:var(--bg-100,#f4f1e8);
+  border:1px solid var(--border-300,#e5ddce);border-radius:10px;padding:8px 11px;overflow-wrap:anywhere;}
+.recheck-out[hidden]{display:none;}
