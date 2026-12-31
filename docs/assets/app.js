@@ -29,6 +29,7 @@ const I18N = {
     poolToggle: '候选池',
     poolToggleTip: '勾选：使用预筛候选池，约 2 秒出结果（可能非实时）；不勾选：实时调用 FxTwitter 接口搜索',
     starGithub: '给 GitHub 点星标',
+    fastToggle: '快速模式',
     viewInline: '在页面内查看看板',
     viewerTitle: 'HTML 看板 · 页面内查看',
     viewerLoading: '正在打开看板…',
@@ -91,6 +92,7 @@ const I18N = {
     poolToggle: '候選池',
     poolToggleTip: '勾選：使用預篩候選池，約 2 秒出結果（可能非即時）；不勾選：即時呼叫 FxTwitter 介面搜尋',
     starGithub: '給 GitHub 點星標',
+    fastToggle: '快速模式',
     viewInline: '在頁面內查看看板',
     viewerTitle: 'HTML 看板 · 頁面內查看',
     viewerLoading: '正在開啟看板…',
@@ -153,6 +155,7 @@ const I18N = {
     poolToggle: 'Pool',
     poolToggleTip: 'Checked: use the pre-screened candidate pool (~2s, may not be live); Unchecked: live search through FxTwitter API',
     starGithub: 'Star on GitHub',
+    fastToggle: 'Fast mode',
     viewInline: 'View dashboard in page',
     viewerTitle: 'HTML dashboard · in-page view',
     viewerLoading: 'Opening dashboard…',
@@ -215,6 +218,7 @@ const I18N = {
     poolToggle: '候補プール',
     poolToggleTip: 'チェック：事前選別した候補プールを使用（約2秒・最新でない場合あり）。未チェック：FxTwitter API をリアルタイム検索',
     starGithub: 'GitHub でスターする',
+    fastToggle: '高速モード',
     viewInline: 'ページ内で看板を見る',
     viewerTitle: 'HTML 看板 · ページ内表示',
     viewerLoading: '看板を開いています…',
@@ -277,6 +281,7 @@ const I18N = {
     poolToggle: '후보 풀',
     poolToggleTip: '체크: 사전 선별 후보 풀 사용(약 2초, 실시간과 다를 수 있음). 미체크: FxTwitter API 실시간 검색',
     starGithub: 'GitHub에 별 주기',
+    fastToggle: '빠른 모드',
     viewInline: '페이지 내에서 대시보드 보기',
     viewerTitle: 'HTML 대시보드 · 페이지 내 보기',
     viewerLoading: '대시보드를 여는 중…',
@@ -339,6 +344,7 @@ const I18N = {
     poolToggle: 'Pool',
     poolToggleTip: 'Chọn: dùng pool ứng viên lọc sẵn (~2 giây, có thể không mới nhất). Bỏ chọn: tìm kiếm trực tiếp qua API FxTwitter',
     starGithub: 'Star trên GitHub',
+    fastToggle: 'Chế độ nhanh',
     viewInline: 'Xem bảng ngay trong trang',
     viewerTitle: 'Bảng HTML · xem trong trang',
     viewerLoading: 'Đang mở bảng…',
@@ -423,7 +429,7 @@ function egressUrl(target, eg = 0) {
 }
 const RATE = { next: 0, recent: [], interval: 12, perMinute: 6000 };
 const STATS = { requests: 0, retries: 0, cacheHits: 0 };
-const CACHE_TTL = { list: 15 * 60 * 1000, profile: 20 * 60 * 1000 };
+const CACHE_TTL = { list: 6 * 60 * 60 * 1000, profile: 60 * 60 * 1000 }; /* lists cached 6h: repeat runs are instant */
 const MEM_CACHE = new Map();
 let cacheDbPromise = null;
 
@@ -1291,9 +1297,9 @@ let templatesPromise = null;
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetch('assets/dashboard-shell.html?v=20261231-r54').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
-    fetch('assets/dashboard.css?v=20261231-r54').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
-    fetch('assets/dashboard-runtime.js?v=20261231-r54').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
+    fetch('assets/dashboard-shell.html?v=20261231-r55').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
+    fetch('assets/dashboard.css?v=20261231-r55').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
+    fetch('assets/dashboard-runtime.js?v=20261231-r55').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }));
   return templatesPromise;
 }
@@ -1412,7 +1418,9 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
   const followingCount = Number(profile.following) || 0;
   const followerCount = Number(profile.followers) || 0;
   const bigTarget = target > 5000;
-  const followingMaxPages = Math.max(200, Math.ceil(followingCount / 50) + 10);
+  const fastMode = (document.getElementById('fastToggle') || {}).getAttribute ? document.getElementById('fastToggle').getAttribute('aria-checked') === 'true' : false;
+  const FAST_PAGES = 20; // ~1,000 most-recent relationships
+  const followingMaxPages = fastMode ? FAST_PAGES : Math.max(200, Math.ceil(followingCount / 50) + 10);
   const followersMaxPages = (!bigTarget && followerCount > 20000)
     ? 24
     : Math.min(bigTarget ? 800 : 200, Math.max(20, Math.ceil(followerCount / 50) + 3));
@@ -1604,8 +1612,9 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
   // count reaches the profile's own following count.
   {
     const expect = Number((profile && profile.following) || 0);
-    for (let pass = 0; pass < 3; pass++) {
+    for (let pass = 0; pass < (fastMode ? 1 : 3); pass++) {
       if (!(expect > 0)) break;
+      if (fastMode && pass === 0) break;
       const have0 = new Set(followingRes.users.map((u) => String(u.id)));
       if (have0.size >= expect - 2) break;
       try {
@@ -1724,8 +1733,9 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
     }
     followersRes.users = uniqF;
     const expectF = Number((profile && profile.followers) || 0);
-    for (let pass = 0; pass < 3; pass++) {
+    for (let pass = 0; pass < (fastMode ? 1 : 3); pass++) {
       if (!(expectF > 0)) break;
+      if (fastMode && pass === 0) break;
       if (seenF.size >= expectF - 2) break;
       try {
         const againF = await fetchList(myId || myHandle, 'followers', { maxPages: followersMaxPages, signal: sig, ttl: 0 });
@@ -2592,6 +2602,7 @@ function applyLang(lang, persist) {
   const h1El = $('h1'); if (h1El) animateHeadline(h1El);
   const langLabel = $('#langLabel'); if (langLabel) langLabel.textContent = T.langName;
   const langBtn = $('#langBtn'); if (langBtn) langBtn.setAttribute('aria-label', T.langAria);
+  const fastBtn = $('#fastToggle'); if (fastBtn) fastBtn.setAttribute('aria-label', (T.fastToggle || '') + ' — ' + (fastBtn.getAttribute('title') || ''));
   const proofStrip = $('#proofStrip'); if (proofStrip) proofStrip.dataset.hint = T.sphereHint || '';
   const proofHost = $('#proofAvatars'); if (proofHost) proofHost.dataset.hint = T.sphereHint || '';
   $$('.lang-item').forEach((b) => {
@@ -3008,6 +3019,22 @@ function bindUI() {
       try { localStorage.setItem('fbh_use_pool', app.usePool ? '1' : '0'); } catch (e) {}
     });
     syncPoolUI();
+  }
+  const fastBtn = $('#fastToggle');
+  if (fastBtn) {
+    try { if (localStorage.getItem('fbh_fast') === '1') fastBtn.setAttribute('aria-checked', 'true'); } catch (e) {}
+    const syncFast = () => {
+      const on = fastBtn.getAttribute('aria-checked') === 'true';
+      fastBtn.classList.toggle('on', on);
+      fastBtn.setAttribute('aria-label', (T.fastToggle || '') + ' — ' + (fastBtn.getAttribute('title') || ''));
+    };
+    syncFast();
+    fastBtn.addEventListener('click', () => {
+      const on = fastBtn.getAttribute('aria-checked') !== 'true';
+      fastBtn.setAttribute('aria-checked', on ? 'true' : 'false');
+      syncFast();
+      try { localStorage.setItem('fbh_fast', on ? '1' : '0'); } catch (e) {}
+    });
   }
   const regionBtn = $('#regionToggle');
   if (regionBtn) {
