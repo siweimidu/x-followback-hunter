@@ -44,6 +44,9 @@ const I18N = {
     auditPrefix: '已逐个实时核验',
     auditChecked: '个账号，剔除',
     auditDropped: '个已冻结/注销账号',
+    auditBlocked: '近期发放记录',
+    auditUnit: '个',
+    deliveredReset: '清空已发放记录',
     s3: '{hubs} 个互关 hub · 已读 {pages}/{total} 页 · 已收 {raw} 行',
     s4: '候选池 {pool} → 符合 {ok} 条 → 取前 {n} 条',
     s4Live: '实时接口抓取 {pool} 条 → 严格符合 {ok} 条 → 取前 {n} 条',
@@ -110,6 +113,9 @@ const I18N = {
     auditPrefix: '已逐個即時核驗',
     auditChecked: '個帳號，剔除',
     auditDropped: '個已凍結/註銷帳號',
+    auditBlocked: '近期發放記錄',
+    auditUnit: '個',
+    deliveredReset: '清空已發放記錄',
     s3: '{hubs} 個互關 hub · 已讀 {pages}/{total} 頁 · 已收 {raw} 行',
     s4: '候選池 {pool} → 符合 {ok} 條 → 取前 {n} 條',
     s4Live: '即時介面抓取 {pool} 條 → 嚴格符合 {ok} 條 → 取前 {n} 條',
@@ -176,6 +182,9 @@ const I18N = {
     auditPrefix: 'Verified',
     auditChecked: 'accounts live, removed',
     auditDropped: 'frozen/deleted',
+    auditBlocked: 'recently delivered',
+    auditUnit: '',
+    deliveredReset: 'Reset delivered history',
     s3: '{hubs} mutual-follow hubs · {pages}/{total} pages · {raw} rows collected',
     s4: 'Pool {pool} → qualified {ok} → top {n}',
     s4Live: 'Live API fetched {pool} → strict qualified {ok} → top {n}',
@@ -242,6 +251,9 @@ const I18N = {
     auditPrefix: 'リアルタイム検証',
     auditChecked: '件、除外',
     auditDropped: '件の凍結/削除済み',
+    auditBlocked: '最近の配布済み',
+    auditUnit: '件',
+    deliveredReset: '配布履歴をクリア',
     s3: '{hubs} 個の相互フォロー hub · {pages}/{total} ページ · {raw} 行取得',
     s4: '候補 {pool} → 条件一致 {ok} → 上位 {n}',
     s4Live: 'リアルタイム取得 {pool} 件 → 厳格一致 {ok} 件 → 上位 {n} 件',
@@ -308,6 +320,9 @@ const I18N = {
     auditPrefix: '실시간 검증',
     auditChecked: '개, 제거',
     auditDropped: '개 동결/삭제 계정',
+    auditBlocked: '최근 배포됨',
+    auditUnit: '개',
+    deliveredReset: '배포 기록 지우기',
     s3: '맞팔 허브 {hubs}개 · {pages}/{total}페이지 · 수집 {raw}행',
     s4: '후보 {pool} → 조건 충족 {ok} → 상위 {n}',
     s4Live: '실시간 수집 {pool}건 → 엄격 일치 {ok}건 → 상위 {n}건',
@@ -374,6 +389,9 @@ const I18N = {
     auditPrefix: 'Đã kiểm tra',
     auditChecked: 'tài khoản, loại bỏ',
     auditDropped: 'tài khoản bị đóng băng/xóa',
+    auditBlocked: 'đã phát gần đây',
+    auditUnit: 'mục',
+    deliveredReset: 'Xóa lịch sử đã phát',
     s3: '{hubs} hub follow-back · {pages}/{total} trang · đã thu {raw} dòng',
     s4: 'Kho {pool} → đạt điều kiện {ok} → lấy top {n}',
     s4Live: 'Lấy trực tiếp {pool} → khớp nghiêm {ok} → lấy đầu {n}',
@@ -440,12 +458,40 @@ class ApiError extends Error {
 const API_BASE = 'https://api.fxtwitter.com';
 // IP-rotation egress pool: direct first, then CORS relays on a different egress IP.
 // apiGet rotates on 403/429/451/5xx/network failures; profile races include relay variants too.
-const CORS_RELAYS = ['https://cors-get-proxy.sirjosh.workers.dev/?url='];
+const CORS_RELAYS = [
+  'https://cors-get-proxy.sirjosh.workers.dev/?url=',
+  'https://api.allorigins.win/raw?url=',
+  'https://corsproxy.io/?url=',
+  'https://api.codetabs.com/v1/proxy?quest='
+];
+let EG_GOOD = 0;
 function egressUrl(target, eg = 0) {
   if (!eg || !CORS_RELAYS.length) return target;
   return CORS_RELAYS[(eg - 1) % CORS_RELAYS.length] + encodeURIComponent(target);
 }
 const RATE = { next: 0, recent: [], interval: 12, perMinute: 6000 };
+
+// ---- delivered ledger: an account we already handed out is not repeated for the next 7 days ----
+const DELIVERED_KEY = 'fbh_delivered_v1';
+const DELIVERED_DAYS = 7;
+let DELIVERED = (function () {
+  try {
+    const raw = localStorage.getItem(DELIVERED_KEY);
+    const obj = raw ? JSON.parse(raw) : {};
+    const now = Date.now(); const out = {};
+    for (const k of Object.keys(obj)) if (now - obj[k] < DELIVERED_DAYS * 86400000) out[k] = obj[k];
+    return out;
+  } catch (e) { return {}; }
+})();
+function deliveredHas(handle) { return !!DELIVERED[String(handle || '').toLowerCase()]; }
+function deliveredAddAll(list) {
+  const now = Date.now();
+  for (const c of list) { const h = String((c && c.screen_name) || '').toLowerCase(); if (h) DELIVERED[h] = now; }
+  try { localStorage.setItem(DELIVERED_KEY, JSON.stringify(DELIVERED)); } catch (e) {}
+}
+function deliveredCount() { return Object.keys(DELIVERED).length; }
+function deliveredReset() { DELIVERED = {}; try { localStorage.removeItem(DELIVERED_KEY); } catch (e) {} }
+
 const STATS = { requests: 0, retries: 0, cacheHits: 0 };
 const CACHE_TTL = { list: 6 * 60 * 60 * 1000, profile: 60 * 60 * 1000 }; /* lists cached 6h: repeat runs are instant */
 const MEM_CACHE = new Map();
@@ -524,7 +570,7 @@ async function apiGet(path, { params = null, signal = null, retries = 4, timeout
     STATS.requests++;
     const reqUrl = new URL(url.toString());
     if (bustNext) reqUrl.searchParams.set('_fbh', Date.now() + '-' + Math.random().toString(36).slice(2, 8));
-    const egressIdx = attempt % (CORS_RELAYS.length + 1);
+    const egressIdx = (attempt + EG_GOOD) % (CORS_RELAYS.length + 1);
     const fetchUrl = egressUrl(reqUrl.toString(), egressIdx);
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), timeout);
@@ -1315,9 +1361,9 @@ let templatesPromise = null;
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetch('assets/dashboard-shell.html?v=20261231-r64').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
-    fetch('assets/dashboard.css?v=20261231-r64').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
-    fetch('assets/dashboard-runtime.js?v=20261231-r64').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
+    fetch('assets/dashboard-shell.html?v=20261231-r67').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
+    fetch('assets/dashboard.css?v=20261231-r67').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
+    fetch('assets/dashboard-runtime.js?v=20261231-r67').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }));
   return templatesPromise;
 }
@@ -1796,6 +1842,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
     for (const u of pool.values()) {
       if (excludedIds.has(String(u.id))) continue;
       if (excludedHandles.has(String(u.screen_name || '').toLowerCase())) continue;
+      if (deliveredHas(u.screen_name)) continue;   // no repeats across runs
       const c = buildCandidate(u, followerIds, followerHandles, { profile: LP });
       if (c) out.push(c);
     }
@@ -1987,7 +2034,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
         if (sel.length >= target) break;
         if (isBlocked(c)) continue;
         const k = String(c.screen_name || '').toLowerCase();
-        if (seen.has(k)) continue;
+        if (seen.has(k) || deliveredHas(k)) continue;
         seen.add(k); sel.push(c);
       }
     }
@@ -2057,7 +2104,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
         if (sel.length + batch.length >= target) break;
         if (isBlocked(c)) continue;
         const k = String(c.screen_name || '').toLowerCase();
-        if (!k || seen.has(k)) continue;
+        if (!k || seen.has(k) || deliveredHas(k)) continue;
         seen.add(k); batch.push(c);
       }
       if (!batch.length) break;
@@ -2065,6 +2112,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
       lvChecked += batch.length;
       for (const c of batch) { if (sel.length >= target) break; if (finish(c)) sel.push(c); else lvDropped++; }
     }
+    app.liveness = { checked: lvChecked, dropped: lvDropped };
   }
   emit(4, 94, s4Key, { pool: pool.size, ok: allEligible.length, n: sel.length }, { source });
   await sleep(20);
@@ -2081,6 +2129,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
     authorHandle: LOGICAL_HANDLE, authorName: (author && author.name) || 'Logical Matrix', authorAvatar,
     snapshot, poolSize: pool.size, eligible: allEligible.length, lang, regionMatch: regionOn
   };
+  deliveredAddAll(sel);   // remember this batch so the next run never repeats it
   const html = buildDashboardHTML(sel, meta, tpl, lang);
   const csv = buildCSV(sel, lang);
   emit(5, 100, 's5', {}, { source });
@@ -2904,9 +2953,18 @@ function refreshResultTexts() {
   const titleEl = $('#resTitle'); if (titleEl) { titleEl.innerHTML = T.resultTitle.replace('{n}', '<b>' + fmt(n) + '</b>'); animateHeadline(titleEl); }
   const subEl = $('#resSub'); if (subEl) subEl.textContent = T.resultSub;
   const lv = app.liveness || null;
+  const resetEl = $('#resetDelivered');
+  if (resetEl) {
+    if (deliveredCount() > 0) { resetEl.hidden = false; resetEl.textContent = (T.deliveredReset || '清空已发放记录') + '（' + deliveredCount() + '）'; }
+    else { resetEl.hidden = true; }
+    if (!resetEl.dataset.bound) {
+      resetEl.dataset.bound = '1';
+      resetEl.addEventListener('click', () => { deliveredReset(); resetEl.hidden = true; try { renderResult(app.result); } catch (e) {} });
+    }
+  }
   const lvEl = $('#resAudit');
   if (lvEl) {
-    if (lv && lv.checked) { lvEl.hidden = false; lvEl.textContent = (T.auditPrefix || '已逐个实时核验') + ' ' + lv.checked + ' ' + (T.auditChecked || '个账号，剔除') + ' ' + lv.dropped + ' ' + (T.auditDropped || '个已冻结/注销账号'); }
+    if (lv && lv.checked) { lvEl.hidden = false; lvEl.textContent = (T.auditPrefix || '已逐个实时核验') + ' ' + lv.checked + ' ' + (T.auditChecked || '个账号，剔除') + ' ' + lv.dropped + ' ' + (T.auditDropped || '个已冻结/注销账号') + (deliveredCount() ? ' · ' + (T.auditBlocked || '已跳过近期发放') + ' ' + deliveredCount() + ' ' + (T.auditUnit || '个') : ''); }
     else { lvEl.hidden = true; lvEl.textContent = ''; }
   }
   const srcEl = $('#resSource');
