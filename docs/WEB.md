@@ -120,6 +120,10 @@ pagesPerHub = clamp(ceil(target * 2.5 / (hubCount * 12)), 4, 160)
 
 ## 测试记录
 
+- **Round 57（最新 · 冻结账号与已关注账号双清零）**
+  - 自己的关注/粉丝列表始终完整读取；输出前 `ttl:0` 复读最新 3 页；`fastToggle` 已移除。
+  - 最终名单逐账号存活核验（并发 8），404/410/403/suspended/unavailable 剔除后**再核验补足**，最多 8 轮。
+  - 线上 r62：候选池 22 条（0 冻结 / 0 已关注）、实时 40 条（0 冻结 / 0 已关注），对照实时关注 5,015。
 - **Round 48（最新 · 候选池模式漏 await + 手机端黑屏/溢出修复）**
   - 候选池模式（snapshotUsed）`followersRes` 未 await `followersSafe` → followers 可能为空导致已关注/已回关账号漏入；已改为总是 await；线上 r51 验证：@LogicalMatrix 候选池 450 → 450 unique / 0 already-followed（ref 4,655）。
   - 手机端：去掉 dashboard.css 阻塞渲染的 Google Fonts `@import`；首页字体链接改非阻塞；页内查看器改用 iframe `srcdoc`（不再用 blob URL）并加 loading 指示（9s 兜底）；移动端隐藏 blob 新标签页预览/打开按钮；预览行/结果区加 `overflow-wrap:anywhere`；缓存 r51。

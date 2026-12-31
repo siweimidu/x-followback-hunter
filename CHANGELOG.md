@@ -1,5 +1,13 @@
 # Changelog
 
+## 26.12.31 — Round 57 · 名单不再出现「已冻结」和「以前关注过」的账号（两种模式都保证）
+
+- 关注/粉丝列表**永远完整读取**：快速模式不再截断自己的列表（只影响 hub 采样），并在输出前用 `ttl:0` 重新拉一遍最新 3 页，运行期间新增的关注也会被排除。
+- 新增**存活校验**（round-based）：最终名单里每个账号都用实时资料接口核验，404/410/403、`suspended`、`unavailable` 一律剔除，再从剩余候选里补足并**再次核验**；补足循环最多 8 轮，因此不会再出现“校验剔掉后补回一个冻结账号”的漏洞。
+- 移除「快速模式」开关（它曾被误解为用速度换去重；现在不存在这种取舍）。
+- 线上 r62 实测（@LogicalMatrix，对照实时关注 5,015）：候选池模式 22 条 / 冻结 0 / 已关注 0；实时模式 40 条 / 冻结 0 / 已关注 0。本地同样 0/0。
+- 候选池模式的条数可能少于请求值：池内可用账号被剔除完后会如实返回较少的数量，不再用冻结或重复账号凑数。
+
 ## 26.12.31 — Round 48 · pool-mode leak root cause (missing followers await) + mobile black-screen/overflow fixes
 
 - Dedupe fix: in the snapshotUsed (pool mode) branch `ferSettled` was NOT awaited (`if (!snapshotUsed && ...)`), so followersRes could be empty/incomplete and followed/“follows me” accounts leaked. Now ALWAYS awaits `followersSafe` (unless profileUnavailable). Verified production pool-mode @LogicalMatrix 450 → 450 unique / 0 already-followed (ref 4,655).
