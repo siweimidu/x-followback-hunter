@@ -1297,9 +1297,9 @@ let templatesPromise = null;
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetch('assets/dashboard-shell.html?v=20261231-r55').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
-    fetch('assets/dashboard.css?v=20261231-r55').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
-    fetch('assets/dashboard-runtime.js?v=20261231-r55').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
+    fetch('assets/dashboard-shell.html?v=20261231-r56').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
+    fetch('assets/dashboard.css?v=20261231-r56').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
+    fetch('assets/dashboard-runtime.js?v=20261231-r56').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }));
   return templatesPromise;
 }
@@ -1612,19 +1612,23 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
   // count reaches the profile's own following count.
   {
     const expect = Number((profile && profile.following) || 0);
-    for (let pass = 0; pass < (fastMode ? 1 : 3); pass++) {
+    // Suspended / deactivated accounts are counted in profile.following but never returned by the API,
+    // so a small deficit is normal. Only re-walk when the gap is real, and stop at the first pass that
+    // adds nothing new (fixpoint) — re-walking a fixed list was what made repeat runs slower than the first.
+    const tol = Math.max(15, Math.ceil(expect * 0.03));
+    for (let pass = 0; pass < (fastMode ? 1 : 2); pass++) {
       if (!(expect > 0)) break;
-      if (fastMode && pass === 0) break;
       const have0 = new Set(followingRes.users.map((u) => String(u.id)));
-      if (have0.size >= expect - 2) break;
+      if (have0.size >= expect - tol) break;
+      let added = 0;
       try {
-        const again = await fetchList(myId || myHandle, 'following', { maxPages: followingMaxPages, signal: sig, ttl: 0 });
+        const again = await fetchList(myId || myHandle, 'following', { maxPages: followingMaxPages, signal: sig });
         for (const u of (again.users || [])) {
           const id = String(u.id);
-          if (!have0.has(id)) { have0.add(id); followingRes.users.push(u); }
+          if (!have0.has(id)) { have0.add(id); followingRes.users.push(u); added++; }
         }
-        if (have0.size >= expect - 2) break;
       } catch (e) { break; }
+      if (!added) break;
     }
   }
   pf = followingRes.pages; fCount = followingRes.users.length;
@@ -1733,18 +1737,19 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
     }
     followersRes.users = uniqF;
     const expectF = Number((profile && profile.followers) || 0);
-    for (let pass = 0; pass < (fastMode ? 1 : 3); pass++) {
+    const tolF = Math.max(15, Math.ceil(expectF * 0.03));
+    for (let pass = 0; pass < (fastMode ? 1 : 2); pass++) {
       if (!(expectF > 0)) break;
-      if (fastMode && pass === 0) break;
-      if (seenF.size >= expectF - 2) break;
+      if (seenF.size >= expectF - tolF) break;
+      let addedF = 0;
       try {
-        const againF = await fetchList(myId || myHandle, 'followers', { maxPages: followersMaxPages, signal: sig, ttl: 0 });
+        const againF = await fetchList(myId || myHandle, 'followers', { maxPages: followersMaxPages, signal: sig });
         for (const u of (againF.users || [])) {
           const id = String(u.id);
-          if (!seenF.has(id)) { seenF.add(id); followersRes.users.push(u); }
+          if (!seenF.has(id)) { seenF.add(id); followersRes.users.push(u); addedF++; }
         }
-        if (seenF.size >= expectF - 2) break;
       } catch (e) { break; }
+      if (!addedF) break;
     }
   }
   pv = followersRes.pages; gCount = Math.max(followersRes.users.length, liveFollowerIds.size);
