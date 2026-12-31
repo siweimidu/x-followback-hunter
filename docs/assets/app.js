@@ -26,8 +26,13 @@ const I18N = {
     sourcePrefix: '数据来源：', sourceOwn: '你关注列表里的互关 hub', sourceFallbackHubs: '站长 @LogicalMatrix 的数据（互关 hub 列表 + 公开关注/粉丝）', sourceAccountsTpl: '使用过本工具的账号的公开关注/粉丝列表', sourceExpanded: '按公开关注链自动扩展候选池',
     sourceLive: '实时 FxTwitter 接口',
     regionMatch: '目标语言地区匹配', regionMatchOn: '仅匹配当前界面语言地区（简体中文）', regionMatchOff: '未勾选：不限地区，全球严格合格的蓝V都纳入', regionBadge: '简中', regionBadgeAll: '全球',
-    poolToggle: '候选池',
-    poolToggleTip: '勾选：使用预筛候选池，约 2 秒出结果（可能非实时）；不勾选：实时调用 FxTwitter 接口搜索',
+    poolToggle: '快速模式（候选池）',
+    poolToggleTip: '快速模式：使用预筛候选池，几十秒出结果；可能包含你已关注/关注你的账号，请点「重新校验」。不勾选=精确模式（完整现读，慢但准确）。',
+    modeQuickBanner: '⚠ 快速模式结果：来自预筛候选池，速度快，但可能包含你已经关注、或关注你的账号。建议点下面「重新校验这份名单」再确认。',
+    modeExactBanner: '✅ 精确模式结果：你的关注与粉丝列表已完整实时读取，已去重、已核验冻结账号。',
+    modeDegradedBanner: '⚠ 降级结果（接口受限）：',
+    degradedNoFollowing: '读取你的关注列表失败（接口被限流）。本次名单未做「我已关注」去重，仅供参考。',
+    degradedNoFollowers: '读取你的粉丝列表失败（接口被限流）。本次名单未做「关注我的」去重，仅供参考。',
     starGithub: '给 GitHub 点星标',
     fastToggle: '快速模式',
     viewInline: '在页面内查看看板',
@@ -103,8 +108,13 @@ const I18N = {
     sourcePrefix: '資料來源：', sourceOwn: '你追蹤清單裡的互關 hub', sourceFallbackHubs: '站長 @LogicalMatrix 的資料（互關 hub 清單 + 公開追蹤/粉絲）', sourceAccountsTpl: '使用過本工具的帳號的公開追蹤/粉絲清單', sourceExpanded: '按公開追蹤鏈自動擴展候選池',
     sourceLive: '即時 FxTwitter 介面',
     regionMatch: '目標語言地區匹配', regionMatchOn: '僅匹配目前介面語言地區（繁體中文）', regionMatchOff: '未勾選：不限地區，全球嚴格合格的藍V都納入', regionBadge: '繁中', regionBadgeAll: '全球',
-    poolToggle: '候選池',
-    poolToggleTip: '勾選：使用預篩候選池，約 2 秒出結果（可能非即時）；不勾選：即時呼叫 FxTwitter 介面搜尋',
+    poolToggle: '快速模式（候選池）',
+    poolToggleTip: '快速模式：使用預篩候選池，數十秒出結果；可能包含你已追蹤/追蹤你的帳號，請點「重新校驗」。不勾選=精確模式（完整現讀，慢但準確）。',
+    modeQuickBanner: '⚠ 快速模式結果：來自預篩候選池，速度快，但可能包含你已經追蹤、或追蹤你的帳號。建議點下面「重新校驗這份名單」再確認。',
+    modeExactBanner: '✅ 精確模式結果：你的追蹤與粉絲名單已完整即時讀取，已去重、已核驗凍結帳號。',
+    modeDegradedBanner: '⚠ 降級結果（介面受限）：',
+    degradedNoFollowing: '讀取你的追蹤名單失敗（介面被限流）。本次名單未做「我已追蹤」去重，僅供參考。',
+    degradedNoFollowers: '讀取你的粉絲名單失敗（介面被限流）。本次名單未做「追蹤我的」去重，僅供參考。',
     starGithub: '給 GitHub 點星標',
     fastToggle: '快速模式',
     viewInline: '在頁面內查看看板',
@@ -180,8 +190,13 @@ const I18N = {
     sourcePrefix: 'Data source: ', sourceOwn: 'mutual-follow hubs in your following list', sourceFallbackHubs: "@LogicalMatrix's data (mutual-follow hub list + public following/followers)", sourceAccountsTpl: 'public following/followers lists of accounts that used this tool', sourceExpanded: 'expanded via public following chains',
     sourceLive: 'live FxTwitter API',
     regionMatch: 'Language region', regionMatchOn: 'Checked: only the current UI language region (English)', regionMatchOff: 'Unchecked: no region limit — strict-qualified blue checks worldwide', regionBadge: 'EN', regionBadgeAll: 'Global',
-    poolToggle: 'Pool',
-    poolToggleTip: 'Checked: use the pre-screened candidate pool (~2s, may not be live); Unchecked: live search through FxTwitter API',
+    poolToggle: 'Fast mode (pool)',
+    poolToggleTip: 'Fast mode: uses the pre-screened pool, results in seconds; may include accounts you follow / that follow you — use “Re-verify”. Unchecked = exact mode (full live read, slower but accurate).',
+    modeQuickBanner: '⚠ Fast-mode result: from the pre-screened pool. It may include accounts you already follow or that follow you — use “Re-verify this list” below.',
+    modeExactBanner: '✅ Exact-mode result: your following and followers lists were read in full, live; deduped and liveness-checked.',
+    modeDegradedBanner: '⚠ Degraded result (API limited): ',
+    degradedNoFollowing: 'Could not read your following list (rate limited). This list is not deduped against “I follow” — reference only.',
+    degradedNoFollowers: 'Could not read your followers list (rate limited). This list is not deduped against “follows me” — reference only.',
     starGithub: 'Star on GitHub',
     fastToggle: 'Fast mode',
     viewInline: 'View dashboard in page',
@@ -257,8 +272,13 @@ const I18N = {
     sourcePrefix: 'データ元：', sourceOwn: 'あなたのフォロー一覧にある相互フォロー hub', sourceFallbackHubs: '@LogicalMatrix のデータ（相互フォロー hub リスト + 公開フォロー/フォロワー）', sourceAccountsTpl: 'このツールを使ったアカウントの公開フォロー/フォロワー一覧', sourceExpanded: '公開フォロー連鎖で候補プールを自動拡張',
     sourceLive: 'リアルタイム FxTwitter API',
     regionMatch: '地域一致', regionMatchOn: 'チェック：現在の表示言語の地域のみ（日本語）', regionMatchOff: '未チェック：地域制限なし — 世界の厳格合格アカウントを対象', regionBadge: '日本語', regionBadgeAll: '世界',
-    poolToggle: '候補プール',
-    poolToggleTip: 'チェック：事前選別した候補プールを使用（約2秒・最新でない場合あり）。未チェック：FxTwitter API をリアルタイム検索',
+    poolToggle: '高速モード（プール）',
+    poolToggleTip: '高速モード：事前筛选済みプールを使用、数十秒で結果；フォロー中/フォロワーのアカウントを含む可能性があります。「再検証」でご確認ください。未チェック＝正確モード（完全ライブ読み込み）。',
+    modeQuickBanner: '⚠ 高速モードの結果：事前筛选済みプール由来です。フォロー中・フォロワーのアカウントを含む可能性があります。下の「このリストを再検証」をご利用ください。',
+    modeExactBanner: '✅ 正確モードの結果：フォロー中・フォロワー一覧を完全にライブ取得し、重複除去と凍結アカウント検証済みです。',
+    modeDegradedBanner: '⚠ 降級結果（API制限）：',
+    degradedNoFollowing: 'フォロー中一覧の取得に失敗（制限）。「私がフォロー中」の重複除去は未実施です。参考のみ。',
+    degradedNoFollowers: 'フォロワー一覧の取得に失敗（制限）。「私をフォロー中」の重複除去は未実施です。参考のみ。',
     starGithub: 'GitHub でスターする',
     fastToggle: '高速モード',
     viewInline: 'ページ内で看板を見る',
@@ -334,8 +354,13 @@ const I18N = {
     sourcePrefix: '데이터 출처: ', sourceOwn: '내 팔로잉 목록의 맞팔 허브', sourceFallbackHubs: '@LogicalMatrix의 데이터(맞팔 허브 목록 + 공개 팔로잉/팔로워)', sourceAccountsTpl: '이 도구를 사용한 계정의 공개 팔로잉/팔로워 목록', sourceExpanded: '공개 팔로잉 체인으로 후보 풀 자동 확장',
     sourceLive: '실시간 FxTwitter API',
     regionMatch: '지역 일치', regionMatchOn: '체크: 현재 UI 언어 지역만 일치(한국어)', regionMatchOff: '체크 해제: 지역 제한 없음 — 전 세계 엄격 합격 계정 포함', regionBadge: '한국어', regionBadgeAll: '전체',
-    poolToggle: '후보 풀',
-    poolToggleTip: '체크: 사전 선별 후보 풀 사용(약 2초, 실시간과 다를 수 있음). 미체크: FxTwitter API 실시간 검색',
+    poolToggle: '빠른 모드(풀)',
+    poolToggleTip: '빠른 모드: 미리 걸러진 풀 사용, 수십 초 내 결과; 내가 팔로우/팔로워 계정이 포함될 수 있습니다. \'재검증\'으로 확인하세요. 미체크=정확 모드(전체 라이브 읽기).',
+    modeQuickBanner: '⚠ 빠른 모드 결과: 미리 걸러진 풀에서 생성. 내가 팔로우하거나 팔로워인 계정이 포함될 수 있습니다. 아래 \'이 목록 재검증\'을 사용하세요.',
+    modeExactBanner: '✅ 정확 모드 결과: 팔로잉/팔로워 목록을 전체 라이브로 읽고 중복 제거·동결 계정 검증 완료.',
+    modeDegradedBanner: '⚠ 저하 결과(API 제한): ',
+    degradedNoFollowing: '팔로잉 목록 읽기 실패(제한). \'내가 팔로우\' 중복 제거 미실시 — 참고용.',
+    degradedNoFollowers: '팔로워 목록 읽기 실패(제한). \'나를 팔로우\' 중복 제거 미실시 — 참고용.',
     starGithub: 'GitHub에 별 주기',
     fastToggle: '빠른 모드',
     viewInline: '페이지 내에서 대시보드 보기',
@@ -411,8 +436,13 @@ const I18N = {
     sourcePrefix: 'Nguồn dữ liệu: ', sourceOwn: 'các hub follow-back trong danh sách following của bạn', sourceFallbackHubs: 'dữ liệu của @LogicalMatrix (danh sách hub follow-back + following/followers công khai)', sourceAccountsTpl: 'danh sách following/followers công khai của các tài khoản đã dùng công cụ', sourceExpanded: 'mở rộng pool qua chuỗi following công khai',
     sourceLive: 'API FxTwitter trực tiếp',
     regionMatch: 'Ngôn ngữ', regionMatchOn: 'Đã chọn: chỉ khu vực ngôn ngữ giao diện hiện tại (Tiếng Việt)', regionMatchOff: 'Bỏ chọn: không giới hạn khu vực — gồm mọi tài khoản đạt chuẩn nghiêm ngặt toàn cầu', regionBadge: 'VI', regionBadgeAll: 'Toàn cầu',
-    poolToggle: 'Pool',
-    poolToggleTip: 'Chọn: dùng pool ứng viên lọc sẵn (~2 giây, có thể không mới nhất). Bỏ chọn: tìm kiếm trực tiếp qua API FxTwitter',
+    poolToggle: 'Chế độ nhanh (pool)',
+    poolToggleTip: 'Chế độ nhanh: dùng pool đã lọc sẵn, ra kết quả trong vài chục giây; có thể chứa tài khoản bạn theo dõi/đang theo dõi bạn — hãy bấm \'Kiểm tra lại\'. Không tick = chế độ chính xác (đọc đầy đủ, chậm hơn).',
+    modeQuickBanner: '⚠ Kết quả chế độ nhanh: từ pool đã lọc sẵn. Có thể chứa tài khoản bạn đã theo dõi hoặc theo dõi bạn — hãy bấm \'Kiểm tra lại danh sách\' bên dưới.',
+    modeExactBanner: '✅ Kết quả chế độ chính xác: đã đọc đầy đủ theo dõi/followers theo thời gian thực, đã loại trùng, đã kiểm tra tài khoản bị đóng băng.',
+    modeDegradedBanner: '⚠ Kết quả suy giảm (API bị giới hạn): ',
+    degradedNoFollowing: 'Không đọc được danh sách theo dõi (bị giới hạn). Danh sách này chưa loại trùng theo \'tôi theo dõi\' — chỉ để tham khảo.',
+    degradedNoFollowers: 'Không đọc được danh sách followers (bị giới hạn). Danh sách này chưa loại trùng theo \'theo dõi tôi\' — chỉ để tham khảo.',
     starGithub: 'Star trên GitHub',
     fastToggle: 'Chế độ nhanh',
     viewInline: 'Xem bảng ngay trong trang',
@@ -1417,9 +1447,9 @@ let templatesPromise = null;
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetch('assets/dashboard-shell.html?v=20261231-r73').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
-    fetch('assets/dashboard.css?v=20261231-r73').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
-    fetch('assets/dashboard-runtime.js?v=20261231-r73').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
+    fetch('assets/dashboard-shell.html?v=20261231-r75').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
+    fetch('assets/dashboard.css?v=20261231-r75').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
+    fetch('assets/dashboard-runtime.js?v=20261231-r75').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }));
   return templatesPromise;
 }
@@ -1541,10 +1571,13 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
   // Fast mode only trims hub sampling. The viewer's own following/followers are ALWAYS read in full:
   // a truncated list is exactly how already-followed accounts used to leak into the result.
   argsHandle = myHandle;
-  const followingMaxPages = Math.max(200, Math.ceil(followingCount / 50) + 10);
-  const followersMaxPages = (!bigTarget && followerCount > 20000)
-    ? 24
-    : Math.min(bigTarget ? 800 : 200, Math.max(20, Math.ceil(followerCount / 50) + 3));
+  // Quick mode (pool ON) keeps short caps for speed. Exact mode (default) reads EVERY page:
+  // a truncated followers list was the #1 source of "already follows me" accounts in the results.
+  const fastMode = poolEnabled;
+  const QUICK_PAGES = 10;   // quick mode: only the most recent ~500 relations (clearly labelled as partial)
+  const followingMaxPages = fastMode ? QUICK_PAGES : Math.max(400, Math.ceil(followingCount / 50) + 20);
+  const followersMaxPages = fastMode ? QUICK_PAGES : Math.max(400, Math.ceil(followerCount / 50) + 20);
+  const LIST_TTL = fastMode ? CACHE_TTL.list : 0;   // exact mode never trusts a cached exclusion list
 
   // ---- phase 2: following + followers in parallel
   const initPlan = planFor(target, 20);
@@ -1616,7 +1649,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
       return out;
     };
     followingP = fetchList(listId0, 'following', {
-      maxPages: followingMaxPages, signal: followCtrl.signal,
+      maxPages: followingMaxPages, signal: followCtrl.signal, ttl: LIST_TTL,
       onPage: (p, n) => { pf = p; fCount = n; p2(); }
     }).then((v) => ({ users: unionRows(v && v.users, creatorSnap.following), pages: v ? v.pages : 0, partial: v ? (v.partial || 0) : 1 }),
             (e) => ({ users: unionRows([], creatorSnap.following), pages: 0, partial: 1 }));
@@ -1624,7 +1657,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
     onSigAbort = () => { try { fc.abort(); } catch (e) {} };
     if (sig.aborted) fc.abort(); else sig.addEventListener('abort', onSigAbort, { once: true });
     const followSnapP = fetchList(listId0, 'followers', {
-      maxPages: followersMaxPages, signal: fc.signal,
+      maxPages: followersMaxPages, ttl: LIST_TTL, signal: fc.signal,
       onPage: (p, n) => { pv = p; gCount = n; p2(); }
     }).then((v) => ({ ok: true, v: { users: unionRows(v && v.users, creatorSnap.followers), pages: v ? v.pages : 0, partial: v ? (v.partial || 0) : 1 } }),
             (e) => ({ ok: true, v: { users: unionRows([], creatorSnap.followers), pages: 0, partial: 1 } }));
@@ -1638,7 +1671,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
     onFollowOuter = () => { try { followCtrl.abort(); } catch (e) {} };
     if (sig.aborted) followCtrl.abort(); else sig.addEventListener('abort', onFollowOuter, { once: true });
     followingP = fetchList(listId, 'following', {
-      maxPages: followingMaxPages, signal: followCtrl.signal,
+      maxPages: followingMaxPages, signal: followCtrl.signal, ttl: LIST_TTL,
       onPage: (p, n, add, hit, res) => {
         pf = p; fCount = n; p2();
         if (hubLaunched < wantHubs && Array.isArray(res)) {
@@ -1654,7 +1687,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
     onSigAbort = () => { try { fc.abort(); } catch (e) {} };
     if (sig.aborted) fc.abort(); else sig.addEventListener('abort', onSigAbort, { once: true });
     const followersP = fetchList(listId, 'followers', {
-      maxPages: followersMaxPages, signal: fc.signal,
+      maxPages: followersMaxPages, ttl: LIST_TTL, signal: fc.signal,
       onPage: (p, n, add, hit, res) => {
         pv = p; gCount = n; p2();
         if (Array.isArray(res)) for (const u of res) {
@@ -1700,7 +1733,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
     try {
       const known = new Set(followingRes.users.map((u) => String(u.id)));
       let topCur = null, topPages = 0, knownRun = 0;
-      while (topPages < 12 && knownRun < 40) {
+      while (topPages < (fastMode ? 2 : 12) && knownRun < 40) {
         const q = { count: 50 }; if (topCur) q.cursor = topCur;
         let d = null;
         try { d = await apiGet('/2/profile/id:' + myId + '/following', { params: q, signal: sig, retries: 2 }); } catch (e) { break; }
@@ -1737,13 +1770,13 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
     // so a small deficit is normal. Only re-walk when the gap is real, and stop at the first pass that
     // adds nothing new (fixpoint) — re-walking a fixed list was what made repeat runs slower than the first.
     const tol = Math.max(15, Math.ceil(expect * 0.03));
-    for (let pass = 0; pass < 2; pass++) {
+    for (let pass = 0; pass < (fastMode ? 0 : 2); pass++) {
       if (!(expect > 0)) break;
       const have0 = new Set(followingRes.users.map((u) => String(u.id)));
       if (have0.size >= expect - tol) break;
       let added = 0;
       try {
-        const again = await fetchList(myId || myHandle, 'following', { maxPages: followingMaxPages, signal: sig });
+        const again = await fetchList(myId || myHandle, 'following', { maxPages: followingMaxPages, signal: sig, ttl: LIST_TTL });
         for (const u of (again.users || [])) {
           const id = String(u.id);
           if (!have0.has(id)) { have0.add(id); followingRes.users.push(u); added++; }
@@ -1754,22 +1787,19 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
   }
   pf = followingRes.pages; fCount = followingRes.users.length;
 
-  // HARD GUARD: without the viewer's own following list there is no dedupe at all, and shipping such a
-  // list is worse than failing. Retry once across other egresses, then abort with a clear message.
+  // DEGRADED-BUT-LABELLED: never stop the run on an unreadable list. Ship the best result we can and
+  // tell the user exactly which relation data was missing, so the caveat is visible instead of silent.
+  let degraded = null;
   if (!followingRes.users.length) {
     let recovered = null;
-    for (let attempt = 0; attempt < 2 && !recovered; attempt++) {
+    for (let attempt = 0; attempt < 3 && !recovered; attempt++) {
       try {
-        const again = await fetchList(myId || myHandle, 'following', { maxPages: 3, signal: sig, ttl: 0 });
+        const again = await fetchList(myId || myHandle, 'following', { maxPages: 5, signal: sig, ttl: 0 });
         if (again && again.users && again.users.length) recovered = again;
-      } catch (e) {}
+      } catch (e) { await new Promise((r) => setTimeout(r, 500 * (attempt + 1))); }
     }
     if (recovered) { followingRes = recovered; pf = recovered.pages; fCount = recovered.users.length; }
-    else {
-      const err = new Error((T.errNoList || '无法读取你的关注列表（接口可能被限流），为免输出未去重的名单，本次已停止。请稍后重试。'));
-      err.userFacing = true;
-      throw err;
-    }
+    else degraded = T.degradedNoFollowing || '读取你的关注列表失败（接口被限流）。本次名单未做「我已关注」去重，仅供参考，请稍后重试。';
   }
 
   const excludedIds = new Set(followingRes.users.map((u) => String(u.id)));
@@ -1877,12 +1907,12 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
     followersRes.users = uniqF;
     const expectF = Number((profile && profile.followers) || 0);
     const tolF = Math.max(15, Math.ceil(expectF * 0.03));
-    for (let pass = 0; pass < 2; pass++) {
+    for (let pass = 0; pass < (fastMode ? 0 : 2); pass++) {
       if (!(expectF > 0)) break;
       if (seenF.size >= expectF - tolF) break;
       let addedF = 0;
       try {
-        const againF = await fetchList(myId || myHandle, 'followers', { maxPages: followersMaxPages, signal: sig });
+        const againF = await fetchList(myId || myHandle, 'followers', { maxPages: followersMaxPages, signal: sig, ttl: LIST_TTL });
         for (const u of (againF.users || [])) {
           const id = String(u.id);
           if (!seenF.has(id)) { seenF.add(id); followersRes.users.push(u); addedF++; }
@@ -1892,6 +1922,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
     }
   }
   pv = followersRes.pages; gCount = Math.max(followersRes.users.length, liveFollowerIds.size);
+  if (!followersRes.users.length) degraded = (degraded ? degraded + ' ' : '') + (T.degradedNoFollowers || '读取你的粉丝列表失败（接口被限流）。本次名单未做「关注我的」去重，仅供参考。');
   const followerIds = new Set(liveFollowerIds);
   const followerHandles = new Set(liveFollowerHandles);
   for (const u of followersRes.users) {
@@ -1928,7 +1959,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
   // widen the candidate pool by reading the following lists of more accounts you follow
   let escalateRound = 0;
   const escalatePool = async () => {
-    if (escalateRound >= 6) return false;
+    if (escalateRound >= (fastMode ? 1 : 6)) return false;
     escalateRound++;
     const seedList = (followingRes.users || []).filter((u) => {
       const id = String(u.id);
@@ -2111,16 +2142,17 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
   // ---- final gate: never emit an account the viewer already follows / is already followed by.
   // Runs on the finished list with the union exclusion set, then tops up to the requested count.
   {
-    // gate A — refresh the newest relationships with ttl 0: anything followed in the last few minutes
-    // (or changed since the cache was written) must also be excluded.
-    try {
-      const freshF = await fetchList(myId || myHandle, 'following', { maxPages: 3, signal: sig, ttl: 0 });
-      for (const u of (freshF.users || [])) { excludedIds.add(String(u.id)); const h = String(u.screen_name || '').toLowerCase(); if (h) excludedHandles.add(h); }
-    } catch (e) {}
-    try {
-      const freshG = await fetchList(myId || myHandle, 'followers', { maxPages: 3, signal: sig, ttl: 0 });
-      for (const u of (freshG.users || [])) { followerIds.add(String(u.id)); const h = String(u.screen_name || '').toLowerCase(); if (h) followerHandles.add(h); }
-    } catch (e) {}
+    // gate A — exact mode only: re-read the newest pages with ttl 0 so follows from the last minutes count.
+    if (!fastMode) {          /* quick mode skips gate A for speed and says so in its banner */
+      try {
+        const freshF = await fetchList(myId || myHandle, 'following', { maxPages: 3, signal: sig, ttl: 0 });
+        for (const u of (freshF.users || [])) { excludedIds.add(String(u.id)); const h = String(u.screen_name || '').toLowerCase(); if (h) excludedHandles.add(h); }
+      } catch (e) {}
+      try {
+        const freshG = await fetchList(myId || myHandle, 'followers', { maxPages: 3, signal: sig, ttl: 0 });
+        for (const u of (freshG.users || [])) { followerIds.add(String(u.id)); const h = String(u.screen_name || '').toLowerCase(); if (h) followerHandles.add(h); }
+      } catch (e) {}
+    }
   }
   const isBlocked = (c) => {
     if (!c) return true;
@@ -2288,7 +2320,8 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
   const meta = {
     meHandle: myHandle, meName: profile.name || myHandle, meAvatar: profile.avatar_url || '',
     authorHandle: LOGICAL_HANDLE, authorName: (author && author.name) || 'Logical Matrix', authorAvatar,
-    snapshot, poolSize: pool.size, eligible: allEligible.length, lang, regionMatch: regionOn
+    snapshot, poolSize: pool.size, eligible: allEligible.length, lang, regionMatch: regionOn,
+    quickMode: poolEnabled, degraded: degraded || '', exactList: (!poolEnabled && !degraded)
   };
   deliveredAddAll(sel);   // remember this batch so the next run never repeats it
   const html = buildDashboardHTML(sel, meta, tpl, lang);
@@ -2302,7 +2335,8 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
     profile, sel, html, csv, meta, lang, source,
     stats: { kw: sel.filter((c) => c.kw_mutual).length, fr: sel.filter((c) => c.kw_friend).length, myf: 0, relaxed: 0 },
     poolSize: pool.size, eligible: allEligible.length, partialErrors, target, requestedHandle: handle,
-    cacheHits: STATS.cacheHits, requests: STATS.requests
+    cacheHits: STATS.cacheHits, requests: STATS.requests,
+    quickMode: poolEnabled, degraded: degraded || '', exactList: (!poolEnabled && !degraded)
   };
 }
 
@@ -3147,6 +3181,17 @@ function refreshResultTexts() {
   const n = res.sel.length;
   const titleEl = $('#resTitle'); if (titleEl) { titleEl.innerHTML = T.resultTitle.replace('{n}', '<b>' + fmt(n) + '</b>'); animateHeadline(titleEl); }
   const subEl = $('#resSub'); if (subEl) subEl.textContent = T.resultSub;
+  const modeEl = $('#modeBanner');
+  if (modeEl) {
+    const quick = res.quickMode === true;
+    modeEl.hidden = false;
+    modeEl.className = 'mode-banner ' + (quick ? 'quick' : (res.degraded ? 'degraded' : 'exact'));
+    modeEl.textContent = quick
+      ? (T.modeQuickBanner || '快速模式：来自预筛候选池（速度快）。可能包含你已关注或关注你的账号 —— 请点下面「重新校验」确认。')
+      : (res.degraded
+          ? ((T.modeDegradedBanner || '降级结果：') + res.degraded)
+          : (T.modeExactBanner || '精确模式：已完整实时读取你的关注与粉丝列表，并完成去重与冻结号核验。'));
+  }
   const lv = app.liveness || null;
   const reBtn = $('#recheckBtn');
   if (reBtn && !reBtn.dataset.bound) {
