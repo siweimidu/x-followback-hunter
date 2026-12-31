@@ -1361,9 +1361,9 @@ let templatesPromise = null;
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetch('assets/dashboard-shell.html?v=20261231-r67').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
-    fetch('assets/dashboard.css?v=20261231-r67').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
-    fetch('assets/dashboard-runtime.js?v=20261231-r67').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
+    fetch('assets/dashboard-shell.html?v=20261231-r68').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
+    fetch('assets/dashboard.css?v=20261231-r68').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
+    fetch('assets/dashboard-runtime.js?v=20261231-r68').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }));
   return templatesPromise;
 }
@@ -1696,6 +1696,24 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
     }
   }
   pf = followingRes.pages; fCount = followingRes.users.length;
+
+  // HARD GUARD: without the viewer's own following list there is no dedupe at all, and shipping such a
+  // list is worse than failing. Retry once across other egresses, then abort with a clear message.
+  if (!followingRes.users.length) {
+    let recovered = null;
+    for (let attempt = 0; attempt < 2 && !recovered; attempt++) {
+      try {
+        const again = await fetchList(myId || myHandle, 'following', { maxPages: 3, signal: sig, ttl: 0 });
+        if (again && again.users && again.users.length) recovered = again;
+      } catch (e) {}
+    }
+    if (recovered) { followingRes = recovered; pf = recovered.pages; fCount = recovered.users.length; }
+    else {
+      const err = new Error((T.errNoList || '无法读取你的关注列表（接口可能被限流），为免输出未去重的名单，本次已停止。请稍后重试。'));
+      err.userFacing = true;
+      throw err;
+    }
+  }
 
   const excludedIds = new Set(followingRes.users.map((u) => String(u.id)));
   const excludedHandles = new Set(followingRes.users.map((u) => String(u.screen_name || '').toLowerCase()).filter(Boolean));
