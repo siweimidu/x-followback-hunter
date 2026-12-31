@@ -773,6 +773,7 @@ function fetchProfileShared(handle, signal) {
   return raceWithSignal(p, signal);
 }
 
+let argsHandle = null;   // optional handle form for the retry chain
 async function fetchList(profileId, kind, { maxPages = 250, signal = null, onPage = null, ttl = CACHE_TTL.list } = {}) {
   let cursor = null;
   let pages = 0, hits = 0, fresh = 0;
@@ -788,11 +789,18 @@ async function fetchList(profileId, kind, { maxPages = 250, signal = null, onPag
     else {
       // A single failed page must not truncate the list: an incomplete following list means
       // already-followed accounts leak into the result. Retry the SAME cursor a few times first.
-      const _base = /^\d+$/.test(String(profileId)) ? ('/2/profile/id:' + profileId) : ('/2/profile/' + encodeURIComponent(String(profileId)));
+      // retry chain: id form -> handle form -> raw host -> CORS relays (apiGet rotates egress)
+      const pid = String(profileId || '');
+      const bases = [];
+      if (/^\d+$/.test(pid)) bases.push('/2/profile/id:' + pid);
+      if (argsHandle) bases.push('/2/profile/' + encodeURIComponent(argsHandle));
+      bases.push('/2/profile/' + encodeURIComponent(pid));
+      if (!bases.length) bases.push('/2/profile/' + encodeURIComponent(pid));
       let lastErr = null;
-      for (let attempt = 0; attempt < 4 && !d; attempt++) {
+      for (let attempt = 0; attempt < Math.max(4, bases.length * 2) && !d; attempt++) {
+        const base = bases[attempt % bases.length];
         try {
-          d = await apiGet(_base + '/' + kind, { params, signal, retries: attempt === 0 ? 4 : 6 });
+          d = await apiGet(base + '/' + kind, { params, signal, retries: attempt === 0 ? 4 : 6 });
         } catch (e) {
           lastErr = e;
           if (signal && signal.aborted) throw e;
@@ -1361,9 +1369,9 @@ let templatesPromise = null;
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetch('assets/dashboard-shell.html?v=20261231-r68').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
-    fetch('assets/dashboard.css?v=20261231-r68').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
-    fetch('assets/dashboard-runtime.js?v=20261231-r68').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
+    fetch('assets/dashboard-shell.html?v=20261231-r71').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
+    fetch('assets/dashboard.css?v=20261231-r71').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
+    fetch('assets/dashboard-runtime.js?v=20261231-r71').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }));
   return templatesPromise;
 }
@@ -1484,6 +1492,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
   const bigTarget = target > 5000;
   // Fast mode only trims hub sampling. The viewer's own following/followers are ALWAYS read in full:
   // a truncated list is exactly how already-followed accounts used to leak into the result.
+  argsHandle = myHandle;
   const followingMaxPages = Math.max(200, Math.ceil(followingCount / 50) + 10);
   const followersMaxPages = (!bigTarget && followerCount > 20000)
     ? 24
@@ -1867,6 +1876,33 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
     out.sort((a, b) => (b.score - a.score) || (b.followers - a.followers));
     return out;
   };
+
+  // widen the candidate pool by reading the following lists of more accounts you follow
+  let escalateRound = 0;
+  const escalatePool = async () => {
+    if (escalateRound >= 6) return false;
+    escalateRound++;
+    const seedList = (followingRes.users || []).filter((u) => {
+      const id = String(u.id);
+      return id && !launchedIds.has(id) && (u.following || 0) >= 200;
+    });
+    if (!seedList.length) return false;
+    const take = seedList.slice(0, 10);
+    let grew = false;
+    await Promise.all(take.map(async (h) => {
+      const id = String(h.id);
+      launchedIds.add(id);
+      try {
+        const r = await fetchList(id, 'following', { maxPages: 6, signal: sig });
+        if (r && r.users && r.users.length) {
+          const before = pool.size;
+          for (const u of r.users) if (u && u.id) pool.set(String(u.id), u);
+          if (pool.size > before) grew = true;
+        }
+      } catch (e) {}
+    }));
+    return grew;
+  };
   const eligibleCount = () => {
     const q = filterPool();
     return { q, a: q, n: q.length };
@@ -2003,7 +2039,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
   }
 
   // ---- selection: STRICT follow-back candidates only; never pad with unrelated accounts
-  const allEligible = lists.q;
+  let allEligible = lists.q;   // rebuilt when the fill-to-target loop escalates the pool
   if (!pool.size) {
     inner.abort();
     throw Object.assign(new Error('no pool'), { kind: 'nohubs' });
@@ -2071,15 +2107,30 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
           const c = todo[i++];
           const h = String(c.screen_name || '').toLowerCase();
           if (!h) { verified.set(h, null); continue; }
+          const idOf = String((c && c.id) || '');
           try {
-            const j = await apiGet('/2/profile/' + encodeURIComponent(h), { retries: 2, timeout: 15000 });
+            const path = idOf ? ('/2/profile/id:' + encodeURIComponent(idOf)) : ('/2/profile/' + encodeURIComponent(h));
+            const j = await apiGet(path, { retries: 2, timeout: 15000 });
             const u = (j && (j.user || j)) || null;
             verified.set(h, (u && u.id && u.suspended !== true && u.unavailable !== true) ? u : null);
           } catch (e) {
             const st = Number(e && (e.status || e.code)) || 0;
             // 404 / 410 = the account really is gone or frozen -> drop it.
             // 403 / 429 / 5xx = we were challenged or throttled, NOT proof of death -> retry, then keep.
-            if (st === 404 || st === 410) { verified.set(h, null); continue; }
+            if (st === 404 || st === 410) {
+              // confirm through the other lookup form: a single 404 can be a transient API quirk
+              let confirmedDead = true;
+              try {
+                const j3 = await apiGet('/2/profile/' + encodeURIComponent(h), { retries: 1, timeout: 12000 });
+                const u3 = (j3 && (j3.user || j3)) || null;
+                if (u3 && u3.id && u3.suspended !== true && u3.unavailable !== true) { verified.set(h, u3); confirmedDead = false; }
+              } catch (e3) {
+                const st3 = Number(e3 && (e3.status || e3.code)) || 0;
+                if (st3 !== 404 && st3 !== 410) confirmedDead = false;   // unverifiable -> keep
+              }
+              verified.set(h, confirmedDead ? null : 'unknown');
+              continue;
+            }
             let ok = false;
             for (let a = 0; a < 2; a++) {
               await sleep(600 + a * 900);
@@ -2116,7 +2167,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
     const kept = sel.filter((c) => { const ok = finish(c); if (!ok) lvDropped++; return ok; });
     sel.length = 0; for (const c of kept) sel.push(c);
     let guard = 0;
-    while (sel.length < target && guard++ < 8) {
+    while (sel.length < target && guard++ < 14) {
       const batch = [];
       for (const c of allEligible) {
         if (sel.length + batch.length >= target) break;
@@ -2125,12 +2176,56 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
         if (!k || seen.has(k) || deliveredHas(k)) continue;
         seen.add(k); batch.push(c);
       }
-      if (!batch.length) break;
+      if (!batch.length) {
+        // nothing left in the pool: widen the sampling — read following lists of more accounts you follow
+        const grown = await escalatePool();
+        if (!grown) break;
+        lists = eligibleCount(); allEligible = lists.q;
+        continue;
+      }
       await verifyBatch(batch);
       lvChecked += batch.length;
       for (const c of batch) { if (sel.length >= target) break; if (finish(c)) sel.push(c); else lvDropped++; }
     }
     app.liveness = { checked: lvChecked, dropped: lvDropped };
+
+    // FINAL UNIQUENESS: a renamed account can make two stale pool rows point at one live account, so
+    // after the live lookup we re-dedupe by id AND handle, and refill (verifying the refills) until the
+    // list is exactly `target` unique accounts or the sources are exhausted.
+    for (let round = 0; round < 10; round++) {
+      const iSeen = new Set(), hSeen = new Set(), uniq = [];
+      let removed = 0;
+      for (const c of sel) {
+        const cid = String(c.id || '');
+        const ch = String(c.screen_name || '').toLowerCase();
+        if (!cid || !ch || iSeen.has(cid) || hSeen.has(ch)) { removed++; continue; }
+        iSeen.add(cid); hSeen.add(ch); uniq.push(c);
+      }
+      if (removed) { sel.length = 0; for (const c of uniq) sel.push(c); }
+      if (!removed && sel.length >= target) break;
+      const need = target - sel.length;
+      if (need <= 0) break;
+      const batch = [];
+      for (const c of allEligible) {
+        if (batch.length >= need * 2) break;
+        if (isBlocked(c)) continue;
+        const cid = String(c.id || ''); const ch = String(c.screen_name || '').toLowerCase();
+        if (!cid || !ch || iSeen.has(cid) || hSeen.has(ch) || seen.has(ch) || deliveredHas(ch)) continue;
+        seen.add(ch); batch.push(c);
+      }
+      if (!batch.length) break;
+      await verifyBatch(batch);
+      let added = 0;
+      for (const c of batch) {
+        if (sel.length >= target) break;
+        if (!finish(c)) { lvDropped++; continue; }
+        const cid2 = String(c.id || ''), ch2 = String(c.screen_name || '').toLowerCase();
+        if (iSeen.has(cid2) || hSeen.has(ch2)) continue;
+        iSeen.add(cid2); hSeen.add(ch2); sel.push(c); added++;
+      }
+      if (!added) break;
+    }
+    app.liveness = { checked: lvChecked, dropped: lvDropped, unique: sel.length };
   }
   emit(4, 94, s4Key, { pool: pool.size, ok: allEligible.length, n: sel.length }, { source });
   await sleep(20);
