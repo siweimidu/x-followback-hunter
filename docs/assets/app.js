@@ -1447,9 +1447,9 @@ let templatesPromise = null;
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetch('assets/dashboard-shell.html?v=20261231-r75').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
-    fetch('assets/dashboard.css?v=20261231-r75').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
-    fetch('assets/dashboard-runtime.js?v=20261231-r75').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
+    fetch('assets/dashboard-shell.html?v=20261231-r76').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
+    fetch('assets/dashboard.css?v=20261231-r76').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
+    fetch('assets/dashboard-runtime.js?v=20261231-r76').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }));
   return templatesPromise;
 }
@@ -2411,8 +2411,15 @@ async function loadLedger() {
       if (lr && lr.ok) {
         live = true;
         const lj = await lr.json();
-        entries = (lj.entries || []).filter((e) => String(e.path || '').startsWith('ledger-'))
-          .sort((a, b) => parseInt(a.path.split('-')[1] || '0', 10) - parseInt(b.path.split('-')[1] || '0', 10));
+        entries = (lj.entries || []).filter((e) => {
+          const pa = String(e.path || '');
+          return pa.startsWith('ledger-') || pa.startsWith('u-');
+        }).sort((a, b) => {
+          const pa = String(a.path || ''), pb = String(b.path || '');
+          const an = pa.startsWith('u-') ? 1e9 : parseInt(pa.split('-')[1] || '0', 10);
+          const bn = pb.startsWith('u-') ? 1e9 : parseInt(pb.split('-')[1] || '0', 10);
+          return (an - bn) || pa.localeCompare(pb);
+        });
       }
       const zeroPayload = (zr && zr.ok) ? await zr.json().catch(() => null) : null;
       if (zeroPayload && Array.isArray(zeroPayload.users)) {
@@ -2450,27 +2457,22 @@ async function loadLedger() {
 async function persistLedgerUser(key) {
   if (!LEDGER.live || !LEDGER_WRITE_ENABLED) return;
   const user = LEDGER.users.get(key); if (!user) return;
-  let chunk = LEDGER.chunks.find((c) => c.users.has(key));
-  if (!chunk) {
-    chunk = LEDGER.chunks.find((c) => c.users.size < MANTLE.chunkSize && !c.isNew && c.publicRead);
-    if (!chunk) chunk = LEDGER.chunks.find((c) => c.users.size < MANTLE.chunkSize);
-    if (!chunk) {
-      let maxIdx = -1;
-      LEDGER.chunks.forEach((c) => { maxIdx = Math.max(maxIdx, parseInt(c.path.split('-')[1] || '0', 10)); });
-      chunk = { path: 'ledger-' + (maxIdx + 1), users: new Map(), isNew: true, publicRead: false };
-      LEDGER.chunks.push(chunk);
-    }
-  }
-  chunk.users.set(key, user);
-  const payload = { users: Array.from(chunk.users.values()).map((u) => ({ h: u.handle, n: u.name, a: u.avatar, u: u.uses, t: u.lastUsed })) };
+  // One MantleDB path per account: `u-<handle>`. Posting the whole ledger-N chunk meant two visitors
+  // writing at the same moment overwrote each other (accounts disappeared from the public stats).
+  const safe = String(key).replace(/[^a-z0-9_]/gi, '_').slice(0, 48);
+  const path = 'u-' + safe;
+  const payload = { users: [{ h: user.handle, n: user.name, a: user.avatar, u: user.uses, t: user.lastUsed }] };
   const headers = { 'Content-Type': 'application/json', 'X-Mantle-Key': MANTLE.key };
-  const res = await fetch(MANTLE.base + '/v2/' + MANTLE.ns + '/' + chunk.path, {
+  const res = await fetch(MANTLE.base + '/v2/' + MANTLE.ns + '/' + path, {
     method: 'POST', headers, body: JSON.stringify(payload)
   });
   if (!res.ok) throw new Error('ledger write ' + res.status);
+  let chunk = LEDGER.chunks.find((c) => c.path === path);
+  if (!chunk) { chunk = { path, users: new Map(), isNew: true, publicRead: false }; LEDGER.chunks.push(chunk); }
+  chunk.users.set(key, user);
   if (!chunk.publicRead) {
     try {
-      const vr = await fetch(MANTLE.base + '/v2/visibility/' + MANTLE.ns + '/' + chunk.path, {
+      const vr = await fetch(MANTLE.base + '/v2/visibility/' + MANTLE.ns + '/' + path, {
         method: 'PUT', headers: { 'Content-Type': 'application/json', 'X-Mantle-Key': MANTLE.key },
         body: JSON.stringify({ public_read: true })
       });
@@ -2495,7 +2497,7 @@ async function recordAccount(profile, inc = 1) {
   try { await persistLedgerUser(key); } catch (e) { /* repo sync catches up from next write */ }
 }
 
-const PROOF_SPHERE_MIN = 24;
+const PROOF_SPHERE_MIN = 10;   // the sphere renderer's own doc says >=10; 24 hid the sphere for small ledgers
 const PROOF_SPHERE_MAX = 86;
 const PROOF_STATE = { mode: null, raf: 0, cleanup: null, resize: null };
 
@@ -2586,7 +2588,7 @@ function hashColors(handle) {
   return { c1: 'hsl(22 ' + (32 + shift) + '% 88%)', c2: 'hsl(18 ' + (40 + shift) + '% 72%)' };
 }
 
-/* many accounts (≥10): a draggable, auto-rotating 3D sphere of unique avatars,
+/* accounts (≥10): a draggable, auto-rotating 3D sphere of unique avatars,
    with LogicalMatrix pinned at the glowing front-center. */
 function renderProofSphere(users, host, strip) {
   cleanupProof(); PROOF_STATE.mode = 'sphere';

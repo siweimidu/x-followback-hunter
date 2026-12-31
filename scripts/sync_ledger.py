@@ -47,7 +47,9 @@ def patch_inline_seed(doc):
 
 def main():
     listing = fetch_json(f"{BASE}/v2/list/{NS}")
-    entries = [e for e in (listing.get("entries") or []) if str(e.get("path", "")).startswith("ledger-")]
+    all_entries = listing.get("entries") or []
+    entries = [e for e in all_entries if str(e.get("path", "")).startswith("ledger-")]
+    per_user = [e for e in all_entries if str(e.get("path", "")).startswith("u-")]
     entries.sort(key=lambda e: int(str(e.get("path", "ledger-0")).split("-")[1] or 0))
     if not entries:
         print("no ledger entries; leaving snapshot untouched")
@@ -77,6 +79,35 @@ def main():
                     old["lastUsed"] = rec["lastUsed"]
                     old["name"] = rec["name"]
                     old["avatar"] = rec["avatar"]
+    # per-account records written by the browser (one path per handle) — merge with max(), never reset
+    for e in per_user:
+        try:
+            payload = fetch_json(f"{BASE}/v2/{NS}/{e['path']}")
+        except Exception:
+            continue
+        for raw in payload.get("users") or []:
+            handle = str(raw.get("h") or raw.get("handle") or "").strip().lstrip("@")
+            if not handle:
+                continue
+            key = handle.lower()
+            rec = {
+                "handle": handle,
+                "name": raw.get("n") or raw.get("name") or handle,
+                "avatar": raw.get("a") or raw.get("avatar") or f"https://unavatar.io/x/{handle}?fallback=false",
+                "uses": int(raw.get("u") if raw.get("u") is not None else raw.get("uses") or 0),
+                "lastUsed": int(raw.get("t") if raw.get("t") is not None else raw.get("lastUsed") or 0),
+            }
+            old = users.get(key)
+            if not old:
+                users[key] = rec
+            else:
+                if rec["uses"] > old["uses"]:
+                    old["uses"] = rec["uses"]
+                if rec["lastUsed"] >= old["lastUsed"]:
+                    old["lastUsed"] = rec["lastUsed"]
+                    old["name"] = rec["name"]
+                    old["avatar"] = rec["avatar"]
+
     ordered = sorted(users.values(), key=lambda u: (-u["uses"], -u["lastUsed"], u["handle"].lower()))
     total = sum(u["uses"] for u in ordered)
     doc = {
