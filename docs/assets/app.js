@@ -1297,9 +1297,9 @@ let templatesPromise = null;
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetch('assets/dashboard-shell.html?v=20261231-r57').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
-    fetch('assets/dashboard.css?v=20261231-r57').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
-    fetch('assets/dashboard-runtime.js?v=20261231-r57').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
+    fetch('assets/dashboard-shell.html?v=20261231-r58').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
+    fetch('assets/dashboard.css?v=20261231-r58').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
+    fetch('assets/dashboard-runtime.js?v=20261231-r58').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }));
   return templatesPromise;
 }
@@ -2607,6 +2607,30 @@ function applyLang(lang, persist) {
   const h1El = $('h1'); if (h1El) animateHeadline(h1El);
   const langLabel = $('#langLabel'); if (langLabel) langLabel.textContent = T.langName;
   const langBtn = $('#langBtn'); if (langBtn) langBtn.setAttribute('aria-label', T.langAria);
+  // ---- prefetch: as soon as a handle is typed, warm the following/followers cache in the background
+  // so the slow part (reading big lists) happens while the user is still setting options.
+  const handleEl = $('#handleInput');
+  if (handleEl) {
+    let pfTimer = null, pfDone = '';
+    const warm = async () => {
+      const raw = (handleEl.value || '').trim().replace(/^@+/, '');
+      if (!raw || raw.length < 2 || raw === pfDone) return;
+      pfDone = raw;
+      try {
+        const prof = await apiGet('/2/profile/' + encodeURIComponent(raw), { retries: 2 });
+        const u = (prof && (prof.user || prof)) || {};
+        const id = u.id ? String(u.id) : raw;
+        app.prefetchId = id;
+        app.prefetchProfile = u;
+        // low priority warm-up: discard results, they land in the IndexedDB cache for the real run
+        fetchList(id, 'following', { maxPages: 4 }).catch(() => {});
+        fetchList(id, 'followers', { maxPages: 4 }).catch(() => {});
+      } catch (e) {}
+    };
+    const schedule = () => { try { clearTimeout(pfTimer); } catch (e) {} pfTimer = setTimeout(warm, 700); };
+    handleEl.addEventListener('input', schedule);
+    handleEl.addEventListener('blur', schedule);
+  }
   const fastBtn = $('#fastToggle'); if (fastBtn) fastBtn.setAttribute('aria-label', (T.fastToggle || '') + ' — ' + (fastBtn.getAttribute('title') || ''));
   const proofStrip = $('#proofStrip'); if (proofStrip) proofStrip.dataset.hint = T.sphereHint || '';
   const proofHost = $('#proofAvatars'); if (proofHost) proofHost.dataset.hint = T.sphereHint || '';
