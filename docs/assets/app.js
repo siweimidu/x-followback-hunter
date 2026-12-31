@@ -1297,9 +1297,9 @@ let templatesPromise = null;
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetch('assets/dashboard-shell.html?v=20261231-r59').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
-    fetch('assets/dashboard.css?v=20261231-r59').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
-    fetch('assets/dashboard-runtime.js?v=20261231-r59').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
+    fetch('assets/dashboard-shell.html?v=20261231-r62').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
+    fetch('assets/dashboard.css?v=20261231-r62').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
+    fetch('assets/dashboard-runtime.js?v=20261231-r62').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }));
   return templatesPromise;
 }
@@ -1418,9 +1418,9 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
   const followingCount = Number(profile.following) || 0;
   const followerCount = Number(profile.followers) || 0;
   const bigTarget = target > 5000;
-  const fastMode = (document.getElementById('fastToggle') || {}).getAttribute ? document.getElementById('fastToggle').getAttribute('aria-checked') === 'true' : false;
-  const FAST_PAGES = 20; // ~1,000 most-recent relationships
-  const followingMaxPages = fastMode ? FAST_PAGES : Math.max(200, Math.ceil(followingCount / 50) + 10);
+  // Fast mode only trims hub sampling. The viewer's own following/followers are ALWAYS read in full:
+  // a truncated list is exactly how already-followed accounts used to leak into the result.
+  const followingMaxPages = Math.max(200, Math.ceil(followingCount / 50) + 10);
   const followersMaxPages = (!bigTarget && followerCount > 20000)
     ? 24
     : Math.min(bigTarget ? 800 : 200, Math.max(20, Math.ceil(followerCount / 50) + 3));
@@ -1616,7 +1616,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
     // so a small deficit is normal. Only re-walk when the gap is real, and stop at the first pass that
     // adds nothing new (fixpoint) — re-walking a fixed list was what made repeat runs slower than the first.
     const tol = Math.max(15, Math.ceil(expect * 0.03));
-    for (let pass = 0; pass < (fastMode ? 1 : 2); pass++) {
+    for (let pass = 0; pass < 2; pass++) {
       if (!(expect > 0)) break;
       const have0 = new Set(followingRes.users.map((u) => String(u.id)));
       if (have0.size >= expect - tol) break;
@@ -1738,7 +1738,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
     followersRes.users = uniqF;
     const expectF = Number((profile && profile.followers) || 0);
     const tolF = Math.max(15, Math.ceil(expectF * 0.03));
-    for (let pass = 0; pass < (fastMode ? 1 : 2); pass++) {
+    for (let pass = 0; pass < 2; pass++) {
       if (!(expectF > 0)) break;
       if (seenF.size >= expectF - tolF) break;
       let addedF = 0;
@@ -1944,12 +1944,25 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
   // ---- final gate: never emit an account the viewer already follows / is already followed by.
   // Runs on the finished list with the union exclusion set, then tops up to the requested count.
   {
-    const isBlocked = (c) => {
-      if (!c) return true;
-      const id = String(c.id || '');
-      const h = String(c.screen_name || '').toLowerCase();
-      return (excludedIds.has(id) || excludedHandles.has(h) || followerIds.has(id) || followerHandles.has(h));
-    };
+    // gate A — refresh the newest relationships with ttl 0: anything followed in the last few minutes
+    // (or changed since the cache was written) must also be excluded.
+    try {
+      const freshF = await fetchList(myId || myHandle, 'following', { maxPages: 3, signal: sig, ttl: 0 });
+      for (const u of (freshF.users || [])) { excludedIds.add(String(u.id)); const h = String(u.screen_name || '').toLowerCase(); if (h) excludedHandles.add(h); }
+    } catch (e) {}
+    try {
+      const freshG = await fetchList(myId || myHandle, 'followers', { maxPages: 3, signal: sig, ttl: 0 });
+      for (const u of (freshG.users || [])) { followerIds.add(String(u.id)); const h = String(u.screen_name || '').toLowerCase(); if (h) followerHandles.add(h); }
+    } catch (e) {}
+  }
+  const isBlocked = (c) => {
+    if (!c) return true;
+    const id = String(c.id || '');
+    const h = String(c.screen_name || '').toLowerCase();
+    return (excludedIds.has(id) || excludedHandles.has(h) || followerIds.has(id) || followerHandles.has(h));
+  };
+  {
+    // gate B — strip followed / following-me accounts, then top up from the remaining eligible pool
     for (let i = sel.length - 1; i >= 0; i--) if (isBlocked(sel[i])) sel.splice(i, 1);
     if (sel.length < target) {
       for (const c of allEligible) {
@@ -1959,6 +1972,61 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
         if (seen.has(k)) continue;
         seen.add(k); sel.push(c);
       }
+    }
+  }
+  {
+    // gate C — liveness, in rounds. Verify every candidate against the live profile endpoint; drop the
+    // frozen/deleted/renamed ones and refill from the remaining eligible pool, verifying the refills too.
+    // Nothing reaches the output unless it answered a live profile lookup in this run.
+    const verified = new Map();          // handle -> profile | null
+    const verifyBatch = async (arr) => {
+      const todo = arr.filter((c) => !verified.has(String(c.screen_name || '').toLowerCase()));
+      let i = 0;
+      const worker = async () => {
+        while (i < todo.length) {
+          const c = todo[i++];
+          const h = String(c.screen_name || '').toLowerCase();
+          if (!h) { verified.set(h, null); continue; }
+          try {
+            const j = await apiGet('/2/profile/' + encodeURIComponent(h), { retries: 1, timeout: 12000 });
+            const u = (j && (j.user || j)) || null;
+            verified.set(h, (u && u.id && u.suspended !== true && u.unavailable !== true) ? u : null);
+          } catch (e) {
+            const st = e && (e.status || e.code);
+            verified.set(h, (st === 404 || st === 410 || st === 403) ? null : 'unknown');
+          }
+        }
+      };
+      await Promise.all(new Array(Math.min(8, todo.length || 1)).fill(0).map(worker));
+    };
+    const finish = (c) => {
+      const h = String(c.screen_name || '').toLowerCase();
+      const v = verified.get(h);
+      if (v === null) return false;
+      if (v && typeof v === 'object') {
+        if (v.screen_name) c.screen_name = v.screen_name;
+        if (v.followers) c.followers = v.followers;
+        if (v.following) c.following = v.following;
+        if (v.avatar_url) c.avatar_url = v.avatar_url;
+      }
+      return true;
+    };
+    await verifyBatch(sel);
+    const kept = sel.filter(finish);
+    sel.length = 0; for (const c of kept) sel.push(c);
+    let guard = 0;
+    while (sel.length < target && guard++ < 8) {
+      const batch = [];
+      for (const c of allEligible) {
+        if (sel.length + batch.length >= target) break;
+        if (isBlocked(c)) continue;
+        const k = String(c.screen_name || '').toLowerCase();
+        if (!k || seen.has(k)) continue;
+        seen.add(k); batch.push(c);
+      }
+      if (!batch.length) break;
+      await verifyBatch(batch);
+      for (const c of batch) if (sel.length < target && finish(c)) sel.push(c);
     }
   }
   emit(4, 94, s4Key, { pool: pool.size, ok: allEligible.length, n: sel.length }, { source });
@@ -3048,22 +3116,6 @@ function bindUI() {
       try { localStorage.setItem('fbh_use_pool', app.usePool ? '1' : '0'); } catch (e) {}
     });
     syncPoolUI();
-  }
-  const fastBtn = $('#fastToggle');
-  if (fastBtn) {
-    try { if (localStorage.getItem('fbh_fast') === '1') fastBtn.setAttribute('aria-checked', 'true'); } catch (e) {}
-    const syncFast = () => {
-      const on = fastBtn.getAttribute('aria-checked') === 'true';
-      fastBtn.classList.toggle('on', on);
-      fastBtn.setAttribute('aria-label', (T.fastToggle || '') + ' — ' + (fastBtn.getAttribute('title') || ''));
-    };
-    syncFast();
-    fastBtn.addEventListener('click', () => {
-      const on = fastBtn.getAttribute('aria-checked') !== 'true';
-      fastBtn.setAttribute('aria-checked', on ? 'true' : 'false');
-      syncFast();
-      try { localStorage.setItem('fbh_fast', on ? '1' : '0'); } catch (e) {}
-    });
   }
   const regionBtn = $('#regionToggle');
   if (regionBtn) {
