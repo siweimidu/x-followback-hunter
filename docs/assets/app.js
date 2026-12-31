@@ -39,6 +39,7 @@ const I18N = {
     p1: '读取账号资料', p2: '读取你的关注 / 粉丝', p3: '从互关 hub 采样候选', p4: '筛选与打分', p5: '生成 HTML 看板与 CSV',
     s1: '正在确认 @{h} 的资料 …',
     s2: '已读关注 {pf} 页 · 粉丝 {pv} 页 · 关注 {f} 人 · 粉丝 {g} 人',
+    s2Reading: '正在读取你的关注 / 粉丝列表…',
     s3: '{hubs} 个互关 hub · 已读 {pages}/{total} 页 · 已收 {raw} 行',
     s4: '候选池 {pool} → 符合 {ok} 条 → 取前 {n} 条',
     s4Live: '实时接口抓取 {pool} 条 → 严格符合 {ok} 条 → 取前 {n} 条',
@@ -100,6 +101,7 @@ const I18N = {
     p1: '讀取帳號資料', p2: '讀取你的追蹤 / 粉絲', p3: '從互關 hub 取樣候選', p4: '篩選與評分', p5: '產生 HTML 看板與 CSV',
     s1: '正在確認 @{h} 的資料 …',
     s2: '已讀追蹤 {pf} 頁 · 粉絲 {pv} 頁 · 追蹤 {f} 人 · 粉絲 {g} 人',
+    s2Reading: '正在讀取你的追蹤 / 粉絲名單…',
     s3: '{hubs} 個互關 hub · 已讀 {pages}/{total} 頁 · 已收 {raw} 行',
     s4: '候選池 {pool} → 符合 {ok} 條 → 取前 {n} 條',
     s4Live: '即時介面抓取 {pool} 條 → 嚴格符合 {ok} 條 → 取前 {n} 條',
@@ -161,6 +163,7 @@ const I18N = {
     p1: 'Reading your profile', p2: 'Reading following / followers', p3: 'Sampling mutual-follow hubs', p4: 'Filtering & scoring', p5: 'Building HTML & CSV',
     s1: 'Checking @{h} …',
     s2: 'Following pages {pf} · Followers pages {pv} · {f} following · {g} followers',
+    s2Reading: 'Reading your following / followers list…',
     s3: '{hubs} mutual-follow hubs · {pages}/{total} pages · {raw} rows collected',
     s4: 'Pool {pool} → qualified {ok} → top {n}',
     s4Live: 'Live API fetched {pool} → strict qualified {ok} → top {n}',
@@ -222,6 +225,7 @@ const I18N = {
     p1: 'プロフィールを取得', p2: 'フォロー / フォロワーを取得', p3: '相互フォロー hub から候補を抽出', p4: 'フィルタとスコアリング', p5: 'HTML ダッシュボードと CSV を生成',
     s1: '@{h} のプロフィールを確認中 …',
     s2: 'フォロー {pf} ページ · フォロワー {pv} ページ · フォロー {f} 人 · フォロワー {g} 人',
+    s2Reading: 'フォロー / フォロワー一覧を読み込み中…',
     s3: '{hubs} 個の相互フォロー hub · {pages}/{total} ページ · {raw} 行取得',
     s4: '候補 {pool} → 条件一致 {ok} → 上位 {n}',
     s4Live: 'リアルタイム取得 {pool} 件 → 厳格一致 {ok} 件 → 上位 {n} 件',
@@ -283,6 +287,7 @@ const I18N = {
     p1: '프로필 읽는 중', p2: '팔로잉 / 팔로워 읽는 중', p3: '맞팔 허브에서 후보 샘플링', p4: '필터링 및 점수 계산', p5: 'HTML 대시보드 & CSV 생성',
     s1: '@{h} 프로필을 확인하는 중 …',
     s2: '팔로잉 {pf}페이지 · 팔로워 {pv}페이지 · 팔로잉 {f}명 · 팔로워 {g}명',
+    s2Reading: '팔로잉 / 팔로워 목록을 읽는 중…',
     s3: '맞팔 허브 {hubs}개 · {pages}/{total}페이지 · 수집 {raw}행',
     s4: '후보 {pool} → 조건 충족 {ok} → 상위 {n}',
     s4Live: '실시간 수집 {pool}건 → 엄격 일치 {ok}건 → 상위 {n}건',
@@ -344,6 +349,7 @@ const I18N = {
     p1: 'Đọc hồ sơ', p2: 'Đọc following / followers', p3: 'Lấy mẫu từ các hub follow-back', p4: 'Lọc & chấm điểm', p5: 'Tạo bảng HTML & CSV',
     s1: 'Đang kiểm tra hồ sơ @{h} …',
     s2: 'Following {pf} trang · Followers {pv} trang · {f} following · {g} followers',
+    s2Reading: 'Đang đọc danh sách following / followers…',
     s3: '{hubs} hub follow-back · {pages}/{total} trang · đã thu {raw} dòng',
     s4: 'Kho {pool} → đạt điều kiện {ok} → lấy top {n}',
     s4Live: 'Lấy trực tiếp {pool} → khớp nghiêm {ok} → lấy đầu {n}',
@@ -1285,9 +1291,9 @@ let templatesPromise = null;
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetch('assets/dashboard-shell.html?v=20261231-r52').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
-    fetch('assets/dashboard.css?v=20261231-r52').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
-    fetch('assets/dashboard-runtime.js?v=20261231-r52').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
+    fetch('assets/dashboard-shell.html?v=20261231-r53').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
+    fetch('assets/dashboard.css?v=20261231-r53').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
+    fetch('assets/dashboard-runtime.js?v=20261231-r53').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }));
   return templatesPromise;
 }
@@ -1418,8 +1424,8 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
   let hubCapPerHub = initPlan.pagesPerHub;
   let pf = 0, pv = 0, fCount = 0, gCount = 0, inPhase2 = true, phase3Active = false;
   const liveFollowerIds = new Set(), liveFollowerHandles = new Set();
-  const p2 = () => { if (inPhase2) emit(2, 10 + Math.min(34, (pf + pv) * 0.30), 's2', { pf, pv, f: fCount, g: gCount }); };
-  emit(2, 11, 's2', { pf: 0, pv: 0, f: 0, g: 0 });
+  const p2 = () => { if (!inPhase2) return; const reading = (pf === 0 && pv === 0); emit(2, 10 + Math.min(34, (pf + pv) * 0.30), reading ? 's2Reading' : 's2', reading ? {} : { pf, pv, f: fCount, g: gCount }); };
+  emit(2, 11, 's2Reading', {});
 
   const isHub = (u) => !!(u && u.id &&
     u.verification && u.verification.verified && !u.protected &&
@@ -1495,7 +1501,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
             (e) => ({ ok: true, v: { users: unionRows([], creatorSnap.followers), pages: 0, partial: 1 } }));
     followersSafe = followSnapP;
     followersSafe.then((r) => { followersResult = r; });
-    emit(2, 44, 's2', { pf: 0, pv: 0, f: 0, g: 0 });
+    emit(2, 44, 's2Reading', {});
   } else {
     // even when the profile endpoint failed (some handles 404 there), fetch lists by handle directly
     const listId = myId || myHandle;
