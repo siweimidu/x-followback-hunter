@@ -41,6 +41,9 @@ const I18N = {
     s1: '正在确认 @{h} 的资料 …',
     s2: '已读关注 {pf} 页 · 粉丝 {pv} 页 · 关注 {f} 人 · 粉丝 {g} 人',
     s2Reading: '正在读取你的关注 / 粉丝列表…',
+    auditPrefix: '已逐个实时核验',
+    auditChecked: '个账号，剔除',
+    auditDropped: '个已冻结/注销账号',
     s3: '{hubs} 个互关 hub · 已读 {pages}/{total} 页 · 已收 {raw} 行',
     s4: '候选池 {pool} → 符合 {ok} 条 → 取前 {n} 条',
     s4Live: '实时接口抓取 {pool} 条 → 严格符合 {ok} 条 → 取前 {n} 条',
@@ -104,6 +107,9 @@ const I18N = {
     s1: '正在確認 @{h} 的資料 …',
     s2: '已讀追蹤 {pf} 頁 · 粉絲 {pv} 頁 · 追蹤 {f} 人 · 粉絲 {g} 人',
     s2Reading: '正在讀取你的追蹤 / 粉絲名單…',
+    auditPrefix: '已逐個即時核驗',
+    auditChecked: '個帳號，剔除',
+    auditDropped: '個已凍結/註銷帳號',
     s3: '{hubs} 個互關 hub · 已讀 {pages}/{total} 頁 · 已收 {raw} 行',
     s4: '候選池 {pool} → 符合 {ok} 條 → 取前 {n} 條',
     s4Live: '即時介面抓取 {pool} 條 → 嚴格符合 {ok} 條 → 取前 {n} 條',
@@ -167,6 +173,9 @@ const I18N = {
     s1: 'Checking @{h} …',
     s2: 'Following pages {pf} · Followers pages {pv} · {f} following · {g} followers',
     s2Reading: 'Reading your following / followers list…',
+    auditPrefix: 'Verified',
+    auditChecked: 'accounts live, removed',
+    auditDropped: 'frozen/deleted',
     s3: '{hubs} mutual-follow hubs · {pages}/{total} pages · {raw} rows collected',
     s4: 'Pool {pool} → qualified {ok} → top {n}',
     s4Live: 'Live API fetched {pool} → strict qualified {ok} → top {n}',
@@ -230,6 +239,9 @@ const I18N = {
     s1: '@{h} のプロフィールを確認中 …',
     s2: 'フォロー {pf} ページ · フォロワー {pv} ページ · フォロー {f} 人 · フォロワー {g} 人',
     s2Reading: 'フォロー / フォロワー一覧を読み込み中…',
+    auditPrefix: 'リアルタイム検証',
+    auditChecked: '件、除外',
+    auditDropped: '件の凍結/削除済み',
     s3: '{hubs} 個の相互フォロー hub · {pages}/{total} ページ · {raw} 行取得',
     s4: '候補 {pool} → 条件一致 {ok} → 上位 {n}',
     s4Live: 'リアルタイム取得 {pool} 件 → 厳格一致 {ok} 件 → 上位 {n} 件',
@@ -293,6 +305,9 @@ const I18N = {
     s1: '@{h} 프로필을 확인하는 중 …',
     s2: '팔로잉 {pf}페이지 · 팔로워 {pv}페이지 · 팔로잉 {f}명 · 팔로워 {g}명',
     s2Reading: '팔로잉 / 팔로워 목록을 읽는 중…',
+    auditPrefix: '실시간 검증',
+    auditChecked: '개, 제거',
+    auditDropped: '개 동결/삭제 계정',
     s3: '맞팔 허브 {hubs}개 · {pages}/{total}페이지 · 수집 {raw}행',
     s4: '후보 {pool} → 조건 충족 {ok} → 상위 {n}',
     s4Live: '실시간 수집 {pool}건 → 엄격 일치 {ok}건 → 상위 {n}건',
@@ -356,6 +371,9 @@ const I18N = {
     s1: 'Đang kiểm tra hồ sơ @{h} …',
     s2: 'Following {pf} trang · Followers {pv} trang · {f} following · {g} followers',
     s2Reading: 'Đang đọc danh sách following / followers…',
+    auditPrefix: 'Đã kiểm tra',
+    auditChecked: 'tài khoản, loại bỏ',
+    auditDropped: 'tài khoản bị đóng băng/xóa',
     s3: '{hubs} hub follow-back · {pages}/{total} trang · đã thu {raw} dòng',
     s4: 'Kho {pool} → đạt điều kiện {ok} → lấy top {n}',
     s4Live: 'Lấy trực tiếp {pool} → khớp nghiêm {ok} → lấy đầu {n}',
@@ -1297,9 +1315,9 @@ let templatesPromise = null;
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetch('assets/dashboard-shell.html?v=20261231-r62').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
-    fetch('assets/dashboard.css?v=20261231-r62').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
-    fetch('assets/dashboard-runtime.js?v=20261231-r62').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
+    fetch('assets/dashboard-shell.html?v=20261231-r64').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
+    fetch('assets/dashboard.css?v=20261231-r64').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
+    fetch('assets/dashboard-runtime.js?v=20261231-r64').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }));
   return templatesPromise;
 }
@@ -1979,6 +1997,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
     // frozen/deleted/renamed ones and refill from the remaining eligible pool, verifying the refills too.
     // Nothing reaches the output unless it answered a live profile lookup in this run.
     const verified = new Map();          // handle -> profile | null
+    let lvChecked = 0, lvDropped = 0;
     const verifyBatch = async (arr) => {
       const todo = arr.filter((c) => !verified.has(String(c.screen_name || '').toLowerCase()));
       let i = 0;
@@ -1988,12 +2007,28 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
           const h = String(c.screen_name || '').toLowerCase();
           if (!h) { verified.set(h, null); continue; }
           try {
-            const j = await apiGet('/2/profile/' + encodeURIComponent(h), { retries: 1, timeout: 12000 });
+            const j = await apiGet('/2/profile/' + encodeURIComponent(h), { retries: 2, timeout: 15000 });
             const u = (j && (j.user || j)) || null;
             verified.set(h, (u && u.id && u.suspended !== true && u.unavailable !== true) ? u : null);
           } catch (e) {
-            const st = e && (e.status || e.code);
-            verified.set(h, (st === 404 || st === 410 || st === 403) ? null : 'unknown');
+            const st = Number(e && (e.status || e.code)) || 0;
+            // 404 / 410 = the account really is gone or frozen -> drop it.
+            // 403 / 429 / 5xx = we were challenged or throttled, NOT proof of death -> retry, then keep.
+            if (st === 404 || st === 410) { verified.set(h, null); continue; }
+            let ok = false;
+            for (let a = 0; a < 2; a++) {
+              await sleep(600 + a * 900);
+              try {
+                const j2 = await apiGet('/2/profile/' + encodeURIComponent(h), { retries: 1, timeout: 15000 });
+                const u2 = (j2 && (j2.user || j2)) || null;
+                if (u2 && u2.id) { verified.set(h, (u2.suspended === true || u2.unavailable === true) ? null : u2); ok = true; break; }
+                verified.set(h, null); ok = true; break;
+              } catch (e2) {
+                const st2 = Number(e2 && (e2.status || e2.code)) || 0;
+                if (st2 === 404 || st2 === 410) { verified.set(h, null); ok = true; break; }
+              }
+            }
+            if (!ok) verified.set(h, 'unknown');   // keep: unverifiable is not the same as frozen
           }
         }
       };
@@ -2012,7 +2047,8 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
       return true;
     };
     await verifyBatch(sel);
-    const kept = sel.filter(finish);
+    lvChecked += sel.length;
+    const kept = sel.filter((c) => { const ok = finish(c); if (!ok) lvDropped++; return ok; });
     sel.length = 0; for (const c of kept) sel.push(c);
     let guard = 0;
     while (sel.length < target && guard++ < 8) {
@@ -2026,7 +2062,8 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
       }
       if (!batch.length) break;
       await verifyBatch(batch);
-      for (const c of batch) if (sel.length < target && finish(c)) sel.push(c);
+      lvChecked += batch.length;
+      for (const c of batch) { if (sel.length >= target) break; if (finish(c)) sel.push(c); else lvDropped++; }
     }
   }
   emit(4, 94, s4Key, { pool: pool.size, ok: allEligible.length, n: sel.length }, { source });
@@ -2866,6 +2903,12 @@ function refreshResultTexts() {
   const n = res.sel.length;
   const titleEl = $('#resTitle'); if (titleEl) { titleEl.innerHTML = T.resultTitle.replace('{n}', '<b>' + fmt(n) + '</b>'); animateHeadline(titleEl); }
   const subEl = $('#resSub'); if (subEl) subEl.textContent = T.resultSub;
+  const lv = app.liveness || null;
+  const lvEl = $('#resAudit');
+  if (lvEl) {
+    if (lv && lv.checked) { lvEl.hidden = false; lvEl.textContent = (T.auditPrefix || '已逐个实时核验') + ' ' + lv.checked + ' ' + (T.auditChecked || '个账号，剔除') + ' ' + lv.dropped + ' ' + (T.auditDropped || '个已冻结/注销账号'); }
+    else { lvEl.hidden = true; lvEl.textContent = ''; }
+  }
   const srcEl = $('#resSource');
   if (srcEl) { const stxt = sourceText(res.source); srcEl.textContent = stxt; srcEl.hidden = !stxt; }
   const timeEl = $('#resTime');

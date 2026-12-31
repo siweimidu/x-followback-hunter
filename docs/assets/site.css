@@ -705,3 +705,7 @@ html[lang="ko"] h1{min-height:clamp(90px,6.1vw,95px);display:flex;align-items:ce
   .res-head{gap:10px;}
   .toast{left:12px;right:12px;bottom:14px;transform:none;max-width:none;text-align:center;}
 }
+
+.res-audit{margin:6px 0 0;font-size:12.5px;line-height:1.5;color:#5c7a5c;background:rgba(70,140,90,.08);
+  border:1px solid rgba(70,140,90,.22);border-radius:10px;padding:7px 11px;display:inline-block;max-width:100%;}
+.res-audit[hidden]{display:none;}
