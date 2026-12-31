@@ -697,3 +697,11 @@ html[lang="ko"] h1{min-height:clamp(90px,6.1vw,95px);display:flex;align-items:ce
 .foot-star:hover{background:var(--brand-600,#b0562f);color:#fff;transform:translateY(-1px);}
 .foot-star svg{width:13px;height:13px;fill:currentColor;flex:none;}
 @media (max-width:560px){ .foot-star{height:36px;font-size:12.5px;} }
+
+/* phone: the result headline is capped so it can never overflow the card, on any device */
+@media (max-width:560px){
+  .res-title{font-size:clamp(24px,7.2vw,30px) !important;line-height:1.2 !important;letter-spacing:-.01em;}
+  .res-title b{font-size:1em;}
+  .res-head{gap:10px;}
+  .toast{left:12px;right:12px;bottom:14px;transform:none;max-width:none;text-align:center;}
+}
