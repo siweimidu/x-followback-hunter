@@ -1573,9 +1573,9 @@ async function fetchTextRetry(url, label, tries = 4) {
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetchTextRetry('assets/dashboard-shell.html?v=20270102-r97', 'shell'),
-    fetchTextRetry('assets/dashboard.css?v=20270102-r97', 'css'),
-    fetchTextRetry('assets/dashboard-runtime.js?v=20270102-r97', 'runtime')
+    fetchTextRetry('assets/dashboard-shell.html?v=20270102-r98', 'shell'),
+    fetchTextRetry('assets/dashboard.css?v=20270102-r98', 'css'),
+    fetchTextRetry('assets/dashboard-runtime.js?v=20270102-r98', 'runtime')
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }))
     .catch((e) => { templatesPromise = null; throw e; });
   return templatesPromise;
@@ -2551,6 +2551,49 @@ const LEDGER = { loading: null, loaded: false, live: false, demo: false, chunks:
 // localhost / file previews never pollute the public ledger; only the deployed GitHub Pages site writes
 const LEDGER_WRITE_ENABLED = !(location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || new URLSearchParams(location.search).has('noLedgerWrite'));
 
+// ---- every handle that enters a run must be recorded (even when the run later fails) ----
+const INPUT_RECORDED = new Set();
+function noteHandleUsed(handle, profile) {
+  try {
+    const h = String(handle || '').replace(/^@+/, '').trim();
+    if (!h || h.length < 2) return;
+    const k = h.toLowerCase();
+    if (INPUT_RECORDED.has(k)) return;
+    INPUT_RECORDED.add(k);
+    const prof = profile && profile.screen_name ? profile : { screen_name: h };
+    recordAccount(prof, 1).catch(function () {});
+  } catch (e) {}
+}
+const LEDGER_PENDING_KEY = 'fbh_pending_ledger';
+function pendingLedgerAdd(rec) {
+  try {
+    const arr = JSON.parse(localStorage.getItem(LEDGER_PENDING_KEY) || '[]');
+    arr.push(rec);
+    localStorage.setItem(LEDGER_PENDING_KEY, JSON.stringify(arr.slice(-200)));
+  } catch (e) {}
+}
+async function flushPendingLedger() {
+  if (!LEDGER_WRITE_ENABLED) return;
+  try {
+    const arr = JSON.parse(localStorage.getItem(LEDGER_PENDING_KEY) || '[]');
+    if (!arr.length) return;
+    const left = [];
+    for (const rec of arr) {
+      const key = String(rec.h || '').toLowerCase();
+      if (!key) continue;
+      const path = 'u-' + key.replace(/[^a-z0-9_]/gi, '_').slice(0, 48);
+      try {
+        const r = await fetch(MANTLE.base + '/v2/' + MANTLE.ns + '/' + path, {
+          method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Mantle-Key': MANTLE.key },
+          body: JSON.stringify({ users: [rec] })
+        });
+        if (!r.ok) left.push(rec);
+      } catch (e) { left.push(rec); }
+    }
+    localStorage.setItem(LEDGER_PENDING_KEY, JSON.stringify(left));
+  } catch (e) {}
+}
+
 // ---- submit the produced list as candidate-pool material (daily job validates + merges) ----
 function submitListToPool(list) {
   try {
@@ -2676,10 +2719,19 @@ async function persistLedgerUser(key) {
   const path = 'u-' + safe;
   const payload = { users: [{ h: user.handle, n: user.name, a: user.avatar, u: user.uses, t: user.lastUsed }] };
   const headers = { 'Content-Type': 'application/json', 'X-Mantle-Key': MANTLE.key };
-  const res = await fetch(MANTLE.base + '/v2/' + MANTLE.ns + '/' + path, {
-    method: 'POST', headers, body: JSON.stringify(payload)
-  });
-  if (!res.ok) throw new Error('ledger write ' + res.status);
+  let res = null;
+  try {
+    res = await fetch(MANTLE.base + '/v2/' + MANTLE.ns + '/' + path, {
+      method: 'POST', headers, body: JSON.stringify(payload)
+    });
+  } catch (e) {
+    pendingLedgerAdd({ h: user.handle, n: user.name, a: user.avatar, u: user.uses, t: user.lastUsed });
+    throw e;
+  }
+  if (!res.ok) {
+    pendingLedgerAdd({ h: user.handle, n: user.name, a: user.avatar, u: user.uses, t: user.lastUsed });
+    throw new Error('ledger write ' + res.status);
+  }
   let chunk = LEDGER.chunks.find((c) => c.path === path);
   if (!chunk) { chunk = { path, users: new Map(), isNew: true, publicRead: false }; LEDGER.chunks.push(chunk); }
   chunk.users.set(key, user);
@@ -3186,10 +3238,11 @@ function applyLang(lang, persist) {
         const id = u.id ? String(u.id) : raw;
         app.prefetchId = id;
         app.prefetchProfile = u;
+        try { noteHandleUsed(raw, (u && u.id) ? { screen_name: u.screen_name || raw, name: u.name || raw, avatar_url: u.avatar_url || '' } : null); } catch (e) {}
         // full background warm-up: walk both lists page by page; every page lands in the IndexedDB
         // cache under a stable key, so a later run (or a reload) picks up where this left off.
         if (typeof warmLists === 'function') warmLists(id);
-      } catch (e) {}
+      } catch (e) { try { noteHandleUsed(raw); } catch (e2) {} }
     };
     const schedule = () => { try { clearTimeout(pfTimer); } catch (e) {} pfTimer = setTimeout(warm, 700); };
     handleEl.addEventListener('input', schedule);
@@ -3609,6 +3662,7 @@ async function startRun() {
   if (!Number.isInteger(target) || target < 1 || target > 200000) { showFormError(T.errorCount); shakeFinder(); return; }
   hideFormError();
   if (ensureHandlePreview) ensureHandlePreview(handle);
+  try { noteHandleUsed(handle); } catch (e) {}
 
   app.running = true;
   app.controller = new AbortController();
@@ -4085,6 +4139,7 @@ function initScrollBar() {
 const initialLang = detectLang();
 applyLang(initialLang, false);
 bindUI();
+try { flushPendingLedger(); } catch (e) {}
 initViewer();
 initHandlePreview();
 initPointerFeel();
