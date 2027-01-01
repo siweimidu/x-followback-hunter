@@ -959,7 +959,7 @@ async function fetchList(profileId, kind, { maxPages = 250, signal = null, onPag
   let cursor = null;
   let pages = 0, hits = 0, fresh = 0;
   const users = [];
-  let partial = 0;
+  let partial = 0, reachedEnd = false;
   const stableKey = (c) => {
     // cursor is "a|b": a is stable for a page position, b is a per-run session token -> key on a
     if (!c) return 'start';
@@ -1012,9 +1012,9 @@ async function fetchList(profileId, kind, { maxPages = 250, signal = null, onPag
     pages++;
     cursor = d.cursor ? d.cursor.bottom : null;
     if (onPage) onPage(pages, users.length, res.length, hit, res);
-    if (!res.length || !cursor) break;
+    if (!res.length || !cursor) { reachedEnd = true; break; }
   }
-  return { users, pages, partial, hits, fresh };
+  return { users, pages, partial, hits, fresh, complete: reachedEnd };
 }
 
 /* =====================================================================
@@ -1928,7 +1928,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
     const expectT = Number((profile && profile.following) || 0);
     const tolT = Math.max(15, Math.ceil(expectT * 0.03));
     const cutT = ((DEADLINE && DEADLINE()) ? true : false) || ((followingRes.partial || 0) > 0);
-    if (!fastMode && expectT > 0 && cutT && followingRes.users.length < expectT - tolT) {
+    if (!fastMode && expectT > 0 && cutT && followingRes.users.length < expectT - tolT && followingRes.complete !== true) {
       degraded = (T.degradedCutoff || '本次运行到达时间上限，关注列表只读到 {got}/{want}（已缓存，下次会更快）。名单可能漏掉一部分已关注账号，请再跑一次确认。')
         .replace('{got}', String(followingRes.users.length)).replace('{want}', String(expectT));
     }
@@ -2071,7 +2071,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
     const expectG = Number((profile && profile.followers) || 0);
     const tolG = Math.max(15, Math.ceil(expectG * 0.03));
     const cutG = ((DEADLINE && DEADLINE()) ? true : false) || ((followersRes.partial || 0) > 0);
-    if (!fastMode && !degraded && expectG > 0 && cutG && followersRes.users.length < expectG - tolG) {
+    if (!fastMode && !degraded && expectG > 0 && cutG && followersRes.users.length < expectG - tolG && followersRes.complete !== true) {
       degraded = (T.degradedCutoff || '本次运行到达时间上限，关注列表只读到 {got}/{want}（已缓存，下次会更快）。名单可能漏掉一部分已关注账号，请再跑一次确认。')
         .replace('{got}', String(followersRes.users.length)).replace('{want}', String(expectG));
     }
@@ -2276,7 +2276,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
   if (!fastMode) {
     const expectH = Number((profile && profile.following) || 0);
     const tolH = Math.max(15, Math.ceil(expectH * 0.03));
-    if (expectH > 0 && followingRes.users.length < expectH - tolH) {
+    if (expectH > 0 && followingRes.users.length < expectH - tolH && followingRes.complete !== true) {
       const e = new Error('following list incomplete: ' + followingRes.users.length + '/' + expectH);
       e.kind = 'followingIncomplete';
       e.got = followingRes.users.length; e.want = expectH;
@@ -2286,7 +2286,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
   if (!fastMode) {
     const expectG = Number((profile && profile.followers) || 0);
     const tolG = Math.max(15, Math.ceil(expectG * 0.03));
-    if (expectG > 0 && followersRes.users.length < expectG - tolG) {
+    if (expectG > 0 && followersRes.users.length < expectG - tolG && followersRes.complete !== true) {
       const e = new Error('followers list incomplete: ' + followersRes.users.length + '/' + expectG);
       e.kind = 'followersIncomplete';
       e.got = followersRes.users.length; e.want = expectG;
