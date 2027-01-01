@@ -19,9 +19,16 @@ NS = "fbh-siweimidu-26x12x26"
 
 
 def fetch_json(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "fbh-ledger-sync/1.0", "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.loads(r.read().decode("utf-8"))
+    last = None
+    for attempt in range(4):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "fbh-ledger-sync/1.0", "Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=45) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except Exception as e:
+            last = e
+            time.sleep(1.5 * (attempt + 1))
+    raise last
 
 
 def patch_inline_seed(doc):

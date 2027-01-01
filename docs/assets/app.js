@@ -1559,13 +1559,25 @@ function buildCSV(sel, lang) {
 
 
 let templatesPromise = null;
+async function fetchTextRetry(url, label, tries = 4) {
+  let err = null;
+  for (let i = 0; i < tries; i++) {
+    try {
+      const r = await fetch(url, { cache: 'no-store' });
+      if (!r.ok) throw new Error(label + ' ' + r.status);
+      return await r.text();
+    } catch (e) { err = e; await new Promise((res) => setTimeout(res, 500 * (i + 1))); }
+  }
+  throw err || new Error(label);
+}
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetch('assets/dashboard-shell.html?v=20270101-r77').then((r) => { if (!r.ok) throw new Error('shell'); return r.text(); }),
-    fetch('assets/dashboard.css?v=20270101-r77').then((r) => { if (!r.ok) throw new Error('css'); return r.text(); }),
-    fetch('assets/dashboard-runtime.js?v=20270101-r77').then((r) => { if (!r.ok) throw new Error('runtime'); return r.text(); })
-  ]).then(([shell, css, runtime]) => ({ shell, css, runtime }));
+    fetchTextRetry('assets/dashboard-shell.html?v=20270102-r95', 'shell'),
+    fetchTextRetry('assets/dashboard.css?v=20270102-r95', 'css'),
+    fetchTextRetry('assets/dashboard-runtime.js?v=20270102-r95', 'runtime')
+  ]).then(([shell, css, runtime]) => ({ shell, css, runtime }))
+    .catch((e) => { templatesPromise = null; throw e; });
   return templatesPromise;
 }
 
