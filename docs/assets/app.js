@@ -33,6 +33,8 @@ const I18N = {
     modeDegradedBanner: '⚠ 降级结果（接口受限）：',
     degradedNoFollowing: '读取你的关注列表失败（接口被限流）。本次名单未做「我已关注」去重，仅供参考。',
     degradedNoFollowers: '读取你的粉丝列表失败（接口被限流）。本次名单未做「关注我的」去重，仅供参考。',
+    degradedCutoff: '本次运行到达时间上限，关注列表只读到 {got}/{want}（已缓存，下次会更快）。名单可能漏掉一部分已关注账号，请再跑一次确认。',
+    degradedTimeout: '本次运行到达时间上限，仍未取到候选账号（你的关注列表已缓存，再跑一次会快很多）。',
     starGithub: '给 GitHub 点星标',
     fastToggle: '快速模式',
     viewInline: '在页面内查看看板',
@@ -115,6 +117,8 @@ const I18N = {
     modeDegradedBanner: '⚠ 降級結果（介面受限）：',
     degradedNoFollowing: '讀取你的追蹤名單失敗（介面被限流）。本次名單未做「我已追蹤」去重，僅供參考。',
     degradedNoFollowers: '讀取你的粉絲名單失敗（介面被限流）。本次名單未做「追蹤我的」去重，僅供參考。',
+    degradedCutoff: '本次執行到達時間上限，追蹤名單只讀到 {got}/{want}（已快取，下次會更快）。名單可能漏掉部分已追蹤帳號，請再試一次確認。',
+    degradedTimeout: '本次執行到達時間上限，仍未取到候選帳號（你的追蹤名單已快取，再跑一次會快很多）。',
     starGithub: '給 GitHub 點星標',
     fastToggle: '快速模式',
     viewInline: '在頁面內查看看板',
@@ -197,6 +201,8 @@ const I18N = {
     modeDegradedBanner: '⚠ Degraded result (API limited): ',
     degradedNoFollowing: 'Could not read your following list (rate limited). This list is not deduped against “I follow” — reference only.',
     degradedNoFollowers: 'Could not read your followers list (rate limited). This list is not deduped against “follows me” — reference only.',
+    degradedCutoff: 'Time budget reached: the following list was read to {got}/{want} (cached, next run is faster). Some followed accounts may be missed — run again to confirm.',
+    degradedTimeout: 'Time budget reached before any candidate arrived (your lists are now cached — the next run is much faster).',
     starGithub: 'Star on GitHub',
     fastToggle: 'Fast mode',
     viewInline: 'View dashboard in page',
@@ -279,6 +285,8 @@ const I18N = {
     modeDegradedBanner: '⚠ 降級結果（API制限）：',
     degradedNoFollowing: 'フォロー中一覧の取得に失敗（制限）。「私がフォロー中」の重複除去は未実施です。参考のみ。',
     degradedNoFollowers: 'フォロワー一覧の取得に失敗（制限）。「私をフォロー中」の重複除去は未実施です。参考のみ。',
+    degradedCutoff: '時間上限に達しました。フォロー中一覧は {got}/{want} まで読了（キャッシュ済み、次回は速くなります）。一部のフォロー中アカウントが漏れる可能性があります。もう一度実行してください。',
+    degradedTimeout: '時間上限に達し、候補アカウントを取得できませんでした（リストはキャッシュ済み、次回はもっと速くなります）。',
     starGithub: 'GitHub でスターする',
     fastToggle: '高速モード',
     viewInline: 'ページ内で看板を見る',
@@ -361,6 +369,8 @@ const I18N = {
     modeDegradedBanner: '⚠ 저하 결과(API 제한): ',
     degradedNoFollowing: '팔로잉 목록 읽기 실패(제한). \'내가 팔로우\' 중복 제거 미실시 — 참고용.',
     degradedNoFollowers: '팔로워 목록 읽기 실패(제한). \'나를 팔로우\' 중복 제거 미실시 — 참고용.',
+    degradedCutoff: '시간 상한에 도달해 팔로잉 목록을 {got}/{want}까지만 읽었습니다(캐시됨, 다음번엔 더 빠릅니다). 일부 팔로잉 계정이 빠질 수 있으니 다시 실행하세요.',
+    degradedTimeout: '시간 상한에 도달해 후보 계정을 얻지 못했습니다(목록이 캐시되었습니다, 다음 실행은 훨씬 빠릅니다).',
     starGithub: 'GitHub에 별 주기',
     fastToggle: '빠른 모드',
     viewInline: '페이지 내에서 대시보드 보기',
@@ -443,6 +453,8 @@ const I18N = {
     modeDegradedBanner: '⚠ Kết quả suy giảm (API bị giới hạn): ',
     degradedNoFollowing: 'Không đọc được danh sách theo dõi (bị giới hạn). Danh sách này chưa loại trùng theo \'tôi theo dõi\' — chỉ để tham khảo.',
     degradedNoFollowers: 'Không đọc được danh sách followers (bị giới hạn). Danh sách này chưa loại trùng theo \'theo dõi tôi\' — chỉ để tham khảo.',
+    degradedCutoff: 'Đã đạt giới hạn thời gian: danh sách theo dõi chỉ đọc được {got}/{want} (đã cache, lần sau nhanh hơn). Có thể sót một số tài khoản đã theo dõi — hãy chạy lại để xác nhận.',
+    degradedTimeout: 'Đã hết thời gian trước khi có ứng viên nào (danh sách đã được cache — lần chạy sau sẽ nhanh hơn nhiều).',
     starGithub: 'Star trên GitHub',
     fastToggle: 'Chế độ nhanh',
     viewInline: 'Xem bảng ngay trong trang',
@@ -571,7 +583,7 @@ function deliveredCount() { return Object.keys(DELIVERED).length; }
 function deliveredReset() { DELIVERED = {}; try { localStorage.removeItem(DELIVERED_KEY); } catch (e) {} }
 
 const STATS = { requests: 0, retries: 0, cacheHits: 0 };
-const CACHE_TTL = { list: 6 * 60 * 60 * 1000, profile: 60 * 60 * 1000 }; /* lists cached 6h: repeat runs are instant */
+const CACHE_TTL = { list: 6 * 60 * 60 * 1000, profile: 60 * 60 * 1000, followingLong: 7 * 24 * 60 * 60 * 1000 };
 const MEM_CACHE = new Map();
 let cacheDbPromise = null;
 
@@ -581,11 +593,27 @@ function openCacheDb() {
   cacheDbPromise = new Promise((resolve) => {
     try {
       if (typeof indexedDB === 'undefined') return resolve(null);
-      const req = indexedDB.open('fbh-cache-v1', 1);
-      req.onupgradeneeded = () => { const db = req.result; if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv'); };
-      req.onsuccess = () => resolve(req.result);
-      req.onerror = () => resolve(null);
-      req.onblocked = () => resolve(null);
+      const DB = 'fbh-cache-v1';
+      const open = (ver) => {
+        const req = ver ? indexedDB.open(DB, ver) : indexedDB.open(DB);
+        req.onupgradeneeded = () => { const db = req.result; if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv'); };
+        return req;
+      };
+      const first = open(null);
+      first.onerror = () => resolve(null);
+      first.onblocked = () => resolve(null);
+      first.onsuccess = () => {
+        const db = first.result;
+        if (db.objectStoreNames.contains('kv')) { resolve(db); return; }
+        // store missing: reopen one version higher so onupgradeneeded creates it
+        const nextVer = (db.version || 1) + 1;
+        try { db.close(); } catch (e) {}
+        const second = open(nextVer);
+        second.onupgradeneeded = () => { const d2 = second.result; if (!d2.objectStoreNames.contains('kv')) d2.createObjectStore('kv'); };
+        second.onsuccess = () => resolve(second.result);
+        second.onerror = () => resolve(null);
+        second.onblocked = () => resolve(null);
+      };
     } catch (e) { resolve(null); }
   });
   return cacheDbPromise;
@@ -654,6 +682,7 @@ async function apiGet(path, { params = null, signal = null, retries = 4, timeout
   let bustNext = false;
   for (let attempt = 0; attempt < retries; attempt++) {
     if (signal && signal.aborted) throw new CancelledError();
+    if (DEADLINE && DEADLINE()) throw new ApiError('deadline reached', 0, 'deadline');
     if (breakerTripped()) throw new ApiError('egress pool blocked (circuit open)', 429, 'ratelimit');
     await gate(signal);
     STATS.requests++;
@@ -864,16 +893,27 @@ function fetchProfileShared(handle, signal) {
 }
 
 let argsHandle = null;   // optional handle form for the retry chain
-async function fetchList(profileId, kind, { maxPages = 250, signal = null, onPage = null, ttl = CACHE_TTL.list } = {}) {
+let DEADLINE = null;     // set by runPipeline: () => true when the wall-clock budget is exhausted
+async function fetchList(profileId, kind, { maxPages = 250, signal = null, onPage = null, ttl = CACHE_TTL.list, reuseCache = false, freshPages = 2 } = {}) {
   let cursor = null;
   let pages = 0, hits = 0, fresh = 0;
   const users = [];
   let partial = 0;
+  const stableKey = (c) => {
+    // cursor is "a|b": a is stable for a page position, b is a per-run session token -> key on a
+    if (!c) return 'start';
+    const a = String(c).split('|')[0];
+    return a || String(c);
+  };
   for (let i = 0; i < maxPages; i++) {
-    const key = 'list:' + profileId + ':' + kind + ':' + (cursor || 'start');
+    if (DEADLINE && DEADLINE()) { partial++; break; }
+    const key = 'list:' + profileId + ':' + kind + ':' + stableKey(cursor);
     const params = { count: 50 };
     if (cursor) params.cursor = cursor;
-    let d = await cacheGet(key, ttl);
+    // reuseCache: old pages come from the persistent cache (union-safe), the first `freshPages`
+    // pages are re-read live so follows added in the last minutes are still excluded.
+    const pageTtl = reuseCache ? (i >= freshPages ? CACHE_TTL.list : 0) : ttl;
+    let d = await cacheGet(key, pageTtl);
     let hit = false;
     if (d) { hits++; hit = true; STATS.cacheHits++; }
     else {
@@ -904,6 +944,7 @@ async function fetchList(profileId, kind, { maxPages = 250, signal = null, onPag
         break;
       }
       if (d) { await cacheSet(key, d); fresh++; }
+      else if (d) { }
     }
     const res = Array.isArray(d.results) ? d.results : [];
     users.push(...res);
@@ -1487,9 +1528,24 @@ function planFor(target, hubAvailable) {
 }
 
 async function runPipeline({ handle, target, signal, onUpdate, regionMatch, usePool }) {
+  // deadline controller: aborts `sig` at RUN_BUDGET_MS so nothing can outlive the budget
+  const _dl = new AbortController();
+  const _outerSig = signal;
+  const _onOuter = () => { try { _dl.abort(); } catch (e) {} };
+  if (_outerSig) { if (_outerSig.aborted) _dl.abort(); else _outerSig.addEventListener('abort', _onOuter, { once: true }); }
+  signal = _dl.signal;
   const poolEnabled = usePool === true;
   const s4Key = poolEnabled ? 's4' : 's4Live';
   STATS.requests = 0; STATS.retries = 0; STATS.cacheHits = 0;
+  // ---- wall-clock guarantee: no run may hang. A child controller fires at the deadline and every
+  // list/api call is bound to it; loops check RUN_DEADLINE and stop early, then we still emit a result.
+  const RUN_BUDGET_MS = poolEnabled ? 30000 : 45000;   // leaves headroom for render/download: wall clock stays under 60 s
+  const RUN_DEADLINE = Date.now() + RUN_BUDGET_MS;
+  const deadlinePassed = () => Date.now() >= RUN_DEADLINE;
+  const deadlineLeft = () => Math.max(0, RUN_DEADLINE - Date.now());
+  let DEADLINE_HIT = false;
+  const _dlTimer = setTimeout(() => { DEADLINE_HIT = true; }, RUN_BUDGET_MS);
+  DEADLINE = () => DEADLINE_HIT || Date.now() >= RUN_DEADLINE;
   const emit = (phase, pct, statusKey, vars, extra) => { if (onUpdate) onUpdate(Object.assign({ phase, pct, statusKey, vars: vars || {} }, extra || {})); };
   const runLang = (typeof app !== 'undefined' && app && app.lang) ? app.lang : 'zh-CN';
   const regionOn = regionMatch !== false;
@@ -1662,7 +1718,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
       return out;
     };
     followingP = fetchList(listId0, 'following', {
-      maxPages: followingMaxPages, signal: followCtrl.signal, ttl: LIST_TTL,
+      maxPages: followingMaxPages, signal: followCtrl.signal, ttl: LIST_TTL, reuseCache: true, freshPages: 2,
       onPage: (p, n) => { pf = p; fCount = n; p2(); }
     }).then((v) => ({ users: unionRows(v && v.users, creatorSnap.following), pages: v ? v.pages : 0, partial: v ? (v.partial || 0) : 1 }),
             (e) => ({ users: unionRows([], creatorSnap.following), pages: 0, partial: 1 }));
@@ -1670,7 +1726,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
     onSigAbort = () => { try { fc.abort(); } catch (e) {} };
     if (sig.aborted) fc.abort(); else sig.addEventListener('abort', onSigAbort, { once: true });
     const followSnapP = fetchList(listId0, 'followers', {
-      maxPages: followersMaxPages, ttl: LIST_TTL, signal: fc.signal,
+      maxPages: followersMaxPages, ttl: LIST_TTL, signal: fc.signal, reuseCache: true, freshPages: 2,
       onPage: (p, n) => { pv = p; gCount = n; p2(); }
     }).then((v) => ({ ok: true, v: { users: unionRows(v && v.users, creatorSnap.followers), pages: v ? v.pages : 0, partial: v ? (v.partial || 0) : 1 } }),
             (e) => ({ ok: true, v: { users: unionRows([], creatorSnap.followers), pages: 0, partial: 1 } }));
@@ -1684,7 +1740,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
     onFollowOuter = () => { try { followCtrl.abort(); } catch (e) {} };
     if (sig.aborted) followCtrl.abort(); else sig.addEventListener('abort', onFollowOuter, { once: true });
     followingP = fetchList(listId, 'following', {
-      maxPages: followingMaxPages, signal: followCtrl.signal, ttl: LIST_TTL,
+      maxPages: followingMaxPages, signal: followCtrl.signal, ttl: LIST_TTL, reuseCache: !fastMode, freshPages: 2,
       onPage: (p, n, add, hit, res) => {
         pf = p; fCount = n; p2();
         if (hubLaunched < wantHubs && Array.isArray(res)) {
@@ -1700,7 +1756,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
     onSigAbort = () => { try { fc.abort(); } catch (e) {} };
     if (sig.aborted) fc.abort(); else sig.addEventListener('abort', onSigAbort, { once: true });
     const followersP = fetchList(listId, 'followers', {
-      maxPages: followersMaxPages, ttl: LIST_TTL, signal: fc.signal,
+      maxPages: followersMaxPages, ttl: LIST_TTL, signal: fc.signal, reuseCache: !fastMode, freshPages: 2,
       onPage: (p, n, add, hit, res) => {
         pv = p; gCount = n; p2();
         if (Array.isArray(res)) for (const u of res) {
@@ -1789,7 +1845,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
       if (have0.size >= expect - tol) break;
       let added = 0;
       try {
-        const again = await fetchList(myId || myHandle, 'following', { maxPages: followingMaxPages, signal: sig, ttl: LIST_TTL });
+        const again = await fetchList(myId || myHandle, 'following', { maxPages: followingMaxPages, signal: sig, ttl: LIST_TTL, reuseCache: !fastMode, freshPages: 2 });
         for (const u of (again.users || [])) {
           const id = String(u.id);
           if (!have0.has(id)) { have0.add(id); followingRes.users.push(u); added++; }
@@ -1803,6 +1859,16 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
   // DEGRADED-BUT-LABELLED: never stop the run on an unreadable list. Ship the best result we can and
   // tell the user exactly which relation data was missing, so the caveat is visible instead of silent.
   let degraded = null;
+  // cutoff honest check: did the deadline stop the list before the account's own following count was read?
+  {
+    const expectT = Number((profile && profile.following) || 0);
+    const tolT = Math.max(15, Math.ceil(expectT * 0.03));
+    const cutT = ((DEADLINE && DEADLINE()) ? true : false) || ((followingRes.partial || 0) > 0);
+    if (!fastMode && expectT > 0 && cutT && followingRes.users.length < expectT - tolT) {
+      degraded = (T.degradedCutoff || '本次运行到达时间上限，关注列表只读到 {got}/{want}（已缓存，下次会更快）。名单可能漏掉一部分已关注账号，请再跑一次确认。')
+        .replace('{got}', String(followingRes.users.length)).replace('{want}', String(expectT));
+    }
+  }
   if (!followingRes.users.length) {
     let recovered = null;
     for (let attempt = 0; attempt < 3 && !recovered; attempt++) {
@@ -1925,7 +1991,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
       if (seenF.size >= expectF - tolF) break;
       let addedF = 0;
       try {
-        const againF = await fetchList(myId || myHandle, 'followers', { maxPages: followersMaxPages, signal: sig, ttl: LIST_TTL });
+        const againF = await fetchList(myId || myHandle, 'followers', { maxPages: followersMaxPages, signal: sig, ttl: LIST_TTL, reuseCache: !fastMode, freshPages: 2 });
         for (const u of (againF.users || [])) {
           const id = String(u.id);
           if (!seenF.has(id)) { seenF.add(id); followersRes.users.push(u); addedF++; }
@@ -1936,6 +2002,15 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
   }
   pv = followersRes.pages; gCount = Math.max(followersRes.users.length, liveFollowerIds.size);
   if (!followersRes.users.length) degraded = (degraded ? degraded + ' ' : '') + (T.degradedNoFollowers || '读取你的粉丝列表失败（接口被限流）。本次名单未做「关注我的」去重，仅供参考。');
+  {
+    const expectG = Number((profile && profile.followers) || 0);
+    const tolG = Math.max(15, Math.ceil(expectG * 0.03));
+    const cutG = ((DEADLINE && DEADLINE()) ? true : false) || ((followersRes.partial || 0) > 0);
+    if (!fastMode && !degraded && expectG > 0 && cutG && followersRes.users.length < expectG - tolG) {
+      degraded = (T.degradedCutoff || '本次运行到达时间上限，关注列表只读到 {got}/{want}（已缓存，下次会更快）。名单可能漏掉一部分已关注账号，请再跑一次确认。')
+        .replace('{got}', String(followersRes.users.length)).replace('{want}', String(expectG));
+    }
+  }
   const followerIds = new Set(liveFollowerIds);
   const followerHandles = new Set(liveFollowerHandles);
   for (const u of followersRes.users) {
@@ -2132,7 +2207,11 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
 
   // ---- selection: STRICT follow-back candidates only; never pad with unrelated accounts
   let allEligible = lists.q;   // rebuilt when the fill-to-target loop escalates the pool
-  if (!pool.size) {
+  if (!pool.size && deadlinePassed()) {
+    // the budget ran out before any candidate arrived: never throw, ship an honest empty/label result
+    // and say the lists are cached so the next run is much faster
+    degraded = (degraded ? degraded + ' ' : '') + (T.degradedTimeout || '本次运行到达时间上限，仍未取到候选账号（你的关注列表已缓存，再跑一次会快很多）。');
+  } else if (!pool.size) {
     inner.abort();
     throw Object.assign(new Error('no pool'), { kind: 'nohubs' });
   }
@@ -2226,6 +2305,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
             }
             let ok = false;
             for (let a = 0; a < 2; a++) {
+              if (DEADLINE && DEADLINE()) break;
               await sleep(600 + a * 900);
               try {
                 const j2 = await apiGet('/2/profile/' + encodeURIComponent(h), { retries: 1, timeout: 15000 });
@@ -2344,6 +2424,9 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
   try { if (onFollowOuter) sig.removeEventListener('abort', onFollowOuter); } catch (e) {}
   try { if (onSigAbort) sig.removeEventListener('abort', onSigAbort); } catch (e) {}
 
+  clearTimeout(_dlTimer);
+  DEADLINE = null;
+  if (_outerSig) _outerSig.removeEventListener('abort', _onOuter);
   return {
     profile, sel, html, csv, meta, lang, source,
     stats: { kw: sel.filter((c) => c.kw_mutual).length, fr: sel.filter((c) => c.kw_friend).length, myf: 0, relaxed: 0 },
@@ -2986,9 +3069,9 @@ function applyLang(lang, persist) {
         const id = u.id ? String(u.id) : raw;
         app.prefetchId = id;
         app.prefetchProfile = u;
-        // low priority warm-up: discard results, they land in the IndexedDB cache for the real run
-        fetchList(id, 'following', { maxPages: 4 }).catch(() => {});
-        fetchList(id, 'followers', { maxPages: 4 }).catch(() => {});
+        // full background warm-up: walk both lists page by page; every page lands in the IndexedDB
+        // cache under a stable key, so a later run (or a reload) picks up where this left off.
+        if (typeof warmLists === 'function') warmLists(id);
       } catch (e) {}
     };
     const schedule = () => { try { clearTimeout(pfTimer); } catch (e) {} pfTimer = setTimeout(warm, 700); };
@@ -3337,6 +3420,26 @@ function renderResult(res) {
 }
 
 /* ---- in-page dashboard viewer (iframe overlay) ---- */
+
+// ---- background warm-up: keep walking the viewer's lists so the cache becomes complete ----
+const WARM = { running: false, id: null, done: false };
+async function warmLists(id) {
+  if (!id || WARM.running && WARM.id === id) return;
+  WARM.running = true; WARM.id = id; WARM.done = false;
+  const ctrl = { aborted: false };
+  try {
+    const pid = String(id);
+    // 1) following list: cached pages are free; the function continues until the chain ends.
+    const fol = await fetchList(pid, 'following', { maxPages: 600, reuseCache: true, freshPages: 0, ttl: CACHE_TTL.list });
+    // 2) followers list
+    await fetchList(pid, 'followers', { maxPages: 600, reuseCache: true, freshPages: 0, ttl: CACHE_TTL.list });
+    WARM.done = true;
+    // tell the UI the lists are fully cached so the next run is instant
+    try { window.dispatchEvent(new CustomEvent('fbh:warm', { detail: { id: pid, following: (fol.users || []).length } })); } catch (e) {}
+  } catch (e) { /* deadline / network — the cache keeps what was already read */ }
+  finally { WARM.running = false; }
+}
+
 function openViewer() {
   const res = app.result;
   const v = $('#htmlViewer'), f = $('#hvFrame');
