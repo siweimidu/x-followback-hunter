@@ -1,4 +1,4 @@
-﻿/* Follow-back Hunter — GitHub Pages app (vanilla JS, zero dependencies)
+/* Follow-back Hunter — GitHub Pages app (vanilla JS, zero dependencies)
  * Data: FxTwitter public read-only JSON API (api.fxtwitter.com, CORS *).
  * No login, no cookies, no API key, no LLM tokens. Everything runs in the browser.
  */
@@ -30,11 +30,14 @@ const I18N = {
     poolToggleTip: '快速模式：使用预筛候选池，几十秒出结果；可能包含你已关注/关注你的账号，请点「重新校验」。不勾选=精确模式（完整现读，慢但准确）。',
     modeQuickBanner: '⚠ 快速模式结果：来自预筛候选池，速度快，但可能包含你已经关注、或关注你的账号。建议点下面「重新校验这份名单」再确认。',
     modeExactBanner: '✅ 精确模式结果：你的关注与粉丝列表已完整实时读取，已去重、已核验冻结账号。',
+    modeExactFollowingOnly: '✅ 精确模式结果：已完整实时读取你的关注列表并完成去重（按你的设置，未读取粉丝列表）。',
     modeDegradedBanner: '⚠ 降级结果（接口受限）：',
     degradedNoFollowing: '读取你的关注列表失败（接口被限流）。本次名单未做「我已关注」去重，仅供参考。',
     degradedNoFollowers: '读取你的粉丝列表失败（接口被限流）。本次名单未做「关注我的」去重，仅供参考。',
     degradedCutoff: '本次运行到达时间上限，关注列表只读到 {got}/{want}（已缓存，下次会更快）。名单可能漏掉一部分已关注账号，请再跑一次确认。',
     degradedTimeout: '本次运行到达时间上限，仍未取到候选账号（你的关注列表已缓存，再跑一次会快很多）。',
+    errorIncomplete: '你的关注列表还没读完（已读 {got}/{want}，已缓存）。为避免漏掉已关注账号，本次不输出名单——再点一次「开始筛选」会从缓存继续，很快读完。',
+    degradedSkippedFollowers: '已跳过粉丝列表（只读你的关注；「关注我的」不再排除）。',
     starGithub: '给 GitHub 点星标',
     fastToggle: '快速模式',
     viewInline: '在页面内查看看板',
@@ -114,11 +117,14 @@ const I18N = {
     poolToggleTip: '快速模式：使用預篩候選池，數十秒出結果；可能包含你已追蹤/追蹤你的帳號，請點「重新校驗」。不勾選=精確模式（完整現讀，慢但準確）。',
     modeQuickBanner: '⚠ 快速模式結果：來自預篩候選池，速度快，但可能包含你已經追蹤、或追蹤你的帳號。建議點下面「重新校驗這份名單」再確認。',
     modeExactBanner: '✅ 精確模式結果：你的追蹤與粉絲名單已完整即時讀取，已去重、已核驗凍結帳號。',
+    modeExactFollowingOnly: '✅ 精確模式結果：已完整即時讀取你的追蹤名單並完成去重（依你的設定，未讀取粉絲名單）。',
     modeDegradedBanner: '⚠ 降級結果（介面受限）：',
     degradedNoFollowing: '讀取你的追蹤名單失敗（介面被限流）。本次名單未做「我已追蹤」去重，僅供參考。',
     degradedNoFollowers: '讀取你的粉絲名單失敗（介面被限流）。本次名單未做「追蹤我的」去重，僅供參考。',
     degradedCutoff: '本次執行到達時間上限，追蹤名單只讀到 {got}/{want}（已快取，下次會更快）。名單可能漏掉部分已追蹤帳號，請再試一次確認。',
     degradedTimeout: '本次執行到達時間上限，仍未取到候選帳號（你的追蹤名單已快取，再跑一次會快很多）。',
+    errorIncomplete: '你的追蹤名單還沒讀完（已讀 {got}/{want}，已快取）。為避免漏掉已追蹤帳號，本次不輸出名单——再點一次「開始篩選」會從快取繼續，很快讀完。',
+    degradedSkippedFollowers: '已略過粉絲名單（只讀你的追蹤；「追蹤我的」不再排除）。',
     starGithub: '給 GitHub 點星標',
     fastToggle: '快速模式',
     viewInline: '在頁面內查看看板',
@@ -198,11 +204,14 @@ const I18N = {
     poolToggleTip: 'Fast mode: uses the pre-screened pool, results in seconds; may include accounts you follow / that follow you — use “Re-verify”. Unchecked = exact mode (full live read, slower but accurate).',
     modeQuickBanner: '⚠ Fast-mode result: from the pre-screened pool. It may include accounts you already follow or that follow you — use “Re-verify this list” below.',
     modeExactBanner: '✅ Exact-mode result: your following and followers lists were read in full, live; deduped and liveness-checked.',
+    modeExactFollowingOnly: '✅ Exact mode: your following list was fully read live and deduped (followers list skipped per your setting).',
     modeDegradedBanner: '⚠ Degraded result (API limited): ',
     degradedNoFollowing: 'Could not read your following list (rate limited). This list is not deduped against “I follow” — reference only.',
     degradedNoFollowers: 'Could not read your followers list (rate limited). This list is not deduped against “follows me” — reference only.',
     degradedCutoff: 'Time budget reached: the following list was read to {got}/{want} (cached, next run is faster). Some followed accounts may be missed — run again to confirm.',
     degradedTimeout: 'Time budget reached before any candidate arrived (your lists are now cached — the next run is much faster).',
+    errorIncomplete: 'Your following list is not fully loaded yet ({got}/{want}, cached). To avoid missing accounts you follow, no list is emitted this time — click "Start" again to continue from the cache.',
+    degradedSkippedFollowers: 'Followers list skipped (following only; "follows me" exclusion is off).',
     starGithub: 'Star on GitHub',
     fastToggle: 'Fast mode',
     viewInline: 'View dashboard in page',
@@ -282,11 +291,14 @@ const I18N = {
     poolToggleTip: '高速モード：事前筛选済みプールを使用、数十秒で結果；フォロー中/フォロワーのアカウントを含む可能性があります。「再検証」でご確認ください。未チェック＝正確モード（完全ライブ読み込み）。',
     modeQuickBanner: '⚠ 高速モードの結果：事前筛选済みプール由来です。フォロー中・フォロワーのアカウントを含む可能性があります。下の「このリストを再検証」をご利用ください。',
     modeExactBanner: '✅ 正確モードの結果：フォロー中・フォロワー一覧を完全にライブ取得し、重複除去と凍結アカウント検証済みです。',
+    modeExactFollowingOnly: '✅ 正確モード：フォロー中一覧を完全にライブ取得・重複除去済み（設定によりフォロワーは読みません）。',
     modeDegradedBanner: '⚠ 降級結果（API制限）：',
     degradedNoFollowing: 'フォロー中一覧の取得に失敗（制限）。「私がフォロー中」の重複除去は未実施です。参考のみ。',
     degradedNoFollowers: 'フォロワー一覧の取得に失敗（制限）。「私をフォロー中」の重複除去は未実施です。参考のみ。',
     degradedCutoff: '時間上限に達しました。フォロー中一覧は {got}/{want} まで読了（キャッシュ済み、次回は速くなります）。一部のフォロー中アカウントが漏れる可能性があります。もう一度実行してください。',
     degradedTimeout: '時間上限に達し、候補アカウントを取得できませんでした（リストはキャッシュ済み、次回はもっと速くなります）。',
+    errorIncomplete: 'フォロー中一覧がまだ読み終わっていません（{got}/{want}、キャッシュ済み）。フォロー済みアカウントの漏れを防ぐため、今回はリストを出力しません。もう一度「開始」を押すとキャッシュから続行します。',
+    degradedSkippedFollowers: 'フォロワー一覧はスキップしました（フォロー中のみ。「私をフォロー」は除外対象外）。',
     starGithub: 'GitHub でスターする',
     fastToggle: '高速モード',
     viewInline: 'ページ内で看板を見る',
@@ -366,11 +378,14 @@ const I18N = {
     poolToggleTip: '빠른 모드: 미리 걸러진 풀 사용, 수십 초 내 결과; 내가 팔로우/팔로워 계정이 포함될 수 있습니다. \'재검증\'으로 확인하세요. 미체크=정확 모드(전체 라이브 읽기).',
     modeQuickBanner: '⚠ 빠른 모드 결과: 미리 걸러진 풀에서 생성. 내가 팔로우하거나 팔로워인 계정이 포함될 수 있습니다. 아래 \'이 목록 재검증\'을 사용하세요.',
     modeExactBanner: '✅ 정확 모드 결과: 팔로잉/팔로워 목록을 전체 라이브로 읽고 중복 제거·동결 계정 검증 완료.',
+    modeExactFollowingOnly: '✅ 정확 모드: 팔로잉 목록을 전체 라이브로 읽어 중복 제거 완료(설정에 따라 팔로워는 읽지 않음).',
     modeDegradedBanner: '⚠ 저하 결과(API 제한): ',
     degradedNoFollowing: '팔로잉 목록 읽기 실패(제한). \'내가 팔로우\' 중복 제거 미실시 — 참고용.',
     degradedNoFollowers: '팔로워 목록 읽기 실패(제한). \'나를 팔로우\' 중복 제거 미실시 — 참고용.',
     degradedCutoff: '시간 상한에 도달해 팔로잉 목록을 {got}/{want}까지만 읽었습니다(캐시됨, 다음번엔 더 빠릅니다). 일부 팔로잉 계정이 빠질 수 있으니 다시 실행하세요.',
     degradedTimeout: '시간 상한에 도달해 후보 계정을 얻지 못했습니다(목록이 캐시되었습니다, 다음 실행은 훨씬 빠릅니다).',
+    errorIncomplete: '팔로잉 목록 읽기가 아직 끝나지 않았습니다({got}/{want}, 캐시됨). 팔로우한 계정 누락을 막기 위해 이번에는 목록을 출력하지 않습니다. "시작"을 다시 누르면 캐시에서 이어집니다.',
+    degradedSkippedFollowers: '팔로워 목록은 건너뛰었습니다(팔로잉만; "나를 팔로우" 제외 안 함).',
     starGithub: 'GitHub에 별 주기',
     fastToggle: '빠른 모드',
     viewInline: '페이지 내에서 대시보드 보기',
@@ -450,11 +465,14 @@ const I18N = {
     poolToggleTip: 'Chế độ nhanh: dùng pool đã lọc sẵn, ra kết quả trong vài chục giây; có thể chứa tài khoản bạn theo dõi/đang theo dõi bạn — hãy bấm \'Kiểm tra lại\'. Không tick = chế độ chính xác (đọc đầy đủ, chậm hơn).',
     modeQuickBanner: '⚠ Kết quả chế độ nhanh: từ pool đã lọc sẵn. Có thể chứa tài khoản bạn đã theo dõi hoặc theo dõi bạn — hãy bấm \'Kiểm tra lại danh sách\' bên dưới.',
     modeExactBanner: '✅ Kết quả chế độ chính xác: đã đọc đầy đủ theo dõi/followers theo thời gian thực, đã loại trùng, đã kiểm tra tài khoản bị đóng băng.',
+    modeExactFollowingOnly: '✅ Chế độ chính xác: đã đọc đầy đủ danh sách theo dõi và loại trùng (bỏ qua followers theo cài đặt).',
     modeDegradedBanner: '⚠ Kết quả suy giảm (API bị giới hạn): ',
     degradedNoFollowing: 'Không đọc được danh sách theo dõi (bị giới hạn). Danh sách này chưa loại trùng theo \'tôi theo dõi\' — chỉ để tham khảo.',
     degradedNoFollowers: 'Không đọc được danh sách followers (bị giới hạn). Danh sách này chưa loại trùng theo \'theo dõi tôi\' — chỉ để tham khảo.',
     degradedCutoff: 'Đã đạt giới hạn thời gian: danh sách theo dõi chỉ đọc được {got}/{want} (đã cache, lần sau nhanh hơn). Có thể sót một số tài khoản đã theo dõi — hãy chạy lại để xác nhận.',
     degradedTimeout: 'Đã hết thời gian trước khi có ứng viên nào (danh sách đã được cache — lần chạy sau sẽ nhanh hơn nhiều).',
+    errorIncomplete: 'Danh sách theo dõi chưa đọc xong ({got}/{want}, đã cache). Để không sót tài khoản bạn theo dõi, lần này không xuất danh sách — bấm "Bắt đầu" lần nữa để tiếp tục từ cache.',
+    degradedSkippedFollowers: 'Đã bỏ qua danh sách followers (chỉ theo dõi; không loại trừ "theo dõi tôi").',
     starGithub: 'Star trên GitHub',
     fastToggle: 'Chế độ nhanh',
     viewInline: 'Xem bảng ngay trong trang',
@@ -1539,7 +1557,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
   STATS.requests = 0; STATS.retries = 0; STATS.cacheHits = 0;
   // ---- wall-clock guarantee: no run may hang. A child controller fires at the deadline and every
   // list/api call is bound to it; loops check RUN_DEADLINE and stop early, then we still emit a result.
-  const RUN_BUDGET_MS = poolEnabled ? 30000 : 45000;   // leaves headroom for render/download: wall clock stays under 60 s
+  const RUN_BUDGET_MS = poolEnabled ? 30000 : 75000;   // exact: enough to finish a 5k-following list (followers skipped)
   const RUN_DEADLINE = Date.now() + RUN_BUDGET_MS;
   const deadlinePassed = () => Date.now() >= RUN_DEADLINE;
   const deadlineLeft = () => Math.max(0, RUN_DEADLINE - Date.now());
@@ -1743,7 +1761,9 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
       maxPages: followingMaxPages, signal: followCtrl.signal, ttl: LIST_TTL, reuseCache: !fastMode, freshPages: 2,
       onPage: (p, n, add, hit, res) => {
         pf = p; fCount = n; p2();
-        if (hubLaunched < wantHubs && Array.isArray(res)) {
+        // exact mode: do NOT start hub fan-out yet — all bandwidth goes to finishing the viewer's own
+        // following list first (that list is the one that must never be truncated). Hubs start after.
+        if (fastMode && hubLaunched < wantHubs && Array.isArray(res)) {
           for (const u of res) if (isHub(u)) { const id = String(u.id); if (!liveHubMap.has(id)) liveHubMap.set(id, u); }
           if (liveHubMap.size >= wantHubs) {
             const sorted = Array.from(liveHubMap.values()).sort((a, b) => (b.following || 0) - (a.following || 0));
@@ -1755,7 +1775,9 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
     fc = new AbortController();
     onSigAbort = () => { try { fc.abort(); } catch (e) {} };
     if (sig.aborted) fc.abort(); else sig.addEventListener('abort', onSigAbort, { once: true });
-    const followersP = fetchList(listId, 'followers', {
+    // EXACT MODE: skip the followers list entirely — the user allowed it and the time is needed to
+    // finish the following list (the only thing that must never be truncated).
+    const followersP = fastMode ? fetchList(listId, 'followers', {
       maxPages: followersMaxPages, ttl: LIST_TTL, signal: fc.signal, reuseCache: !fastMode, freshPages: 2,
       onPage: (p, n, add, hit, res) => {
         pv = p; gCount = n; p2();
@@ -1763,7 +1785,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
           if (u && u.id) { liveFollowerIds.add(String(u.id)); const h = String(u.screen_name || '').toLowerCase(); if (h) liveFollowerHandles.add(h); }
         }
       }
-    });
+    }) : Promise.resolve({ users: [], pages: 0, partial: 0, skipped: true });
     followersSafe = followersP.then((v) => ({ ok: true, v }), (e) => {
       if (followersCut) return { ok: true, v: { users: [], pages: 0, partial: 0, aborted: true } };
       return { ok: false, e };
@@ -1976,7 +1998,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
   }
   // followers must be complete too: "neither follows the other" depends on it. Dedupe by id, then
   // re-walk a few times and merge until the unique count reaches the profile's own followers count.
-  {
+  if (!followersRes.skipped) {
     const uniqF = []; const seenF = new Set();
     for (const u of (followersRes.users || [])) {
       const id = String((u && u.id) || '');
@@ -2001,7 +2023,8 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
     }
   }
   pv = followersRes.pages; gCount = Math.max(followersRes.users.length, liveFollowerIds.size);
-  if (!followersRes.users.length) degraded = (degraded ? degraded + ' ' : '') + (T.degradedNoFollowers || '读取你的粉丝列表失败（接口被限流）。本次名单未做「关注我的」去重，仅供参考。');
+  if (followersRes.skipped) { /* exact mode reads following only (user-approved): not a degradation */ }
+  else if (!followersRes.users.length) degraded = (degraded ? degraded + ' ' : '') + (T.degradedNoFollowers || '读取你的粉丝列表失败（接口被限流）。本次名单未做「关注我的」去重，仅供参考。');
   {
     const expectG = Number((profile && profile.followers) || 0);
     const tolG = Math.max(15, Math.ceil(expectG * 0.03));
@@ -2205,6 +2228,19 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
     } catch (e) {}
   }
 
+  // ---- HARD GATE: exact mode must NEVER emit candidates when the viewer's following list is incomplete.
+  // (this is the bug behind "already-followed accounts in the list": a cut-off following list was shipped
+  //  with only a red banner). If incomplete -> throw; the page shows how far we got + cache is warm.
+  if (!fastMode) {
+    const expectH = Number((profile && profile.following) || 0);
+    const tolH = Math.max(15, Math.ceil(expectH * 0.03));
+    if (expectH > 0 && followingRes.users.length < expectH - tolH) {
+      const e = new Error('following list incomplete: ' + followingRes.users.length + '/' + expectH);
+      e.kind = 'followingIncomplete';
+      e.got = followingRes.users.length; e.want = expectH;
+      throw e;
+    }
+  }
   // ---- selection: STRICT follow-back candidates only; never pad with unrelated accounts
   let allEligible = lists.q;   // rebuilt when the fill-to-target loop escalates the pool
   if (!pool.size && deadlinePassed()) {
@@ -2414,7 +2450,8 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
     meHandle: myHandle, meName: profile.name || myHandle, meAvatar: profile.avatar_url || '',
     authorHandle: LOGICAL_HANDLE, authorName: (author && author.name) || 'Logical Matrix', authorAvatar,
     snapshot, poolSize: pool.size, eligible: allEligible.length, lang, regionMatch: regionOn,
-    quickMode: poolEnabled, degraded: degraded || '', exactList: (!poolEnabled && !degraded)
+    quickMode: poolEnabled, degraded: degraded || '', exactList: (!poolEnabled && !degraded),
+    followersSkipped: !!(followersRes && followersRes.skipped)
   };
   deliveredAddAll(sel);   // remember this batch so the next run never repeats it
   const html = buildDashboardHTML(sel, meta, tpl, lang);
@@ -2432,7 +2469,8 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
     stats: { kw: sel.filter((c) => c.kw_mutual).length, fr: sel.filter((c) => c.kw_friend).length, myf: 0, relaxed: 0 },
     poolSize: pool.size, eligible: allEligible.length, partialErrors, target, requestedHandle: handle,
     cacheHits: STATS.cacheHits, requests: STATS.requests,
-    quickMode: poolEnabled, degraded: degraded || '', exactList: (!poolEnabled && !degraded)
+    quickMode: poolEnabled, degraded: degraded || '', exactList: (!poolEnabled && !degraded),
+    followersSkipped: !!(followersRes && followersRes.skipped)
   };
 }
 
@@ -3176,6 +3214,7 @@ function revokeUrls() {
 function errorText(err, handle) {
   if (!err) return T.errorGeneric.replace('{msg}', 'unknown');
   if (err.kind === 'nohubs') return T.errorNoHubs;
+  if (err.kind === 'followingIncomplete') return (T.errorIncomplete || '你的关注列表还没读完（已读 {got}/{want}，已缓存）。为避免漏掉已关注账号，本次不输出名单——再点一次「开始筛选」会从缓存继续，很快读完。').replace('{got}', String(err.got)).replace('{want}', String(err.want));
   if (err.kind === 'notfound' || err.status === 404) return T.errorProfile.replace('{h}', handle);
   if (err.kind === 'ratelimit' || err.status === 429) return T.errorRate;
   if (err.kind === 'network') return T.errorNetwork;
@@ -3288,7 +3327,9 @@ function refreshResultTexts() {
       ? (T.modeQuickBanner || '快速模式：来自预筛候选池（速度快）。可能包含你已关注或关注你的账号 —— 请点下面「重新校验」确认。')
       : (res.degraded
           ? ((T.modeDegradedBanner || '降级结果：') + res.degraded)
-          : (T.modeExactBanner || '精确模式：已完整实时读取你的关注与粉丝列表，并完成去重与冻结号核验。'));
+          : (res.followersSkipped
+              ? (T.modeExactFollowingOnly || '✅ 精确模式结果：已完整实时读取你的关注列表并完成去重（按你的设置，未读取粉丝列表）。')
+              : (T.modeExactBanner || '精确模式：已完整实时读取你的关注与粉丝列表，并完成去重与冻结号核验。')));
   }
   const lv = app.liveness || null;
   const reBtn = $('#recheckBtn');
