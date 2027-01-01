@@ -1,5 +1,12 @@
 # Changelog
 
+## 27.01.02 — Round 79/80 · 输入 handle 即记账（不论成功失败）+ 失败重试队列
+
+- **输入即记账**：在 `#handleInput` 的 input 事件里立刻 `noteHandleUsed(raw)`（同一页面会话按 handle 去重），不再等资料预取/整轮跑完；`startRun()` 校验通过后也立刻记一笔（任何后续失败都已记账）。
+- **失败重试队列**：`persistLedgerUser` 写 MantleDB 失败时把记录放进 localStorage `fbh_pending_ledger`，页面下次加载时 `flushPendingLedger()` 重试补写。
+- 实测：线上 r99 只输入 `IRDD12`（不点运行）→ 页面发出 `POST .../u-irdd12` 并 `PUT visibility` → MantleDB 出现 `u-irdd12`；再触发 sync-ledger 后仓库账本 24 用户 / 115 次（`irdd12` uses 7）。
+- 另：MantleDB 里已出现两条真实用户提交的 `c-*` 别名表（提交自页面），说明结果上传链路在工作。
+
 ## 27.01.02 — Round 78 · 头像球均匀化
 
 - 头像尺寸不再随景深剧烈变化（0.52+0.58d → 0.86+0.14d），背面透明度 0.40 → 0.80，看起来不再一大一小/若隐若现。
