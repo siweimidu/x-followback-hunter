@@ -8,7 +8,7 @@ on:
       limit:
         description: 'how many accounts to verify this run'
         required: false
-        default: '1500'
+        default: '5000'
 
 permissions:
   contents: write
@@ -29,7 +29,7 @@ jobs:
           python-version: '3.12'
       - name: Verify a slice of the pool and drop dead / non-verified accounts
         env:
-          POOL_VERIFY_LIMIT: ${{ github.event.inputs.limit || '1500' }}
+          POOL_VERIFY_LIMIT: ${{ github.event.inputs.limit || '5000' }}
         run: python scripts/clean_global_pool.py
       - name: Commit updated pool if changed
         run: |

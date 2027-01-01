@@ -8,7 +8,7 @@ Rules (only definitive results drop an account):
   * HTTP 200 and protected == True             -> removed (private)
   * HTTP 403/429/5xx/network -> KEPT (transient; retried next day)
 Incremental: a cursor file rotates through the pool so each run checks a bounded slice
-(POOL_VERIFY_LIMIT, default 1500). When the cursor reaches the end it wraps to 0.
+(POOL_VERIFY_LIMIT, default 5000). When the cursor reaches the end it wraps to 0.
 """
 import json
 import os
@@ -22,8 +22,8 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 POOL_DIR = os.path.join(ROOT, "docs", "data", "global-pool")
 MANIFEST = os.path.join(POOL_DIR, "manifest.json")
 CURSOR = os.path.join(POOL_DIR, "verify-cursor.json")
-LIMIT = int(os.environ.get("POOL_VERIFY_LIMIT", "1500"))
-THREADS = int(os.environ.get("POOL_VERIFY_THREADS", "8"))
+LIMIT = int(os.environ.get("POOL_VERIFY_LIMIT", "5000"))
+THREADS = int(os.environ.get("POOL_VERIFY_THREADS", "16"))
 UA = {"Accept": "application/json", "User-Agent": "x-followback-hunter/1.3 (pool-cleaner)"}
 
 
