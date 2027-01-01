@@ -1,5 +1,12 @@
 # Changelog
 
+## 27.01.02 — Round 81 · 模式说明改成两张卡片（放「它怎么找到这些人」之后）
+
+- 删掉页脚那两行绿色/黄色小字（用户嫌丑）。
+- 在 `#how` 区块之后新增 `<section id="modes">「两种模式，按需选一个」`：两张与全站风格一致的圆角卡片（✓ 精确模式 / ! 快速模式），带标题、副标题、正文与 hover 抬升，并加入 `initScrollReveal` 的 `.io` 列表，滚动进入时同样有原站的揭示动效。
+- 6 语言补齐：`modesTitle / modesLead / modeExactT / modeExactTag / modeQuickT / modeQuickTag`。
+- 确认原站动效正常：`.reveal` 0.9s 动画、`io` 滚动进入 `.in` 均在（线上实测通过）。build r100。
+
 ## 27.01.02 — Round 79/80 · 输入 handle 即记账（不论成功失败）+ 失败重试队列
 
 - **输入即记账**：在 `#handleInput` 的 input 事件里立刻 `noteHandleUsed(raw)`（同一页面会话按 handle 去重），不再等资料预取/整轮跑完；`startRun()` 校验通过后也立刻记一笔（任何后续失败都已记账）。
