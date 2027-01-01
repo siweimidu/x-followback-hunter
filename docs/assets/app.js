@@ -1573,9 +1573,9 @@ async function fetchTextRetry(url, label, tries = 4) {
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetchTextRetry('assets/dashboard-shell.html?v=20270102-r96', 'shell'),
-    fetchTextRetry('assets/dashboard.css?v=20270102-r96', 'css'),
-    fetchTextRetry('assets/dashboard-runtime.js?v=20270102-r96', 'runtime')
+    fetchTextRetry('assets/dashboard-shell.html?v=20270102-r97', 'shell'),
+    fetchTextRetry('assets/dashboard.css?v=20270102-r97', 'css'),
+    fetchTextRetry('assets/dashboard-runtime.js?v=20270102-r97', 'runtime')
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }))
     .catch((e) => { templatesPromise = null; throw e; });
   return templatesPromise;
@@ -2711,7 +2711,7 @@ async function recordAccount(profile, inc = 1) {
 }
 
 const PROOF_SPHERE_MIN = 10;   // the sphere renderer's own doc says >=10; 24 hid the sphere for small ledgers
-const PROOF_SPHERE_MAX = 86;
+const PROOF_SPHERE_MAX = 120;
 const PROOF_STATE = { mode: null, raf: 0, cleanup: null, resize: null };
 
 function shuffleArr(arr) {
@@ -2902,8 +2902,8 @@ function renderProofSphere(users, host, strip) {
     if (!w || !h) return;
     const t = now || 0;
     ctx.clearRect(0, 0, w, h);
-    const cx = w / 2, cy = h * 0.455;
-    const R = Math.min(h * 0.42, w * 0.43);
+    const cx = w / 2, cy = h * 0.49;
+    const R = Math.min(h * 0.37, w * 0.38);
 
     // soft twinkling dust, tuned for the light paper
     ctx.save();
@@ -2952,8 +2952,8 @@ function renderProofSphere(users, host, strip) {
 
     // project + depth-sort the orbiting avatars
     const cyaw = Math.cos(rotY), syaw = Math.sin(rotY), cp = Math.cos(rotX), sp = Math.sin(rotX);
-    const scale = Math.min(1.06, Math.max(0.78, R / 250));
-    const baseD = Math.min(96, Math.max(40, (3.6 * R / Math.sqrt(Math.max(1, M))) * 0.82)) * scale;
+    const scale = Math.min(1.0, Math.max(0.72, R / 250));
+    const baseD = Math.min(62, Math.max(30, (2.9 * R / Math.sqrt(Math.max(1, M)))) ) * scale;
     const proj = [];
     for (let i = 0; i < M; i++) {
       const p = pts[i];
@@ -2964,8 +2964,8 @@ function renderProofSphere(users, host, strip) {
       const depth = Math.max(0, Math.min(1, (z2 + 1.15) / 2.15));
       proj.push({
         x: cx + x * R, y: cy + y2 * R * 0.92, z: z2,
-        size: baseD * (0.52 + depth * 0.58),
-        alpha: 0.40 + depth * 0.60, item: items[i]
+        size: baseD * (0.86 + depth * 0.14),
+        alpha: 0.80 + depth * 0.20, item: items[i]
       });
     }
     proj.sort((a, b) => a.z - b.z);
