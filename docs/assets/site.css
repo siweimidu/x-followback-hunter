@@ -737,3 +737,30 @@ html[lang="ko"] h1{min-height:clamp(90px,6.1vw,95px);display:flex;align-items:ce
 .mode-note{margin:0;padding:8px 11px;border-radius:10px;font-size:12px;line-height:1.6;overflow-wrap:anywhere;}
 .mode-note.exact-note{background:#eef6ee;border:1px solid #c7e0c7;color:#2f6b35;}
 .mode-note.quick-note{background:#fff6e0;border:1px solid #efd38a;color:#7a5a12;}
+
+/* ---- "two modes" section: cards matching the site's existing card style ---- */
+.modes{padding-top:8px;padding-bottom:8px;}
+.modes-head{margin:0 0 26px;}
+.modes-head .sec-title{margin-bottom:10px;}
+.modes-head .sec-lead{max-width:520px;margin:0;color:var(--text-600);font-size:15px;line-height:1.7;}
+.mode-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;}
+.mode-card{position:relative;overflow:hidden;border:1px solid var(--border-200);border-radius:26px;padding:30px 32px 30px;
+  background:linear-gradient(180deg,var(--bg-50) 0%,var(--bg-100) 100%);
+  transition:transform .35s var(--ease-out),box-shadow .35s var(--ease-out),border-color .25s ease;}
+.mode-card:hover{transform:translateY(-4px);box-shadow:0 18px 44px -22px rgba(80,60,40,.28);}
+.mode-card::after{content:"";position:absolute;right:-90px;top:-110px;width:260px;height:260px;border-radius:50%;pointer-events:none;}
+.mode-card.mode-exact::after{background:radial-gradient(closest-side,rgba(70,140,90,.13),transparent 72%);}
+.mode-card.mode-quick::after{background:radial-gradient(closest-side,rgba(220,160,40,.16),transparent 72%);}
+.mode-top{display:flex;align-items:center;gap:14px;margin-bottom:14px;}
+.mode-badge{width:38px;height:38px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;flex:none;
+  font-size:18px;font-weight:700;line-height:1;}
+.mode-card.mode-exact .mode-badge{background:rgba(70,140,90,.13);color:#2f6b35;border:1px solid rgba(70,140,90,.24);}
+.mode-card.mode-quick .mode-badge{background:rgba(220,160,40,.16);color:#7a5a12;border:1px solid rgba(220,160,40,.3);}
+.mode-headtxt h3{margin:0;font-size:20px;font-weight:600;line-height:1.35;color:var(--text-900);}
+.mode-tag{margin:3px 0 0;font-size:12.5px;letter-spacing:.01em;color:var(--text-500);}
+.mode-body{margin:0;font-size:14.5px;line-height:1.78;color:var(--text-600);}
+@media (max-width:760px){
+  .mode-cards{grid-template-columns:1fr;gap:16px;}
+  .mode-card{padding:24px 22px;border-radius:22px;}
+  .mode-headtxt h3{font-size:18px;}
+}

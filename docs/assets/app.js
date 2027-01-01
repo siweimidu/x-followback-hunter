@@ -44,6 +44,12 @@ const I18N = {
     whatFollowers: '粉丝',
     noteExact: '精确模式（默认）：先完整读取你的「关注 + 粉丝」两个列表，读全之前绝不出名单。大账号（关注 5000+）首次可能要 5–15 分钟，会自动连续读完（进度条显示「自动继续读取 第 n 轮」），请保持页面打开；读完后会缓存，之后再查很快。账号关注的人越多，读取越慢、耗时越长；推荐取消勾选「目标语言地区匹配」（不匹配当前地区），候选更多、补位更快。',
     noteQuick: '⚠ 快速模式（勾选候选池）：只读最近几页，几十秒出结果；但可能包含你已经关注过的账号、关注你的账号，以及与历史名单重复的账号。介意请不要勾选。',
+    modesTitle: '两种模式，按需选一个',
+    modesLead: '默认是精确模式；想要快就勾上「快速模式（候选池）」。',
+    modeExactT: '精确模式（默认）',
+    modeExactTag: '完整读取 · 绝不出错',
+    modeQuickT: '快速模式（勾选候选池）',
+    modeQuickTag: '几十秒出结果 · 可能含已关注',
     starGithub: '给 GitHub 点星标',
     fastToggle: '快速模式',
     viewInline: '在页面内查看看板',
@@ -137,6 +143,12 @@ const I18N = {
     whatFollowers: '粉絲',
     noteExact: '精確模式（預設）：先完整讀取你的「追蹤 + 粉絲」兩個名單，讀全之前絕不出名單。大帳號（追蹤 5000+）首次可能要 5–15 分鐘，會自動連續讀完（進度條顯示「自動繼續讀取 第 n 輪」），請保持頁面開啟；讀完後會快取，之後再查很快。帳號追蹤的人越多，讀取越慢、耗時越長；建議取消勾選「目標語言地區匹配」（不匹配目前地區），候選更多、補位更快。',
     noteQuick: '⚠ 快速模式（勾選候選池）：只讀最近幾頁，數十秒出結果；但可能包含你已經追蹤過的帳號、追蹤你的帳號，以及與歷史名單重複的帳號。介意請不要勾選。',
+    modesTitle: '兩種模式，按需要選一個',
+    modesLead: '預設是精確模式；想要快就勾上「快速模式（候選池）」。',
+    modeExactT: '精確模式（預設）',
+    modeExactTag: '完整讀取 · 絕不出錯',
+    modeQuickT: '快速模式（勾選候選池）',
+    modeQuickTag: '數十秒出結果 · 可能含已追蹤',
     starGithub: '給 GitHub 點星標',
     fastToggle: '快速模式',
     viewInline: '在頁面內查看看板',
@@ -230,6 +242,12 @@ const I18N = {
     whatFollowers: 'followers',
     noteExact: 'Exact mode (default): reads your full following AND followers lists before emitting anything — no list is produced until both are complete. First run for a big account (5,000+ following) can take 5–15 minutes; it continues automatically (progress shows “auto-continuing, round n”), keep this page open. Results are cached afterwards, so later runs are fast. The more accounts the target follows, the longer the read takes — uncheck “Language region” (no region filter) for a larger candidate pool and faster top-up.',
     noteQuick: '⚠ Quick mode (pool checked): reads only the most recent pages and answers in seconds — but it may include accounts you already follow, accounts that follow you, and accounts that appeared in previous lists (duplicates). Do not check it if that matters.',
+    modesTitle: 'Two modes — pick one',
+    modesLead: 'Default is exact mode; for speed, tick “Fast mode (pool)”.',
+    modeExactT: 'Exact mode (default)',
+    modeExactTag: 'Full read · zero mistakes',
+    modeQuickT: 'Fast mode (pool)',
+    modeQuickTag: 'Seconds · may include followed',
     starGithub: 'Star on GitHub',
     fastToggle: 'Fast mode',
     viewInline: 'View dashboard in page',
@@ -323,6 +341,12 @@ const I18N = {
     whatFollowers: 'フォロワー',
     noteExact: '正確モード（既定）：あなたの「フォロー中 + フォロワー」一覧を両方完全に読み終えるまで名單を出力しません。大口アカウント（フォロー 5000+）は初回 5–15 分かかることがあり、自動で続けて読みます（進捗に「自動続行 第 n 回」と表示）。ページを開いたままにしてください。読み終えるとキャッシュされ、次回以降は速くなります。 対象アカウントのフォロー数が多いほど読み込みは遅くなります。「地域一致」のチェックを外す（地域を絞らない）と候補が増え、補完も速くなります。',
     noteQuick: '⚠ 高速モード（プールにチェック）：直近数ページだけ読み、数十秒で結果が出ます — ただし、すでにフォローしているアカウント・あなたをフォローしているアカウント・過去の一覧と重複するアカウントが含まれる可能性があります。気になる場合はチェックしないでください。',
+    modesTitle: '2つのモード、用途で選ぶ',
+    modesLead: '既定は正確モード。速さが欲しければ「高速モード（プール）」にチェック。',
+    modeExactT: '正確モード（既定）',
+    modeExactTag: '完全読み込み · 誤りなし',
+    modeQuickT: '高速モード（プール）',
+    modeQuickTag: '数十秒 · フォロー済みを含む場合あり',
     starGithub: 'GitHub でスターする',
     fastToggle: '高速モード',
     viewInline: 'ページ内で看板を見る',
@@ -416,6 +440,12 @@ const I18N = {
     whatFollowers: '팔로워',
     noteExact: '정확 모드(기본): 「팔로잉 + 팔로워」 두 목록을 모두 완전히 읽기 전에는 명단을 출력하지 않습니다. 큰 계정(팔로잉 5000+)은 첫 회 5–15분 걸릴 수 있고 자동으로 계속 읽습니다(진행률에 "자동 계속 읽기 n라운드" 표시). 페이지를 열어 두세요. 읽고 나면 캐시되어 다음에는 빠릅니다. 대상 계정의 팔로잉이 많을수록 읽기가 느려집니다. 「지역 일치」를 해제하면(지역 제한 없음) 후보가 늘고 채우기도 빨라집니다.',
     noteQuick: '⚠ 빠른 모드(풀 체크): 최근 몇 페이지만 읽어 수십 초에 결과 — 하지만 이미 팔로우한 계정, 나를 팔로우하는 계정, 이전 명단과 중복되는 계정이 포함될 수 있습니다. 싫으면 체크하지 마세요.',
+    modesTitle: '두 가지 모드, 필요에 맞게',
+    modesLead: '기본은 정확 모드. 빠르게 하려면 "빠른 모드(풀)"를 체크하세요.',
+    modeExactT: '정확 모드(기본)',
+    modeExactTag: '완전 읽기 · 실수 없음',
+    modeQuickT: '빠른 모드(풀)',
+    modeQuickTag: '수십 초 · 팔로잉 포함 가능',
     starGithub: 'GitHub에 별 주기',
     fastToggle: '빠른 모드',
     viewInline: '페이지 내에서 대시보드 보기',
@@ -509,6 +539,12 @@ const I18N = {
     whatFollowers: 'followers',
     noteExact: 'Chế độ chính xác (mặc định): đọc trọn cả danh sách «đang theo dõi + followers» trước khi xuất — chưa đọc xong thì không xuất danh sách. Tài khoản lớn (5000+ đang theo dõi) lần đầu có thể mất 5–15 phút; công cụ tự động đọc tiếp (tiến trình hiện “tự động đọc tiếp vòng n”), hãy giữ trang mở. Đọc xong sẽ được cache, lần sau nhanh hơn. Tài khoản theo dõi càng nhiều thì đọc càng chậm — nên bỏ chọn “Khớp khu vực ngôn ngữ” (không lọc khu vực) để có nhiều ứng viên hơn và bổ sung nhanh hơn.',
     noteQuick: '⚠ Chế độ nhanh (tick pool): chỉ đọc vài trang gần nhất, ra kết quả trong vài chục giây — nhưng có thể chứa tài khoản bạn đã theo dõi, tài khoản theo dõi bạn, và tài khoản trùng với danh sách trước. Đừng tick nếu bạn không muốn.',
+    modesTitle: 'Hai chế độ — chọn một',
+    modesLead: 'Mặc định là chế độ chính xác; muốn nhanh hãy tick “Chế độ nhanh (pool)”.',
+    modeExactT: 'Chế độ chính xác (mặc định)',
+    modeExactTag: 'Đọc đầy đủ · không sai',
+    modeQuickT: 'Chế độ nhanh (pool)',
+    modeQuickTag: 'Vài chục giây · có thể gồm đã theo dõi',
     starGithub: 'Star trên GitHub',
     fastToggle: 'Chế độ nhanh',
     viewInline: 'Xem bảng ngay trong trang',
@@ -1573,9 +1609,9 @@ async function fetchTextRetry(url, label, tries = 4) {
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetchTextRetry('assets/dashboard-shell.html?v=20270102-r99', 'shell'),
-    fetchTextRetry('assets/dashboard.css?v=20270102-r99', 'css'),
-    fetchTextRetry('assets/dashboard-runtime.js?v=20270102-r99', 'runtime')
+    fetchTextRetry('assets/dashboard-shell.html?v=20270102-r100', 'shell'),
+    fetchTextRetry('assets/dashboard.css?v=20270102-r100', 'css'),
+    fetchTextRetry('assets/dashboard-runtime.js?v=20270102-r100', 'runtime')
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }))
     .catch((e) => { templatesPromise = null; throw e; });
   return templatesPromise;
@@ -4117,7 +4153,7 @@ function initPointerFeel() {
 /* staggered scroll reveal for the lower sections */
 function initScrollReveal() {
   if (reducedMotion() || !('IntersectionObserver' in window)) return;
-  const els = $$('.how-head, .how-row, .trust-card');
+  const els = $$('.how-head, .how-row, .trust-card, .modes-head, .mode-card');
   els.forEach((el, i) => { el.classList.add('io'); el.style.setProperty('--io-delay', ((i % 3) * 90) + 'ms'); });
   const io = new IntersectionObserver((entries) => {
     entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
