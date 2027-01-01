@@ -1,5 +1,12 @@
 # Changelog
 
+## 27.01.02 — Round 76/77 · 结果名单上传并入候选池、每日合并、清理上限提至 5000/天
+
+- **用户筛选结果上传**：`submitListToPool()` 在每次生成名单后把 handle 列表写入 MantleDB `c-*` 路径（仅线上页面、写入受 `LEDGER_WRITE_ENABLED` 控制）。
+- **每日合并**：新增 `scripts/merge_pool_submissions.py` + `.github/workflows/merge-pool-submissions.yml`（每日 03:40 UTC）：读取 `c-*` → 逐个实时核验 → 只保留 `verified=true`、非 protected、非 suspended → 并入 `docs/data/global-pool` → 删除已处理的提交条目。实测把测试提交（LogicalMatrix）成功并入，池子 15853 → 15854。
+- **每日清理上限 1500 → 5000/天**（线程 8 → 16）：手动触发实测通过，游标 150 → 5150，处理 5000 个，剔除 6 个，池子 15854 → 15848。
+- **nitter 搜索也已下线**（nitter.net 页面显示 offline，xcancel 451），"刷蓝V互关帖找新蓝V"这条搜索路径仍不可用；fxtwitter `/2/search` 依旧 503。
+
 ## 27.01.02 — Round 74/75 · 完整性与门禁修正、模板重试、账本同步重试
 
 - **误报「关注/粉丝列表还没读完」**：读完粉丝 3536/3651 时被门禁拦下——差的 115 个是被冻结账号（接口永远不返回），而容差只有 110。改为**以「游标是否走到尽头」判定完整性**（`fetchList` 返回 `complete` 标志），不再拿 `profile` 数字卡阈值；读到尽头即视为完整。
