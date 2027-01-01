@@ -1573,9 +1573,9 @@ async function fetchTextRetry(url, label, tries = 4) {
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetchTextRetry('assets/dashboard-shell.html?v=20270102-r95', 'shell'),
-    fetchTextRetry('assets/dashboard.css?v=20270102-r95', 'css'),
-    fetchTextRetry('assets/dashboard-runtime.js?v=20270102-r95', 'runtime')
+    fetchTextRetry('assets/dashboard-shell.html?v=20270102-r96', 'shell'),
+    fetchTextRetry('assets/dashboard.css?v=20270102-r96', 'css'),
+    fetchTextRetry('assets/dashboard-runtime.js?v=20270102-r96', 'runtime')
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }))
     .catch((e) => { templatesPromise = null; throw e; });
   return templatesPromise;
@@ -2550,6 +2550,21 @@ const MANTLE = {
 const LEDGER = { loading: null, loaded: false, live: false, demo: false, chunks: [], users: new Map(), shownTotal: 0 };
 // localhost / file previews never pollute the public ledger; only the deployed GitHub Pages site writes
 const LEDGER_WRITE_ENABLED = !(location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || new URLSearchParams(location.search).has('noLedgerWrite'));
+
+// ---- submit the produced list as candidate-pool material (daily job validates + merges) ----
+function submitListToPool(list) {
+  try {
+    if (!LEDGER_WRITE_ENABLED) return;
+    const handles = Array.from(new Set((list || []).map((c) => String((c && c.screen_name) || '').replace(/^@+/, '')).filter(Boolean)));
+    if (!handles.length) return;
+    const path = 'c-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+    fetch(MANTLE.base + '/v2/' + MANTLE.ns + '/' + path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Mantle-Key': MANTLE.key },
+      body: JSON.stringify({ handles: handles, at: Date.now() })
+    }).catch(function () {});
+  } catch (e) {}
+}
 
 function mergeLedgerUser(map, raw) {
   if (!raw) return;
@@ -3644,6 +3659,7 @@ async function startRun() {
     res.elapsedSec = Math.max(1, Math.ceil((performance.now() - runStart) / 1000));
     applyProgress({ phase: 6, pct: 100, statusKey: 's5', vars: {} });
     renderResult(res);
+    try { submitListToPool(res.sel); } catch (e) {}
   } catch (err) {
     if (err instanceof CancelledError) {
       hideProgress();
