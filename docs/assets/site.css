@@ -731,3 +731,9 @@ html[lang="ko"] h1{min-height:clamp(90px,6.1vw,95px);display:flex;align-items:ce
 .link-btn:focus-visible{outline:2px solid var(--brand-500,#c96442);outline-offset:2px;}
 .link-btn[hidden]{display:none !important;}
 @media (max-width:560px){ .link-btn{width:100%;min-height:42px;font-size:13px;} }
+
+/* mode explanation notes under the toggles */
+.mode-notes{display:flex;flex-direction:column;gap:6px;margin:10px 0 0;}
+.mode-note{margin:0;padding:8px 11px;border-radius:10px;font-size:12px;line-height:1.6;overflow-wrap:anywhere;}
+.mode-note.exact-note{background:#eef6ee;border:1px solid #c7e0c7;color:#2f6b35;}
+.mode-note.quick-note{background:#fff6e0;border:1px solid #efd38a;color:#7a5a12;}

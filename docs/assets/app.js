@@ -27,8 +27,8 @@ const I18N = {
     sourceLive: '实时 FxTwitter 接口',
     regionMatch: '目标语言地区匹配', regionMatchOn: '仅匹配当前界面语言地区（简体中文）', regionMatchOff: '未勾选：不限地区，全球严格合格的蓝V都纳入', regionBadge: '简中', regionBadgeAll: '全球',
     poolToggle: '快速模式（候选池）',
-    poolToggleTip: '快速模式：使用预筛候选池，几十秒出结果；可能包含你已关注/关注你的账号，请点「重新校验」。不勾选=精确模式（完整现读，慢但准确）。',
-    modeQuickBanner: '⚠ 快速模式结果：来自预筛候选池，速度快，但可能包含你已经关注、或关注你的账号。建议点下面「重新校验这份名单」再确认。',
+    poolToggleTip: '快速模式：使用预筛候选池，几十秒出结果；可能包含你已关注/关注你的账号，请点「重新校验」。不勾选=精确模式（完整现读，慢但准确）。（还可能包含重复账号）',
+    modeQuickBanner: '⚠ 快速模式结果：来自预筛候选池，速度快，但可能包含你已经关注、或关注你的账号。建议点下面「重新校验这份名单」再确认。（还可能包含重复账号）',
     modeExactBanner: '✅ 精确模式结果：你的关注与粉丝列表已完整实时读取，已去重、已核验冻结账号。',
     modeExactFollowingOnly: '✅ 精确模式结果：已完整实时读取你的关注列表并完成去重（按你的设置，未读取粉丝列表）。',
     modeDegradedBanner: '⚠ 降级结果（接口受限）：',
@@ -39,6 +39,11 @@ const I18N = {
     errorIncomplete: '你的关注列表还没读完（已读 {got}/{want}，已缓存）。为避免漏掉已关注账号，本次不输出名单——再点一次「开始筛选」会从缓存继续，很快读完。',
     errorIncompleteFollowers: '你的粉丝列表还没读完（已读 {got}/{want}，已缓存）。为避免漏掉「关注我的」账号，本次不输出名单——再点一次「开始筛选」会从缓存继续。',
     degradedSkippedFollowers: '已跳过粉丝列表（只读你的关注；「关注我的」不再排除）。',
+    s2Auto: '正在自动继续读取（第 {n} 轮）· {what}列表已读 {got}/{want}… 大账号首次可能要几分钟，请保持页面打开',
+    whatFollowing: '关注',
+    whatFollowers: '粉丝',
+    noteExact: '精确模式（默认）：先完整读取你的「关注 + 粉丝」两个列表，读全之前绝不出名单。大账号（关注 5000+）首次可能要 5–15 分钟，会自动连续读完（进度条显示「自动继续读取 第 n 轮」），请保持页面打开；读完后会缓存，之后再查很快。',
+    noteQuick: '⚠ 快速模式（勾选候选池）：只读最近几页，几十秒出结果；但可能包含你已经关注过的账号、关注你的账号，以及与历史名单重复的账号。介意请不要勾选。',
     starGithub: '给 GitHub 点星标',
     fastToggle: '快速模式',
     viewInline: '在页面内查看看板',
@@ -115,8 +120,8 @@ const I18N = {
     sourceLive: '即時 FxTwitter 介面',
     regionMatch: '目標語言地區匹配', regionMatchOn: '僅匹配目前介面語言地區（繁體中文）', regionMatchOff: '未勾選：不限地區，全球嚴格合格的藍V都納入', regionBadge: '繁中', regionBadgeAll: '全球',
     poolToggle: '快速模式（候選池）',
-    poolToggleTip: '快速模式：使用預篩候選池，數十秒出結果；可能包含你已追蹤/追蹤你的帳號，請點「重新校驗」。不勾選=精確模式（完整現讀，慢但準確）。',
-    modeQuickBanner: '⚠ 快速模式結果：來自預篩候選池，速度快，但可能包含你已經追蹤、或追蹤你的帳號。建議點下面「重新校驗這份名單」再確認。',
+    poolToggleTip: '快速模式：使用預篩候選池，數十秒出結果；可能包含你已追蹤/追蹤你的帳號，請點「重新校驗」。不勾選=精確模式（完整現讀，慢但準確）。（還可能包含重複帳號）',
+    modeQuickBanner: '⚠ 快速模式結果：來自預篩候選池，速度快，但可能包含你已經追蹤、或追蹤你的帳號。建議點下面「重新校驗這份名單」再確認。（還可能包含重複帳號）',
     modeExactBanner: '✅ 精確模式結果：你的追蹤與粉絲名單已完整即時讀取，已去重、已核驗凍結帳號。',
     modeExactFollowingOnly: '✅ 精確模式結果：已完整即時讀取你的追蹤名單並完成去重（依你的設定，未讀取粉絲名單）。',
     modeDegradedBanner: '⚠ 降級結果（介面受限）：',
@@ -127,6 +132,11 @@ const I18N = {
     errorIncomplete: '你的追蹤名單還沒讀完（已讀 {got}/{want}，已快取）。為避免漏掉已追蹤帳號，本次不輸出名单——再點一次「開始篩選」會從快取繼續，很快讀完。',
     errorIncompleteFollowers: '你的粉絲名單還沒讀完（已讀 {got}/{want}，已快取）。為避免漏掉「追蹤我的」帳號，本次不輸出名单——再點一次「開始篩選」會從快取繼續。',
     degradedSkippedFollowers: '已略過粉絲名單（只讀你的追蹤；「追蹤我的」不再排除）。',
+    s2Auto: '正在自動繼續讀取（第 {n} 輪）· {what}名單已讀 {got}/{want}… 大帳號首次可能要幾分鐘，請保持頁面開啟',
+    whatFollowing: '追蹤',
+    whatFollowers: '粉絲',
+    noteExact: '精確模式（預設）：先完整讀取你的「追蹤 + 粉絲」兩個名單，讀全之前絕不出名單。大帳號（追蹤 5000+）首次可能要 5–15 分鐘，會自動連續讀完（進度條顯示「自動繼續讀取 第 n 輪」），請保持頁面開啟；讀完後會快取，之後再查很快。',
+    noteQuick: '⚠ 快速模式（勾選候選池）：只讀最近幾頁，數十秒出結果；但可能包含你已經追蹤過的帳號、追蹤你的帳號，以及與歷史名單重複的帳號。介意請不要勾選。',
     starGithub: '給 GitHub 點星標',
     fastToggle: '快速模式',
     viewInline: '在頁面內查看看板',
@@ -203,8 +213,8 @@ const I18N = {
     sourceLive: 'live FxTwitter API',
     regionMatch: 'Language region', regionMatchOn: 'Checked: only the current UI language region (English)', regionMatchOff: 'Unchecked: no region limit — strict-qualified blue checks worldwide', regionBadge: 'EN', regionBadgeAll: 'Global',
     poolToggle: 'Fast mode (pool)',
-    poolToggleTip: 'Fast mode: uses the pre-screened pool, results in seconds; may include accounts you follow / that follow you — use “Re-verify”. Unchecked = exact mode (full live read, slower but accurate).',
-    modeQuickBanner: '⚠ Fast-mode result: from the pre-screened pool. It may include accounts you already follow or that follow you — use “Re-verify this list” below.',
+    poolToggleTip: 'Fast mode: uses the pre-screened pool, results in seconds; may include accounts you follow / that follow you — use “Re-verify”. Unchecked = exact mode (full live read, slower but accurate). (may also include duplicate accounts)',
+    modeQuickBanner: '⚠ Fast-mode result: from the pre-screened pool. It may include accounts you already follow or that follow you — use “Re-verify this list” below. (may also include duplicate accounts)',
     modeExactBanner: '✅ Exact-mode result: your following and followers lists were read in full, live; deduped and liveness-checked.',
     modeExactFollowingOnly: '✅ Exact mode: your following list was fully read live and deduped (followers list skipped per your setting).',
     modeDegradedBanner: '⚠ Degraded result (API limited): ',
@@ -215,6 +225,11 @@ const I18N = {
     errorIncomplete: 'Your following list is not fully loaded yet ({got}/{want}, cached). To avoid missing accounts you follow, no list is emitted this time — click "Start" again to continue from the cache.',
     errorIncompleteFollowers: 'Your followers list is not fully loaded yet ({got}/{want}, cached). To avoid missing accounts that follow you, no list is emitted this time — click Start again to continue from the cache.',
     degradedSkippedFollowers: 'Followers list skipped (following only; "follows me" exclusion is off).',
+    s2Auto: 'Auto-continuing to read (round {n}) · {what} list read {got}/{want}… First run for a big account can take several minutes; keep this page open',
+    whatFollowing: 'following',
+    whatFollowers: 'followers',
+    noteExact: 'Exact mode (default): reads your full following AND followers lists before emitting anything — no list is produced until both are complete. First run for a big account (5,000+ following) can take 5–15 minutes; it continues automatically (progress shows “auto-continuing, round n”), keep this page open. Results are cached afterwards, so later runs are fast.',
+    noteQuick: '⚠ Quick mode (pool checked): reads only the most recent pages and answers in seconds — but it may include accounts you already follow, accounts that follow you, and accounts that appeared in previous lists (duplicates). Do not check it if that matters.',
     starGithub: 'Star on GitHub',
     fastToggle: 'Fast mode',
     viewInline: 'View dashboard in page',
@@ -291,8 +306,8 @@ const I18N = {
     sourceLive: 'リアルタイム FxTwitter API',
     regionMatch: '地域一致', regionMatchOn: 'チェック：現在の表示言語の地域のみ（日本語）', regionMatchOff: '未チェック：地域制限なし — 世界の厳格合格アカウントを対象', regionBadge: '日本語', regionBadgeAll: '世界',
     poolToggle: '高速モード（プール）',
-    poolToggleTip: '高速モード：事前筛选済みプールを使用、数十秒で結果；フォロー中/フォロワーのアカウントを含む可能性があります。「再検証」でご確認ください。未チェック＝正確モード（完全ライブ読み込み）。',
-    modeQuickBanner: '⚠ 高速モードの結果：事前筛选済みプール由来です。フォロー中・フォロワーのアカウントを含む可能性があります。下の「このリストを再検証」をご利用ください。',
+    poolToggleTip: '高速モード：事前筛选済みプールを使用、数十秒で結果；フォロー中/フォロワーのアカウントを含む可能性があります。「再検証」でご確認ください。未チェック＝正確モード（完全ライブ読み込み）。（重複アカウントも含まれる場合があります）',
+    modeQuickBanner: '⚠ 高速モードの結果：事前筛选済みプール由来です。フォロー中・フォロワーのアカウントを含む可能性があります。下の「このリストを再検証」をご利用ください。（重複アカウントも含まれる場合があります）',
     modeExactBanner: '✅ 正確モードの結果：フォロー中・フォロワー一覧を完全にライブ取得し、重複除去と凍結アカウント検証済みです。',
     modeExactFollowingOnly: '✅ 正確モード：フォロー中一覧を完全にライブ取得・重複除去済み（設定によりフォロワーは読みません）。',
     modeDegradedBanner: '⚠ 降級結果（API制限）：',
@@ -303,6 +318,11 @@ const I18N = {
     errorIncomplete: 'フォロー中一覧がまだ読み終わっていません（{got}/{want}、キャッシュ済み）。フォロー済みアカウントの漏れを防ぐため、今回はリストを出力しません。もう一度「開始」を押すとキャッシュから続行します。',
     errorIncompleteFollowers: 'フォロワー一覧がまだ読み終わっていません（{got}/{want}、キャッシュ済み）。フォロワーを漏らさないため、今回はリストを出力しません。もう一度「開始」を押すとキャッシュから続行します。',
     degradedSkippedFollowers: 'フォロワー一覧はスキップしました（フォロー中のみ。「私をフォロー」は除外対象外）。',
+    s2Auto: '自動再読み込み中（第 {n} 回）· {what}一覧は {got}/{want} まで読了… 大口アカウントの初回は数分かかります。このページを閉じないでください',
+    whatFollowing: 'フォロー中',
+    whatFollowers: 'フォロワー',
+    noteExact: '正確モード（既定）：あなたの「フォロー中 + フォロワー」一覧を両方完全に読み終えるまで名單を出力しません。大口アカウント（フォロー 5000+）は初回 5–15 分かかることがあり、自動で続けて読みます（進捗に「自動続行 第 n 回」と表示）。ページを開いたままにしてください。読み終えるとキャッシュされ、次回以降は速くなります。',
+    noteQuick: '⚠ 高速モード（プールにチェック）：直近数ページだけ読み、数十秒で結果が出ます — ただし、すでにフォローしているアカウント・あなたをフォローしているアカウント・過去の一覧と重複するアカウントが含まれる可能性があります。気になる場合はチェックしないでください。',
     starGithub: 'GitHub でスターする',
     fastToggle: '高速モード',
     viewInline: 'ページ内で看板を見る',
@@ -379,8 +399,8 @@ const I18N = {
     sourceLive: '실시간 FxTwitter API',
     regionMatch: '지역 일치', regionMatchOn: '체크: 현재 UI 언어 지역만 일치(한국어)', regionMatchOff: '체크 해제: 지역 제한 없음 — 전 세계 엄격 합격 계정 포함', regionBadge: '한국어', regionBadgeAll: '전체',
     poolToggle: '빠른 모드(풀)',
-    poolToggleTip: '빠른 모드: 미리 걸러진 풀 사용, 수십 초 내 결과; 내가 팔로우/팔로워 계정이 포함될 수 있습니다. \'재검증\'으로 확인하세요. 미체크=정확 모드(전체 라이브 읽기).',
-    modeQuickBanner: '⚠ 빠른 모드 결과: 미리 걸러진 풀에서 생성. 내가 팔로우하거나 팔로워인 계정이 포함될 수 있습니다. 아래 \'이 목록 재검증\'을 사용하세요.',
+    poolToggleTip: '빠른 모드: 미리 걸러진 풀 사용, 수십 초 내 결과; 내가 팔로우/팔로워 계정이 포함될 수 있습니다. \'재검증\'으로 확인하세요. 미체크=정확 모드(전체 라이브 읽기).(중복 계정도 포함될 수 있음)',
+    modeQuickBanner: '⚠ 빠른 모드 결과: 미리 걸러진 풀에서 생성. 내가 팔로우하거나 팔로워인 계정이 포함될 수 있습니다. 아래 \'이 목록 재검증\'을 사용하세요.(중복 계정도 포함될 수 있음)',
     modeExactBanner: '✅ 정확 모드 결과: 팔로잉/팔로워 목록을 전체 라이브로 읽고 중복 제거·동결 계정 검증 완료.',
     modeExactFollowingOnly: '✅ 정확 모드: 팔로잉 목록을 전체 라이브로 읽어 중복 제거 완료(설정에 따라 팔로워는 읽지 않음).',
     modeDegradedBanner: '⚠ 저하 결과(API 제한): ',
@@ -391,6 +411,11 @@ const I18N = {
     errorIncomplete: '팔로잉 목록 읽기가 아직 끝나지 않았습니다({got}/{want}, 캐시됨). 팔로우한 계정 누락을 막기 위해 이번에는 목록을 출력하지 않습니다. "시작"을 다시 누르면 캐시에서 이어집니다.',
     errorIncompleteFollowers: '팔로워 목록 읽기가 아직 끝나지 않았습니다({got}/{want}, 캐시됨). 팔로워 누락을 막기 위해 이번에는 목록을 출력하지 않습니다. "시작"을 다시 누르면 캐시에서 이어집니다.',
     degradedSkippedFollowers: '팔로워 목록은 건너뛰었습니다(팔로잉만; "나를 팔로우" 제외 안 함).',
+    s2Auto: '자동으로 계속 읽는 중(제 {n} 라운드) · {what} 목록 {got}/{want} 읽음… 큰 계정은 첫 실행에 몇 분 걸릴 수 있습니다. 페이지를 열어 두세요',
+    whatFollowing: '팔로잉',
+    whatFollowers: '팔로워',
+    noteExact: '정확 모드(기본): 「팔로잉 + 팔로워」 두 목록을 모두 완전히 읽기 전에는 명단을 출력하지 않습니다. 큰 계정(팔로잉 5000+)은 첫 회 5–15분 걸릴 수 있고 자동으로 계속 읽습니다(진행률에 "자동 계속 읽기 n라운드" 표시). 페이지를 열어 두세요. 읽고 나면 캐시되어 다음에는 빠릅니다.',
+    noteQuick: '⚠ 빠른 모드(풀 체크): 최근 몇 페이지만 읽어 수십 초에 결과 — 하지만 이미 팔로우한 계정, 나를 팔로우하는 계정, 이전 명단과 중복되는 계정이 포함될 수 있습니다. 싫으면 체크하지 마세요.',
     starGithub: 'GitHub에 별 주기',
     fastToggle: '빠른 모드',
     viewInline: '페이지 내에서 대시보드 보기',
@@ -467,8 +492,8 @@ const I18N = {
     sourceLive: 'API FxTwitter trực tiếp',
     regionMatch: 'Ngôn ngữ', regionMatchOn: 'Đã chọn: chỉ khu vực ngôn ngữ giao diện hiện tại (Tiếng Việt)', regionMatchOff: 'Bỏ chọn: không giới hạn khu vực — gồm mọi tài khoản đạt chuẩn nghiêm ngặt toàn cầu', regionBadge: 'VI', regionBadgeAll: 'Toàn cầu',
     poolToggle: 'Chế độ nhanh (pool)',
-    poolToggleTip: 'Chế độ nhanh: dùng pool đã lọc sẵn, ra kết quả trong vài chục giây; có thể chứa tài khoản bạn theo dõi/đang theo dõi bạn — hãy bấm \'Kiểm tra lại\'. Không tick = chế độ chính xác (đọc đầy đủ, chậm hơn).',
-    modeQuickBanner: '⚠ Kết quả chế độ nhanh: từ pool đã lọc sẵn. Có thể chứa tài khoản bạn đã theo dõi hoặc theo dõi bạn — hãy bấm \'Kiểm tra lại danh sách\' bên dưới.',
+    poolToggleTip: 'Chế độ nhanh: dùng pool đã lọc sẵn, ra kết quả trong vài chục giây; có thể chứa tài khoản bạn theo dõi/đang theo dõi bạn — hãy bấm \'Kiểm tra lại\'. Không tick = chế độ chính xác (đọc đầy đủ, chậm hơn). (cũng có thể trùng tài khoản)',
+    modeQuickBanner: '⚠ Kết quả chế độ nhanh: từ pool đã lọc sẵn. Có thể chứa tài khoản bạn đã theo dõi hoặc theo dõi bạn — hãy bấm \'Kiểm tra lại danh sách\' bên dưới. (cũng có thể trùng tài khoản)',
     modeExactBanner: '✅ Kết quả chế độ chính xác: đã đọc đầy đủ theo dõi/followers theo thời gian thực, đã loại trùng, đã kiểm tra tài khoản bị đóng băng.',
     modeExactFollowingOnly: '✅ Chế độ chính xác: đã đọc đầy đủ danh sách theo dõi và loại trùng (bỏ qua followers theo cài đặt).',
     modeDegradedBanner: '⚠ Kết quả suy giảm (API bị giới hạn): ',
@@ -479,6 +504,11 @@ const I18N = {
     errorIncomplete: 'Danh sách theo dõi chưa đọc xong ({got}/{want}, đã cache). Để không sót tài khoản bạn theo dõi, lần này không xuất danh sách — bấm "Bắt đầu" lần nữa để tiếp tục từ cache.',
     errorIncompleteFollowers: 'Danh sách followers chưa đọc xong ({got}/{want}, đã cache). Để không sót tài khoản đang theo dõi bạn, lần này không xuất danh sách — bấm "Bắt đầu" lần nữa để tiếp tục từ cache.',
     degradedSkippedFollowers: 'Đã bỏ qua danh sách followers (chỉ theo dõi; không loại trừ "theo dõi tôi").',
+    s2Auto: 'Đang tự động đọc tiếp (vòng {n}) · danh sách {what} đã đọc {got}/{want}… Tài khoản lớn lần đầu có thể mất vài phút, hãy giữ trang này mở',
+    whatFollowing: 'theo dõi',
+    whatFollowers: 'followers',
+    noteExact: 'Chế độ chính xác (mặc định): đọc trọn cả danh sách «đang theo dõi + followers» trước khi xuất — chưa đọc xong thì không xuất danh sách. Tài khoản lớn (5000+ đang theo dõi) lần đầu có thể mất 5–15 phút; công cụ tự động đọc tiếp (tiến trình hiện “tự động đọc tiếp vòng n”), hãy giữ trang mở. Đọc xong sẽ được cache, lần sau nhanh hơn.',
+    noteQuick: '⚠ Chế độ nhanh (tick pool): chỉ đọc vài trang gần nhất, ra kết quả trong vài chục giây — nhưng có thể chứa tài khoản bạn đã theo dõi, tài khoản theo dõi bạn, và tài khoản trùng với danh sách trước. Đừng tick nếu bạn không muốn.',
     starGithub: 'Star trên GitHub',
     fastToggle: 'Chế độ nhanh',
     viewInline: 'Xem bảng ngay trong trang',
@@ -3562,12 +3592,37 @@ async function startRun() {
   const runStart = performance.now();
 
   try {
-    const res = await runPipeline({
-      handle, target, signal: app.controller.signal, regionMatch: app.regionMatch !== false, usePool: app.usePool === true,
-      onUpdate: (u) => {
-        applyProgress(u);
+    let res = null;
+    let autoRound = 0;
+    while (true) {
+      try {
+        res = await runPipeline({
+          handle, target, signal: app.controller.signal, regionMatch: app.regionMatch !== false, usePool: app.usePool === true,
+          onUpdate: (u) => {
+            applyProgress(u);
+          }
+        });
+        break;
+      } catch (eRun) {
+        const k = eRun && eRun.kind;
+        // AUTO-CONTINUE: exact mode hit the per-round budget with lists still incomplete.
+        // The pages read so far are already cached, so the next round picks up from there.
+        if (!app.usePool && (k === 'followingIncomplete' || k === 'followersIncomplete') && autoRound < 8
+            && !(app.controller && app.controller.signal.aborted)) {
+          autoRound++;
+          try {
+            applyProgress({ phase: 2, pct: 12, statusKey: 's2Auto', vars: {
+              n: autoRound, got: eRun.got, want: eRun.want,
+              what: k === 'followersIncomplete' ? (T.whatFollowers || '粉丝') : (T.whatFollowing || '关注')
+            } });
+          } catch (e2) {}
+          await new Promise((r) => setTimeout(r, 400));
+          if (app.controller && app.controller.signal.aborted) throw eRun;
+          continue;
+        }
+        throw eRun;
       }
-    });
+    }
     res.elapsedSec = Math.max(1, Math.ceil((performance.now() - runStart) / 1000));
     applyProgress({ phase: 6, pct: 100, statusKey: 's5', vars: {} });
     renderResult(res);

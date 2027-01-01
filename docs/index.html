@@ -24,7 +24,7 @@
 <noscript><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <script id="versionPing">
 (function () {
-  var CUR = '20270101-r89-2ca9dcb3';
+  var CUR = '20270101-r90-cdb2db35';
   try {
     var x = new XMLHttpRequest();
     x.open('GET', 'version.json?t=' + Date.now(), true);
@@ -151,6 +151,10 @@
             <span class="trust-chip"><i class="dot-ok"></i><span data-i18n="trust3">只读 FxTwitter 公开接口</span></span>
           </span>
         </div>
+      </div>
+      <div class="mode-notes" id="modeNotes">
+        <p class="mode-note exact-note" data-i18n="noteExact">精确模式（默认）：先完整读取你的「关注 + 粉丝」两个列表，读全之前绝不出名单。大账号（关注 5000+）首次可能要 5–15 分钟，会自动连续读完（进度条显示「自动继续读取 第 n 轮」），请保持页面打开；读完后会缓存，之后再查很快。</p>
+        <p class="mode-note quick-note" data-i18n="noteQuick">⚠ 快速模式（勾选候选池）：只读最近几页，几十秒出结果；但可能包含你已经关注过的账号、关注你的账号，以及与历史名单重复的账号。介意请不要勾选。</p>
       </div>
       <div class="profile-preview" id="profilePreview" hidden aria-live="polite">
         <span class="pp-avatar"><span class="pp-initial" id="ppInitial">@</span><img id="ppAvatar" alt="" hidden></span>
