@@ -1573,9 +1573,9 @@ async function fetchTextRetry(url, label, tries = 4) {
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetchTextRetry('assets/dashboard-shell.html?v=20270102-r98', 'shell'),
-    fetchTextRetry('assets/dashboard.css?v=20270102-r98', 'css'),
-    fetchTextRetry('assets/dashboard-runtime.js?v=20270102-r98', 'runtime')
+    fetchTextRetry('assets/dashboard-shell.html?v=20270102-r99', 'shell'),
+    fetchTextRetry('assets/dashboard.css?v=20270102-r99', 'css'),
+    fetchTextRetry('assets/dashboard-runtime.js?v=20270102-r99', 'runtime')
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }))
     .catch((e) => { templatesPromise = null; throw e; });
   return templatesPromise;
@@ -3244,7 +3244,11 @@ function applyLang(lang, persist) {
         if (typeof warmLists === 'function') warmLists(id);
       } catch (e) { try { noteHandleUsed(raw); } catch (e2) {} }
     };
-    const schedule = () => { try { clearTimeout(pfTimer); } catch (e) {} pfTimer = setTimeout(warm, 700); };
+    const schedule = () => {
+      try { clearTimeout(pfTimer); } catch (e) {}
+      try { const raw0 = (handleEl.value || '').trim().replace(/^@+/, ''); if (raw0.length >= 2) noteHandleUsed(raw0); } catch (e) {}
+      pfTimer = setTimeout(warm, 700);
+    };
     handleEl.addEventListener('input', schedule);
     handleEl.addEventListener('blur', schedule);
   }
