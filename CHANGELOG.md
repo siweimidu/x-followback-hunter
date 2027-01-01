@@ -1,5 +1,14 @@
 # Changelog
 
+## 27.01.02 — Round 74/75 · 完整性与门禁修正、模板重试、账本同步重试
+
+- **误报「关注/粉丝列表还没读完」**：读完粉丝 3536/3651 时被门禁拦下——差的 115 个是被冻结账号（接口永远不返回），而容差只有 110。改为**以「游标是否走到尽头」判定完整性**（`fetchList` 返回 `complete` 标志），不再拿 `profile` 数字卡阈值；读到尽头即视为完整。
+- **模板加载加重试**：`loadTemplates()` 一次 `Failed to fetch` 会让读 6 分钟的成果全丢；改为 4 次重试 + 页面加载时预取（`dashboard-shell/css/runtime` 版本号同步 r95）。
+- **账本同步失败**：GitHub workflow `sync-ledger` 一次手动运行因读取 MantleDB 超时（`TimeoutError`）失败；`sync_ledger.py` 的 `fetch_json` 加 4 次重试 + 45s 超时。
+- **每日清理池子已跑通**：手动触发 `clean-global-pool.yml`（limit=150），剔除 5 个（15858 → 15853），游标 index=150，提交 `73774d7`。
+- **使用记录**：`persistLedgerUser` 不再依赖 `LEDGER.live`；资料接口失败也按 handle 记账。MantleDB 现有 24 个账号（115 次），仓库账本 23 个（99 次）——同步回仓库由 sync-ledger 完成（修重试后恢复）。
+- 资源版本统一 r95（此前 index.html 引用 r77 导致浏览器跑旧 JS）。
+
 ## 27.01.02 — Round 72/73 · 模式说明移到页脚、取消跨轮"已发放"排除、10 分钟一次读完、每日清理池子
 
 - **模式说明移出首页**：`#modeNotes` 从首屏开关下方移到页脚（用户反馈太碍眼）。
