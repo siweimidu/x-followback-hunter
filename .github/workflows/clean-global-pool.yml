@@ -1,0 +1,45 @@
+name: Clean global pool (drop frozen / non-blue-V)
+
+on:
+  schedule:
+    - cron: '20 3 * * *'   # once a day (UTC)
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'how many accounts to verify this run'
+        required: false
+        default: '1500'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: clean-global-pool
+  cancel-in-progress: false
+
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify a slice of the pool and drop dead / non-verified accounts
+        env:
+          POOL_VERIFY_LIMIT: ${{ github.event.inputs.limit || '1500' }}
+        run: python scripts/clean_global_pool.py
+      - name: Commit updated pool if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/global-pool
+          if git diff --cached --quiet; then
+            echo "pool unchanged"
+          else
+            git commit -m "chore(pool): daily clean (drop frozen / non-blue-V)"
+            git pull --rebase --autostash origin main
+            git push
+          fi
