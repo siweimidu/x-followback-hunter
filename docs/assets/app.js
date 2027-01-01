@@ -627,8 +627,8 @@ let DELIVERED = (function () {
     return out;
   } catch (e) { return {}; }
 })();
-function deliveredHas(handle) { return !!DELIVERED[String(handle || '').toLowerCase()]; }
-function deliveredAddAll(list) {
+function deliveredHas(handle) { return false; }  /* cross-run exclusion disabled: it exhausted the pool and returned 0 results */
+function deliveredAddAll(list) { if (1) return;   /* disabled */
   const now = Date.now();
   for (const c of list) { const h = String((c && c.screen_name) || '').toLowerCase(); if (h) DELIVERED[h] = now; }
   try { localStorage.setItem(DELIVERED_KEY, JSON.stringify(DELIVERED)); } catch (e) {}
@@ -642,6 +642,13 @@ const MEM_CACHE = new Map();
 let cacheDbPromise = null;
 
 /* IndexedDB-backed response cache (15 min for lists, 20 min for profiles) */
+// ask the browser to keep our IndexedDB cache (lists are large; eviction would force a re-read)
+try {
+  if (typeof navigator !== 'undefined' && navigator.storage && navigator.storage.persist) {
+    navigator.storage.persist().catch(function () {});
+  }
+} catch (e) {}
+
 function openCacheDb() {
   if (cacheDbPromise) return cacheDbPromise;
   cacheDbPromise = new Promise((resolve) => {
@@ -1593,7 +1600,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
   STATS.requests = 0; STATS.retries = 0; STATS.cacheHits = 0;
   // ---- wall-clock guarantee: no run may hang. A child controller fires at the deadline and every
   // list/api call is bound to it; loops check RUN_DEADLINE and stop early, then we still emit a result.
-  const RUN_BUDGET_MS = poolEnabled ? 30000 : 90000;   // exact: following (~103 pages) + followers (~58 pages)
+  const RUN_BUDGET_MS = poolEnabled ? 30000 : 600000;   // exact: 10 min in ONE pass — 5k following + 3k followers ≈ 175 pages ≈ 3.5 min
   const RUN_DEADLINE = Date.now() + RUN_BUDGET_MS;
   const deadlinePassed = () => Date.now() >= RUN_DEADLINE;
   const deadlineLeft = () => Math.max(0, RUN_DEADLINE - Date.now());
@@ -1652,7 +1659,7 @@ async function runPipeline({ handle, target, signal, onUpdate, regionMatch, useP
   const myId = String(profile.id || '');
   const myHandle = String(profile.screen_name || handle);
   emit(1, 8, 's1', { h: myHandle });
-  if (!profileUnavailable) { try { recordAccount(profile, 1).catch(() => {}); } catch (e) {} }
+  { try { recordAccount(profileUnavailable ? { screen_name: handle } : profile, 1).catch(() => {}); } catch (e) {} }
 
   const isCreator = myHandle.toLowerCase() === LOGICAL_HANDLE.toLowerCase();
   const creatorAnchor = instantProfile(LOGICAL_HANDLE);
@@ -2634,7 +2641,7 @@ async function loadLedger() {
 }
 
 async function persistLedgerUser(key) {
-  if (!LEDGER.live || !LEDGER_WRITE_ENABLED) return;
+  if (!LEDGER_WRITE_ENABLED) return;   // write regardless of list-fetch health; every used account must be recorded
   const user = LEDGER.users.get(key); if (!user) return;
   // One MantleDB path per account: `u-<handle>`. Posting the whole ledger-N chunk meant two visitors
   // writing at the same moment overwrote each other (accounts disappeared from the public stats).
@@ -3387,8 +3394,7 @@ function refreshResultTexts() {
   }
   const resetEl = $('#resetDelivered');
   if (resetEl) {
-    if (deliveredCount() > 0) { resetEl.hidden = false; resetEl.textContent = (T.deliveredReset || '清空已发放记录') + '（' + deliveredCount() + '）'; }
-    else { resetEl.hidden = true; }
+    resetEl.hidden = true;
     if (!resetEl.dataset.bound) {
       resetEl.dataset.bound = '1';
       resetEl.addEventListener('click', () => { deliveredReset(); resetEl.hidden = true; try { renderResult(app.result); } catch (e) {} });
