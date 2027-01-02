@@ -1,5 +1,12 @@
 # Changelog
 
+## 27.01.02 — Round 83 · 球体头像放大 + 提交者补记入账本
+
+- 球体头像放大：`R` 0.37/0.38 → 0.39/0.40，`baseD` 上限 62 → 84、系数 2.9 → 3.3，`scale` 下限 0.72 → 0.82；线上 24 个头像更大更清晰、无裁切。
+- 提交者记录：`submitListToPool(sel, handle)` 在 `c-*` 里加 `by: 使用者 handle`；`merge_pool_submissions.py` 处理每条提交时若 `by` 在账本里没有 `u-<by>` 就补写一条（含 visibility=public_read）。
+- 实测：写入 `c-test-by{by:elonmusk, handles:[]}` → 触发 merge workflow → 创建 `u-elonmusk`（Elon Musk, uses 1），`c-test-by` 自动删除；随后 sync-ledger 成功，仓库账本 24 用户 / 123 次。
+- 说明：此前 9 条旧 `c-*` 提交没有 `by` 字段（旧代码），无法追溯提交者；从 r102 起所有产出名单的使用者都会自动记入账本。
+
 ## 27.01.02 — Round 82 · 模式卡片改成大卡片风格 + 精致 SVG 印章 + 手机适配
 
 - 两张模式卡片换成与「对你的 X 账号绝对安全」`.trust-card` 同款：渐变底、柔和阴影、`::before` 圆形光晕、右侧虚线旋转圆环 + 方形印章（`seal-ring` + `mode-seal-core`）。
