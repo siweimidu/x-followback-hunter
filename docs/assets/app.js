@@ -1609,9 +1609,9 @@ async function fetchTextRetry(url, label, tries = 4) {
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetchTextRetry('assets/dashboard-shell.html?v=20270102-r100', 'shell'),
-    fetchTextRetry('assets/dashboard.css?v=20270102-r100', 'css'),
-    fetchTextRetry('assets/dashboard-runtime.js?v=20270102-r100', 'runtime')
+    fetchTextRetry('assets/dashboard-shell.html?v=20270102-r101', 'shell'),
+    fetchTextRetry('assets/dashboard.css?v=20270102-r101', 'css'),
+    fetchTextRetry('assets/dashboard-runtime.js?v=20270102-r101', 'runtime')
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }))
     .catch((e) => { templatesPromise = null; throw e; });
   return templatesPromise;

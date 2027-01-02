@@ -24,7 +24,7 @@
 <noscript><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <script id="versionPing">
 (function () {
-  var CUR = '20270102-r100-55a3f341';
+  var CUR = '20270102-r101-15174eb0';
   try {
     var x = new XMLHttpRequest();
     x.open('GET', 'version.json?t=' + Date.now(), true);
@@ -47,7 +47,7 @@
   } catch (e) {}
 })();
 </script>
-<link rel="stylesheet" href="assets/site.css?v=20270102-r100">
+<link rel="stylesheet" href="assets/site.css?v=20270102-r101">
 </head>
 <body>
 
@@ -302,24 +302,26 @@
     </div>
     <div class="mode-cards">
       <article class="mode-card mode-exact">
-        <div class="mode-top">
-          <span class="mode-badge" aria-hidden="true">✓</span>
-          <div class="mode-headtxt">
-            <h3 data-i18n="modeExactT">精确模式（默认）</h3>
-            <p class="mode-tag" data-i18n="modeExactTag">完整读取 · 绝不出错</p>
-          </div>
+        <div class="mode-copy">
+          <h3 class="mode-title" data-i18n="modeExactT">精确模式（默认）</h3>
+          <p class="mode-lead" data-i18n="modeExactTag">完整读取 · 绝不出错</p>
+          <p class="mode-body" data-i18n="noteExact">精确模式（默认）：先完整读取你的「关注 + 粉丝」两个列表，读全之前绝不出名单。大账号（关注 5000+）首次可能要 5–15 分钟，会自动连续读完（进度条显示「自动继续读取 第 n 轮」），请保持页面打开；读完后会缓存，之后再查很快。账号关注的人越多，读取越慢、耗时越长；推荐取消勾选「目标语言地区匹配」（不匹配当前地区），候选更多、补位更快。</p>
         </div>
-        <p class="mode-body" data-i18n="noteExact">精确模式（默认）：先完整读取你的「关注 + 粉丝」两个列表，读全之前绝不出名单。大账号（关注 5000+）首次可能要 5–15 分钟，会自动连续读完（进度条显示「自动继续读取 第 n 轮」），请保持页面打开；读完后会缓存，之后再查很快。账号关注的人越多，读取越慢、耗时越长；推荐取消勾选「目标语言地区匹配」（不匹配当前地区），候选更多、补位更快。</p>
+        <div class="mode-seal" aria-hidden="true">
+          <span class="seal-ring"></span>
+          <span class="mode-seal-core"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.1l7.4 2.9v5.4c0 4.4-3 7.9-7.4 9.94C7.6 19.3 4.6 15.8 4.6 11.4V6l7.4-2.9z"/><path d="M8.5 12.2l2.4 2.4 4.7-4.8" stroke-width="1.9"/></svg></span>
+        </div>
       </article>
       <article class="mode-card mode-quick">
-        <div class="mode-top">
-          <span class="mode-badge" aria-hidden="true">!</span>
-          <div class="mode-headtxt">
-            <h3 data-i18n="modeQuickT">快速模式（勾选候选池）</h3>
-            <p class="mode-tag" data-i18n="modeQuickTag">几十秒出结果 · 可能含已关注</p>
-          </div>
+        <div class="mode-copy">
+          <h3 class="mode-title" data-i18n="modeQuickT">快速模式（勾选候选池）</h3>
+          <p class="mode-lead" data-i18n="modeQuickTag">几十秒出结果 · 可能含已关注</p>
+          <p class="mode-body" data-i18n="noteQuick">⚠ 快速模式（勾选候选池）：只读最近几页，几十秒出结果；但可能包含你已经关注过的账号、关注你的账号，以及与历史名单重复的账号。介意请不要勾选。</p>
         </div>
-        <p class="mode-body" data-i18n="noteQuick">⚠ 快速模式（勾选候选池）：只读最近几页，几十秒出结果；但可能包含你已经关注过的账号、关注你的账号，以及与历史名单重复的账号。介意请不要勾选。</p>
+        <div class="mode-seal" aria-hidden="true">
+          <span class="seal-ring"></span>
+          <span class="mode-seal-core"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.1 2.8L5.6 13.3h5.1L9.7 21.2l8.7-11.4h-5.2l-.1-7z"/></svg></span>
+        </div>
       </article>
     </div>
   </section>
@@ -384,7 +386,7 @@
 </div>
 
 <script id="ledgerSeed" type="application/json">{"updatedAt":"2026-12-27T11:59:23Z","totalRuns":40,"userCount":9,"users":[{"handle":"LogicalMatrix","name":"Logical Matrix","avatar":"https://pbs.twimg.com/profile_images/1900832563683618819/4VPAJ8AP_200x200.jpg","uses":26,"lastUsed":1798370456703},{"handle":"IRDD12","name":"IRDD12.eth（互关）","avatar":"https://pbs.twimg.com/profile_images/2113735533062938624/UjPTEkDe_200x200.jpg","uses":5,"lastUsed":1798363504945},{"handle":"CuiMao","name":"CuiMao","avatar":"https://pbs.twimg.com/profile_images/2122423345274892288/1AN5IW5O_200x200.jpg","uses":3,"lastUsed":1798302807081},{"handle":"dadada141242","name":"哒哒哒","avatar":"https://pbs.twimg.com/profile_images/1803457722144399366/PQBgKZwF_200x200.jpg","uses":1,"lastUsed":1798372323703},{"handle":"wumingfupan","name":"无名","avatar":"https://pbs.twimg.com/profile_images/2134150543102844928/zV194FXZ_200x200.jpg","uses":1,"lastUsed":1798368282601},{"handle":"jack","name":"jack","avatar":"https://unavatar.io/x/jack?fallback=false","uses":1,"lastUsed":1798354999705},{"handle":"WadeHuang0","name":"阿盛","avatar":"https://pbs.twimg.com/profile_images/2134195158468194304/Hza6sppw_200x200.jpg","uses":1,"lastUsed":1798307158956},{"handle":"ClashbyClash","name":"Clash","avatar":"https://pbs.twimg.com/profile_images/2083061585002827776/TMtTIsnH_200x200.jpg","uses":1,"lastUsed":1798299100052},{"handle":"elonmusk","name":"Elon Musk","avatar":"https://pbs.twimg.com/profile_images/2122506092437504001/NSS4RHyZ_200x200.jpg","uses":1,"lastUsed":1798296380208}]}</script>
-<script src="assets/dash-i18n.js?v=20270102-r100" defer></script>
-<script src="assets/app.js?v=20270102-r100" defer></script>
+<script src="assets/dash-i18n.js?v=20270102-r101" defer></script>
+<script src="assets/app.js?v=20270102-r101" defer></script>
 </body>
 </html>
