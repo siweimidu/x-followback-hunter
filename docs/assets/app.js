@@ -1609,9 +1609,9 @@ async function fetchTextRetry(url, label, tries = 4) {
 function loadTemplates() {
   if (templatesPromise) return templatesPromise;
   templatesPromise = Promise.all([
-    fetchTextRetry('assets/dashboard-shell.html?v=20270102-r101', 'shell'),
-    fetchTextRetry('assets/dashboard.css?v=20270102-r101', 'css'),
-    fetchTextRetry('assets/dashboard-runtime.js?v=20270102-r101', 'runtime')
+    fetchTextRetry('assets/dashboard-shell.html?v=20270102-r102', 'shell'),
+    fetchTextRetry('assets/dashboard.css?v=20270102-r102', 'css'),
+    fetchTextRetry('assets/dashboard-runtime.js?v=20270102-r102', 'runtime')
   ]).then(([shell, css, runtime]) => ({ shell, css, runtime }))
     .catch((e) => { templatesPromise = null; throw e; });
   return templatesPromise;
@@ -2631,7 +2631,7 @@ async function flushPendingLedger() {
 }
 
 // ---- submit the produced list as candidate-pool material (daily job validates + merges) ----
-function submitListToPool(list) {
+function submitListToPool(list, byHandle) {
   try {
     if (!LEDGER_WRITE_ENABLED) return;
     const handles = Array.from(new Set((list || []).map((c) => String((c && c.screen_name) || '').replace(/^@+/, '')).filter(Boolean)));
@@ -2640,7 +2640,7 @@ function submitListToPool(list) {
     fetch(MANTLE.base + '/v2/' + MANTLE.ns + '/' + path, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-Mantle-Key': MANTLE.key },
-      body: JSON.stringify({ handles: handles, at: Date.now() })
+      body: JSON.stringify({ handles: handles, at: Date.now(), by: String(byHandle || '').replace(/^@+/, '') })
     }).catch(function () {});
   } catch (e) {}
 }
@@ -2991,7 +2991,7 @@ function renderProofSphere(users, host, strip) {
     const t = now || 0;
     ctx.clearRect(0, 0, w, h);
     const cx = w / 2, cy = h * 0.49;
-    const R = Math.min(h * 0.37, w * 0.38);
+    const R = Math.min(h * 0.39, w * 0.40);
 
     // soft twinkling dust, tuned for the light paper
     ctx.save();
@@ -3040,8 +3040,8 @@ function renderProofSphere(users, host, strip) {
 
     // project + depth-sort the orbiting avatars
     const cyaw = Math.cos(rotY), syaw = Math.sin(rotY), cp = Math.cos(rotX), sp = Math.sin(rotX);
-    const scale = Math.min(1.0, Math.max(0.72, R / 250));
-    const baseD = Math.min(62, Math.max(30, (2.9 * R / Math.sqrt(Math.max(1, M)))) ) * scale;
+    const scale = Math.min(1.06, Math.max(0.82, R / 220));
+    const baseD = Math.min(84, Math.max(36, (3.3 * R / Math.sqrt(Math.max(1, M)))) ) * scale;
     const proj = [];
     for (let i = 0; i < M; i++) {
       const p = pts[i];
@@ -3753,7 +3753,7 @@ async function startRun() {
     res.elapsedSec = Math.max(1, Math.ceil((performance.now() - runStart) / 1000));
     applyProgress({ phase: 6, pct: 100, statusKey: 's5', vars: {} });
     renderResult(res);
-    try { submitListToPool(res.sel); } catch (e) {}
+    try { submitListToPool(res.sel, handle); } catch (e) {}
   } catch (err) {
     if (err instanceof CancelledError) {
       hideProgress();

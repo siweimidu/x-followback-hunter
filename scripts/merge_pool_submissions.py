@@ -8,6 +8,7 @@ For each submitted handle:
   * append to a shard (creates part-NNN if full)
 After processing, delete the `c-*` entry from MantleDB so it is not merged twice.
 """
+import re
 import json
 import os
 import sys
@@ -50,6 +51,31 @@ def mantle_list():
     if st != 200 or not isinstance(j, dict):
         return []
     return [e for e in (j.get("entries") or []) if str(e.get("path", "")).startswith("c-")]
+
+
+def backfill_ledger(handle):
+    """Ensure a used handle exists in the ledger (u-<handle>) — every user who produced a list counts."""
+    h = str(handle or '').strip().lstrip('@')
+    if not h:
+        return False
+    key = re.sub(r'[^a-z0-9_]', '_', h.lower())[:48]
+    path = 'u-' + key
+    st, cur = http(BASE + '/v2/' + NS + '/' + path, headers={'X-Mantle-Key': KEY})
+    if st == 200 and isinstance(cur, dict) and (cur.get('users') or []):
+        return False
+    u = fetch_user(h) or {}
+    rec = {'users': [{'h': u.get('screen_name') or h,
+                      'n': u.get('name') or h,
+                      'a': u.get('avatar_url') or ('https://unavatar.io/x/' + h + '?fallback=false'),
+                      'u': 1, 't': int(time.time() * 1000)}]}
+    st2, _ = http(BASE + '/v2/' + NS + '/' + path, method='POST', body=rec,
+                  headers={'X-Mantle-Key': KEY, 'Content-Type': 'application/json'})
+    if st2 in (200, 201):
+        http(BASE + '/v2/visibility/' + NS + '/' + path, method='PUT', body={'public_read': True},
+             headers={'X-Mantle-Key': KEY, 'Content-Type': 'application/json'})
+        print('backfilled ledger for submitter:', h)
+        return True
+    return False
 
 
 def fetch_user(handle):
@@ -149,6 +175,12 @@ def main():
             parts[-1][1]["count"] = len(parts[-1][1]["users"])
             seen_ids.add(uid); seen_names.add(rec["screen_name"].lower())
             added += 1
+        try:
+            by = str(j.get("by") or "").strip().lstrip("@")
+            if by:
+                backfill_ledger(by)
+        except Exception as e:
+            print("backfill failed:", str(e)[:80])
         # delete processed submission entry
         st2, _ = http(BASE + "/v2/" + NS + "/" + path, method="DELETE", headers={"X-Mantle-Key": KEY})
         if st2 in (200, 204):
