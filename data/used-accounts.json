@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2027-01-01T19:01:54Z",
-  "totalRuns": 115,
+  "updatedAt": "2027-01-02T01:43:22Z",
+  "totalRuns": 119,
   "userCount": 24,
   "users": [
     {
@@ -18,18 +18,18 @@
       "lastUsed": 1798818793158
     },
     {
+      "handle": "kun_a8097",
+      "name": "摩尔莫尔",
+      "avatar": "https://pbs.twimg.com/profile_images/2138076383293407232/riaZypLX_200x200.jpg",
+      "uses": 8,
+      "lastUsed": 1798843525181
+    },
+    {
       "handle": "IRDD12",
       "name": "IRDD12.eth（互关）",
       "avatar": "https://unavatar.io/x/IRDD12?fallback=false",
       "uses": 7,
       "lastUsed": 1798830077224
-    },
-    {
-      "handle": "kun_a8097",
-      "name": "摩尔莫尔",
-      "avatar": "https://pbs.twimg.com/profile_images/2138076383293407232/riaZypLX_200x200.jpg",
-      "uses": 4,
-      "lastUsed": 1798727014078
     },
     {
       "handle": "Sentrixaitrade",
